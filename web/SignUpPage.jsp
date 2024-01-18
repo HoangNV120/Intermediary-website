@@ -1,0 +1,85 @@
+<%-- 
+    Document   : SignUpPage
+    Created on : Jan 15, 2024, 11:13:38 PM
+    Author     : User
+--%>
+<%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <title>TRANG ĐĂNG KÝ</title>
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+            integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
+            crossorigin="anonymous"
+            />
+        <link rel="stylesheet" href="./style_CSS/signUp.css">
+    </head>
+    <body>
+        <section class="hero is-fullheight">
+            <div class="hero-body">
+                <div class="container has-text-centered">
+                    <div class="column is-4 is-offset-4">
+                        <div class="box">
+                            <p class="subtitle is-4"></p>
+                            <form action="loginPageController" method="post" onsubmit="return validateCaptcha()">
+                                <h1>Đăng Ký</h1>
+                                <p>${mess}</p>
+                                <div class="field">
+                                    <p class="control has-icons-left has-icons-right">
+                                        <input class="input is-medium" type="text" placeholder="Tên đăng nhập" name="username" value="${userNameValue}"/>
+                                        <span class="icon is-medium is-left">
+                                            <i class="fas fa-user"></i>
+                                        </span>
+                                        <span class="icon is-medium is-right">
+                                            <i class="fas fa-check"></i>
+                                        </span>
+                                    </p>
+                                </div>
+                                <div class="field">
+                                    <p class="control has-icons-left">
+                                        <input class="input is-medium" type="password" placeholder="Mật khẩu" name="password" value="${passwordValue}"/>
+                                        <span class="icon is-small is-left">
+                                            <i class="fas fa-lock"></i>
+                                        </span>
+                                    </p>
+                                </div>
+                                <div class="field">
+                                    <p class="control has-icons-left">
+                                        <input class="input is-medium" type="password" placeholder="Nhập Lại Mật khẩu" name="re-password" value="${passwordValue}"/>
+                                        <span class="icon is-small is-left">
+                                            <i class="fas fa-lock"></i>
+                                        </span>
+                                    </p>
+
+                                </div>
+                                <div class="field">
+                                    <p class="control has-icons-left">
+                                        <input class="input is-medium" type="email" placeholder="Nhập Email" name="email" value=""/>
+                                        <span class="icon is-small is-left">
+                                            <i class="fas fa-envelope"></i>
+                                        </span>
+                                    </p>
+                                </div>
+                                        <div id="captcha"></div>
+                                Nhập mã trên <input type="text" name="captcha_input"><br>
+                                <button class="button is-block is-info is-large is-fullwidth" type="submit">Đăng Ký</button><br/>
+                                                          
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <script>
+            // Initialization for ES Users
+            import { Input, Ripple, initMDB } from "mdb-ui-kit";
+
+            initMDB({Input, Ripple});
+        </script>
+    </body>
+</html>

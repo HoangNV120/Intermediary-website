@@ -1,0 +1,86 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css to edit this template
+*/
+/* 
+    Created on : Jan 15, 2024, 10:44:16 PM
+    Author     : User
+*/
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.header-top {
+  margin: 0 auto;
+  justify-content: space-around;
+}
+.header-top-left {
+}
+.header-top-right {
+}
+.header-middle {
+}
+.header-middle-left {
+}
+.header-middle-center {
+}
+.header-middle-right {
+}
+.header-bottom {
+  background-color: rgb(126, 165, 238);
+  border-radius: 5px;
+}
+.header-bottom-left{
+  padding: 10px;
+}
+.header-bottom-right{
+  padding: 10px;
+}
+
+.header-bottom-right a{
+  text-decoration: none;
+}
+.main-nav {
+}
+.main-nav ul {
+  list-style: none;
+  padding: 10px;
+  margin: 0 auto;
+}
+.main-nav li a {
+  text-decoration: none;
+}
+
+.container.header-bottom {
+  display: flex;
+  justify-content: center;
+}
+
+.horizontal-nav {
+  display: flex;
+  list-style: none;
+  padding: 0;
+}
+
+.horizontal-nav li {
+  margin-right: 20px;
+}
+
+.horizontal-nav li:last-child {
+  margin-right: 0;
+  
+}
+
+.horizontal-nav a {
+  text-decoration: none;
+
+  color: #000;
+}
+
+.card-item{
+  margin: 2%;
+}
+
