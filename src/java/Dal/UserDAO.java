@@ -15,41 +15,6 @@ import java.util.ArrayList;
  * @author User
  */
 public class UserDAO extends DBContext{
-    PreparedStatement stm;
-    ResultSet rs;
-    ArrayList<User> list = new ArrayList<>();
     
-    public User login(String accountName, String password) {
-        try {
-            String queryStatment = "SELECT * FROM User where User.username = ? and User.password = ?";
-            stm = connect.prepareStatement(queryStatment);
-            stm.setString(1, accountName);
-            stm.setString(2, password);
-            rs = stm.executeQuery();
-            while(rs.next()){
-                return new User(rs.getInt(1), rs.getTimestamp(2), rs.getTimestamp(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7), rs.getString(8), rs.getString(9), rs.getDouble(10), rs.getString(11), rs.getString(12), rs.getTimestamp(13), rs.getString(14));
-            }
-        } catch (SQLException e) {
-            System.out.println("Error: " + e);
-        }
-        return null;
-    }
-    
-    public ArrayList<User> getAllUser(){
-        String queryStatment = "SELECT * FROM User";
-        try {
-            stm = connect.prepareStatement(queryStatment);
-            rs = stm.executeQuery();
-            while (rs.next()) {
-                list.add(new User(rs.getInt(1), rs.getTimestamp(2), rs.getTimestamp(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7), rs.getString(8), rs.getString(9), rs.getDouble(10), rs.getString(11), rs.getString(12), rs.getTimestamp(13), rs.getString(14)));
-            }
-        } catch (SQLException e) {
-            System.out.println("Error: " + e);
-        }
-        return list;
-    }
-    
-    
-    
-    }
-
+   
+}
