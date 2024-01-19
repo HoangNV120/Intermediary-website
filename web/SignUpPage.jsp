@@ -35,7 +35,7 @@
                     <div class="column is-4 is-offset-4">
                         <div class="box">
                             <p class="subtitle is-4"></p>
-                            <form action="loginPageController" method="post" onsubmit="return validateCaptcha()">
+                            <form action="sendEmail" method="post" onsubmit="return validateCaptcha()">
                                 <h1>Đăng Ký</h1>
                                 <p>${mess}</p>
                                 <div class="field">

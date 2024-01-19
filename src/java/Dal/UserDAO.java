@@ -51,14 +51,5 @@ public class UserDAO extends DBContext{
     
     
     
-    public static void main(String[] args) {
-        UserDAO dao = new UserDAO();
-        ArrayList<User> userList = dao.getAllUser();
-        for (User obj : userList) {
-            System.out.println(obj);
-        }
-        
-//        User anUser = dao.login("user1", "123456");
-//        System.out.println(anUser);
     }
-}
+
