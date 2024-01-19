@@ -84,7 +84,8 @@
                                     <input class="input" id="captchaInput" type="text" name="captcha_input" placeholder="Nhập mã captcha">
                                 </div>
                                 <button class="button is-block is-info is-large is-fullwidth" type="submit">Đăng Ký</button><br/>
-
+                                   
+                                <div>Nếu đã có tài khoản, hãy đăng nhập tại <a href="LoginPage.jsp">đây</a></div>
                             </form>
 
                         </div>
