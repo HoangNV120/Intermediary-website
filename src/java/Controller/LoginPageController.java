@@ -59,7 +59,13 @@ public class LoginPageController extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 //        processRequest(request, response);
-//        response.sendRedirect("LoginPage.jsp");
+//tạo captcha và gửi tới giao diện Login
+        String captcha = "";
+        String characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+        for (int i = 0; i < 6; i++) {
+            captcha += characters.charAt((int) Math.floor(Math.random() * characters.length()));
+        }
+        request.getSession().setAttribute("captcha", captcha);
         request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
     }
 
@@ -77,9 +83,19 @@ public class LoginPageController extends HttpServlet {
 //        processRequest(request, response);
         String accountName = request.getParameter("username");
         String pass = request.getParameter("password");
+        String userInputCaptcha = request.getParameter("captcha_input");
         //Kiểm tra xem người dùng đã nhập tên người dùng và mật khẩu hay chưa
         if (accountName == null || accountName.isEmpty() || pass == null || pass.isEmpty()) {
             // Nếu không nhập đủ thông tin, quay lại trang jsp
+            request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
+            return;
+        }
+
+        // Kiểm tra captcha
+        String captcha = (String) request.getSession().getAttribute("captcha");
+        if (!userInputCaptcha.equals(captcha)) {
+            // Nếu captcha không hợp lệ, quay lại trang jsp
+            request.setAttribute("mess", "Captcha không hợp lệ.");
             request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
             return;
         }
