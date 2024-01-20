@@ -109,10 +109,18 @@ public class LoginPageController extends HttpServlet {
                 request.setAttribute("message", "Tài khoản hoặc mật khẩu không đúng");
                 request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
             } else {
-                HttpSession session = request.getSession();
-                session.setAttribute("accountSession", anAccount);
-                session.setMaxInactiveInterval(600);//a session with 600 seconds = 10 minutes
-                response.sendRedirect("HomePage.jsp");
+                if (anAccount.getRole().equals("1")) {
+                    HttpSession session = request.getSession();
+                    session.setAttribute("accountSession", "1");
+                    session.setMaxInactiveInterval(600);//a session with 600 seconds = 10 minutes
+                    request.getRequestDispatcher("HomePage.jsp").forward(request, response);
+                } else {
+                    HttpSession session = request.getSession();
+                    session.setAttribute("accountSession", "0");
+                    session.setMaxInactiveInterval(600);//a session with 600 seconds = 10 minutes
+                    request.getRequestDispatcher("HomePage.jsp").forward(request, response);
+                }
+
             }
         } else {//nhập sai captcha
             request.setAttribute("userNameValue", accountName);

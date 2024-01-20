@@ -32,7 +32,7 @@ public class Captcha extends HttpServlet {
         //=> cũng xoá => đảm bảo captcha sẽ được đặt trong thời gian vừa đủ để người dùng nhập
         ss.removeAttribute("captchas"); 
         ss.setAttribute("captchas", captcha);//đặt 1 thuộc tính captcha mới vào ss đó
-        ss.setMaxInactiveInterval(10);//đặt thời gian 20s cho 1 captcha
+        ss.setMaxInactiveInterval(30);//đặt thời gian 20s cho 1 captcha
         int width = 140, height = 35;
         BufferedImage bufferedImage = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
         Graphics2D graphics = bufferedImage.createGraphics();

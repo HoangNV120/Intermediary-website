@@ -75,7 +75,7 @@ public class UserDAO extends DBContext{
         
 //        User anUser = dao.login("u", "123");
 //        System.out.println(anUser);
-        User user = dao.getUser("johnwick","123123");
+        User user = dao.getUser("peterparker","234211");
         System.out.println(user);
 //        boolean checkUserNameExist = dao.checkUserNameExist("xx");
 //        System.out.println(checkUserNameExist);
