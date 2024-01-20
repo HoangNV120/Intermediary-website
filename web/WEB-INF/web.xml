@@ -77,8 +77,8 @@
         <url-pattern>/logoutController</url-pattern>
     </servlet-mapping>
     <servlet-mapping>
-        <servlet-name>Captcha</servlet-name>
-        <url-pattern>/Captcha</url-pattern>
+        <servlet-name>VerificationEmail</servlet-name>
+        <url-pattern>/VerificationEmail</url-pattern>
     </servlet-mapping>
     <session-config>
         <session-timeout>

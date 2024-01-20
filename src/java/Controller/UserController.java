@@ -6,7 +6,7 @@
 package Controller;
 
 import Model.User;
-import DAO.UserDAO;
+import dal.UserDAO;
 import java.io.IOException;
 import java.io.PrintWriter;
 import jakarta.servlet.ServletException;
