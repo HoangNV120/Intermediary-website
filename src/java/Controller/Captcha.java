@@ -28,9 +28,11 @@ public class Captcha extends HttpServlet {
             throws ServletException, IOException {
         String captcha = generateCaptcha(6);
         HttpSession ss = request.getSession();
-        ss.removeAttribute("captchas");
-        ss.setAttribute("captchas", captcha);
-        ss.setMaxInactiveInterval(30000);
+        //trường hợp đã có captchas ở trên ss (có trước đó, nhưng có thể chưa hết hạn)
+        //=> cũng xoá => đảm bảo captcha sẽ được đặt trong thời gian vừa đủ để người dùng nhập
+        ss.removeAttribute("captchas"); 
+        ss.setAttribute("captchas", captcha);//đặt 1 thuộc tính captcha mới vào ss đó
+        ss.setMaxInactiveInterval(20);//đặt thời gian 20s cho 1 captcha
         int width = 140, height = 35;
         BufferedImage bufferedImage = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
         Graphics2D graphics = bufferedImage.createGraphics();

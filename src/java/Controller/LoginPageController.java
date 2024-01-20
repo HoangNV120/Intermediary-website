@@ -84,23 +84,32 @@ public class LoginPageController extends HttpServlet {
 
         UserDAO dao = new UserDAO();
 
-        String captchas = "1";
-        try {
-            HttpSession ss = request.getSession();
-            captchas = ss.getAttribute("captchas").toString();
-            ss.removeAttribute("captchas");
-        } catch (Exception e) {
-//            response.sendRedirect("loginPageController");
+        String captchas;
+        HttpSession ss = request.getSession();
+        captchas = ss.getAttribute("captchas") != null ? ss.getAttribute("captchas").toString() : "";
+
+        // Kiểm tra captcha đã hết hạn hay chưa
+        if (ss.getAttribute("captchas") == null) {
+            ss.removeAttribute("captchas");// Nếu đã hết hạn thì remove captcha đó
+            request.setAttribute("message", "Mã captcha đã hết hiệu lực. Vui lòng nhập mã mới");
+            request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
         }
-        boolean checkUserNameExist = dao.checkUserNameExist(accountName);
-        User anAccount = dao.login(accountName, pass);
 
         if (captcha.equals(captchas)) {//nhập đúng captcha
-            if (checkUserNameExist) {//ten tài khoản tồn tại
+            //kiểm tra đã hết hạn hay chưa
+            if (ss.getAttribute("captchas") == null) {
+                ss.removeAttribute("captchas");//nếu đã hết hạn thì remove captcha đó
+                request.setAttribute("message", "Mã captcha đã hết hiệu lực. Vui lòng nhập mã mới");
+                request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
+            }
+
+            boolean checkUserNameExist = dao.checkUserNameExist(accountName);
+            User anAccount = dao.login(accountName, pass);
+
+            if (checkUserNameExist) {//tên tài khoản tồn tại
                 if (anAccount == null) {
-                    request.setAttribute("message", "Sai mật khẩu.");
+                    request.setAttribute("message", "Mật khẩu không đúng");
                     request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
-                    return;
                 } else {
                     HttpSession session = request.getSession();
                     session.setAttribute("accountSession", anAccount);
@@ -110,7 +119,6 @@ public class LoginPageController extends HttpServlet {
             } else {
                 request.setAttribute("message", "Tài khoản không tồn tại");
                 request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
-                return;
             }
         } else {//nhập captcha nhưng sai
             request.setAttribute("userNameValue", accountName);

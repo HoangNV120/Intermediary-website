@@ -112,8 +112,6 @@
                                         </div>
                                     </div>
                                 </div>
-
-                                <!--------------------------------------------->
                                 <div class="buttons mt-3 mb-3">
                                     <button class="button is-block is-info is-large is-fullwidth" type="submit">Đăng nhập</button>
                                 </div>
@@ -140,7 +138,7 @@
                 event.preventDefault();
                 captchaInput.value = ''; // Xóa giá trị captcha cũ
 
-                var s = 'Captcha?' + new Date().getTime(); // Gọi lại servlet Captcha với thời gian mới để cập nhật hình ảnh captcha
+                var s = 'Captcha?' + new Date().getTime(); // Gọi lại servlet Captcha với thời gian mới (tạo mới session tương ứng với 1 mã captcha mới) để cập nhật hình ảnh captcha
                 captchaImage.src = s;
             });
             
@@ -149,7 +147,7 @@
                 const passwordInput = document.getElementById("password");
                 const captchaInput = document.getElementById('captcha-input');
                 if (usernameInput.value === "") {
-                    document.getElementById("message").innerHTML = "Bạn chưa nhập tên tài khoản";
+                    document.getElementById("message").innerHTML = "Bạn chưa nhập tên đăng nhập";
                     return false;
                 }
                 if (passwordInput.value === "") {

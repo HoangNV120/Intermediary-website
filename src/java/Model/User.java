@@ -24,6 +24,7 @@ public class User {
 //    isDeleted ENUM('0','1') default '0',
 //    deletedAt timestamp,
 //    deletedBy varchar(10)
+
     private int userId;
     private Timestamp createdAt;
     private Timestamp updatedAt;
@@ -33,7 +34,7 @@ public class User {
     private String role;
     private String fullName;
     private String phoneNumber;
-    private Double wallet;
+    private double wallet;
     private String description;
     private String isDeleted;
     private Timestamp deletedAt;
@@ -41,7 +42,7 @@ public class User {
     public User() {
     }
 
-    public User(int userId, Timestamp createdAt, Timestamp updatedAt, String userName, String password, String gmail, String role, String fullName, String phoneNumber, Double wallet, String description, String isDeleted, Timestamp deletedAt) {
+    public User(int userId, Timestamp createdAt, Timestamp updatedAt, String userName, String password, String gmail, String role, String fullName, String phoneNumber, double wallet, String description, String isDeleted, Timestamp deletedAt) {
         this.userId = userId;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
@@ -129,14 +130,6 @@ public class User {
         this.phoneNumber = phoneNumber;
     }
 
-    public Double getWallet() {
-        return wallet;
-    }
-
-    public void setWallet(Double wallet) {
-        this.wallet = wallet;
-    }
-
     public String getDescription() {
         return description;
     }
@@ -161,9 +154,16 @@ public class User {
         this.deletedAt = deletedAt;
     }
 
+    public double getWallet() {
+        return wallet;
+    }
+
+    public void setWallet(double wallet) {
+        this.wallet = wallet;
+    }
+
     @Override
     public String toString() {
         return "User{" + "userId=" + userId + ", createdAt=" + createdAt + ", updatedAt=" + updatedAt + ", userName=" + userName + ", password=" + password + ", gmail=" + gmail + ", role=" + role + ", fullName=" + fullName + ", phoneNumber=" + phoneNumber + ", wallet=" + wallet + ", description=" + description + ", isDeleted=" + isDeleted + ", deletedAt=" + deletedAt + '}';
     }
-    
 }
