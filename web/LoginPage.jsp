@@ -131,8 +131,8 @@
             });
 
             const captchaImage = document.getElementById('captcha-image');
-            const captchaInput = document.getElementById('captcha-input');
             const refreshCaptchaButton = document.getElementById('reloadCaptcha');
+            const captchaInput = document.getElementById('captcha-input');
             // Gán sự kiện click cho nút "Refresh"
             refreshCaptchaButton.addEventListener('click', function refreshCaptcha(event) {
                 event.preventDefault();

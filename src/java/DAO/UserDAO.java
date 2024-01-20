@@ -49,21 +49,6 @@ public class UserDAO extends DBContext{
         return list;
     }
     
-    public boolean checkUserNameExist(String accountName){
-        String queryStatment = "SELECT * FROM User where User.username = ?";
-        try {
-            stm = connect.prepareStatement(queryStatment);
-            stm.setString(1, accountName);
-            rs = stm.executeQuery();
-            while (rs.next()) {
-                return true;
-            }
-        } catch (SQLException e) {
-            System.out.println("Error: " + e);
-        }
-        return false;
-    }
-    
     public User getUser(String name, String pass){
         String Query = "select * from user where username = ? and password = ?";
         User user;
@@ -91,7 +76,7 @@ public class UserDAO extends DBContext{
 //        User anUser = dao.login("u", "123");
 //        System.out.println(anUser);
         
-        boolean checkUserNameExist = dao.checkUserNameExist("xx");
-        System.out.println(checkUserNameExist);
+//        boolean checkUserNameExist = dao.checkUserNameExist("xx");
+//        System.out.println(checkUserNameExist);
     }
 }
