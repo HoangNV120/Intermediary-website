@@ -42,7 +42,7 @@
                                     <p class="control has-icons-left has-icons-right">
                                         <input class="input is-medium" type="text" placeholder="Tên đăng nhập" name="username" value="${userNameValue}"/>
                                         <span class="icon is-medium is-left">
-                                            <i class="fas fa-envelope"></i>
+                                            <i class="fas fa-user"></i>
                                         </span>
                                         <span class="icon is-medium is-right">
                                             <i class="fas fa-check"></i>
