@@ -32,12 +32,12 @@
                     <a href="#">Logo Profile</a>
                 </div>
                 <div class="header-bottom-right">
-                    <a href="logoutController">Đăng xuất</a>
+                    <a href="logout">Đăng xuất</a>
                 </div>
             </c:if>
             <c:if test="${sessionScope.accountSession == null}">
                 <div class="header-bottom-right">
-                    <a href="loginPageController">Đăng nhập</a>
+                    <a href="login">Đăng nhập</a>
                 </div>
             </c:if>
         </div>

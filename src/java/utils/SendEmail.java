@@ -16,7 +16,7 @@ public class SendEmail {
 
     public static void sendOTP(String toEmail, String otp) {
         // Thông tin tài khoản email
-        // account: intermediaryssytem1755@gmail.com
+        // account: intermediarysytem1755@gmail.com
         // password: dhml xuky bjle gfzx
         String username = "intermediarysystem1755@gmail.com";
         String password = "dhml xuky bjle gfzx";
