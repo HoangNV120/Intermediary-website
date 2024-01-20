@@ -91,18 +91,16 @@ public class LoginPageController extends HttpServlet {
         // Kiểm tra captcha đã hết hạn hay chưa
         if (ss.getAttribute("captchas") == null) {
             ss.removeAttribute("captchas");// Nếu đã hết hạn thì remove captcha đó
-            request.setAttribute("message", "Mã captcha đã hết hiệu lực. Vui lòng reload captcha");
+            request.setAttribute("message", "Mã captcha đã hết hiệu lực. Vui lòng nhập mã mới");
             request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
-            return;
         }
 
         if (captcha.equals(captchas)) {//nhập đúng captcha
             //kiểm tra đã hết hạn hay chưa
             if (ss.getAttribute("captchas") == null) {
                 ss.removeAttribute("captchas");//nếu đã hết hạn thì remove captcha đó
-                request.setAttribute("message", "Mã captcha đã hết hiệu lực. Vui lòng reload");
+                request.setAttribute("message", "Mã captcha đã hết hiệu lực. Vui lòng nhập mã mới");
                 request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
-                return;
             }
 
             boolean checkUserNameExist = dao.checkUserNameExist(accountName);

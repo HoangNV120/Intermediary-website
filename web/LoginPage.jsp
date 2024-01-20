@@ -147,7 +147,7 @@
                 const passwordInput = document.getElementById("password");
                 const captchaInput = document.getElementById('captcha-input');
                 if (usernameInput.value === "") {
-                    document.getElementById("message").innerHTML = "Bạn chưa nhập tên tài khoản";
+                    document.getElementById("message").innerHTML = "Bạn chưa nhập tên đăng nhập";
                     return false;
                 }
                 if (passwordInput.value === "") {
