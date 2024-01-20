@@ -143,7 +143,7 @@
                 var s = 'Captcha?' + new Date().getTime(); // Gọi lại servlet Captcha với thời gian mới để cập nhật hình ảnh captcha
                 captchaImage.src = s;
             });
-
+            
             function checkInputValid() {
                 const usernameInput = document.getElementById("username");
                 const passwordInput = document.getElementById("password");
