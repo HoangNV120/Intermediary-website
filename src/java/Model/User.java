@@ -37,12 +37,11 @@ public class User {
     private String description;
     private String isDeleted;
     private Timestamp deletedAt;
-    private String deletedBy;
 
     public User() {
     }
 
-    public User(int userId, Timestamp createdAt, Timestamp updatedAt, String userName, String password, String gmail, String role, String fullName, String phoneNumber, double wallet, String description, String isDeleted, Timestamp deletedAt, String deletedBy) {
+    public User(int userId, Timestamp createdAt, Timestamp updatedAt, String userName, String password, String gmail, String role, String fullName, String phoneNumber, Double wallet, String description, String isDeleted, Timestamp deletedAt) {
         this.userId = userId;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
@@ -56,10 +55,7 @@ public class User {
         this.description = description;
         this.isDeleted = isDeleted;
         this.deletedAt = deletedAt;
-        this.deletedBy = deletedBy;
     }
-
-   
 
     public int getUserId() {
         return userId;
@@ -133,6 +129,14 @@ public class User {
         this.phoneNumber = phoneNumber;
     }
 
+    public Double getWallet() {
+        return wallet;
+    }
+
+    public void setWallet(Double wallet) {
+        this.wallet = wallet;
+    }
+
     public String getDescription() {
         return description;
     }
@@ -157,27 +161,9 @@ public class User {
         this.deletedAt = deletedAt;
     }
 
-    public String getDeletedBy() {
-        return deletedBy;
-    }
-
-    public void setDeletedBy(String deletedBy) {
-        this.deletedBy = deletedBy;
-    }
-
-    public double getWallet() {
-        return wallet;
-    }
-
-    public void setWallet(double wallet) {
-        this.wallet = wallet;
-    }
-
     @Override
     public String toString() {
-        return "User{" + "userId=" + userId + ", createdAt=" + createdAt + ", updatedAt=" + updatedAt + ", userName=" + userName + ", password=" + password + ", gmail=" + gmail + ", role=" + role + ", fullName=" + fullName + ", phoneNumber=" + phoneNumber + ", wallet=" + wallet + ", description=" + description + ", isDeleted=" + isDeleted + ", deletedAt=" + deletedAt + ", deletedBy=" + deletedBy + '}';
+        return "User{" + "userId=" + userId + ", createdAt=" + createdAt + ", updatedAt=" + updatedAt + ", userName=" + userName + ", password=" + password + ", gmail=" + gmail + ", role=" + role + ", fullName=" + fullName + ", phoneNumber=" + phoneNumber + ", wallet=" + wallet + ", description=" + description + ", isDeleted=" + isDeleted + ", deletedAt=" + deletedAt + '}';
     }
-
-    
     
 }
