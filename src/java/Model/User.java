@@ -11,7 +11,19 @@ import java.sql.Timestamp;
  * @author User
  */
 public class User {
-    
+//       id int,
+//    createdAt timestamp DEFAULT CURRENT_TIMESTAMP,
+//    updatedAt timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+//    username varchar(255),
+//    password varchar(255),
+//    gmail nvarchar(255),
+//    role nvarchar(10),
+//    fullName nvarchar(255),
+//    phoneNumber varchar(10),
+//    description nvarchar(255),
+//    isDeleted ENUM('0','1') default '0',
+//    deletedAt timestamp,
+//    deletedBy varchar(10)
     private int userId;
     private Timestamp createdAt;
     private Timestamp updatedAt;
@@ -25,11 +37,12 @@ public class User {
     private String description;
     private String isDeleted;
     private Timestamp deletedAt;
+    private String deletedBy;
 
     public User() {
     }
 
-    public User(int userId, Timestamp createdAt, Timestamp updatedAt, String userName, String password, String gmail, String role, String fullName, String phoneNumber, double wallet, String description, String isDeleted, Timestamp deletedAt) {
+    public User(int userId, Timestamp createdAt, Timestamp updatedAt, String userName, String password, String gmail, String role, String fullName, String phoneNumber, double wallet, String description, String isDeleted, Timestamp deletedAt, String deletedBy) {
         this.userId = userId;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
@@ -43,9 +56,9 @@ public class User {
         this.description = description;
         this.isDeleted = isDeleted;
         this.deletedAt = deletedAt;
+        this.deletedBy = deletedBy;
     }
 
-  
    
 
     public int getUserId() {
@@ -143,8 +156,14 @@ public class User {
     public void setDeletedAt(Timestamp deletedAt) {
         this.deletedAt = deletedAt;
     }
-    
-    
+
+    public String getDeletedBy() {
+        return deletedBy;
+    }
+
+    public void setDeletedBy(String deletedBy) {
+        this.deletedBy = deletedBy;
+    }
 
     public double getWallet() {
         return wallet;
@@ -154,5 +173,11 @@ public class User {
         this.wallet = wallet;
     }
 
+    @Override
+    public String toString() {
+        return "User{" + "userId=" + userId + ", createdAt=" + createdAt + ", updatedAt=" + updatedAt + ", userName=" + userName + ", password=" + password + ", gmail=" + gmail + ", role=" + role + ", fullName=" + fullName + ", phoneNumber=" + phoneNumber + ", wallet=" + wallet + ", description=" + description + ", isDeleted=" + isDeleted + ", deletedAt=" + deletedAt + ", deletedBy=" + deletedBy + '}';
+    }
+
+    
     
 }

@@ -14,8 +14,6 @@ import jakarta.servlet.http.HttpServletResponse;
 /**
  *
  * @author User
- * 
- * 
  */
 public class CaptchaValidationServlet extends HttpServlet {
 

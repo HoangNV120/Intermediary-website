@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
  */
-package dal;
+package DAO;
 
 import java.sql.DriverManager;
 import java.sql.Connection;
@@ -23,7 +23,7 @@ public class DBContext {
         try {
             // TODO code application logic here
             Class.forName("com.mysql.cj.jdbc.Driver");
-            connect =  DriverManager.getConnection("jdbc:mysql://localhost:3306/project_swp391","root","123456");
+            connect =  DriverManager.getConnection("jdbc:mysql://localhost:3306/ITS","root","123456");
             System.out.println(connect);
             
         } catch (ClassNotFoundException ex) {
