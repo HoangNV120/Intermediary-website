@@ -93,6 +93,7 @@ public class LoginPageController extends HttpServlet {
             ss.removeAttribute("captchas");// Nếu đã hết hạn thì remove captcha đó
             request.setAttribute("message", "Mã captcha đã hết hiệu lực. Vui lòng nhập mã mới");
             request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
+            return;
         }
 
         if (captcha.equals(captchas)) {//nhập đúng captcha
@@ -101,26 +102,19 @@ public class LoginPageController extends HttpServlet {
                 ss.removeAttribute("captchas");//nếu đã hết hạn thì remove captcha đó
                 request.setAttribute("message", "Mã captcha đã hết hiệu lực. Vui lòng nhập mã mới");
                 request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
+                return;
             }
-
-            boolean checkUserNameExist = dao.checkUserNameExist(accountName);
             User anAccount = dao.login(accountName, pass);
-
-            if (checkUserNameExist) {//tên tài khoản tồn tại
-                if (anAccount == null) {
-                    request.setAttribute("message", "Mật khẩu không đúng");
-                    request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
-                } else {
-                    HttpSession session = request.getSession();
-                    session.setAttribute("accountSession", anAccount);
-                    session.setMaxInactiveInterval(600);//a session with 600 seconds = 10 minutes
-                    response.sendRedirect("HomePage.jsp");
-                }
-            } else {
-                request.setAttribute("message", "Tài khoản không tồn tại");
+            if (anAccount == null) {
+                request.setAttribute("message", "Tài khoản hoặc mật khẩu không đúng");
                 request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
+            } else {
+                HttpSession session = request.getSession();
+                session.setAttribute("accountSession", anAccount);
+                session.setMaxInactiveInterval(600);//a session with 600 seconds = 10 minutes
+                response.sendRedirect("HomePage.jsp");
             }
-        } else {//nhập captcha nhưng sai
+        } else {//nhập sai captcha
             request.setAttribute("userNameValue", accountName);
             request.setAttribute("passwordValue", pass);
             request.setAttribute("message", "Mã captcha không đúng");
