@@ -4,8 +4,9 @@
  */
 package Controller;
 
-import Dal.UserDAO;
+import DAO.UserDAO;
 import Model.User;
+
 import java.io.IOException;
 import java.io.PrintWriter;
 import jakarta.servlet.ServletException;
@@ -13,6 +14,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import java.util.Base64;
 
 /**
  *
@@ -59,13 +61,6 @@ public class LoginPageController extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 //        processRequest(request, response);
-//tạo captcha và gửi tới giao diện Login
-        String captcha = "";
-        String characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-        for (int i = 0; i < 6; i++) {
-            captcha += characters.charAt((int) Math.floor(Math.random() * characters.length()));
-        }
-        request.getSession().setAttribute("captcha", captcha);
         request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
     }
 
@@ -80,39 +75,60 @@ public class LoginPageController extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-//        processRequest(request, response);
+//        processRequest(request, response);        
         String accountName = request.getParameter("username");
+        request.setAttribute("userNameValue", accountName);
         String pass = request.getParameter("password");
-        String userInputCaptcha = request.getParameter("captcha_input");
-        //Kiểm tra xem người dùng đã nhập tên người dùng và mật khẩu hay chưa
-       
-        // Kiểm tra captcha
-        String captcha = (String) request.getSession().getAttribute("captcha");
-        if (!userInputCaptcha.equals(captcha)) {
-            // Nếu captcha không hợp lệ, quay lại trang jsp
-            request.setAttribute("mess", "Captcha không hợp lệ.");
+        request.setAttribute("passwordValue", pass);
+        String captcha = request.getParameter("captcha");
+
+        UserDAO dao = new UserDAO();
+
+        String captchas;
+        HttpSession ss = request.getSession();
+        captchas = ss.getAttribute("captchas") != null ? ss.getAttribute("captchas").toString() : "";
+
+        // Kiểm tra captcha đã hết hạn hay chưa
+        if (ss.getAttribute("captchas") == null) {
+            ss.removeAttribute("captchas");// Nếu đã hết hạn thì remove captcha đó
+            request.setAttribute("message", "Mã captcha đã hết hiệu lực. Vui lòng nhập mã mới");
             request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
             return;
         }
 
-        UserDAO dao = new UserDAO();
-        User anAccount = dao.GetUserbyNameAndPass(accountName, pass);
-        if (anAccount == null) {
-            request.setAttribute("mess", "Sai tài khoản hoặc mật khẩu.");
+        if (captcha.equals(captchas)) {//nhập đúng captcha
+            //kiểm tra đã hết hạn hay chưa
+            if (ss.getAttribute("captchas") == null) {
+                ss.removeAttribute("captchas");//nếu đã hết hạn thì remove captcha đó
+                request.setAttribute("message", "Mã captcha đã hết hiệu lực. Vui lòng nhập mã mới");
+                request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
+                return;
+            }
+            User anAccount = dao.login(accountName, pass);
+            if (anAccount == null) {
+                request.setAttribute("message", "Tài khoản hoặc mật khẩu không đúng");
+                request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
+            } else {
+                if (anAccount.getRole().equals("1")) {
+                    HttpSession session = request.getSession();
+                    session.setAttribute("accountSession", "1");
+                    session.setMaxInactiveInterval(600);//a session with 600 seconds = 10 minutes
+                    request.getRequestDispatcher("HomePage.jsp").forward(request, response);
+                } else {
+                    HttpSession session = request.getSession();
+                    session.setAttribute("accountSession", "0");
+                    session.setMaxInactiveInterval(600);//a session with 600 seconds = 10 minutes
+                    request.getRequestDispatcher("HomePage.jsp").forward(request, response);
+                }
+
+            }
+        } else {//nhập sai captcha
             request.setAttribute("userNameValue", accountName);
             request.setAttribute("passwordValue", pass);
+            request.setAttribute("message", "Mã captcha không đúng");
             request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
-        } else {
-            if (anAccount.getRole().equals("1")) {
-                HttpSession session = request.getSession();
-                session.setAttribute("accountSession", 1);
-                request.getRequestDispatcher("HomePage.jsp").forward(request, response);
-            } else {
-                HttpSession session = request.getSession();
-              session.setAttribute("accountSession",0);
-                request.getRequestDispatcher("HomePage.jsp").forward(request, response);
-            }
         }
+
     }
 
     /**
@@ -126,4 +142,3 @@ public class LoginPageController extends HttpServlet {
     }// </editor-fold>
 
 }
-

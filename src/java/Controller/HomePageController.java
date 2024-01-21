@@ -75,6 +75,10 @@ public class HomePageController extends HttpServlet {
 //    throws ServletException, IOException {
 //        processRequest(request, response);
 //    }
+    //    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+//    throws ServletException, IOException {
+//        processRequest(request, response);
+//    }
 
     /** 
      * Returns a short description of the servlet.
