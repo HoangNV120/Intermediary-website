@@ -93,7 +93,7 @@ public class LoginController extends HttpServlet {
         } catch (Exception e) {
 //            response.sendRedirect("loginPageController");
         }
-        boolean checkUserNameExist = dao.checkUserNameExist(accountName);
+        boolean checkUserNameExist = dao.checkUsernameExist(accountName);
         User anAccount = dao.login(accountName, pass);
 
         if (captcha.equals(captchas)) {//nhập đúng captcha

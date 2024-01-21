@@ -18,15 +18,13 @@ public class UserDAO extends MyDAO {
 
     ArrayList<User> list = new ArrayList<>();
 
-    public boolean checkUserNameExist(String accountName) {
+    public boolean checkUsernameExist(String accountName) {
         xSql = "SELECT * FROM User where User.username = ?";
         try {
             ps = con.prepareStatement(xSql);
             ps.setString(1, accountName);
             rs = ps.executeQuery();
-            while (rs.next()) {
-                return true;
-            }
+            return rs.next();
         } catch (SQLException e) {
             System.out.println("Error: " + e);
         }
@@ -53,7 +51,7 @@ public class UserDAO extends MyDAO {
 
     public void insertNewAccount(String username, String password, String gmail) {
         xSql = "insert into user(`username`, `password`, `gmail`)\n"
-                + "values ('?','?','?');";
+                + "values (?,?,?);";
         try {
             ps = con.prepareCall(xSql);
             ps.setString(1, username);
@@ -69,11 +67,11 @@ public class UserDAO extends MyDAO {
     public void updateUserInformation(String fullname, String phoneNumber, String description, String username) {
         xSql = "update user\n"
                 + "set\n"
-                + "	`fullname` = '?',\n"
-                + "	`phoneNumber` = '?',\n"
-                + "    `description` = '?'\n"
-                + "where `username` = '?'";
-        try{
+                + "	`fullname` = ?,\n"
+                + "	`phoneNumber` = ?,\n"
+                + "    `description` = ?\n"
+                + "where `username` = ?";
+        try {
             ps = con.prepareCall(xSql);
             ps.setString(1, fullname);
             ps.setString(2, phoneNumber);
@@ -81,8 +79,9 @@ public class UserDAO extends MyDAO {
             ps.setString(4, username);
             ps.executeUpdate();
             ps.close();
-        }catch(SQLException e){
+        } catch (SQLException e) {
             System.out.println("Error: " + e);
         }
     }
+
 }

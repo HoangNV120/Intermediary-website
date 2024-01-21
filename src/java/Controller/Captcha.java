@@ -36,7 +36,7 @@ public class Captcha extends HttpServlet {
         // remove captchas ???
         ss.removeAttribute("captchas");
         ss.setAttribute("captchas", captcha);
-        ss.setMaxInactiveInterval(30000);
+        ss.setMaxInactiveInterval(3*60);
         int width = 140, height = 35;
         BufferedImage bufferedImage = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
         Graphics2D graphics = bufferedImage.createGraphics();
