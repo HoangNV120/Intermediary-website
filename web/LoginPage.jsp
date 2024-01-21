@@ -1,8 +1,3 @@
-<%-- 
-    Document   : loginPage
-    Created on : Jan 3, 2024, 12:47:59 AM
-    Author     : User
---%>
 
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
@@ -77,7 +72,7 @@
                     <div class="column is-4 is-offset-4">
                         <div class="box">
                             <p class="subtitle is-4"></p>
-                            <form action="loginPageController" method="post" onsubmit="return checkInputValid()">
+                            <form action="login" method="post" onsubmit="return checkInputValid()">
                                 <h1>Đăng nhập</h1>
                                 <p id="message">${message}</p>
                                 <div class="field">
@@ -102,7 +97,7 @@
                                 <div class="form-group">
                                     <div class="Captcha dang-ky-wrapper">
                                         <div class="column">
-                                            <img style="border-radius: 10px" id="captcha-image" src="Captcha" alt="Captcha Image">
+                                            <img style="border-radius: 10px" id="captcha-image" src="captcha" alt="Captcha Image">
                                         </div>
                                         <button class="refresh-captcha" id="reloadCaptcha">
                                             <i class="fas fa-sync-alt"></i>
@@ -112,6 +107,7 @@
                                         </div>
                                     </div>
                                 </div>
+                                        <!--------------------------------------------->
                                 <div class="buttons mt-3 mb-3">
                                     <button class="button is-block is-info is-large is-fullwidth" type="submit">Đăng nhập</button>
                                 </div>
@@ -120,14 +116,14 @@
                                 <button class="button is-block is-info" id="signup" style="padding: 0 10%">Đăng ký</button>
                                 <button class="button is-block is-info">Quên mật khẩu</button>  
                             </div>
-                        </div>
+                        </div>  
                     </div>
                 </div>
         </section>
         <script>
             //sự kiện khi click vào sign up button
             document.getElementById("signup").addEventListener('click', function () {
-                window.location.href = 'signUpPageController';
+                window.location.href = 'SignUpPage.jsp';
             });
 
             const captchaImage = document.getElementById('captcha-image');
@@ -138,7 +134,7 @@
                 event.preventDefault();
                 captchaInput.value = ''; // Xóa giá trị captcha cũ
 
-                var s = 'Captcha?' + new Date().getTime(); // Gọi lại servlet Captcha với thời gian mới (tạo mới session tương ứng với 1 mã captcha mới) để cập nhật hình ảnh captcha
+                var s = 'captcha?' + new Date().getTime(); // Gọi lại servlet Captcha với thời gian mới để cập nhật hình ảnh captcha
                 captchaImage.src = s;
             });
             
@@ -166,5 +162,5 @@
             crossorigin="anonymous"
         ></script>
         <script src="https://kit.fontawesome.com/01f3e8de31.js" crossorigin="anonymous"></script>
-    </body>
+        </body>
 </html>

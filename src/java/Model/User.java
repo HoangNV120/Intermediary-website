@@ -11,27 +11,14 @@ import java.sql.Timestamp;
  * @author User
  */
 public class User {
-//       id int,
-//    createdAt timestamp DEFAULT CURRENT_TIMESTAMP,
-//    updatedAt timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-//    username varchar(255),
-//    password varchar(255),
-//    gmail nvarchar(255),
-//    role nvarchar(10),
-//    fullName nvarchar(255),
-//    phoneNumber varchar(10),
-//    description nvarchar(255),
-//    isDeleted ENUM('0','1') default '0',
-//    deletedAt timestamp,
-//    deletedBy varchar(10)
-
+    
     private int userId;
     private Timestamp createdAt;
     private Timestamp updatedAt;
     private String userName;
     private String password;
     private String gmail;
-    private String role;
+    private int role;
     private String fullName;
     private String phoneNumber;
     private double wallet;
@@ -42,7 +29,7 @@ public class User {
     public User() {
     }
 
-    public User(int userId, Timestamp createdAt, Timestamp updatedAt, String userName, String password, String gmail, String role, String fullName, String phoneNumber, double wallet, String description, String isDeleted, Timestamp deletedAt) {
+    public User(int userId, Timestamp createdAt, Timestamp updatedAt, String userName, String password, String gmail,int role, String fullName, String phoneNumber, double wallet, String description, String isDeleted, Timestamp deletedAt) {
         this.userId = userId;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
@@ -57,6 +44,9 @@ public class User {
         this.isDeleted = isDeleted;
         this.deletedAt = deletedAt;
     }
+
+  
+   
 
     public int getUserId() {
         return userId;
@@ -106,11 +96,11 @@ public class User {
         this.gmail = gmail;
     }
 
-    public String getRole() {
+    public int getRole() {
         return role;
     }
 
-    public void setRole(String role) {
+    public void setRole(int role) {
         this.role = role;
     }
 
@@ -153,6 +143,8 @@ public class User {
     public void setDeletedAt(Timestamp deletedAt) {
         this.deletedAt = deletedAt;
     }
+    
+    
 
     public double getWallet() {
         return wallet;
@@ -166,4 +158,6 @@ public class User {
     public String toString() {
         return "User{" + "userId=" + userId + ", createdAt=" + createdAt + ", updatedAt=" + updatedAt + ", userName=" + userName + ", password=" + password + ", gmail=" + gmail + ", role=" + role + ", fullName=" + fullName + ", phoneNumber=" + phoneNumber + ", wallet=" + wallet + ", description=" + description + ", isDeleted=" + isDeleted + ", deletedAt=" + deletedAt + '}';
     }
+
+    
 }

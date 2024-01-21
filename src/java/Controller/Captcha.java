@@ -27,6 +27,7 @@ public class Captcha extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         String captcha = generateCaptcha(6);
+        // gọi session
         HttpSession ss = request.getSession();
         //trường hợp đã có captchas ở trên ss (có trước đó, nhưng có thể chưa hết hạn)
         //=> cũng xoá => đảm bảo captcha sẽ được đặt trong thời gian vừa đủ để người dùng nhập

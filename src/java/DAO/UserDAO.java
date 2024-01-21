@@ -14,56 +14,73 @@ import java.util.ArrayList;
  *
  * @author User
  */
-public class UserDAO extends DBContext{
-    PreparedStatement stm;
-    ResultSet rs;
+public class UserDAO extends MyDAO {
+
     ArrayList<User> list = new ArrayList<>();
-    
+
+    public boolean checkUsernameExist(String accountName) {
+        xSql = "SELECT * FROM User where User.username = ?";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setString(1, accountName);
+            rs = ps.executeQuery();
+            return rs.next();
+        } catch (SQLException e) {
+            System.out.println("Error: " + e);
+        }
+        return false;
+    }
+
     public User login(String accountName, String password) {
         try {
-            String queryStatment = "SELECT * FROM User where User.username = ? and User.password = ?";
-            stm = connect.prepareStatement(queryStatment);
-            stm.setString(1, accountName);
-            stm.setString(2, password);
-            rs = stm.executeQuery();
-            while(rs.next()){
-                return new User(rs.getInt(1), rs.getTimestamp(2), rs.getTimestamp(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7), rs.getString(8), rs.getString(9), rs.getDouble(10), rs.getString(11), rs.getString(12), rs.getTimestamp(13));
-            }
-        } catch (SQLException e) {
-            System.out.println("Error: " + e);
-        }
-        return null;
-    }
-    
-    public ArrayList<User> getAllUser(){
-        String queryStatment = "SELECT * FROM User";
-        try {
-            stm = connect.prepareStatement(queryStatment);
-            rs = stm.executeQuery();
+            xSql = "SELECT * FROM User where User.username = ? and User.password = ?";
+            ps = con.prepareStatement(xSql);
+            ps.setString(1, accountName);
+            ps.setString(2, password);
+            rs = ps.executeQuery();
             while (rs.next()) {
-                list.add(new User(rs.getInt(1), rs.getTimestamp(2), rs.getTimestamp(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7), rs.getString(8), rs.getString(9), rs.getDouble(10), rs.getString(11), rs.getString(12), rs.getTimestamp(13)));
+                return new User(rs.getInt(1), rs.getTimestamp(2), rs.getTimestamp(3), rs.getString(4), rs.getString(5),
+                        rs.getString(6), rs.getInt(7), rs.getString(8), rs.getString(9), rs.getDouble(10), rs.getString(11), rs.getString(12),
+                        rs.getTimestamp(13));
             }
         } catch (SQLException e) {
             System.out.println("Error: " + e);
         }
-        return list;
+        return null;
     }
-    
-    public User getUser(String name, String pass){
-        String Query = "select * from user where username = ? and password = ?";
-        User user;
+
+    public void insertNewAccount(String username, String password, String gmail) {
+        xSql = "insert into user(`username`, `password`, `gmail`)\n"
+                + "values (?,?,?);";
         try {
-            stm = connect.prepareStatement(Query);
-            stm.setString(1, name);
-            stm.setString(2, pass);
-            rs = stm.executeQuery();
-            if(rs.next()){
-                user = new User(rs.getInt(1),rs.getTimestamp(2), rs.getTimestamp(3), rs.getString(4),rs.getString(5), rs.getString(6), rs.getString(7), rs.getString(8), rs.getString(9), rs.getDouble(10), rs.getString(11), rs.getString(12),rs.getTimestamp(13));
-                return user;
-            }
+            ps = con.prepareCall(xSql);
+            ps.setString(1, username);
+            ps.setString(2, password);
+            ps.setString(3, gmail);
+            ps.executeUpdate();
+            ps.close();
+        } catch (SQLException e) {
+            System.out.println("Error: " + e);
+        }
+    }
+
+    public void updateUserInformation(String fullname, String phoneNumber, String description, String username) {
+        xSql = "update user\n"
+                + "set\n"
+                + "	`fullname` = ?,\n"
+                + "	`phoneNumber` = ?,\n"
+                + "    `description` = ?\n"
+                + "where `username` = ?";
+        try {
+            ps = con.prepareCall(xSql);
+            ps.setString(1, fullname);
+            ps.setString(2, phoneNumber);
+            ps.setString(3, description);
+            ps.setString(4, username);
+            ps.executeUpdate();
+            ps.close();
         } catch (SQLException e) {
         }
-        return null;
     }
     
     public static void main(String[] args) {
@@ -75,9 +92,9 @@ public class UserDAO extends DBContext{
         
 //        User anUser = dao.login("u", "123");
 //        System.out.println(anUser);
-        User user = dao.getUser("peterparker","234211");
+        User user = dao.login("peterparker","234211");
         System.out.println(user);
 //        boolean checkUserNameExist = dao.checkUserNameExist("xx");
-//        System.out.println(checkUserNameExist);
     }
+
 }

@@ -20,7 +20,7 @@ import java.util.Base64;
  *
  * @author User
  */
-public class LoginPageController extends HttpServlet {
+public class LoginController extends HttpServlet {
 
     /**
      * Processes requests for both HTTP <code>GET</code> and <code>POST</code>
@@ -75,7 +75,7 @@ public class LoginPageController extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-//        processRequest(request, response);        
+//        processRequest(request, response);
         String accountName = request.getParameter("username");
         request.setAttribute("userNameValue", accountName);
         String pass = request.getParameter("password");
@@ -109,7 +109,7 @@ public class LoginPageController extends HttpServlet {
                 request.setAttribute("message", "Tài khoản hoặc mật khẩu không đúng");
                 request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
             } else {
-                if (anAccount.getRole().equals("1")) {
+                if (anAccount.getRole() == 1) {
                     HttpSession session = request.getSession();
                     session.setAttribute("accountSession", "1");
                     session.setMaxInactiveInterval(600);//a session with 600 seconds = 10 minutes
