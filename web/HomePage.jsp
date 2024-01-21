@@ -27,12 +27,17 @@
                 Chào mừng bạn đến với website giao dịch trung gian!
             </h3>
 
-            <c:if test="${sessionScope.accountSession != null}">
+            <c:if test="${sessionScope.accountSession == 1}">
                 <div class="header-bottom-right">
-                    <a href="#">Logo Profile</a>
-                </div>
-                <div class="header-bottom-right">
-                    <a href="logoutController">Đăng xuất</a>
+                    <nav>
+                        <button class="drop-icon">
+                            <i class="fa fa-user">Drop down</i>  
+                        </button>
+
+                        <div class="dropdown-content">
+                            <!-- nội dung dropdown -->
+                        </div>
+                    </nav>
                 </div>
             </c:if>
             <c:if test="${sessionScope.accountSession == null}">
@@ -48,27 +53,26 @@
             </div> -->
             <div class="header-bottom-center">
                 <nav class="main-nav">
-                    
-                        <c:if test="${sessionScope.accountSession == 1}">
-                            <ul class="horizontal-nav">
-                                <li><a href="#">Trang chủ</a></li>
-                                <li><a href="#">Đơn hàng</a></li> <!-- trong đơn hàng có đơn bán/đơn mua -->
-                                <li><a href="#">Giao dịch</a></li> 
-                                <li><a href="#"></a></li>
-                            </ul>
-                        </c:if>
-                        <c:if test="${sessionScope.accountSession == 0}">
-                            <ul class="horizontal-nav">
-                                <li><a href="#">Trang chủ</a></li>
-                                <li><a href="#">Đơn hàng</a></li> <!-- trong đơn hàng có đơn bán/đơn mua -->
-                                <li><a href="#">Giao dịch</a></li> 
-                                <li><a href="#"></a></li>
-                            </ul>
-                        </c:if>
-                        <c:if test="${sessionScope.accountSession == null}">
-                            <div>ALO AdsdsO ALO</div>
-                        </c:if>
-                    
+
+                    <c:if test="${sessionScope.accountSession == 1}">
+                        <ul class="horizontal-nav">
+                            <li><a href="#">Trang chủ</a></li>
+                            <li><a href="#">Đơn hàng</a></li> <!-- trong đơn hàng có đơn bán/đơn mua -->
+                            <li><a href="#">Giao dịch</a></li> 
+                            <li><a href="#"></a></li>
+                        </ul>
+                    </c:if>
+                    <c:if test="${sessionScope.accountSession == 0}">
+                        <ul class="horizontal-nav">
+                            <li><a href="#">Trang chủ</a></li>
+                            <li><a href="#">Đơn hàng</a></li> <!-- trong đơn hàng có đơn bán/đơn mua -->
+                            <li><a href="#">Giao dịch</a></li> 
+                            <li><a href="#"></a></li>
+                        </ul>
+                    </c:if>
+                    <c:if test="${sessionScope.accountSession == null}">
+                        <div>ALO AdsdsO ALO</div>
+                    </c:if>
                 </nav>
             </div>
         </div>
