@@ -28,6 +28,10 @@
         <servlet-name>SignupController</servlet-name>
         <servlet-class>Controller.SignupController</servlet-class>
     </servlet>
+    <servlet>
+        <servlet-name>CreateProfile</servlet-name>
+        <servlet-class>Controller.CreateProfile</servlet-class>
+    </servlet>
     <servlet-mapping>
         <servlet-name>Captcha</servlet-name>
         <url-pattern>/captcha</url-pattern>
@@ -55,6 +59,10 @@
     <servlet-mapping>
         <servlet-name>SignupController</servlet-name>
         <url-pattern>/signup</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>CreateProfile</servlet-name>
+        <url-pattern>/createprofile</url-pattern>
     </servlet-mapping>
     <session-config>
         <session-timeout>

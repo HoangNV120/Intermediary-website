@@ -60,12 +60,12 @@
                     <div class="column is-4 is-offset-4">
                         <div class="box">
                             <p class="subtitle is-4"></p>
-                            <form action="" method="post" onsubmit="return checkInputValid()">
+                            <form action="signup" method="post" onsubmit="return checkInputValid()">
                                 <h1>Đăng Ký</h1>
-                                <p id="message">${mess}</p>
+                                <p id="message">${message}</p>
                                 <div class="field">
                                     <p class="control has-icons-left has-icons-right">
-                                        <input id="username" class="input is-medium" type="text" placeholder="Tên đăng nhập" name="username" value=""/>
+                                        <input id="username" class="input is-medium" type="text" placeholder="Tên đăng nhập" name="username" value="${requestScope.usernameValue}"/>
                                         <span class="icon is-medium is-left">
                                             <i class="fas fa-user"></i>
                                         </span>
@@ -93,7 +93,7 @@
                                 </div>
                                 <div class="field">
                                     <p class="control has-icons-left">
-                                        <input id="email" class="input is-medium" type="email" pattern="^[^\s@]+@[^\s@]+\.[^\s@]+$" placeholder="Nhập Email" name="email" value=""/>
+                                        <input id="email" class="input is-medium" type="email" pattern="^[^\s@]+@[^\s@]+\.[^\s@]+$" placeholder="Nhập Email" name="email" value="${requestScope.emailValue}"/>
                                         <span class="icon is-small is-left">
                                             <i class="fas fa-envelope"></i>
                                         </span>
@@ -135,10 +135,8 @@
                 var s = 'captcha?' + new Date().getTime(); // Gọi lại servlet Captcha với thời gian mới để cập nhật hình ảnh captcha
                 captchaImage.src = s;
             });
-//sự kiện khi click vào sign up button
-            document.getElementById("signup").addEventListener('click', function () {
-                window.location.href = '';
-            });
+           
+
 
 
             function checkInputValid() {
