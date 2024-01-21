@@ -11,20 +11,7 @@ import java.sql.Timestamp;
  * @author User
  */
 public class User {
-//       id int,
-//    createdAt timestamp DEFAULT CURRENT_TIMESTAMP,
-//    updatedAt timestamp DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-//    username varchar(255),
-//    password varchar(255),
-//    gmail nvarchar(255),
-//    role nvarchar(10),
-//    fullName nvarchar(255),
-//    phoneNumber varchar(10),
-//    description nvarchar(255),
-//    isDeleted ENUM('0','1') default '0',
-//    deletedAt timestamp,
-//    deletedBy varchar(10)
-
+    
     private int userId;
     private Timestamp createdAt;
     private Timestamp updatedAt;
@@ -57,6 +44,9 @@ public class User {
         this.isDeleted = isDeleted;
         this.deletedAt = deletedAt;
     }
+
+  
+   
 
     public int getUserId() {
         return userId;
@@ -153,6 +143,8 @@ public class User {
     public void setDeletedAt(Timestamp deletedAt) {
         this.deletedAt = deletedAt;
     }
+    
+    
 
     public double getWallet() {
         return wallet;
@@ -162,8 +154,5 @@ public class User {
         this.wallet = wallet;
     }
 
-    @Override
-    public String toString() {
-        return "User{" + "userId=" + userId + ", createdAt=" + createdAt + ", updatedAt=" + updatedAt + ", userName=" + userName + ", password=" + password + ", gmail=" + gmail + ", role=" + role + ", fullName=" + fullName + ", phoneNumber=" + phoneNumber + ", wallet=" + wallet + ", description=" + description + ", isDeleted=" + isDeleted + ", deletedAt=" + deletedAt + '}';
-    }
+    
 }
