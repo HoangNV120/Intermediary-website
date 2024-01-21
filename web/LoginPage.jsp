@@ -87,7 +87,6 @@
                                             <i class="fas fa-user"></i>
                                         </span>
                                         <span class="icon is-medium is-right">
-                                            <i class="fas fa-check"></i>
                                         </span>
                                     </p>
                                 </div>

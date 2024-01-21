@@ -4,7 +4,7 @@
  */
 package Controller;
 
-import dal.UserDAO;
+import DAO.UserDAO;
 import Model.User;
 
 import java.io.IOException;

@@ -34,10 +34,14 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css
   border-radius: 5px;
 }
 .header-bottom-left{
-  padding: 10px;
 }
 .header-bottom-right{
   padding: 10px;
+}
+
+#login-button{
+    border: 1px solid black;
+    border-radius: 5px;
 }
 
 .header-bottom-right a{
@@ -83,4 +87,3 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css
 .card-item{
   margin: 2%;
 }
-
