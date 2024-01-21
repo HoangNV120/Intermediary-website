@@ -99,24 +99,24 @@ public class LoginPageController extends HttpServlet {
 
         //So sánh captcha người dùng nhập vào với captcha của session hiện tại
         if (captchaInput.equals(captchas)) {//nhập đúng captcha
-            //kiểm tra đã hết hạn hay chưa
-            if (ss.getAttribute("captchas") == null) {
-                ss.removeAttribute("captchas");//nếu đã hết hạn thì remove captcha đó
+            if (ss.getAttribute("captchas") == null) {//kiểm tra hiệu lực của captcha
+                ss.removeAttribute("captchas");//nếu đã hết hiệu lực thì remove captcha đó
                 request.setAttribute("message", "Mã captcha đã hết hiệu lực. Vui lòng nhập mã mới");
                 request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
                 return;
             }
             User anAccount = dao.login(accountName, pass);
-            if (anAccount == null) {
+            if (anAccount == null) {//Sai tài khoản hoặc mật khẩu
                 request.setAttribute("message", "Tài khoản hoặc mật khẩu không đúng");
+                request.removeAttribute("passwordValue");//Xoá mật khẩu hiện tại có trên trường input
                 request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
-            } else {
+            } else {//Đăng nhập thành công
                 HttpSession session = request.getSession();
                 session.setAttribute("accountSession", anAccount);
                 session.setMaxInactiveInterval(600);//a session with 600 seconds = 10 minutes
                 response.sendRedirect("HomePage.jsp");
             }
-        } else {//nhập sai captcha
+        } else {//nhập sai captcha - giữ nguyên username và password
             request.setAttribute("userNameValue", accountName);
             request.setAttribute("passwordValue", pass);
             request.setAttribute("message", "Mã captcha không đúng");
