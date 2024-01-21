@@ -138,9 +138,21 @@
                 event.preventDefault();
                 captchaInput.value = ''; // Xóa giá trị captcha cũ
 
-                var s = 'Captcha?' + new Date().getTime(); // Gọi lại servlet Captcha với thời gian mới (tạo mới session tương ứng với 1 mã captcha mới) để cập nhật hình ảnh captcha
+                // Gọi lại servlet Captcha với thời gian mới (thông số đi kèm khi gọi tới Servlet Captcha để phân biệt với lời gọi trước đó) để cập nhật hình ảnh captcha
+                var s = 'Captcha?' + new Date().getTime();
                 captchaImage.src = s;
             });
+
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Enter") {
+                    const activeElement = document.activeElement;//lấy phần tử đang được focus trên trang (ví dụ: user đang select 1 ô input cụ thể)
+
+                    if (activeElement.tagName === "INPUT") {//Kiểm tra phần tử đang được focus có phải là ô input không
+                        event.preventDefault();//Chặn sự kiện "Enter" để ngăn trường hợp người dùng không input mà vẫn Enter để submit
+                    }
+                }
+            });
+
 
             function checkInputValid() {
                 const usernameInput = document.getElementById("username");

@@ -80,14 +80,15 @@ public class LoginPageController extends HttpServlet {
         request.setAttribute("userNameValue", accountName);
         String pass = request.getParameter("password");
         request.setAttribute("passwordValue", pass);
-        String captcha = request.getParameter("captcha");
+        String captchaInput = request.getParameter("captcha");
 
         UserDAO dao = new UserDAO();
 
         String captchas;
         HttpSession ss = request.getSession();
+        //Lấy captcha của session hiện tại
         captchas = ss.getAttribute("captchas") != null ? ss.getAttribute("captchas").toString() : "";
-
+        
         // Kiểm tra captcha đã hết hạn hay chưa
         if (ss.getAttribute("captchas") == null) {
             ss.removeAttribute("captchas");// Nếu đã hết hạn thì remove captcha đó
@@ -96,7 +97,8 @@ public class LoginPageController extends HttpServlet {
             return;
         }
 
-        if (captcha.equals(captchas)) {//nhập đúng captcha
+        //So sánh captcha người dùng nhập vào với captcha của session hiện tại
+        if (captchaInput.equals(captchas)) {//nhập đúng captcha
             //kiểm tra đã hết hạn hay chưa
             if (ss.getAttribute("captchas") == null) {
                 ss.removeAttribute("captchas");//nếu đã hết hạn thì remove captcha đó
