@@ -28,41 +28,32 @@
             />
     </head>
     <body>
-        <section class="hero is-fullheight">
-            <div class="hero-body">
-                <div class="container has-text-centered">
-                    <div class="column is-4 is-offset-4">
-                        <div class="box">
-                            <p class="subtitle is-4"></p>
-                            <form action="createprofile" method="post">
-                                <h2>Hoàn thiện thông tin cá nhân của bạn</h2>
-                                <p id="message">${message}</p>
-                                <div class="field">
-                                    <p class="control">
-                                        <input id="fullName" class="input is-medium" type="text" placeholder="Nhập họ và tên" name="fullName" value="" required/>
 
-                                    </p>
-                                </div>
-                                <div class="field">
-                                    <p class="control">
-                                        <input id="phoneNumber" class="input is-medium" type="text" placeholder="Nhập số điện thoại" pattern="^0[0-9]{9}$" name="phoneNumber" value=""/>
-
-                                    </p>
-                                </div>
-                                <div class="field">
-                                    <p class="control">
-                                        <input id="description" class="input is-medium" type="" placeholder="Mô tả về bạn" name="description" value=""/>
-                                    </p>
-                                </div>
-
-                                <button onclick="" class="button is-block is-info is-large is-fullwidth" type="submit">Xác nhận</button><br/>
-
-                            </form>
-
-                        </div>
-                    </div>
+        <div class="form-control box">
+            <p class="subtitle is-4"></p>
+            <form action="createprofile" method="post">
+                <h2>Hoàn thiện thông tin cá nhân của bạn!</h2>
+                <p id="message">${message}</p>
+                
+                <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="fullname" placeholder="">
+                    <label for="fullname">Nhập họ và tên</label>
                 </div>
-            </div>
-        </section>
+                <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="phoneNumber" pattern="^0[0-9]{9}$" placeholder="">
+                    <label for="phoneNumber">Nhập số điện thoại</label>
+                </div>
+                
+                <div class="form-floating mb-4">
+                    <textarea class="form-control" placeholder="Mô tả về bạn" id="floatingTextarea2" style="height: 300px"></textarea>
+                    <label for="floatingTextarea2">Mô tả về bạn</label>
+                </div>
+
+                <button class="btn btn-primary mx-auto d-block" type="submit">Xác nhận</button><br/>
+
+            </form>
+
+        </div>
+
     </body>
 </html>
