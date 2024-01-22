@@ -33,7 +33,7 @@
                             <p class="subtitle is-4"></p>
                             <form action="" method="post" onsubmit="return checkInputValid()">
                                 <h1>Đặt lại mật khẩu</h1>
-                                <p id="message">${mess}</p>
+                                <p id="message">${message}</p>
                                 <div class="field">
                                     <p class="control has-icons-left">
                                         <input id="password" class="input is-medium" type="password" placeholder="Mật khẩu mới" name="password" value=""/>

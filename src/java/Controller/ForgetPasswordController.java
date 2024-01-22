@@ -89,7 +89,7 @@ public class ForgetPasswordController extends HttpServlet {
         session.setAttribute("otpResendCount", otpResendCount);
         session.setAttribute("otpSubmitCount", otpSubmitCount);
         SendEmail.sendOTP(email,"Xác thực tài khoản", otp);
-        request.getRequestDispatcher("ConfirmSignupOTP.jsp").forward(request, response);
+        request.getRequestDispatcher("VerifyEmailPage.jsp").forward(request, response);
         
     }
 

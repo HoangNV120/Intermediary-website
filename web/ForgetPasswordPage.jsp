@@ -33,7 +33,6 @@
                             <p class="subtitle is-4"></p>
                             <form action="" method="post" onsubmit="return checkInputValid()">
                                 <h1>Quên mật khẩu</h1>
-                                <p id="message">${mess}</p>
                                 <div class="field">
                                     <p class="control has-icons-left has-icons-right">
                                         <input id="username" class="input is-medium" type="text" placeholder="Tên đăng nhập" name="username" value=""/>
@@ -46,9 +45,10 @@
                                     </p>
                                 </div>
                                 <button class="button is-block is-info is-large is-fullwidth" type="submit">Gửi otp</button><br/>
-
                                 <div>Chưa có tài khoản? <button id ="signup">Đăng kí</button></div>
+
                             </form>
+
 
                         </div>
                     </div>
