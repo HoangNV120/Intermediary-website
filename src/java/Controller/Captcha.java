@@ -1,3 +1,6 @@
+
+
+
 package Controller;
 
 import com.sun.corba.se.spi.presentation.rmi.StubAdapter;
@@ -29,11 +32,11 @@ public class Captcha extends HttpServlet {
         String captcha = generateCaptcha(6);
         // gọi session
         HttpSession ss = request.getSession();
-        //trường hợp đã có captchas ở trên ss (có trước đó, nhưng có thể chưa hết hạn)
-        //=> cũng xoá => đảm bảo captcha sẽ được đặt trong thời gian vừa đủ để người dùng nhập
+        //trường hợp đã có captchas ở trên ss (có trước đó, nhưng có thể chưa/gần hết hạn) => xoá captcha cũ
         ss.removeAttribute("captchas"); 
+        //tạo captcha với thời gian hiệu lực mới
         ss.setAttribute("captchas", captcha);//đặt 1 thuộc tính captcha mới vào ss đó
-        ss.setMaxInactiveInterval(30);//đặt thời gian 20s cho 1 captcha
+        ss.setMaxInactiveInterval(30);//đặt thời gian 30s cho 1 captcha
         int width = 140, height = 35;
         BufferedImage bufferedImage = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
         Graphics2D graphics = bufferedImage.createGraphics();

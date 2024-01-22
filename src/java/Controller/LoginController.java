@@ -80,14 +80,15 @@ public class LoginController extends HttpServlet {
         request.setAttribute("userNameValue", accountName);
         String pass = request.getParameter("password");
         request.setAttribute("passwordValue", pass);
-        String captcha = request.getParameter("captcha");
+        String captchaInput = request.getParameter("captcha");
 
         UserDAO dao = new UserDAO();
 
         String captchas;
         HttpSession ss = request.getSession();
+        //Lấy captcha của session hiện tại
         captchas = ss.getAttribute("captchas") != null ? ss.getAttribute("captchas").toString() : "";
-
+        
         // Kiểm tra captcha đã hết hạn hay chưa
         if (ss.getAttribute("captchas") == null) {
             ss.removeAttribute("captchas");// Nếu đã hết hạn thì remove captcha đó
@@ -96,17 +97,18 @@ public class LoginController extends HttpServlet {
             return;
         }
 
-        if (captcha.equals(captchas)) {//nhập đúng captcha
-            //kiểm tra đã hết hạn hay chưa
-            if (ss.getAttribute("captchas") == null) {
-                ss.removeAttribute("captchas");//nếu đã hết hạn thì remove captcha đó
+        //So sánh captcha người dùng nhập vào với captcha của session hiện tại
+        if (captchaInput.equals(captchas)) {//nhập đúng captcha
+            if (ss.getAttribute("captchas") == null) {//kiểm tra hiệu lực của captcha
+                ss.removeAttribute("captchas");//nếu đã hết hiệu lực thì remove captcha đó
                 request.setAttribute("message", "Mã captcha đã hết hiệu lực. Vui lòng nhập mã mới");
                 request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
                 return;
             }
             User anAccount = dao.login(accountName, pass);
-            if (anAccount == null) {
+            if (anAccount == null) {//Sai tài khoản hoặc mật khẩu
                 request.setAttribute("message", "Tài khoản hoặc mật khẩu không đúng");
+                request.removeAttribute("passwordValue");//Xoá mật khẩu hiện tại có trên trường input
                 request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
             } else {
                 if (anAccount.getRole() == 1) {

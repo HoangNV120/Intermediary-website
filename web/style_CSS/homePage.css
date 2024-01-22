@@ -12,10 +12,10 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css
     padding: 0;
     box-sizing: border-box;
 }
-
-.header-top {
-    margin: 0 auto;
-    justify-content: space-around;
+/*----------------old--------------------------------*/
+/*.header-top {
+  margin: 0 auto;
+  justify-content: space-around;
 }
 .header-top-left {
 }
@@ -34,10 +34,14 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css
     border-radius: 5px;
 }
 .header-bottom-left{
-    padding: 10px;
 }
 .header-bottom-right{
     padding: 10px;
+}
+
+#login-button{
+    border: 1px solid black;
+    border-radius: 5px;
 }
 
 .header-bottom-right a{
@@ -59,32 +63,48 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css
     justify-content: center;
 }
 
-.horizontal-nav {
-    display: flex;
-    list-style: none;
-    padding: 0;
-}
-
-.horizontal-nav li {
-    margin-right: 20px;
-}
-
-.horizontal-nav li:last-child {
-    margin-right: 0;
-
-}
-
-.horizontal-nav a {
-    text-decoration: none;
-
-    color: #000;
-}
-
 .card-item{
-    margin: 2%;
-}
+  margin: 2%;
+}*/
 
+/*-------------------------------new -----------------------------*/
+.header-right {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 5%;
 
+      }
+      .header-right div a {
+        text-decoration: none;
+      }
+      .carousel-inner {
+        /* display: flex; */
+        justify-content: center;
+        gap: 20px;
+      }
+
+      .card-item {
+        flex: 1;
+        max-width: 15rem;
+      }
+
+      .header-center{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .header-top {
+        margin: 0 auto;
+        justify-content: space-around;
+      }
+   
+      .header-bottom {
+        background-color: rgb(126, 165, 238);
+        border-radius: 5px;
+      }
+      
 .dropdown {
     position: relative;
     display: inline-block;
@@ -112,12 +132,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css
 }
 
 
-      }
-
-
       .container.header-bottom {
         display: flex;
         justify-content: center;
       }
-      
-   

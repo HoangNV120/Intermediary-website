@@ -79,10 +79,9 @@
                                     <p class="control has-icons-left has-icons-right">
                                         <input id="username" class="input is-medium" type="text" placeholder="Tên đăng nhập" name="username" value="${userNameValue}"/>
                                         <span class="icon is-medium is-left">
-                                            <i class="fas fa-envelope"></i>
+                                            <i class="fas fa-user"></i>
                                         </span>
                                         <span class="icon is-medium is-right">
-                                            <i class="fas fa-check"></i>
                                         </span>
                                     </p>
                                 </div>
@@ -107,7 +106,6 @@
                                         </div>
                                     </div>
                                 </div>
-                                        <!--------------------------------------------->
                                 <div class="buttons mt-3 mb-3">
                                     <button class="button is-block is-info is-large is-fullwidth" type="submit">Đăng nhập</button>
                                 </div>
@@ -116,7 +114,7 @@
                                 <button class="button is-block is-info" id="signup" style="padding: 0 10%">Đăng ký</button>
                                 <button class="button is-block is-info">Quên mật khẩu</button>  
                             </div>
-                        </div>  
+                        </div>
                     </div>
                 </div>
         </section>
@@ -137,13 +135,24 @@
                 var s = 'captcha?' + new Date().getTime(); // Gọi lại servlet Captcha với thời gian mới để cập nhật hình ảnh captcha
                 captchaImage.src = s;
             });
-            
+
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Enter") {
+                    const activeElement = document.activeElement;//lấy phần tử đang được focus trên trang (ví dụ: user đang select 1 ô input cụ thể)
+
+                    if (activeElement.tagName === "INPUT") {//Kiểm tra phần tử đang được focus có phải là ô input không
+                        event.preventDefault();//Chặn sự kiện "Enter" để ngăn trường hợp người dùng không input mà vẫn Enter để submit
+                    }
+                }
+            });
+
+
             function checkInputValid() {
                 const usernameInput = document.getElementById("username");
                 const passwordInput = document.getElementById("password");
                 const captchaInput = document.getElementById('captcha-input');
                 if (usernameInput.value === "") {
-                    document.getElementById("message").innerHTML = "Bạn chưa nhập tên đăng nhập";
+                    document.getElementById("message").innerHTML = "Bạn chưa nhập tên tài khoản";
                     return false;
                 }
                 if (passwordInput.value === "") {
