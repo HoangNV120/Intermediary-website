@@ -42,6 +42,36 @@ public class SendEmail {
             content += "Chào mừng bạn đến với bước đầu tiên trong việc đăng ký thành một thành viên mới. Đầu tiên bạn cần kích hoạt tài khoản của mình. Vui lòng không chia sẻ mã này với bất kỳ ai.\n"
                     + "Mã OTP của bạn là: ";
         }
+        if(subject.equals("Xác thực tài khoản")){
+            content+="<div\n"
+                    + "      style=\"\n"
+                    + "      width: 50vw;\n"
+                    + "      margin: 0 auto;\n"
+                    + "      padding: 20px 100px;\n"
+                    + "      text-align: center; \n"
+                    + "      border: 3px solid black; \n"
+                    + "      border-radius: 10px\n"
+                    + "      \"\n"
+                    + "    >\n"
+                    + "    <h1>Xác thực email của bạn trên hệ thống giao dịch trung gian</h1>\n"
+                    + "      <h3>Cảm ơn bạn đã là một trong những khách hàng quý giá của chúng tôi</h3>\n"
+                    + "      <small\n"
+                    + "        >Vui lòng nhập mã này vào liên kết xác minh để xác nhận danh tính của bạn.</small>\n"
+                    + "      <div\n"
+                    + "        style=\"\n"
+                    + "          background-color: rgb(171, 168, 168);\n"
+                    + "          border-radius: 10px;\n"
+                    + "          padding: 10px;\n"
+                    + "          width: 30%;\n"
+                    + "          margin: 20px auto;\n"
+                    + "          letter-spacing: 10px;\">\n"
+                    + "        <h1>"+otp+"</h1>\n"
+                    + "      </div>\n"
+                    + "      <small\n"
+                    + "        >Nếu bạn không yêu cầu mã, bạn có thể yên tâm bỏ qua email này.</small\n"
+                    + "      >\n"
+                    + "    </div>";
+        }
         
         
         // nối content với otp được sinh ngẫu nhiên

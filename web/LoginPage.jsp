@@ -114,7 +114,7 @@
                             </form>
                             <div class="d-flex justify-content-center justify-content-around">
                                 <button class="button is-block is-info" id="signup" style="padding: 0 10%">Đăng ký</button>
-                                <button class="button is-block is-info">Quên mật khẩu</button>  
+                                <button class="button is-block is-info" id="forgetpassword" style="padding: 0 10%">Quên mật khẩu</button>  
                             </div>
                         </div>  
                     </div>
@@ -124,6 +124,10 @@
             //sự kiện khi click vào sign up button
             document.getElementById("signup").addEventListener('click', function () {
                 window.location.href = 'SignUpPage.jsp';
+            });
+            
+            document.getElementById("forgetpassword").addEventListener('click', function () {
+                window.location.href = 'ForgetPasswordPage.jsp';
             });
 
             const captchaImage = document.getElementById('captcha-image');

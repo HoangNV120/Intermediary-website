@@ -82,17 +82,57 @@ public class UserDAO extends MyDAO {
         } catch (SQLException e) {
         }
     }
-    
+
+    public String getEmailByUsername(String username) {
+        xSql = "select User.gmail from User where User.username = ?";
+        try {
+            ps = con.prepareCall(xSql);
+            ps.setString(1, username);
+            rs = ps.executeQuery();
+            if (rs.next()) {
+                return rs.getString(1);
+            }
+        } catch (SQLException e) {
+        }
+        return "";
+    }
+
+    public void updatePasswordByUsername(String newPassword, String username) {
+        xSql = "UPDATE User SET User.password = ? WHERE User.username = ?";
+        try {
+            ps = con.prepareCall(xSql);
+            ps.setString(1, newPassword);
+            ps.setString(2, username);
+            ps.executeUpdate();
+            ps.close();
+        } catch (SQLException e) {
+        }
+    }
+
+    public String getPasswordByUsername(String username) {
+        xSql = "select User.password from User where User.username = ?";
+        try {
+            ps = con.prepareCall(xSql);
+            ps.setString(1, username);
+            rs = ps.executeQuery();
+            if (rs.next()) {
+                return rs.getString(1);
+            }
+        } catch (SQLException e) {
+        }
+        return null;
+    }
+
     public static void main(String[] args) {
         UserDAO dao = new UserDAO();
 //        ArrayList<User> userList = dao.getAllUser();
 //        for (User obj : userList) {
 //            System.out.println(obj);
 //        }
-        
+
 //        User anUser = dao.login("u", "123");
 //        System.out.println(anUser);
-        User user = dao.login("peterparker","234211");
+        User user = dao.login("peterparker", "234211");
         System.out.println(user);
 //        boolean checkUserNameExist = dao.checkUserNameExist("xx");
     }
