@@ -112,3 +112,12 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css
 }
 
 
+      }
+
+
+      .container.header-bottom {
+        display: flex;
+        justify-content: center;
+      }
+      
+   
