@@ -64,6 +64,7 @@ public class UserDAO extends MyDAO {
         }
     }
 
+    // 
     public void updateUserInformation(String fullname, String phoneNumber, String description, String username) {
         xSql = "update user\n"
                 + "set\n"
@@ -83,5 +84,6 @@ public class UserDAO extends MyDAO {
             System.out.println("Error: " + e);
         }
     }
+    
 
 }
