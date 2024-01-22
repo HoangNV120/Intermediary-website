@@ -29,15 +29,24 @@
 
             <c:if test="${sessionScope.accountSession == 1}">
                 <div class="header-bottom-right">
-                    <nav>
-                        <button class="drop-icon">
-                            <i class="fa fa-user">Drop down</i>  
-                        </button>
-
-                        <div class="dropdown-content">
-                            <!-- nội dung dropdown -->
+                    <div class="dropdown">
+                        <span>Icon</span>
+                        <div class="dropdown-content">                         
+                            <a>Hồ sơ cá nhân</a> <br>
+                            <a href="LoginPage.jsp">Đăng xuất</a>                           
                         </div>
-                    </nav>
+                    </div>
+                </div>
+            </c:if>
+            <c:if test="${sessionScope.accountSession == 0}">
+                <div class="header-bottom-right">
+                    <div class="dropdown">
+                        <span>Icon</span>
+                        <div class="dropdown-content">                         
+                            <a>Hồ sơ cá nhân</a> <br>
+                            <a href="LoginPage.jsp">Đăng xuất</a>                           
+                        </div>
+                    </div>
                 </div>
             </c:if>
             <c:if test="${sessionScope.accountSession == null}">
