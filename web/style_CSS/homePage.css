@@ -12,8 +12,8 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css
   padding: 0;
   box-sizing: border-box;
 }
-
-.header-top {
+/*----------------old--------------------------------*/
+/*.header-top {
   margin: 0 auto;
   justify-content: space-around;
 }
@@ -47,16 +47,16 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css
 .header-bottom-right a{
   text-decoration: none;
 }
-/*.main-nav {
-}*/
-/*.main-nav ul {
+.main-nav {
+}
+.main-nav ul {
   list-style: none;
   padding: 10px;
   margin: 0 auto;
 }
 .main-nav li a {
   text-decoration: none;
-}*/
+}
 
 .container.header-bottom {
   display: flex;
@@ -65,4 +65,48 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css
 
 .card-item{
   margin: 2%;
-}
+}*/
+
+/*-------------------------------new -----------------------------*/
+.header-right {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 5%;
+
+      }
+      .header-right div a {
+        text-decoration: none;
+      }
+      .carousel-inner {
+        /* display: flex; */
+        justify-content: center;
+        gap: 20px;
+      }
+
+      .card-item {
+        flex: 1;
+        max-width: 15rem;
+      }
+
+      .header-center{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .header-top {
+        margin: 0 auto;
+        justify-content: space-around;
+      }
+   
+      .header-bottom {
+        background-color: rgb(126, 165, 238);
+        border-radius: 5px;
+      }
+
+
+      .container.header-bottom {
+        display: flex;
+        justify-content: center;
+      }
