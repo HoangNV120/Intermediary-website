@@ -19,43 +19,44 @@
         <link rel="stylesheet" href="./style_CSS/homePage.css">
     </head>
     <body>
-        <div class="container header-top d-flex">
-            <div class="header-bottom-left">
-                <img src="./logo_ITS_files/4244482-200.png">
+        <div class="sticky">
+            <div class="container header-top d-flex">
+                <div class="header-bottom-left">
+                    <img src="./logo_ITS_files/4244482-200.png">
+                </div>
+                <h3 class="text-center">
+                    Chào mừng bạn đến với website giao dịch trung gian!
+                </h3>
+
+                <c:if test="${sessionScope.accountSession == 1}">
+                    <div class="header-bottom-right">
+                        <div class="dropdown">
+                            <span>Icon</span>
+                            <div class="dropdown-content">                         
+                                <a>Hồ sơ cá nhân</a> <br>
+                                <a href="LoginPage.jsp">Đăng xuất</a>                           
+                            </div>
+                        </div>
+                    </div>
+                </c:if>
+                <c:if test="${sessionScope.accountSession == 0}">
+                    <div class="header-bottom-right">
+                        <div class="dropdown">
+                            <span>Icon</span>
+                            <div class="dropdown-content">                         
+                                <a>Hồ sơ cá nhân</a> <br>
+                                <a href="LoginPage.jsp">Đăng xuất</a>                           
+                            </div>
+                        </div>
+                    </div>
+                </c:if>
+                <c:if test="${sessionScope.accountSession == null}">
+                    <div class="header-bottom-right">
+                        <a href="login">Đăng nhập</a>
+                    </div>
+                </c:if>
             </div>
-            <h3 class="text-center">
-                Chào mừng bạn đến với website giao dịch trung gian!
-            </h3>
-
-            <c:if test="${sessionScope.accountSession == 1}">
-                <div class="header-bottom-right">
-                    <div class="dropdown">
-                        <span>Icon</span>
-                        <div class="dropdown-content">                         
-                            <a>Hồ sơ cá nhân</a> <br>
-                            <a href="LoginPage.jsp">Đăng xuất</a>                           
-                        </div>
-                    </div>
-                </div>
-            </c:if>
-            <c:if test="${sessionScope.accountSession == 0}">
-                <div class="header-bottom-right">
-                    <div class="dropdown">
-                        <span>Icon</span>
-                        <div class="dropdown-content">                         
-                            <a>Hồ sơ cá nhân</a> <br>
-                            <a href="LoginPage.jsp">Đăng xuất</a>                           
-                        </div>
-                    </div>
-                </div>
-            </c:if>
-            <c:if test="${sessionScope.accountSession == null}">
-                <div class="header-bottom-right">
-                    <a href="login">Đăng nhập</a>
-                </div>
-            </c:if>
-        </div>
-
+        
         <div class="container header-bottom">
             <!-- <div class="header-bottom-left">
               Logo của page
@@ -84,6 +85,7 @@
                     </c:if>
                 </nav>
             </div>
+        </div>
         </div>
         <div class="container d-flex">
             <div class="card card-item" style="width: 15rem;">

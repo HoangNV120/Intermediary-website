@@ -8,14 +8,14 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css
 */
 
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 .header-top {
-  margin: 0 auto;
-  justify-content: space-around;
+    margin: 0 auto;
+    justify-content: space-around;
 }
 .header-top-left {
 }
@@ -30,77 +30,85 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css
 .header-middle-right {
 }
 .header-bottom {
-  background-color: rgb(126, 165, 238);
-  border-radius: 5px;
+    background-color: rgb(126, 165, 238);
+    border-radius: 5px;
 }
 .header-bottom-left{
-  padding: 10px;
+    padding: 10px;
 }
 .header-bottom-right{
-  padding: 10px;
+    padding: 10px;
 }
 
 .header-bottom-right a{
-  text-decoration: none;
+    text-decoration: none;
 }
 .main-nav {
 }
 .main-nav ul {
-  list-style: none;
-  padding: 10px;
-  margin: 0 auto;
+    list-style: none;
+    padding: 10px;
+    margin: 0 auto;
 }
 .main-nav li a {
-  text-decoration: none;
+    text-decoration: none;
 }
 
 .container.header-bottom {
-  display: flex;
-  justify-content: center;
+    display: flex;
+    justify-content: center;
 }
 
 .horizontal-nav {
-  display: flex;
-  list-style: none;
-  padding: 0;
+    display: flex;
+    list-style: none;
+    padding: 0;
 }
 
 .horizontal-nav li {
-  margin-right: 20px;
+    margin-right: 20px;
 }
 
 .horizontal-nav li:last-child {
-  margin-right: 0;
-  
+    margin-right: 0;
+
 }
 
 .horizontal-nav a {
-  text-decoration: none;
+    text-decoration: none;
 
-  color: #000;
+    color: #000;
 }
 
 .card-item{
-  margin: 2%;
+    margin: 2%;
 }
 
 
 .dropdown {
-  position: relative;
-  display: inline-block;
+    position: relative;
+    display: inline-block;
 }
 
 .dropdown-content {
-  display: none;
-  position: absolute;
-  background-color: #f9f9f9;
-  min-width: 160px;
-  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
-  padding: 12px 16px;
-  z-index: 1;
+    display: none;
+    position: absolute;
+    background-color: #f9f9f9;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    padding: 12px 16px;
+    z-index: 1;
 }
 
 .dropdown:hover .dropdown-content {
-  display: block;
+    display: block;
 }
+
+.sticky{
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+    z-index: 1; 
+}
+
 
