@@ -59,7 +59,15 @@ public class VerifyEmailController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        request.getRequestDispatcher("VerifyEmailPage.jsp").forward(request, response);
+        HttpSession session = request.getSession();
+        String action = (String) session.getAttribute("action") + "";
+        if (action.equals("forget")) {
+            request.getRequestDispatcher("VerifyEmailPage.jsp").forward(request, response);
+        }
+        else{
+            request.setAttribute("message", "Bạn không có quyền truy cập vào trang này!");
+            request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
+        }
     }
 
     /**
@@ -139,19 +147,17 @@ public class VerifyEmailController extends HttpServlet {
                 if (otpResendCount == 5 && System.currentTimeMillis() - lastOtpTime <= oneMinuteInMillis) {
                     request.setAttribute("message", "Yêu cầu gửi quá nhiều lần. Vui lòng đợi trong giây lát");
                     request.getRequestDispatcher("VerifyEmailPage.jsp").forward(request, response);
-                }
-                else{
-                    if(otpResendCount == null || lastOtpTime == null || System.currentTimeMillis() - lastOtpTime > oneMinuteInMillis){
-                        otpResendCount=1;
-                    }
-                    else{
+                } else {
+                    if (otpResendCount == null || lastOtpTime == null || System.currentTimeMillis() - lastOtpTime > oneMinuteInMillis) {
+                        otpResendCount = 1;
+                    } else {
                         otpResendCount++;
                     }
                 }
                 session.removeAttribute("otpResendCount");
                 session.removeAttribute("lastOtpTime");
                 session.setAttribute("otpResendCount", otpResendCount);
-                session.setAttribute("lastOtpTime",currentTime);
+                session.setAttribute("lastOtpTime", currentTime);
                 session.removeAttribute("otp");
                 session.removeAttribute("otpExpiredTime");
                 otp = Encrypt.generateOTP();
