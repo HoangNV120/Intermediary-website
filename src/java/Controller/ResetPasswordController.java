@@ -84,6 +84,7 @@ public class ResetPasswordController extends HttpServlet {
         String verify = (String) session.getAttribute("verify");
         String username = (String) session.getAttribute("username") + "";
         if (verify.equals("ok")) {
+            
 
             UserDAO userDAO = new UserDAO();
             userDAO.updatePasswordByUsername(pass, username);

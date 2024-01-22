@@ -21,7 +21,7 @@
             integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
             crossorigin="anonymous"
             />
-        <link rel="stylesheet" href="./style_CSS/signUp.css">
+        <link rel="stylesheet" href="./style_CSS/forgetPassword.css">
         
     </head>
     <body>
@@ -64,11 +64,14 @@
         <script>
             function checkInputValid() {
                 const passwordInput = document.getElementById('password');
-                const repassInput = document.getElementById('repassword');
-                const emailInput = document.getElementById('email');
+                const repassInput = document.getElementById('repass');
                 
                 if(passwordInput.value === "") {
                     document.getElementById("message").innerHTML = "Bạn chưa nhập mật khẩu.";
+                    return false;
+                }
+                if(repassInput.value === "") {
+                    document.getElementById("message").innerHTML = "Bạn chưa nhập lại mật khẩu.";
                     return false;
                 }
                 if (passwordInput.value !== repassInput.value) {

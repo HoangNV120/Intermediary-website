@@ -21,7 +21,7 @@
             integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
             crossorigin="anonymous"
             />
-        <link rel="stylesheet" href="./style_CSS/signUp.css">
+        <link rel="stylesheet" href="./style_CSS/forgetPassword.css">
 
     </head>
     <body>
@@ -43,7 +43,7 @@
                                     <input class="m-2 text-center form-control rounded" type="text" name="num5" maxlength="1" /> 
                                     <input class="m-2 text-center form-control rounded" type="text" name="num6" maxlength="1" /> 
                                 </div>
-                                <button class="button is-block is-info is-large is-fullwidth" type="submit">Gửi otp</button><br/>
+                                <button class="button is-block is-info is-large is-fullwidth" type="submit">Xác thực</button><br/>
 
 
                             </form>
