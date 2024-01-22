@@ -31,8 +31,9 @@
                     <div class="column is-4 is-offset-4">
                         <div class="box">
                             <p class="subtitle is-4"></p>
-                            <form action="" method="post" onsubmit="return checkInputValid()">
+                            <form action="forget-password" method="post" onsubmit="return checkInputValid()">
                                 <h1>Quên mật khẩu</h1>
+                                <p id="message">${message}</p>
                                 <div class="field">
                                     <p class="control has-icons-left has-icons-right">
                                         <input id="username" class="input is-medium" type="text" placeholder="Tên đăng nhập" name="username" value=""/>
@@ -62,8 +63,6 @@
             });
             function checkInputValid() {
                 const usernameInput = document.getElementById('username');
-
-
                 if (usernameInput.value === "") {
                     document.getElementById("message").innerHTML = "Bạn chưa nhập tên tài khoản.";
                     return false;

@@ -59,10 +59,7 @@ public class VerifyEmailController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        HttpSession session = request.getSession();
-        session.invalidate();
-        request.setAttribute("message", "Bạn không có quyền truy cập vào trang gửi otp ");
-        request.getRequestDispatcher("Login.jsp").forward(request, response);
+        request.getRequestDispatcher("VerifyEmailPage.jsp").forward(request, response);
     }
 
     /**
@@ -123,7 +120,7 @@ public class VerifyEmailController extends HttpServlet {
                             session.removeAttribute("otpSubmitCount");
                             session.removeAttribute("otpResendCount");
                             session.removeAttribute("otpExpiredTime");
-                            request.getRequestDispatcher("ResetPasswordPage.jsp").forward(request, response);
+                            response.sendRedirect("/swp391_g6_se1755_net/reset-password");
                         }
 
                     } else {
@@ -159,6 +156,8 @@ public class VerifyEmailController extends HttpServlet {
                 session.removeAttribute("otpExpiredTime");
                 otp = Encrypt.generateOTP();
                 session.setAttribute("otp", otp);
+                long otpExpireTime = System.currentTimeMillis() + 5 * 60 * 1000;
+                session.setAttribute("otpExpiredTime", otpExpireTime);
                 SendEmail.sendOTP(email, "Xác thực tài khoản", otp);
                 request.setAttribute("message", "Mail đã được gửi. Vui lòng kiểm tra hòm thư của bạn.");
                 request.getRequestDispatcher("VerifyEmailPage.jsp").forward(request, response);

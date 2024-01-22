@@ -31,22 +31,24 @@
                     <div class="column is-4 is-offset-4">
                         <div class="box">
                             <p class="subtitle is-4"></p>
-                            <form action="submit" method="post" onsubmit="return checkInputValid()">
+                            <form action="verify-email" method="post" onsubmit="return checkInputValid()">
+                                <input type="hidden" name="action" value="submit">
                                 <h1>Xác thực tài khoản</h1>
                                 <p id="message">${message}</p>
                                 <div id="otp" class="inputs d-flex flex-row justify-content-center mt-2">
-                                    <input class="m-2 text-center form-control rounded" type="text" id="num1" maxlength="1" />
-                                    <input class="m-2 text-center form-control rounded" type="text" id="num2" maxlength="1" /> 
-                                    <input class="m-2 text-center form-control rounded" type="text" id="num3" maxlength="1" /> 
-                                    <input class="m-2 text-center form-control rounded" type="text" id="num4" maxlength="1" /> 
-                                    <input class="m-2 text-center form-control rounded" type="text" id="num5" maxlength="1" /> 
-                                    <input class="m-2 text-center form-control rounded" type="text" id="num6" maxlength="1" /> 
+                                    <input class="m-2 text-center form-control rounded" type="text" name="num1" maxlength="1" />
+                                    <input class="m-2 text-center form-control rounded" type="text" name="num2" maxlength="1" /> 
+                                    <input class="m-2 text-center form-control rounded" type="text" name="num3" maxlength="1" /> 
+                                    <input class="m-2 text-center form-control rounded" type="text" name="num4" maxlength="1" /> 
+                                    <input class="m-2 text-center form-control rounded" type="text" name="num5" maxlength="1" /> 
+                                    <input class="m-2 text-center form-control rounded" type="text" name="num6" maxlength="1" /> 
                                 </div>
                                 <button class="button is-block is-info is-large is-fullwidth" type="submit">Gửi otp</button><br/>
 
 
                             </form>
-                            <form action="resend" method="post" >
+                            <form action="verify-email" method="post" >
+                                <input type="hidden" name="action" value="resend">
                                 <div class="buttons mt-3 mb-3">
                                     Chưa nhận được mã?
                                     <button class="button is-block is-info is-large is-fullwidth" type="submit">Gửi lại otp</button>

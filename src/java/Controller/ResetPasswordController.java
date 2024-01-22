@@ -57,6 +57,7 @@ public class ResetPasswordController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        request.getRequestDispatcher("ResetPasswordPage.jsp").forward(request, response);
     }
 
     /**
@@ -72,7 +73,7 @@ public class ResetPasswordController extends HttpServlet {
             throws ServletException, IOException {
         String pass = request.getParameter("password");
         HttpSession session = request.getSession();
-        String verify = (String) session.getAttribute("verify") + "";
+        String verify = (String) session.getAttribute("verify");
         String username = (String) session.getAttribute("username") + "";
         if (verify.equals("ok")) {
 
@@ -80,11 +81,11 @@ public class ResetPasswordController extends HttpServlet {
             userDAO.updatePasswordByUsername(pass, username);
             session.invalidate();
             request.setAttribute("message", "Mật khẩu đã được thay đổi vui lòng đăng nhập lại .");
-            request.getRequestDispatcher("login.jsp").forward(request, response);
+            request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
 
         } else {
             request.setAttribute("message", "Đường dẫn đã hết hạn hoặc bạn không có quyền truy cập!");
-            request.getRequestDispatcher("login.jsp").forward(request, response);
+            request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
         }
     }
 
