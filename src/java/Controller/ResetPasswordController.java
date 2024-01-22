@@ -57,7 +57,15 @@ public class ResetPasswordController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        request.getRequestDispatcher("ResetPasswordPage.jsp").forward(request, response);
+        HttpSession session = request.getSession();
+        String verify = (String) session.getAttribute("verify") + "";
+        if (verify.equals("ok")) {
+            request.getRequestDispatcher("ResetPasswordPage.jsp").forward(request, response);
+        }
+        else{
+            request.setAttribute("message", "Bạn không có quyền truy cập vào trang này!");
+            request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
+        }
     }
 
     /**
