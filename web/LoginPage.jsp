@@ -1,8 +1,3 @@
-<%-- 
-    Document   : loginPage
-    Created on : Jan 3, 2024, 12:47:59 AM
-    Author     : User
---%>
 
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
@@ -77,7 +72,7 @@
                     <div class="column is-4 is-offset-4">
                         <div class="box">
                             <p class="subtitle is-4"></p>
-                            <form action="loginPageController" method="post" onsubmit="return checkInputValid()">
+                            <form action="login" method="post" onsubmit="return checkInputValid()">
                                 <h1>Đăng nhập</h1>
                                 <p id="message">${message}</p>
                                 <div class="field">
@@ -101,7 +96,7 @@
                                 <div class="form-group">
                                     <div class="Captcha dang-ky-wrapper">
                                         <div class="column">
-                                            <img style="border-radius: 10px" id="captcha-image" src="Captcha" alt="Captcha Image">
+                                            <img style="border-radius: 10px" id="captcha-image" src="captcha" alt="Captcha Image">
                                         </div>
                                         <button class="refresh-captcha" id="reloadCaptcha">
                                             <i class="fas fa-sync-alt"></i>
@@ -126,7 +121,7 @@
         <script>
             //sự kiện khi click vào sign up button
             document.getElementById("signup").addEventListener('click', function () {
-                window.location.href = 'signUpPageController';
+                window.location.href = 'SignUpPage.jsp';
             });
 
             const captchaImage = document.getElementById('captcha-image');
@@ -137,8 +132,7 @@
                 event.preventDefault();
                 captchaInput.value = ''; // Xóa giá trị captcha cũ
 
-                // Gọi lại servlet Captcha với thời gian mới (thông số đi kèm khi gọi tới Servlet Captcha để phân biệt với lời gọi trước đó) để cập nhật hình ảnh captcha
-                var s = 'Captcha?' + new Date().getTime();
+                var s = 'captcha?' + new Date().getTime(); // Gọi lại servlet Captcha với thời gian mới để cập nhật hình ảnh captcha
                 captchaImage.src = s;
             });
 
@@ -158,7 +152,7 @@
                 const passwordInput = document.getElementById("password");
                 const captchaInput = document.getElementById('captcha-input');
                 if (usernameInput.value === "") {
-                    document.getElementById("message").innerHTML = "Bạn chưa nhập tên đăng nhập";
+                    document.getElementById("message").innerHTML = "Bạn chưa nhập tên tài khoản";
                     return false;
                 }
                 if (passwordInput.value === "") {
@@ -177,5 +171,5 @@
             crossorigin="anonymous"
         ></script>
         <script src="https://kit.fontawesome.com/01f3e8de31.js" crossorigin="anonymous"></script>
-    </body>
+        </body>
 </html>

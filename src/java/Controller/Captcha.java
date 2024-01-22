@@ -1,3 +1,6 @@
+
+
+
 package Controller;
 
 import com.sun.corba.se.spi.presentation.rmi.StubAdapter;
@@ -26,7 +29,9 @@ public class Captcha extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        // sinh captcha với 6 ký tự
         String captcha = generateCaptcha(6);
+        // gọi session
         HttpSession ss = request.getSession();
         //trường hợp đã có captchas ở trên ss (có trước đó, nhưng có thể chưa/gần hết hạn) => xoá captcha cũ
         ss.removeAttribute("captchas"); 

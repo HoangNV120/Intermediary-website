@@ -17,14 +17,13 @@ import java.util.logging.Logger;
 public class DBContext {
 
     
-    Connection connect = null;
+    public Connection connection;
 
         public DBContext(){
         try {
             // TODO code application logic here
             Class.forName("com.mysql.cj.jdbc.Driver");
-            connect =  DriverManager.getConnection("jdbc:mysql://localhost:3306/project_swp391","root","123456");
-            System.out.println(connect);
+            connection =  DriverManager.getConnection("jdbc:mysql://localhost:3306/project_swp391","root","123456");
             
         } catch (ClassNotFoundException ex) {
             Logger.getLogger(DBContext.class.getName()).log(Level.SEVERE, null, ex);

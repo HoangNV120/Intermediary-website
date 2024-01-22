@@ -57,7 +57,7 @@ public class LogoutController extends HttpServlet {
 //        processRequest(request, response);
         HttpSession session = request.getSession();
         session.removeAttribute("accountSession");
-        response.sendRedirect("homePageController");
+        response.sendRedirect("homepage");
     } 
 
     /** 

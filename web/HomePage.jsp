@@ -36,12 +36,12 @@
                     <a href="#">Logo Profile</a>
                 </div>
                 <div class="header-bottom-right">
-                    <a href="logoutController" class="btn btn-secondary">Đăng xuất</a>
+                    <a href="logout">Đăng xuất</a>
                 </div>
             </c:if>
             <c:if test="${sessionScope.accountSession == null}">
                 <div class="header-bottom-right">
-                    <a href="loginPageController" id="login-button" class="btn btn-primary">Đăng nhập</a>
+                    <a href="login">Đăng nhập</a>
                 </div>
             </c:if>
         </div>
@@ -254,8 +254,5 @@
             integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
             crossorigin="anonymous"
         ></script>
-        <script>
-
-        </script>
     </body>
 </html>
