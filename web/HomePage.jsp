@@ -25,24 +25,26 @@
     </head>
     <!------------------------------new body-------------------------------------->
     <body>
-        <div class="header header-top d-flex">
+        <div class="header header-top d-flex bg-success">
             <div class="header-left">
                 <div class="logo-home-page">
-                    <!-- <i class="fas fa-balance-scale"></i> -->
-                    <img src="./logo_icon_blabla/ITS_logo_4.jpg" alt="..." width="100px" />
+                    <i id="logo-homepage" class="fas fa-balance-scale"></i> 
                 </div>
             </div>
             <div class="header-center">
-                <h1>Giao dịch trung gian - ITS</h1>
+                <h1 class="text-white">Trang giao dịch trung gian - ITS</h1>
             </div>
             <div class="header-right">
                 <c:if test="${sessionScope.accountSession != null}">
-                    <div class="profile-icon">
-                        <a class="btn btn-primary" href="#">Logo profile</a>
-                    </div>
-
-                    <div class="logout">
-                        <a class="btn btn-secondary" href="logout">Đăng xuất</a>
+                    <div class="dropdown">
+                        <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i id="iconuser" class="fa-solid fa-user"></i>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark text-small shadow">
+                            <li><a class="dropdown-item" href="#">Hồ Sơ</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="logout">Đăng xuất</a></li>
+                        </ul>
                     </div>
                 </c:if>
                 <c:if test="${sessionScope.accountSession == null}">
@@ -91,7 +93,7 @@
                     <img src="./logo_icon_blabla/wallpaper4k_dawn.jpg" class="d-block w-100" alt="..." />
 
                     <div class="carousel-caption d-none d-md-block"> 
-                        <div class="d-flex" style="gap: 5%">
+                        <div class="d-flex" style="gap: 5%;margin: 2% 0%;">
                             <div class="card card-item" style="width: 15rem">
                                 <img
                                     src="./logo_icon_blabla/wallpaper4k_universe.jpg"
@@ -149,7 +151,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="d-flex" style="gap: 5%">
+                        <div class="d-flex" style="gap: 5%;margin: 2% 0%;">
                             <div class="card card-item" style="width: 15rem">
                                 <img
                                     src="./logo_icon_blabla/wallpaper4k_universe.jpg"
@@ -212,7 +214,7 @@
                 <div class="carousel-item">
                     <img src="./logo_icon_blabla/wallpaper4k_dawn.jpg" class="d-block w-100" alt="..." />
                     <div class="carousel-caption d-none d-md-block">
-                        <div class="d-flex" style="gap: 5%">
+                        <div class="d-flex" style="gap: 5%;margin: 2% 0%;">
                             <div class="card card-item" style="width: 15rem">
                                 <img
                                     src="./logo_icon_blabla/wallpaper4k_universe.jpg"
@@ -270,7 +272,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="d-flex" style="gap: 5%">
+                        <div class="d-flex" style="gap: 5%;margin: 2% 0%;">
                             <div class="card card-item" style="width: 15rem">
                                 <img
                                     src="./logo_icon_blabla/wallpaper4k_universe.jpg"
@@ -332,15 +334,15 @@
                 </div>
                 <div class="carousel-item">
                     <img
-                        src="./wallpaper4k_universe.jpg"
+                        src="./logo_icon_blabla/wallpaper4k_universe.jpg"
                         class="d-block w-100"
                         alt="..."
                         />
                     <div class="carousel-caption d-none d-md-block">
-                        <div class="d-flex" style="gap: 5%">
+                        <div class="d-flex" style="gap: 5%;margin: 2% 0%;">
                             <div class="card card-item" style="width: 15rem">
                                 <img
-                                    src="./wallpaper4k_dawn.jpg"
+                                    src="./logo_icon_blabla/wallpaper4k_universe.jpg"
                                     class="card-img-top"
                                     alt="..."
                                     />
@@ -354,7 +356,7 @@
                             </div>
                             <div class="card card-item" style="width: 15rem">
                                 <img
-                                    src="./wallpaper4k_nature.jpg"
+                                    src="./logo_icon_blabla/wallpaper4k_nature.jpg"
                                     class="card-img-top"
                                     alt="..."
                                     />
@@ -368,7 +370,7 @@
                             </div>
                             <div class="card card-item" style="width: 15rem">
                                 <img
-                                    src="./wallpaper4k_universe.jpg"
+                                    src="./logo_icon_blabla/wallpaper4k_dawn.jpg"
                                     class="card-img-top"
                                     alt="..."
                                     />
@@ -382,7 +384,7 @@
                             </div>
                             <div class="card card-item" style="width: 15rem">
                                 <img
-                                    src="./wallpaper4k.jpg"
+                                    src="./logo_icon_blabla/wallpaper4k.jpg"
                                     class="card-img-top"
                                     alt="..."
                                     />
@@ -395,10 +397,10 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="d-flex" style="gap: 5%">
+                        <div class="d-flex" style="gap: 5%;margin: 2% 0%;">
                             <div class="card card-item" style="width: 15rem">
                                 <img
-                                    src="./wallpaper4k_dawn.jpg"
+                                    src="./logo_icon_blabla/wallpaper4k_universe.jpg"
                                     class="card-img-top"
                                     alt="..."
                                     />
@@ -412,7 +414,7 @@
                             </div>
                             <div class="card card-item" style="width: 15rem">
                                 <img
-                                    src="./wallpaper4k_nature.jpg"
+                                    src="./logo_icon_blabla/wallpaper4k_nature.jpg"
                                     class="card-img-top"
                                     alt="..."
                                     />
@@ -426,7 +428,7 @@
                             </div>
                             <div class="card card-item" style="width: 15rem">
                                 <img
-                                    src="./wallpaper4k_universe.jpg"
+                                    src="./logo_icon_blabla/wallpaper4k_dawn.jpg"
                                     class="card-img-top"
                                     alt="..."
                                     />
@@ -440,7 +442,7 @@
                             </div>
                             <div class="card card-item" style="width: 15rem">
                                 <img
-                                    src="./wallpaper4k.jpg"
+                                    src="./logo_icon_blabla/wallpaper4k.jpg"
                                     class="card-img-top"
                                     alt="..."
                                     />
