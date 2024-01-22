@@ -25,69 +25,41 @@
     </head>
     <!------------------------------new body-------------------------------------->
     <body>
-        <div class="sticky">
-            <div class="header header-top d-flex bg-secondary">
-                <div class="header-left">
-                    <!--                    <div class="logo-home-page">
-                                             <i class="fas fa-balance-scale"></i> 
-                                            <img src="./logo_icon_blabla/ITS_logo_4.jpg" alt="..." width="100px" />
-                                        </div>-->
-                </div>
-                <div class="header-center">
-                    <h1>Giao dịch trung gian - ITS</h1>
-                </div>
-                <div class="header-right">
-                    <c:if test="${sessionScope.accountSession == 1}">
-                        <!--                        <div class="dropdown">                           
-                                                    <div class="profile-icon">
-                                                                                                                        <a class="btn btn-primary" href="#">Logo profile</a>
-                                                        <i id="iconuser" class="fa-solid fa-user"></i> 
-                                                        <span id="iconuser" class="dropdown-toggle "></span>
-                                                    </div>
-                                                    <div class="dropdown-content">
-                                                        <a href="#"> Hồ sơ cá nhân</a>
-                                                        <a  href="logout">Đăng xuất</a>   
-                                                    </div>                    
-                                                </div>-->
-                        <div class="dropdown">
-                            <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-                                <img src="./logo_icon_blabla/meme_meow_1.jpg" alt="" width="32" height="32" class="rounded-circle me-2">                  
-                            </a>
-                            <ul class="dropdown-menu dropdown-menu-dark text-small shadow">
-                                <li><a class="dropdown-item" href="#">Hồ Sơ</a></li>
-                                <li><hr class="dropdown-divider"></li>
-                                <li><a class="dropdown-item" href="logout">Sign out</a></li>
-                            </ul>
-                        </div>
-                    </c:if>
-                    <c:if test="${sessionScope.accountSession == 0}">
-                        <div class="dropdown">
-                            <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-                                <img src="./logo_icon_blabla/meme_meow_1.jpg" alt="" width="32" height="32" class="rounded-circle me-2">                               
-                            </a>
-                            <ul class="dropdown-menu dropdown-menu-dark text-small shadow">
-                                <li><a class="dropdown-item" href="#">Hồ Sơ</a></li>
-                                <li><hr class="dropdown-divider"></li>
-                                <li><a class="dropdown-item" href="LoginPage.jsp">Sign out</a></li>
-                            </ul>
-                        </div>
-                    </c:if>
-                    <c:if test="${sessionScope.accountSession == null}">
-                        <div class="login">
-                            <a class="btn btn-primary" href="login">Đăng nhập</a>
-                        </div>
-                    </c:if>
+        <div class="header header-top d-flex">
+            <div class="header-left">
+                <div class="logo-home-page">
+                    <!-- <i class="fas fa-balance-scale"></i> -->
+                    <img src="./logo_icon_blabla/ITS_logo_4.jpg" alt="..." width="100px" />
                 </div>
             </div>
-            <div class="header-bottom">
-                <div class="header-bottom-center">
-                    <nav class="nav nav-pills nav-fill">
-                        <a class="nav-link active" aria-current="page" href="#">Trang chủ</a>
-                        <a class="nav-link" href="#">Đơn hàng</a>
-                        <a class="nav-link" href="#">Giao dịch</a>
-                        <a class="nav-link disabled" aria-disabled="true">Quản lý thanh toán</a>
-                    </nav>
-                </div>
+            <div class="header-center">
+                <h1>Giao dịch trung gian - ITS</h1>
+            </div>
+            <div class="header-right">
+                <c:if test="${sessionScope.accountSession != null}">
+                    <div class="profile-icon">
+                        <a class="btn btn-primary" href="#">Logo profile</a>
+                    </div>
+
+                    <div class="logout">
+                        <a class="btn btn-secondary" href="logout">Đăng xuất</a>
+                    </div>
+                </c:if>
+                <c:if test="${sessionScope.accountSession == null}">
+                    <div class="login">
+                        <a class="btn btn-primary" href="login">Đăng nhập</a>
+                    </div>
+                </c:if>
+            </div>
+        </div>
+        <div class="header-bottom">
+            <div class="header-bottom-center">
+                <nav class="nav nav-pills nav-fill">
+                    <a class="nav-link active" aria-current="page" href="#">Trang chủ</a>
+                    <a class="nav-link" href="#">Đơn hàng</a>
+                    <a class="nav-link" href="#">Giao dịch</a>
+                    <a class="nav-link disabled" aria-disabled="true">Quản lý thanh toán</a>
+                </nav>
             </div>
         </div>
 
