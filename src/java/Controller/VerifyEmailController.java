@@ -101,7 +101,6 @@ public class VerifyEmailController extends HttpServlet {
 
             //Lấy một số thông tin từ session
             String otp = (String) session.getAttribute("otp") + "";
-            String username = (String) session.getAttribute("username") + "";
             String email = (String) session.getAttribute("email") + "";
 
             //Lấy thông tin otp action ở trang xác thực 
