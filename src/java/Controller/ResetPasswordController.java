@@ -69,6 +69,7 @@ public class ResetPasswordController extends HttpServlet {
         
         //Chuyển về trang đăng nhập và thông báo lỗi nếu action không đúng
         else{
+            session.invalidate();
             request.setAttribute("message", "Bạn không có quyền truy cập vào trang này!");
             request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
         }
@@ -111,6 +112,7 @@ public class ResetPasswordController extends HttpServlet {
         } else {
             
             //Chuyển hướng sang trang web khác và gửi thông báo
+            session.invalidate();
             request.setAttribute("message", "Bạn không có quyền truy cập vào trang này!");
             request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
         }
