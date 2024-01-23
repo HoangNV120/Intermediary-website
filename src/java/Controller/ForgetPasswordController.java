@@ -73,14 +73,24 @@ public class ForgetPasswordController extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        
+        //Lấy username từ client
         String username = request.getParameter("username");
+        
+        //Lấy email từ database
         UserDAO userDAO = new UserDAO();
         String email = userDAO.getEmailByUsername(username);
+        
+        //Khởi tạo otp và các thông tin liên quan
         String otp = Encrypt.generateOTP();
         long otpExpireTime = System.currentTimeMillis() + 5 * 60 * 1000;
         int otpResendCount = 0;
         int otpSubmitCount = 0;
+        
+        //Khởi tạo session
         HttpSession session = request.getSession();
+        
+        //Lưu các giá trị cần thiết vào session
         session.setAttribute("email", email);
         session.setAttribute("username", username);
         session.setAttribute("otp", otp);
@@ -88,7 +98,11 @@ public class ForgetPasswordController extends HttpServlet {
         session.setAttribute("action", "forget");
         session.setAttribute("otpResendCount", otpResendCount);
         session.setAttribute("otpSubmitCount", otpSubmitCount);
+        
+        //Gửi otp đến email cần xác thực nếu có
         SendEmail.sendOTP(email,"Xác thực tài khoản", otp);
+        
+        //Chuyển hướng sang trang xác thực
         response.sendRedirect("/swp391_g6_se1755_net/verify-email");
         
     }

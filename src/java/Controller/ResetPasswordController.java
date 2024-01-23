@@ -57,11 +57,17 @@ public class ResetPasswordController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        
+        //Lấy verify từ session
         HttpSession session = request.getSession();
         String verify = (String) session.getAttribute("verify") + "";
+        
+        //Truy cập vào trang nếu verify đúng
         if (verify.equals("ok")) {
             request.getRequestDispatcher("ResetPasswordPage.jsp").forward(request, response);
         }
+        
+        //Chuyển về trang đăng nhập và thông báo lỗi nếu action không đúng
         else{
             request.setAttribute("message", "Bạn không có quyền truy cập vào trang này!");
             request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
@@ -79,21 +85,33 @@ public class ResetPasswordController extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        
+        //Lấy mật khẩu từ request
         String pass = request.getParameter("password");
+        
+        // Lấy thông tin từ session
         HttpSession session = request.getSession();
         String verify = (String) session.getAttribute("verify");
         String username = (String) session.getAttribute("username") + "";
+        
+        //Xử lí khi verify đúng
         if (verify.equals("ok")) {
             
-
+            //Cập nhật mật khẩu trên database
             UserDAO userDAO = new UserDAO();
             userDAO.updatePasswordByUsername(pass, username);
+            
+            //Xóa session
             session.invalidate();
+            
+            //Chuyển hướng sang trang web khác và gửi thông báo
             request.setAttribute("message", "Mật khẩu đã được thay đổi vui lòng đăng nhập lại .");
             request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
 
         } else {
-            request.setAttribute("message", "Đường dẫn đã hết hạn hoặc bạn không có quyền truy cập!");
+            
+            //Chuyển hướng sang trang web khác và gửi thông báo
+            request.setAttribute("message", "Bạn không có quyền truy cập vào trang này!");
             request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
         }
     }

@@ -4,7 +4,6 @@
  */
 package Controller;
 
-import DAO.UserDAO;
 import java.io.IOException;
 import java.io.PrintWriter;
 import jakarta.servlet.ServletException;
@@ -59,12 +58,17 @@ public class VerifyEmailController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+
+        //Lấy action từ session
         HttpSession session = request.getSession();
         String action = (String) session.getAttribute("action") + "";
+
+        //Truy cập vào trang nếu action đúng
         if (action.equals("forget")) {
             request.getRequestDispatcher("VerifyEmailPage.jsp").forward(request, response);
-        }
-        else{
+        } //Chuyển về trang đăng nhập và thông báo lỗi nếu action không đúng
+        else {
+            session.invalidate();
             request.setAttribute("message", "Bạn không có quyền truy cập vào trang này!");
             request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
         }
@@ -81,20 +85,32 @@ public class VerifyEmailController extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+
+        //Lấy action từ session
         HttpSession session = request.getSession();
         String action = (String) session.getAttribute("action") + "";
+
         if (action == null) {
+
+            //Chuyển về trang đăng nhập và thông báo lỗi nếu action không đúng
             session.invalidate();
             request.setAttribute("message", "Bạn không có quyền truy cập vào trang gửi otp ");
             request.getRequestDispatcher("Login.jsp").forward(request, response);
+
         } else {
+
+            //Lấy một số thông tin từ session
             String otp = (String) session.getAttribute("otp") + "";
             String username = (String) session.getAttribute("username") + "";
-            UserDAO userDAO = new UserDAO();
-            String email = userDAO.getEmailByUsername(username);
+            String email = (String) session.getAttribute("email") + "";
+
+            //Lấy thông tin otp action ở trang xác thực 
             String otpAction = request.getParameter("action");
+
+            //Xử lí khi otp action là xác nhận
             if (otpAction.equals("submit")) {
 
+                //Lấy otp nhập từ trang web
                 String num1 = request.getParameter("num1").trim();
                 String num2 = request.getParameter("num2").trim();
                 String num3 = request.getParameter("num3").trim();
@@ -103,35 +119,65 @@ public class VerifyEmailController extends HttpServlet {
                 String num6 = request.getParameter("num6").trim();
                 String otpInput = num1 + num2 + num3 + num4 + num5 + num6;
 
-                int otpSubmitCount = (int) session.getAttribute("otpSubmitCount");
+                //Lấy số lần xác thực otp từ trang web
+                Integer otpSubmitCount = (Integer) session.getAttribute("otpSubmitCount");
+
+                //Xử lí khi số lần xác thực bằng 5
                 if (otpSubmitCount == 5) {
+
+                    //Xóa otp hiện tại 
                     session.removeAttribute("otp");
                     session.setAttribute("otp", "");
-                    session.removeAttribute("otpSubmitCount");
-                    session.setAttribute("otpSubmitCount", 0);
+
+                    //Gửi thông báo về trang web
                     request.setAttribute("message", "Mã OTP không chính xác, vui lòng thử lại.");
                     request.getRequestDispatcher("VerifyEmailPage.jsp").forward(request, response);
+
+                    //Xử lí khii số lần xác thực dưới 5
                 } else {
+
+                    //Xử lí khi otp khớp
                     if (otpInput.equals(otp)) {
-                        long otpExpiredTime = (Long) session.getAttribute("otpExpiredTime");
+
+                        //Lấy hạn otp và thời gian hiện tại
+                        Long otpExpiredTime = (Long) session.getAttribute("otpExpiredTime");
                         long currentTime = System.currentTimeMillis();
+
+                        //Xóa otp khỏi session
                         session.removeAttribute("otp");
+
+                        //Xử lí khi quá hạn otp để xác thực
                         if (otpExpiredTime < currentTime) {
+
+                            //Khởi tạo otp rỗng trong session
                             session.setAttribute("otp", "");
-                            request.setAttribute("message", "Mã OTP không chính xác, vui lòng thử lại.");
+                            
+                            //Tăng số lần nhập
                             otpSubmitCount++;
                             session.removeAttribute("otpSubmitCount");
                             session.setAttribute("otpSubmitCount", otpSubmitCount);
                             request.getRequestDispatcher("VerifyEmailPage.jsp").forward(request, response);
+                            
+                            //Gửi thông báo tới trang web
+                            request.setAttribute("message", "Mã OTP không chính xác, vui lòng thử lại.");
                         } else {
+                            
+                            //Lưu trạng thái vào session
                             session.setAttribute("verify", "ok");
+                            
+                            //Xóa thông tin không cần thiết nữa khỏi session
                             session.removeAttribute("otpSubmitCount");
                             session.removeAttribute("otpResendCount");
                             session.removeAttribute("otpExpiredTime");
+                            
+                            //Chuyển hướng sang trang web khác
                             response.sendRedirect("/swp391_g6_se1755_net/reset-password");
                         }
 
+                        //Xử lí khi otp không khớp
                     } else {
+
+                        //Tăng số lần nhập và gửi thông báo trên trang web
                         request.setAttribute("message", "Mã OTP không chính xác, vui lòng thử lại.");
                         otpSubmitCount++;
                         session.removeAttribute("otpSubmitCount");
@@ -139,32 +185,75 @@ public class VerifyEmailController extends HttpServlet {
                         request.getRequestDispatcher("VerifyEmailPage.jsp").forward(request, response);
                     }
                 }
+
+            //Xử lí khi otp action là gửi lại    
             } else if (otpAction.equals("resend")) {
+                
+                //Lấy một số thông tin về otp từ session
                 Integer otpResendCount = (Integer) session.getAttribute("otpResendCount");
+                Long firstOtpTime = (Long) session.getAttribute("firstOtpTime");
                 Long lastOtpTime = (Long) session.getAttribute("lastOtpTime");
+                
+                //Lấy thời gian hiện tại
                 long oneMinuteInMillis = 60 * 1000;
                 long currentTime = System.currentTimeMillis();
-                if (otpResendCount == 5 && System.currentTimeMillis() - lastOtpTime <= oneMinuteInMillis) {
+                
+                //Xử lí khi số lần gửi là 5 và khoảng thời gian nhập chứa quá 1 phút
+                //và thời gian đợi chưa quá 1 phút
+                if ((otpResendCount == 5) && (lastOtpTime - firstOtpTime <= oneMinuteInMillis)
+                        && (currentTime - lastOtpTime <= oneMinuteInMillis)) {
+                    
+                    //Gửi thông báo len trang web
                     request.setAttribute("message", "Yêu cầu gửi quá nhiều lần. Vui lòng đợi trong giây lát");
                     request.getRequestDispatcher("VerifyEmailPage.jsp").forward(request, response);
                 } else {
-                    if (otpResendCount == null || lastOtpTime == null || System.currentTimeMillis() - lastOtpTime > oneMinuteInMillis) {
+                    //TH1: Lần đầu yêu cầu gửi lại
+                    //TH2: Số lần gửi dưới 5, thời gian từ hiện tại tới lần nhập đầu quá 1 phút 
+                    //TH3: Số lần gửi là 5, thời gian từ hiện tại tới lần gửi đầu không quá 1 phút,
+                    //thời gian từ hiện tại tới lần gửi cuối cùng quá 1 phút
+                    if ((otpResendCount == 0) || (lastOtpTime == null)
+                            || (firstOtpTime == null)
+                            || ((currentTime - firstOtpTime > oneMinuteInMillis) && (otpResendCount<5))
+                            || (otpResendCount == 5) && (lastOtpTime - firstOtpTime <= oneMinuteInMillis)
+                            && (currentTime - lastOtpTime > oneMinuteInMillis))  {
+                        
+                        //Đặt lại số lần gửi là 1
                         otpResendCount = 1;
+                        
+                        //Lưu thông tin về thời gian gửi lần đầu mới lên session
+                        session.removeAttribute("firstOtpTime");
+                        session.setAttribute("firstOtpTime", currentTime);
                     } else {
+                        
+                        //Tăng số lần gửi
                         otpResendCount++;
                     }
                 }
-                session.removeAttribute("otpResendCount");
-                session.removeAttribute("lastOtpTime");
-                session.setAttribute("otpResendCount", otpResendCount);
-                session.setAttribute("lastOtpTime", currentTime);
+                //Xóa một số thông tin về otp trên session
                 session.removeAttribute("otp");
                 session.removeAttribute("otpExpiredTime");
+                session.removeAttribute("otpResendCount");
+                session.removeAttribute("lastOtpTime");
+                
+                //Lưu số lần gửi otp và thời gian gửi cuối cùng lên session
+                session.setAttribute("otpResendCount", otpResendCount);
+                session.setAttribute("lastOtpTime", currentTime);
+                
+                //Đặt số lần xác thực otp về 0
+                session.removeAttribute("otpSubmitCount");
+                session.setAttribute("otpSubmitCount", 0);
+                     
+                //Tạo otp và gửi về email
                 otp = Encrypt.generateOTP();
                 session.setAttribute("otp", otp);
+                SendEmail.sendOTP(email, "Xác thực tài khoản", otp);
+                
+                
+                //Lưu thời hạn otp lên session
                 long otpExpireTime = System.currentTimeMillis() + 5 * 60 * 1000;
                 session.setAttribute("otpExpiredTime", otpExpireTime);
-                SendEmail.sendOTP(email, "Xác thực tài khoản", otp);
+                
+                //Gửi thông báo lên trang web
                 request.setAttribute("message", "Mail đã được gửi. Vui lòng kiểm tra hòm thư của bạn.");
                 request.getRequestDispatcher("VerifyEmailPage.jsp").forward(request, response);
             }
