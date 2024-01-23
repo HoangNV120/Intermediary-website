@@ -156,10 +156,10 @@ public class VerifyEmailController extends HttpServlet {
                             otpSubmitCount++;
                             session.removeAttribute("otpSubmitCount");
                             session.setAttribute("otpSubmitCount", otpSubmitCount);
-                            request.getRequestDispatcher("VerifyEmailPage.jsp").forward(request, response);
-                            
+                                                        
                             //Gửi thông báo tới trang web
                             request.setAttribute("message", "Mã OTP không chính xác, vui lòng thử lại.");
+                            request.getRequestDispatcher("VerifyEmailPage.jsp").forward(request, response);
                         } else {
                             
                             //Lưu trạng thái vào session
