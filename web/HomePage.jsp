@@ -40,7 +40,7 @@
                     <c:if test="${sessionScope.accountSession == 1}">
                         <!--                        <div class="dropdown">                           
                                                     <div class="profile-icon">
-                                                                                                                        <a class="btn btn-primary" href="#">Logo profile</a>
+                                                       <a class="btn btn-primary" href="#">Logo profile</a>
                                                         <i id="iconuser" class="fa-solid fa-user"></i> 
                                                         <span id="iconuser" class="dropdown-toggle "></span>
                                                     </div>
@@ -51,7 +51,7 @@
                                                 </div>-->
                         <div class="dropdown">
                             <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-                                <img src="./logo_icon_blabla/meme_meow_1.jpg" alt="" width="32" height="32" class="rounded-circle me-2">                  
+                                <i id="iconuser" class="fa-solid fa-user"></i>
                             </a>
                             <ul class="dropdown-menu dropdown-menu-dark text-small shadow">
                                 <li><a class="dropdown-item" href="#">Hồ Sơ</a></li>
