@@ -64,6 +64,7 @@ public class UserDAO extends MyDAO {
         }
     }
 
+    // 
     public void updateUserInformation(String fullname, String phoneNumber, String description, String username) {
         xSql = "update user\n"
                 + "set\n"
@@ -80,21 +81,9 @@ public class UserDAO extends MyDAO {
             ps.executeUpdate();
             ps.close();
         } catch (SQLException e) {
+            System.out.println("Error: " + e);
         }
     }
     
-    public static void main(String[] args) {
-        UserDAO dao = new UserDAO();
-//        ArrayList<User> userList = dao.getAllUser();
-//        for (User obj : userList) {
-//            System.out.println(obj);
-//        }
-        
-//        User anUser = dao.login("u", "123");
-//        System.out.println(anUser);
-        User user = dao.login("peterparker","234211");
-        System.out.println(user);
-//        boolean checkUserNameExist = dao.checkUserNameExist("xx");
-    }
 
 }

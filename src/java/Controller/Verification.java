@@ -91,7 +91,7 @@ public class Verification extends HttpServlet {
             session.removeAttribute("emailSignup");
             
             out.print(usernameSignup + ", " + passwordSignup + ", " + emailSignup);
-            request.setAttribute("message", "Mã OTP hợp lệ! Chúc mừng bạn đã dăng ký thành công!");
+            request.setAttribute("message", "Mã OTP hợp lệ!");
             response.sendRedirect("CreateProfile.jsp");
         } else {
             request.setAttribute("message", "Mã OTP không hợp lệ! Vui lòng thử lại!");
