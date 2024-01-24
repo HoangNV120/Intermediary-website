@@ -14,7 +14,6 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import java.util.Base64;
 
 /**
  *
@@ -61,7 +60,12 @@ public class LoginController extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 //        processRequest(request, response);
-        request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
+        HttpSession session = request.getSession();
+        if (session != null && session.getAttribute("accountSession") != null) {
+            request.getRequestDispatcher("HomePage.jsp").forward(request, response);
+        }else{
+            request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
+        }
     }
 
     /**
@@ -88,7 +92,7 @@ public class LoginController extends HttpServlet {
         HttpSession ss = request.getSession();
         //Lấy captcha của session hiện tại
         captchas = ss.getAttribute("captchas") != null ? ss.getAttribute("captchas").toString() : "";
-        
+
         // Kiểm tra captcha đã hết hạn hay chưa
         if (ss.getAttribute("captchas") == null) {
             ss.removeAttribute("captchas");// Nếu đã hết hạn thì remove captcha đó
