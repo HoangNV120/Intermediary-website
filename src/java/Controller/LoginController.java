@@ -119,12 +119,14 @@ public class LoginController extends HttpServlet {
                     HttpSession session = request.getSession();
                     session.setAttribute("accountSession", "1");
                     session.setMaxInactiveInterval(600);//a session with 600 seconds = 10 minutes
-                    request.getRequestDispatcher("HomePage.jsp").forward(request, response);
+//                    request.getRequestDispatcher("HomePage.jsp").forward(request, response);
+                    response.sendRedirect(request.getContextPath() + "/homepage");//vẫn chuyển hướng tới homepage nhưng với context path là /homepage thay vì /login
                 } else {
                     HttpSession session = request.getSession();
                     session.setAttribute("accountSession", "0");
                     session.setMaxInactiveInterval(600);//a session with 600 seconds = 10 minutes
-                    request.getRequestDispatcher("HomePage.jsp").forward(request, response);
+//                    request.getRequestDispatcher("HomePage.jsp").forward(request, response);
+                    response.sendRedirect(request.getContextPath() + "/homepage");//vẫn chuyển hướng tới homepage nhưng với context path là /homepage thay vì /login
                 }
 
             }
