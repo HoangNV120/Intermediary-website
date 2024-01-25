@@ -9,6 +9,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import utils.Encrypt;
 
 /**
  *
@@ -42,6 +43,22 @@ public class UserDAO extends MyDAO {
                 return new User(rs.getInt(1), rs.getTimestamp(2), rs.getTimestamp(3), rs.getString(4), rs.getString(5),
                         rs.getString(6), rs.getInt(7), rs.getString(8), rs.getString(9), rs.getDouble(10), rs.getString(11), rs.getString(12),
                         rs.getTimestamp(13));
+            }
+        } catch (SQLException e) {
+            System.out.println("Error: " + e);
+        }
+        return null;
+    }
+
+    public String getHashedPassword(String accountName, String password) {
+        try {
+            xSql = "SELECT * FROM User where User.username = ? and User.password = ?";
+            ps = con.prepareStatement(xSql);
+            ps.setString(1, accountName);
+            ps.setString(2, password);
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                return password;
             }
         } catch (SQLException e) {
             System.out.println("Error: " + e);
@@ -84,6 +101,40 @@ public class UserDAO extends MyDAO {
             System.out.println("Error: " + e);
         }
     }
-    
 
+    public void updateUserPass(String username, String pass) {
+        User x = new User();
+        xSql = "UPDATE user SET password = ? where username = ?";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setString(1, pass);
+            ps.setString(2, username);
+            ps.executeUpdate();
+            ps.close();
+        } catch (SQLException e) {
+            System.out.println("Error: " + e);
+        }
+    }
+
+//    public static void main(String[] args) {
+//        UserDAO dao = new UserDAO();
+//        //test case
+//        Encrypt encrypt = new Encrypt();
+//        String username = "vulv";
+//        String password = "123123";
+//
+//        //Mã hoá mật khẩu nhập vào
+//        String encryptedPass = encrypt.toSHA1(password);
+//        User user = new User();
+//        //kiểm tra pass được encrypt có khớp với pass trong database hay không?
+//        if (encryptedPass == dao.getHashedPassword(username, encryptedPass)) {
+//            System.out.println("true");
+//        }
+//
+//        //kiểm tra đăng nhập với mật khẩu đã được mã hoá => kiểm tra có khớp với mật khẩu trong database hay không
+//        user = dao.login(username, encryptedPass);
+//        if (user != null) {
+//            System.out.println("ok");
+//        }
+//    }
 }

@@ -14,6 +14,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import utils.Encrypt;
 
 /**
  *
@@ -41,7 +42,7 @@ public class LoginController extends HttpServlet {
             out.println("<title>Servlet Login</title>");
             out.println("</head>");
             out.println("<body>");
-            out.println("<h1>Servlet Login at " + request.getContextPath() + "</h1>");
+            out.println("<h1>Servlet Login at Servlet Login</h1>");
             out.println("</body>");
             out.println("</html>");
         }
@@ -63,7 +64,7 @@ public class LoginController extends HttpServlet {
         HttpSession session = request.getSession();
         if (session != null && session.getAttribute("accountSession") != null) {
             request.getRequestDispatcher("HomePage.jsp").forward(request, response);
-        }else{
+        } else {
             request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
         }
     }
@@ -85,8 +86,12 @@ public class LoginController extends HttpServlet {
         String pass = request.getParameter("password");
         request.setAttribute("passwordValue", pass);
         String captchaInput = request.getParameter("captcha");
-
+        
         UserDAO dao = new UserDAO();
+        
+        Encrypt encrypt = new Encrypt();
+        //Mã hoá mật khẩu nhập vào
+        String encryptedPass = encrypt.toSHA1(pass);
 
         String captchas;
         HttpSession ss = request.getSession();
@@ -109,7 +114,9 @@ public class LoginController extends HttpServlet {
                 request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
                 return;
             }
-            User anAccount = dao.login(accountName, pass);
+            
+            //Đăng nhập tài khoản với mật khẩu là password đã được hash từ inputted password
+            User anAccount = dao.login(accountName, encryptedPass);
             if (anAccount == null) {//Sai tài khoản hoặc mật khẩu
                 request.setAttribute("message", "Tài khoản hoặc mật khẩu không đúng");
                 request.removeAttribute("passwordValue");//Xoá mật khẩu hiện tại có trên trường input

@@ -61,6 +61,7 @@
                     <a class="nav-link" href="#">Đơn hàng</a>
                     <a class="nav-link" href="#">Giao dịch</a>
                     <a class="nav-link disabled" aria-disabled="true">Quản lý thanh toán</a>
+                    <a class="nav-link disabled">Quản lý thanh toán</a>
                 </nav>
             </div>
         </div>
