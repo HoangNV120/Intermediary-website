@@ -11,8 +11,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import utils.Encrypt;
-import utils.SendEmail;
+import utils.*;
 
 /**
  *
@@ -243,9 +242,9 @@ public class VerifyEmailController extends HttpServlet {
                 session.setAttribute("otpSubmitCount", 0);
                      
                 //Tạo otp và gửi về email
-                otp = Encrypt.generateOTP();
+                otp = Encryption.generateOTP();
                 session.setAttribute("otp", otp);
-                SendEmail.sendOTP(email, "Xác thực tài khoản", otp);
+                SendEmail.threadSendEmail(email, "Xác thực tài khoản", otp);
                 
                 
                 //Lưu thời hạn otp lên session

@@ -39,7 +39,7 @@ public class Verification extends HttpServlet {
         // gỡ otp trước đó đã lưu vào session
         session.removeAttribute("otpSignup");
         // sinh OTP ngẫu nhiên mới và lưu lại vào session
-        String otpSignup = Encrypt.generateOTP();
+        String otpSignup = Encryption.generateOTP();
         session.setAttribute("otpSignup", otpSignup);
         // gửi OTP đó về mail cho người dùng
         SendEmail.sendOTP(emailSignup,"Xác thực tài khoản tại hệ thống giao dịch trung gian GD77_G6", otpSignup);

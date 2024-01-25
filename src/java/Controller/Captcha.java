@@ -3,6 +3,7 @@
 
 package Controller;
 
+import utils.*;
 import com.sun.corba.se.spi.presentation.rmi.StubAdapter;
 import static com.sun.corba.se.spi.presentation.rmi.StubAdapter.request;
 import java.awt.Color;
@@ -29,7 +30,7 @@ public class Captcha extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        String captcha = generateCaptcha(6);
+        String captcha = Captcha.generateCaptcha(4);
         // gọi session
         HttpSession ss = request.getSession();
         //trường hợp đã có captchas ở trên ss (có trước đó, nhưng có thể chưa/gần hết hạn) => xoá captcha cũ
@@ -62,16 +63,16 @@ public class Captcha extends HttpServlet {
         outputStream.close();
     }
 
-    private String generateCaptcha(int captchaLength) {
-        String captcha = "AB0C2DEF8G1H70IJKLMN4OPQ36RST45UVWXY1Zabcd8ef7gh30ijklmn9o5pqrstu2vwxy1z69";
-        StringBuilder captchaBuffer = new StringBuilder();
-        Random random = new Random();
-        while (captchaBuffer.length() < captchaLength) {
-            int index = random.nextInt(captcha.length());
-            captchaBuffer.append(captcha.charAt(index));
-        }
+   public static String generateCaptcha(int otpLength) {
+       
+        StringBuilder otp = new StringBuilder();
 
-        return captchaBuffer.toString();
-    }
+        Random r = new Random();
+        for (int i = 0; i < otpLength; i++) {
+            otp.append(r.nextInt(10));
+        }
+        
+        return otp.toString();
+    }     
 
 }
