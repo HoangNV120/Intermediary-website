@@ -12,7 +12,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import utils.Encrypt;
+import utils.Encryption;
 import utils.SendEmail;
 
 /**
@@ -42,7 +42,7 @@ public class SignupController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        request.getRequestDispatcher("SignUpPage.jsp").forward(request, response);
+        
     }
 
     /**
@@ -92,10 +92,11 @@ public class SignupController extends HttpServlet {
             session.setAttribute("emailSignup", emailSignup);
             request.setAttribute("emailValue", emailSignup);
             // sinh OTP ngẫu nhiên và lưu vào session
-            String otpSignup = Encrypt.generateOTP();
+            String otpSignup = Encryption.generateOTP();
             session.setAttribute("otpSignup", otpSignup);
             // gửi OTP đó về mail cho người dùng
-            SendEmail.sendOTP(emailSignup,"Xác thực tài khoản tại hệ thống giao dịch trung gian GD77_G6", otpSignup);
+            SendEmail.threadSendEmail(emailSignup,"Xác thực tài khoản tại hệ thống giao dịch trung gian GD77_G6", otpSignup);
+            
             session.setMaxInactiveInterval(3 * 60); // 3 phút
             // chuyển hướng về trang nhập OTP
             request.getRequestDispatcher("ConfirmSignupOTP.jsp").forward(request, response);
