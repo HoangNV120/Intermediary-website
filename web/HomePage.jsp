@@ -41,7 +41,7 @@
                             <i id="iconuser" class="fa-solid fa-user"></i>
                         </a>
                         <ul class="dropdown-menu dropdown-menu-dark text-small shadow">
-                            <li><a class="dropdown-item" href="#">Hồ Sơ</a></li>
+                            <li><a class="dropdown-item" href="Profile.jsp">Hồ Sơ</a></li>
                             <li><hr class="dropdown-divider"></li>
                             <li><a class="dropdown-item" href="logout">Đăng xuất</a></li>
                         </ul>
