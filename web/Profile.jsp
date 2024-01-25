@@ -16,7 +16,7 @@
     <body>
         <div class="container rounded bg-white mt-5 mb-5">
             <div class="row">
-                <div id="bd" class="col-md-3">
+                <div id="bd" class="col-md-3 heighde">
                     <div class="d-flex flex-column align-items-center text-center p-3 py-5"><img class="rounded-circle mt-5" width="150px" src="https://st3.depositphotos.com/15648834/17930/v/600/depositphotos_179308454-stock-illustration-unknown-person-silhouette-glasses-profile.jpg"></div>
                 </div>
                 <div id="bd" class="col-md-5">
@@ -28,9 +28,12 @@
                             <div class="col-md-12"><label class="labels fw-bold">Họ và Tên</label><input type="text" class="form-control" placeholder="" value=""></div>
                             <div class="col-md-12"><label class="labels fw-bold">Số điện thoại</label><input type="text" class="form-control" placeholder="" value=""></div>
                             <div class="col-md-12"><label class="labels fw-bold">Gmail</label><input type="text" class="form-control" placeholder="" value=""></div>
-                            <div class="col-md-12"><label class="labels fw-bold">Mô tả</label><input type="text" class="form-control heighde" placeholder="" value=""></div>                         
+                            <div  class="col-md-12"><label class="labels fw-bold ">Mô tả</label><input type="text" class="form-control" rows="5" placeholder="" value=""/></div>                   
                         </div>
-                        <div class="mt-5 text-center"><button class="btn btn-primary profile-button" type="button">Save Profile</button></div>
+                        <div class="d-flex justify-content-around">
+                        <div class="mt-5 text-center"><button class="btn btn-primary profile-button" type="button">Back</button></div>
+                        <div class="mt-5 text-center"><button class="btn btn-primary profile-button" type="submit">Save Profile</button></div>
+                        </div>
                     </div>
                 </div>
                 <div class="col-md-4">
