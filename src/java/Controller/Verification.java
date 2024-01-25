@@ -71,6 +71,11 @@ public class Verification extends HttpServlet {
         String passwordSignup = (String) session.getAttribute("passwordSignup");
         String emailSignup = (String) session.getAttribute("emailSignup");
 
+        Encryption encrypt = new Encryption();
+        //Mã hoá mật khẩu và lưu tạm vào session
+        String encryptedPass = encrypt.toSHA1(passwordSignup);
+        
+        
         String otpSignup = (String) session.getAttribute("otpSignup");
         // lấy OTP từ web confirm về servlet
         String otpConfirm = "";
@@ -85,7 +90,8 @@ public class Verification extends HttpServlet {
 
             session.removeAttribute("otpSignup");
 
-            uDAO.insertNewAccount(usernameSignup, passwordSignup, emailSignup);
+            //chèn account mới sau khi đã sign up thành công
+            uDAO.insertNewAccount(usernameSignup, encryptedPass, emailSignup);
             
             session.removeAttribute("passwordSignup");
             session.removeAttribute("emailSignup");
