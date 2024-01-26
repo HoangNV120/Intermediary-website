@@ -27,7 +27,7 @@
                         <form action="profile" method="post">
                             <div class="row mt-3">
                                 <div class="col-md-12"><label class="labels fw-bold">Họ và Tên</label><input type="text" name="fullname" class="form-control" placeholder="" value="${profile.fullName}" required=""></div>
-                                <div class="col-md-12"><label class="labels fw-bold">Số điện thoại</label><input id="phonecheck" name="phone" pattern="^0[0-9]{9}$" type="text" class="form-control" placeholder="" value="${profile.phoneNumber}" required=""></div>
+                                <div class="col-md-12"><label class="labels fw-bold">Số điện thoại</label><input id="phonecheck" name="phone" pattern="^0[0-9]{9}$" type="text" class="form-control" placeholder="Nhập tối thiểu 10 chữ số" value="${profile.phoneNumber}" required=""></div>
                                 <div class="col-md-12"><label class="labels fw-bold">Gmail</label><input type="text" name="gmail" class="form-control" readonly placeholder="" value="${profile.gmail}" required="" pattern="^[^\s@]+@[^\s@]+\.[^\s@]+$"></div>
                                 <div  class="col-md-12"><label class="labels fw-bold ">Mô tả</label><input type="text" name="des" class="form-control" rows="5" placeholder="" value="${profile.description}" required=""/></div>                   
                             </div>

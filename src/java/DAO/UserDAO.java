@@ -123,11 +123,11 @@ public class UserDAO extends MyDAO {
         return null;
     }
 
-    public User getUserbyId(int id) {
-        xSql = "select * from user where id =?";
+    public User getUserbyUserName(String username) {
+        xSql = "select * from user where username =?";
         try {
             ps = con.prepareCall(xSql);
-            ps.setInt(id, 1);
+            ps.setString(1, username);
             rs = ps.executeQuery();
             if (rs.next()) {
                 return new User(rs.getInt(1), rs.getTimestamp(2), rs.getTimestamp(3), rs.getString(4), rs.getString(5),
