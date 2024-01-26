@@ -9,6 +9,7 @@ package utils;
  * @author ADMIN
  */
 import java.security.MessageDigest;
+import java.util.Random;
 
 
 public class Encryption {
@@ -52,4 +53,16 @@ public class Encryption {
         System.out.println(toSHA1("123456"));
     }
 
+     public static String generateOTP() {
+        int otpLength = 6;
+        StringBuilder otp = new StringBuilder();
+
+        Random r = new Random();
+        for (int i = 0; i < otpLength; i++) {
+            otp.append(r.nextInt(10));
+        }
+        
+        return otp.toString();
+    }
+      
 }

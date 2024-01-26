@@ -18,10 +18,10 @@ public class User {
     private String userName;
     private String password;
     private String gmail;
-    private String role;
+    private int role;
     private String fullName;
     private String phoneNumber;
-    private Double wallet;
+    private double wallet;
     private String description;
     private String isDeleted;
     private Timestamp deletedAt;
@@ -29,7 +29,7 @@ public class User {
     public User() {
     }
 
-    public User(int userId, Timestamp createdAt, Timestamp updatedAt, String userName, String password, String gmail, String role, String fullName, String phoneNumber, double wallet, String description, String isDeleted, Timestamp deletedAt) {
+    public User(int userId, Timestamp createdAt, Timestamp updatedAt, String userName, String password, String gmail,int role, String fullName, String phoneNumber, double wallet, String description, String isDeleted, Timestamp deletedAt) {
         this.userId = userId;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
@@ -96,11 +96,11 @@ public class User {
         this.gmail = gmail;
     }
 
-    public String getRole() {
+    public int getRole() {
         return role;
     }
 
-    public void setRole(String role) {
+    public void setRole(int role) {
         this.role = role;
     }
 
@@ -152,6 +152,11 @@ public class User {
 
     public void setWallet(double wallet) {
         this.wallet = wallet;
+    }
+
+    @Override
+    public String toString() {
+        return "User{" + "userId=" + userId + ", createdAt=" + createdAt + ", updatedAt=" + updatedAt + ", userName=" + userName + ", password=" + password + ", gmail=" + gmail + ", role=" + role + ", fullName=" + fullName + ", phoneNumber=" + phoneNumber + ", wallet=" + wallet + ", description=" + description + ", isDeleted=" + isDeleted + ", deletedAt=" + deletedAt + '}';
     }
 
     

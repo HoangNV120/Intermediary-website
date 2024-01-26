@@ -4,8 +4,7 @@
  */
 package Controller;
 
-import Dal.UserDAO;
-import Model.User;
+import DAO.UserDAO;
 import java.io.IOException;
 import java.io.PrintWriter;
 import jakarta.servlet.ServletException;
@@ -13,12 +12,14 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import utils.SendEmail;
+import utils.Encryption;
 
 /**
  *
- * @author User
+ * @author ADMIN
  */
-public class LoginPageController extends HttpServlet {
+public class ForgetPasswordController extends HttpServlet {
 
     /**
      * Processes requests for both HTTP <code>GET</code> and <code>POST</code>
@@ -37,10 +38,10 @@ public class LoginPageController extends HttpServlet {
             out.println("<!DOCTYPE html>");
             out.println("<html>");
             out.println("<head>");
-            out.println("<title>Servlet Login</title>");
+            out.println("<title>Servlet ResetPasswordController</title>");
             out.println("</head>");
             out.println("<body>");
-            out.println("<h1>Servlet Login at " + request.getContextPath() + "</h1>");
+            out.println("<h1>Servlet ResetPasswordController at " + request.getContextPath() + "</h1>");
             out.println("</body>");
             out.println("</html>");
         }
@@ -58,15 +59,7 @@ public class LoginPageController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-//        processRequest(request, response);
-//tạo captcha và gửi tới giao diện Login
-        String captcha = "";
-        String characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-        for (int i = 0; i < 6; i++) {
-            captcha += characters.charAt((int) Math.floor(Math.random() * characters.length()));
-        }
-        request.getSession().setAttribute("captcha", captcha);
-        request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
+        request.getRequestDispatcher("ForgetPasswordPage.jsp").forward(request, response);
     }
 
     /**
@@ -80,39 +73,38 @@ public class LoginPageController extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-//        processRequest(request, response);
-        String accountName = request.getParameter("username");
-        String pass = request.getParameter("password");
-        String userInputCaptcha = request.getParameter("captcha_input");
-        //Kiểm tra xem người dùng đã nhập tên người dùng và mật khẩu hay chưa
-       
-        // Kiểm tra captcha
-        String captcha = (String) request.getSession().getAttribute("captcha");
-        if (!userInputCaptcha.equals(captcha)) {
-            // Nếu captcha không hợp lệ, quay lại trang jsp
-            request.setAttribute("mess", "Captcha không hợp lệ.");
-            request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
-            return;
-        }
-
-        UserDAO dao = new UserDAO();
-        User anAccount = dao.GetUserbyNameAndPass(accountName, pass);
-        if (anAccount == null) {
-            request.setAttribute("mess", "Sai tài khoản hoặc mật khẩu.");
-            request.setAttribute("userNameValue", accountName);
-            request.setAttribute("passwordValue", pass);
-            request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
-        } else {
-            if (anAccount.getRole().equals("1")) {
-                HttpSession session = request.getSession();
-                session.setAttribute("accountSession", 1);
-                request.getRequestDispatcher("HomePage.jsp").forward(request, response);
-            } else {
-                HttpSession session = request.getSession();
-              session.setAttribute("accountSession",0);
-                request.getRequestDispatcher("HomePage.jsp").forward(request, response);
-            }
-        }
+        
+        //Lấy username từ client
+        String username = request.getParameter("username");
+        
+        //Lấy email từ database
+        UserDAO userDAO = new UserDAO();
+        String email = userDAO.getEmailByUsername(username);
+        
+        //Khởi tạo otp và các thông tin liên quan
+        String otp = Encryption.generateOTP();
+        long otpExpireTime = System.currentTimeMillis() + 5 * 60 * 1000;
+        int otpResendCount = 0;
+        int otpSubmitCount = 0;
+        
+        //Khởi tạo session
+        HttpSession session = request.getSession();
+        
+        //Lưu các giá trị cần thiết vào session
+        session.setAttribute("email", email);
+        session.setAttribute("username", username);
+        session.setAttribute("otp", otp);
+        session.setAttribute("otpExpiredTime", otpExpireTime);
+        session.setAttribute("action", "forget");
+        session.setAttribute("otpResendCount", otpResendCount);
+        session.setAttribute("otpSubmitCount", otpSubmitCount);
+        
+        //Gửi otp đến email cần xác thực nếu có
+        SendEmail.threadSendEmail(email,"Xác thực tài khoản", otp);
+        
+        //Chuyển hướng sang trang xác thực
+        response.sendRedirect("/swp391_g6_se1755_net/verify-email");
+        
     }
 
     /**
@@ -126,4 +118,3 @@ public class LoginPageController extends HttpServlet {
     }// </editor-fold>
 
 }
-
