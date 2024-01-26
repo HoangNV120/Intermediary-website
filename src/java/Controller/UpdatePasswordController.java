@@ -60,7 +60,7 @@ public class UpdatePasswordController extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 //        processRequest(request, response);
-        request.getRequestDispatcher("Profile.jsp").forward(request, response);
+//        request.getRequestDispatcher("Profile.jsp").forward(request, response);
     }
 
     /**
@@ -79,16 +79,34 @@ public class UpdatePasswordController extends HttpServlet {
         //lấy tài khoản của phiên đăng nhập hiện tại
         User user = (User) session.getAttribute("account");
         String username = user.getUserName();
-        String password = user.getPassword();
+        String oldPassword = (String) session.getAttribute("oldPassEncrypted");//password cũ (đã mã hoá)
+
+        String oldPassInput = request.getParameter("oldPassword");//nhập vào pass cũ
+        String newPassword = request.getParameter("newPassword");//nhập vào pass mới
+        String confirmNewPass = request.getParameter("confirmNewPass");//nhập lại pas mới
 
         UserDAO dao = new UserDAO();
-        Encryption encrypt = new Encryption();
-        //Mã hoá mật khẩu nhập vào
-        String encryptedPass = encrypt.toSHA1(password);
-
-        //cập nhật mật khẩu đã được mã hoá vào database
-        dao.updatePasswordByUsername(encryptedPass, username);
-        request.getRequestDispatcher("HomePage.jsp").forward(request, response);
+        //Mã hoá mật mới
+        String encryptedPass = Encryption.toSHA1(newPassword);
+        String passInputEncrypted = Encryption.toSHA1(oldPassInput);
+        
+        // ----------------Cần kiểm tra lại logic-------------------------------
+        
+//        if (oldPassword == passInputEncrypted) {//Nhập đúng mật khẩu cũ
+//            if (newPassword == confirmNewPass) {//xác nhận mật khẩu mới trùng khớp 
+                //cập nhật mật khẩu đã được mã hoá vào database
+                dao.updatePasswordByUsername(encryptedPass, username);
+                request.getRequestDispatcher("Profile.jsp").forward(request, response);
+                request.setAttribute("message", "Đổi mật khẩu thành công!");
+                request.getRequestDispatcher("Profile.jsp").forward(request, response);
+//            } else {
+//                request.setAttribute("message", "Mật khẩu mới không trùng khớp");
+//                request.getRequestDispatcher("Profile.jsp").forward(request, response);
+//            }
+//        } else {//Nhập sai mật khẩu cũ
+//            request.setAttribute("message", "Mật khẩu cũ không đúng");
+//            request.getRequestDispatcher("Profile.jsp").forward(request, response);
+        }
     }
 
     /**

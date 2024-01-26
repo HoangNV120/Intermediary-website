@@ -5,8 +5,6 @@
 package DAO;
 
 import Model.User;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import utils.Encryption;
@@ -33,6 +31,7 @@ public class UserDAO extends MyDAO {
     }
 
     public User login(String accountName, String password) {
+        xSql = "select * from User where username = ? and password = ?";
         try {
             xSql = "SELECT * FROM User where User.username = ? and User.password = ?";
             ps = con.prepareStatement(xSql);
@@ -199,26 +198,24 @@ public class UserDAO extends MyDAO {
     }
 
     public static void main(String[] args) {
-        UserDAO dao = new UserDAO();
+//        UserDAO dao = new UserDAO();
 //        //test case for Encryption
 //        Encryption encrypt = new Encryption();
-//        String username = "vulv";
-//        String password = "123123";
-//
-//        //Mã hoá mật khẩu nhập vào
+//        String username = "vvv";
+//        String password = "1111";
+////
+////        //Mã hoá mật khẩu nhập vào
 //        String encryptedPass = encrypt.toSHA1(password);
-//        User user = new User();
-//        
-//        //kiểm tra pass được encrypt có khớp với pass trong database hay không?
+////        User user = new User();
+////        
+////        //kiểm tra pass được encrypt có khớp với pass trong database hay không?
 //        if (encryptedPass == dao.getHashedPassword(username, encryptedPass)) {
 //            System.out.println("true");
 //        }
 //        dao.updatePasswordByUsername(encryptedPass, username);
 //        //kiểm tra đăng nhập với mật khẩu đã được mã hoá => kiểm tra có khớp với mật khẩu trong database hay không
-//        user = dao.login(username, encryptedPass);
-//        if (user != null) {
-//            System.out.println("ok");
-//        }
+//        User user = dao.login(username, encryptedPass);
+//        System.out.println(user.getFullName());
 //    }
 
 //        ArrayList<User> userList = dao.getAllUser();

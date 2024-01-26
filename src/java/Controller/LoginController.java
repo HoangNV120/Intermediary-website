@@ -86,16 +86,16 @@ public class LoginController extends HttpServlet {
         String pass = request.getParameter("password");
         request.setAttribute("passwordValue", pass);
         String captchaInput = request.getParameter("captcha");
-        
+
         UserDAO dao = new UserDAO();
-        
-        Encryption encrypt = new Encryption();
+
         //Mã hoá mật khẩu nhập vào
-        String encryptedPass = encrypt.toSHA1(pass);
-        
+        String encryptedPass = Encryption.toSHA1(pass);
+
+        User anAccount = dao.login(accountName, encryptedPass);
         String captchas;
         HttpSession ss = request.getSession();
-        
+
         //Lấy captcha của session hiện tại
         captchas = ss.getAttribute("captchas") != null ? ss.getAttribute("captchas").toString() : "";
 
@@ -109,12 +109,14 @@ public class LoginController extends HttpServlet {
 //            }
             //
             //Đăng nhập tài khoản với mật khẩu là password đã được hash từ inputted password
-            User anAccount = dao.login(accountName, encryptedPass);
+
             if (anAccount == null) {//Sai tài khoản hoặc mật khẩu
                 request.setAttribute("message", "Tài khoản hoặc mật khẩu không đúng");
                 request.removeAttribute("passwordValue");//Xoá mật khẩu hiện tại có trên trường input
                 request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
             } else {//Đăng nhập thành công
+                //đưa mật khẩu đã mã hoá vào session để sử dụng cho việc đổi password
+                ss.setAttribute("oldPassEncrypted", encryptedPass);
                 if (anAccount.getRole() == 1) {
                     HttpSession session = request.getSession();
                     session.setAttribute("accountSession", "1");
@@ -133,7 +135,7 @@ public class LoginController extends HttpServlet {
                     response.sendRedirect(request.getContextPath() + "/homepage");//vẫn chuyển hướng tới homepage nhưng với context path là /homepage thay vì /login
                 }
             }
-        }        else{//nhập sai captcha hoặc captcha đã hết hiệu lực
+        } else {//nhập sai captcha hoặc captcha đã hết hiệu lực
             request.setAttribute("userNameValue", accountName);
             request.setAttribute("passwordValue", pass);
             request.setAttribute("message", "Mã captcha không đúng hoặc đã hết hiệu lực");

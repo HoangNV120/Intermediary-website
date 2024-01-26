@@ -39,14 +39,16 @@
                     </div>
                 </div>
                             <div class="col-md-4">
-                <form action="updatepassword" method="post"> 
+                                <form action="updatepassword" method="post" onsubmit="return checkInputValid()"> 
+                                    
                         <div class="p-3 py-5">
                             <div class= text-center mb-3">
                                 <h4 class="text-right">Thay đổi mật khẩu</h4>
                             </div>
-                            <div class="col-md-12 "><label class="labels fw-bold">Mật khẩu cũ</label><input type="password" class="form-control"  value=""></div> <br>
-                            <div class="col-md-12 "><label class="labels fw-bold">Mật khẩu mới</label><input type="password" class="form-control"  value=""></div> <br>
-                            <div id="mat" class="col-md-12"><label class="labels fw-bold">Xác nhận mật khẩu</label><input type="password" class="form-control" placeholder="" value=""></div>
+                            <p id="messageChangePassword" class="text-center">${message}</p>
+                            <div class="col-md-12 "><label class="labels fw-bold">Mật khẩu cũ</label><input id="oldPassword" type="password" class="form-control"  value="" name="oldPassword"></div> <br>
+                            <div class="col-md-12 "><label class="labels fw-bold">Mật khẩu mới</label><input id="newPassword" type="password" class="form-control"  value="" name="newPassword"></div> <br>
+                            <div id="mat" class="col-md-12"><label class="labels fw-bold">Xác nhận mật khẩu</label><input id="confirmNewPass" type="password" class="form-control" placeholder="" value="" name="confirmNewPass"></div>
                         </div>
                         <div class="mt-3 text-center"><button  class="btn btn-primary profile-button" type="submit">Cập nhật mật khẩu</button></div>
                 </form>
@@ -56,8 +58,25 @@
     </body>
     <script>
         document.getElementById("back").addEventListener('click', function () {
-            window.location.href = 'HomePage.jsp';
+            window.location.href = 'homepage';
         });
+        function checkInputValid() {
+                const oldPassword = document.getElementById("oldPassword");
+                const newPassword = document.getElementById("newPassword");
+                const confirmNewPass = document.getElementById('confirmNewPass');
+                if (oldPassword.value === "") {
+                    document.getElementById("messageChangePassword").innerHTML = "Bạn chưa nhập mật khẩu cũ";
+                    return false;
+                }
+                if (newPassword.value === "") {
+                    document.getElementById("messageChangePassword").innerHTML = "Bạn chưa nhập mật khẩu mới";
+                    return false;
+                }
+                if (confirmNewPass.value === "") {
+                    document.getElementById("messageChangePassword").innerHTML = "Bạn chưa xác nhận mật khẩu mới";
+                    return false;
+                }
+            }
     </script>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
