@@ -113,11 +113,13 @@ public class LoginController extends HttpServlet {
                 if (anAccount.getRole() == 1) {
                     HttpSession session = request.getSession();
                     session.setAttribute("accountSession", "1");
+                    session.setAttribute("account", anAccount);
                     session.setMaxInactiveInterval(600);//a session with 600 seconds = 10 minutes
                     request.getRequestDispatcher("HomePage.jsp").forward(request, response);
                 } else {
                     HttpSession session = request.getSession();
                     session.setAttribute("accountSession", "0");
+                    session.setAttribute("account", anAccount);
                     session.setMaxInactiveInterval(600);//a session with 600 seconds = 10 minutes
                     request.getRequestDispatcher("HomePage.jsp").forward(request, response);
                 }

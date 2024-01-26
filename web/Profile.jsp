@@ -24,16 +24,18 @@
                         <div class= text-center mb-3">
                             <h4 class="text-right ">Hồ sơ người dùng</h4>
                         </div>
-                        <div class="row mt-3">
-                            <div class="col-md-12"><label class="labels fw-bold">Họ và Tên</label><input type="text" class="form-control" placeholder="" value=""></div>
-                            <div class="col-md-12"><label class="labels fw-bold">Số điện thoại</label><input type="text" class="form-control" placeholder="" value=""></div>
-                            <div class="col-md-12"><label class="labels fw-bold">Gmail</label><input type="text" class="form-control" placeholder="" value=""></div>
-                            <div  class="col-md-12"><label class="labels fw-bold ">Mô tả</label><input type="text" class="form-control" rows="5" placeholder="" value=""/></div>                   
-                        </div>
-                        <div class="d-flex justify-content-around">
-                        <div class="mt-5 text-center"><button class="btn btn-primary profile-button" type="button">Back</button></div>
-                        <div class="mt-5 text-center"><button class="btn btn-primary profile-button" type="submit">Save Profile</button></div>
-                        </div>
+                        <form action="profile" method="post">
+                            <div class="row mt-3">
+                                <div class="col-md-12"><label class="labels fw-bold">Họ và Tên</label><input type="text" name="fullname" class="form-control" placeholder="" value="${profile.fullName}" required=""></div>
+                                <div class="col-md-12"><label class="labels fw-bold">Số điện thoại</label><input id="phonecheck" name="phone" type="text" class="form-control" placeholder="" value="${profile.phoneNumber}" required=""></div>
+                                <div class="col-md-12"><label class="labels fw-bold">Gmail</label><input type="text" name="gmail" class="form-control" placeholder="" value="${profile.gmail}" required="" pattern="^[^\s@]+@[^\s@]+\.[^\s@]+$"></div>
+                                <div  class="col-md-12"><label class="labels fw-bold ">Mô tả</label><input type="text" name="des" class="form-control" rows="5" placeholder="" value="${profile.description}" required=""/></div>                   
+                            </div>
+                            <div class="d-flex justify-content-around">
+                                <div class="mt-5 text-center"><button class="btn btn-primary profile-button" type="button">Back</button></div>
+                                <div class="mt-5 text-center"><button class="btn btn-primary profile-button" type="submit">Save Profile</button></div>
+                            </div>
+                        </form>
                     </div>
                 </div>
                 <div class="col-md-4">
@@ -50,5 +52,19 @@
             </div>
         </div>
     </body>
+    <script>
+        var form = document.getElementById("phonecheck");
+        form.addEventListener("submit", function (event) {
+
+            var newPhone = document.getElementById("phonecheck").value;
+
+            if (newPhone.length !== 10 || isNaN(newPhone)) {
+                alert("Số điện thoại phải có độ dài 10 ký tự số!");
+                event.preventDefault();
+            }
+        });
+
+    </script>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
 </html>
