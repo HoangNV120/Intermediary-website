@@ -88,7 +88,7 @@ public class UpdatePasswordController extends HttpServlet {
 
         //cập nhật mật khẩu đã được mã hoá vào database
         dao.updatePasswordByUsername(encryptedPass, username);
-        request.getRequestDispatcher("Profile.jsp").forward(request, response);
+        request.getRequestDispatcher("HomePage.jsp").forward(request, response);
     }
 
     /**

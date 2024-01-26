@@ -40,7 +40,6 @@
                 </div>
                             <div class="col-md-4">
                 <form action="updatepassword" method="post"> 
-                    
                         <div class="p-3 py-5">
                             <div class= text-center mb-3">
                                 <h4 class="text-right">Thay đổi mật khẩu</h4>
@@ -49,8 +48,7 @@
                             <div class="col-md-12 "><label class="labels fw-bold">Mật khẩu mới</label><input type="password" class="form-control"  value=""></div> <br>
                             <div id="mat" class="col-md-12"><label class="labels fw-bold">Xác nhận mật khẩu</label><input type="password" class="form-control" placeholder="" value=""></div>
                         </div>
-                        <div class="mt-3 text-center"><button class="btn btn-primary profile-button" type="button">Cập nhật mật khẩu</button></div>
-                   
+                        <div class="mt-3 text-center"><button  class="btn btn-primary profile-button" type="submit">Cập nhật mật khẩu</button></div>
                 </form>
                                  </div>
             </div>

@@ -150,12 +150,30 @@ public class UserDAO extends MyDAO {
             ps = con.prepareStatement(xSql);
             ps.setInt(id, 1);
             rs = ps.executeQuery();
-            if (rs.next()) {
+            while (rs.next()) {
                 return new User(rs.getInt(1), rs.getTimestamp(2), rs.getTimestamp(3), rs.getString(4), rs.getString(5),
                         rs.getString(6), rs.getInt(7), rs.getString(8), rs.getString(9), rs.getDouble(10), rs.getString(11), rs.getString(12),
                         rs.getTimestamp(13));
             }
         } catch (SQLException e) {
+            System.out.println(e);
+        }
+        return null;
+    }
+    
+    public User getUserByUsername(String username) {
+        xSql = "select * from user where username =?";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setString(1, username);
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                return new User(rs.getInt(1), rs.getTimestamp(2), rs.getTimestamp(3), rs.getString(4), rs.getString(5),
+                        rs.getString(6), rs.getInt(7), rs.getString(8), rs.getString(9), rs.getDouble(10), rs.getString(11), rs.getString(12),
+                        rs.getTimestamp(13));
+            }
+        } catch (SQLException e) {
+            System.out.println(e);
         }
         return null;
     }
@@ -181,7 +199,7 @@ public class UserDAO extends MyDAO {
     }
 
     public static void main(String[] args) {
-//        UserDAO dao = new UserDAO();
+        UserDAO dao = new UserDAO();
 //        //test case for Encryption
 //        Encryption encrypt = new Encryption();
 //        String username = "vulv";
@@ -218,5 +236,17 @@ public class UserDAO extends MyDAO {
 
 //        boolean checkUserNameExist = dao.checkUserNameExist("xx");
  
+User u = dao.getUserByUsername("vueovi");
+        System.out.println(u);
+        
+        String username = "vueovi";
+        String password = "123";
+        Encryption encrypt = new Encryption();
+        //Mã hoá mật khẩu nhập vào
+        String encryptedPass = encrypt.toSHA1(password);
+
+        //cập nhật mật khẩu đã được mã hoá vào database
+        dao.updatePasswordByUsername(encryptedPass, username);
+        
 }
 }
