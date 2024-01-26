@@ -8,7 +8,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css
 */
 
 body {
-    background: rgb(99, 39, 120)
+    background: #676064
 }
 
 .form-control:focus {
@@ -18,22 +18,22 @@ body {
 }
 
 .profile-button {
-    background: rgb(99, 39, 120);
+    background: #676064;
     box-shadow: none;
     border: none
 }
 
 .profile-button:hover {
-    background: #682773
+    background: #676064
 }
 
 .profile-button:focus {
-    background: #682773;
+    background: #676064;
     box-shadow: none
 }
 
 .profile-button:active {
-    background: #682773;
+    background: #676064;
     box-shadow: none
 }
 

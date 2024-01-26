@@ -10,16 +10,16 @@ import Model.User;
 import java.io.IOException;
 import java.io.PrintWriter;
 import jakarta.servlet.ServletException;
-import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 
 /**
  *
  * @author HP
  */
-@WebServlet(name="ProfileController", urlPatterns={"/profile"})
+
 public class ProfileController extends HttpServlet {
    
     /** 
@@ -57,13 +57,13 @@ public class ProfileController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
     throws ServletException, IOException {
-        String id = request.getParameter("sid");
+        HttpSession session = request.getSession();
+        User user = (User) session.getAttribute("account");
+        int id = user.getUserId();
         UserDAO dao = new UserDAO();
-        User user = dao.getUserbyId(id);
-        request.setAttribute("profile", user);
-        request.getRequestDispatcher("Profile.jsp").forward(request, response);
-        
-        
+        User user1 = dao.getUserbyId(id);
+        request.setAttribute("profile", user1);
+        request.getRequestDispatcher("Profile.jsp").forward(request, response);     
     } 
 
     /** 
@@ -75,18 +75,17 @@ public class ProfileController extends HttpServlet {
      */
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
-    throws ServletException, IOException {
-        String id = request.getParameter("sid");
+    throws ServletException, IOException {  
+         PrintWriter out = response.getWriter();
+        HttpSession session = request.getSession();
+        User user = (User)session.getAttribute("account");
+        String username = user.getUserName();
         String name = request.getParameter("fullname");
         String phone = request.getParameter("phone");
-        String gmail = request.getParameter("gmail");
-        String description = request.getParameter("des");
-        
-        
+        String description = request.getParameter("des"); 
         UserDAO dao = new UserDAO();
-        dao.updateInformationbyId(name, phone, description, gmail, id);
-        request.setAttribute("sid", id);
-        request.getRequestDispatcher("profile").forward(request, response);
+        dao.updateUserInformation(name, phone, description, username);
+        request.getRequestDispatcher("HomePage.jsp").forward(request, response);
         
     }
 

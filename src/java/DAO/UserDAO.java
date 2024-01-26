@@ -34,7 +34,7 @@ public class UserDAO extends MyDAO {
     public User login(String accountName, String password) {
         try {
             xSql = "SELECT * FROM User where User.username = ? and User.password = ?";
-            ps = con.prepareStatement(xSql);
+            ps = con.prepareCall(xSql);
             ps.setString(1, accountName);
             ps.setString(2, password);
             rs = ps.executeQuery();
@@ -123,11 +123,11 @@ public class UserDAO extends MyDAO {
         return null;
     }
 
-    public User getUserbyId(String id) {
+    public User getUserbyId(int id) {
         xSql = "select * from user where id =?";
         try {
             ps = con.prepareCall(xSql);
-            ps.setString(1, id);
+            ps.setInt(id, 1);
             rs = ps.executeQuery();
             if (rs.next()) {
                 return new User(rs.getInt(1), rs.getTimestamp(2), rs.getTimestamp(3), rs.getString(4), rs.getString(5),

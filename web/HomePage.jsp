@@ -42,7 +42,7 @@
                         </a>
                         <ul class="dropdown-menu dropdown-menu-dark text-small shadow">
                             <c:set var="account" value="${sessionScope.account}"/>
-                            <li><a class="dropdown-item" href="profile?sid=${account.getUserId()}">Hồ Sơ</a></li>
+                            <li><a class="dropdown-item" href="profile">Hồ Sơ</a></li>
                             <li><hr class="dropdown-divider"></li>
                             <li><a class="dropdown-item" href="logout">Đăng xuất</a></li>
                         </ul>
