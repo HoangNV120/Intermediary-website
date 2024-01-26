@@ -66,6 +66,7 @@
         </style>
     </head>
     <body>
+        
         <section class="hero is-fullheight">
             <div class="hero-body">
                 <div class="container has-text-centered">
@@ -114,6 +115,7 @@
                                 <button class="button is-block is-info" id="signup" style="padding: 0 10%">Đăng ký</button>
                                 <button class="button is-block is-info" id="forgetpassword" style="padding: 0 10%">Quên mật khẩu</button>  
                             </div>
+                                        <a class="d-block mt-4" href="HomePage.jsp" style="font-size: 18px; font-weight: bold; text-decoration: none">Quay trở lại trang chủ</a>
                         </div>
                     </div>
                 </div>

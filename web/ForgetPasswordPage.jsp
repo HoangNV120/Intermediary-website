@@ -45,8 +45,8 @@
                                         </span>
                                     </p>
                                 </div>
-                                <button class="button is-block is-info is-large is-fullwidth" type="submit">Gửi otp</button><br/>
-                                <div>Chưa có tài khoản? <button id ="signup">Đăng kí</button></div>
+                                <button class="button is-block is-info is-large is-fullwidth" type="submit">Gửi OTP</button><br/>
+                                <div>Chưa có tài khoản? <a href="SignUpPage.jsp">Đăng kí</a></div>
 
                             </form>
 
@@ -58,9 +58,7 @@
         </section>
 
         <script>
-            document.getElementById("signup").addEventListener('click', function () {
-                window.location.href = 'SignUpPage.jsp';
-            });
+          
             function checkInputValid() {
                 const usernameInput = document.getElementById('username');
                 if (usernameInput.value === "") {

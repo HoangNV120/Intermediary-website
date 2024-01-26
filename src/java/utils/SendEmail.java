@@ -8,7 +8,6 @@ import java.util.*;
 import javax.mail.*;
 import javax.mail.internet.*;
 
-
 /**
  *
  * @author ADMIN
@@ -28,7 +27,6 @@ public class SendEmail {
         props.put("mail.smtp.host", "smtp.gmail.com");
         props.put("mail.smtp.port", "587");
 
-
         Authenticator auth = new Authenticator() {
             protected PasswordAuthentication getPasswordAuthentication() {
                 return new PasswordAuthentication(username, password);
@@ -36,14 +34,13 @@ public class SendEmail {
         };
         Session session = Session.getInstance(props, auth);
         String content = "";
-        
-        
+
         if (subject.equals("Xác thực tài khoản tại hệ thống giao dịch trung gian GD77_G6")) {
             content += "Chào mừng bạn đến với bước đầu tiên trong việc đăng ký thành một thành viên mới. Đầu tiên bạn cần kích hoạt tài khoản của mình. Vui lòng không chia sẻ mã này với bất kỳ ai.\n"
                     + "Mã OTP của bạn là: ";
         }
-        if(subject.equals("Xác thực tài khoản")){
-            content+="<div\n"
+        if (subject.equals("Xác thực tài khoản")) {
+            content += "<div\n"
                     + "      style=\"\n"
                     + "      width: 50vw;\n"
                     + "      margin: 0 auto;\n"
@@ -65,21 +62,20 @@ public class SendEmail {
                     + "          width: 30%;\n"
                     + "          margin: 20px auto;\n"
                     + "          letter-spacing: 10px;\">\n"
-                    + "        <h1>"+otp+"</h1>\n"
+                    + "        <h1>" + otp + "</h1>\n"
                     + "      </div>\n"
                     + "      <small\n"
                     + "        >Nếu bạn không yêu cầu mã, bạn có thể yên tâm bỏ qua email này.</small\n"
                     + "      >\n"
                     + "    </div>";
         }
-        
-        
+
         // nối content với otp được sinh ngẫu nhiên
         content += otp;
-         MimeMessage message = new MimeMessage(session);
+        MimeMessage message = new MimeMessage(session);
         try {
             // Tạo đối tượng MimeMessage
-           
+
             message.addHeader("Content-type", "text/HTML; charset=UTF-8");
             // Thiết lập thông tin người gửi, người nhận, và nội dung email
             message.setFrom(new InternetAddress(username));
@@ -97,4 +93,16 @@ public class SendEmail {
         return true;
     }
 
+    public static void threadSendEmail(String toEmail, String subject, String otp) {
+        Thread thread = new Thread( new Runnable() {
+            @Override
+            public void run() {
+                sendOTP(toEmail, subject, otp);
+            }
+        });
+         thread.start();     
+    }
+    
+    
+    
 }

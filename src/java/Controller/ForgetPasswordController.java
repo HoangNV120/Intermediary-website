@@ -13,7 +13,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import utils.SendEmail;
-import utils.Encrypt;
+import utils.Encryption;
 
 /**
  *
@@ -82,7 +82,7 @@ public class ForgetPasswordController extends HttpServlet {
         String email = userDAO.getEmailByUsername(username);
         
         //Khởi tạo otp và các thông tin liên quan
-        String otp = Encrypt.generateOTP();
+        String otp = Encryption.generateOTP();
         long otpExpireTime = System.currentTimeMillis() + 5 * 60 * 1000;
         int otpResendCount = 0;
         int otpSubmitCount = 0;
@@ -100,7 +100,7 @@ public class ForgetPasswordController extends HttpServlet {
         session.setAttribute("otpSubmitCount", otpSubmitCount);
         
         //Gửi otp đến email cần xác thực nếu có
-        SendEmail.sendOTP(email,"Xác thực tài khoản", otp);
+        SendEmail.threadSendEmail(email,"Xác thực tài khoản", otp);
         
         //Chuyển hướng sang trang xác thực
         response.sendRedirect("/swp391_g6_se1755_net/verify-email");
