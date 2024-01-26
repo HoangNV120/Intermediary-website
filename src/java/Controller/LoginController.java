@@ -107,7 +107,7 @@ public class LoginController extends HttpServlet {
 //                request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
 //                return;
 //            }
-            
+            //
             //Đăng nhập tài khoản với mật khẩu là password đã được hash từ inputted password
             User anAccount = dao.login(accountName, encryptedPass);
             if (anAccount == null) {//Sai tài khoản hoặc mật khẩu
