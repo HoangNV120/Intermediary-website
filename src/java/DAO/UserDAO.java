@@ -35,7 +35,7 @@ public class UserDAO extends MyDAO {
     public User login(String accountName, String password) {
         try {
             xSql = "SELECT * FROM User where User.username = ? and User.password = ?";
-            ps = con.prepareStatement(xSql);
+            ps = con.prepareCall(xSql);
             ps.setString(1, accountName);
             ps.setString(2, password);
             rs = ps.executeQuery();
@@ -81,7 +81,6 @@ public class UserDAO extends MyDAO {
         }
     }
 
-    // 
     public void updateUserInformation(String fullname, String phoneNumber, String description, String username) {
         xSql = "update user\n"
                 + "set\n"
@@ -145,6 +144,42 @@ public class UserDAO extends MyDAO {
         return null;
     }
 
+    public User getUserbyId(int id) {
+        xSql = "select * from user where id =?";
+        try {
+            ps = con.prepareCall(xSql);
+            ps.setInt(id, 1);
+            rs = ps.executeQuery();
+            if (rs.next()) {
+                return new User(rs.getInt(1), rs.getTimestamp(2), rs.getTimestamp(3), rs.getString(4), rs.getString(5),
+                        rs.getString(6), rs.getInt(7), rs.getString(8), rs.getString(9), rs.getDouble(10), rs.getString(11), rs.getString(12),
+                        rs.getTimestamp(13));
+            }
+        } catch (SQLException e) {
+        }
+        return null;
+    }
+
+    public void updateInformationbyId(String fullname, String phoneNumber, String description, String gmail, String id) {
+        xSql = "Update User\n"
+                + "set `fullname` = ?,\n"
+                + "	`phoneNumber` = ?,\n"
+                + "    `description` = ?,\n"
+                + "    `gmail` = ?\n"
+                + "    where id = ?";
+        try {
+            ps = con.prepareCall(xSql);
+            ps.setString(1, fullname);
+            ps.setString(2, phoneNumber);
+            ps.setString(3, description);
+            ps.setString(4, gmail);
+            ps.setString(5, id);
+            ps.executeUpdate();
+            ps.close();
+        } catch (SQLException e) {
+        }
+    }
+
     public static void main(String[] args) {
 //        UserDAO dao = new UserDAO();
 //        //test case for Encryption
@@ -175,8 +210,12 @@ public class UserDAO extends MyDAO {
 
 //        User anUser = dao.login("u", "123");
 //        System.out.println(anUser);
+
 //        User user = dao.login("peterparker", "234211");
 //        System.out.println(user);
+
+//      dao.updateInformationbyId("Tô Trọng Nghĩa", "0985783409", "fdfddf", "tonghia2003@gmail.com", "1");
+
 //        boolean checkUserNameExist = dao.checkUserNameExist("xx");
  
 }

@@ -35,25 +35,14 @@
                 <h1 class="text-white">Trang giao dịch trung gian - ITS</h1>
             </div>
             <div class="header-right">
-                <c:if test="${sessionScope.accountSession == 1}">
+                <c:if test="${sessionScope.accountSession !=null}">
                     <div class="dropdown">
                         <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
                             <i id="iconuser" class="fa-solid fa-user"></i>
                         </a>
                         <ul class="dropdown-menu dropdown-menu-dark text-small shadow">
-                            <li><a class="dropdown-item" href="#">Hồ Sơ</a></li>
-                            <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item" href="logout">Đăng xuất</a></li>
-                        </ul>
-                    </div>
-                </c:if>
-                 <c:if test="${sessionScope.accountSession == 0}">
-                    <div class="dropdown">
-                        <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-                            <i id="iconuser" class="fa-solid fa-user"></i>
-                        </a>
-                        <ul class="dropdown-menu dropdown-menu-dark text-small shadow">
-                            <li><a class="dropdown-item" href="#">Hồ Sơ</a></li>
+                            <c:set var="account" value="${sessionScope.account}"/>
+                            <li><a class="dropdown-item" href="profile">Hồ Sơ</a></li>
                             <li><hr class="dropdown-divider"></li>
                             <li><a class="dropdown-item" href="logout">Đăng xuất</a></li>
                         </ul>
