@@ -35,7 +35,7 @@ public class UserDAO extends MyDAO {
     public User login(String accountName, String password) {
         try {
             xSql = "SELECT * FROM User where User.username = ? and User.password = ?";
-            ps = con.prepareCall(xSql);
+            ps = con.prepareStatement(xSql);
             ps.setString(1, accountName);
             ps.setString(2, password);
             rs = ps.executeQuery();
@@ -70,7 +70,7 @@ public class UserDAO extends MyDAO {
         xSql = "insert into user(`username`, `password`, `gmail`)\n"
                 + "values (?,?,?);";
         try {
-            ps = con.prepareCall(xSql);
+            ps = con.prepareStatement(xSql);
             ps.setString(1, username);
             ps.setString(2, password);
             ps.setString(3, gmail);
@@ -89,7 +89,7 @@ public class UserDAO extends MyDAO {
                 + "    `description` = ?\n"
                 + "where `username` = ?";
         try {
-            ps = con.prepareCall(xSql);
+            ps = con.prepareStatement(xSql);
             ps.setString(1, fullname);
             ps.setString(2, phoneNumber);
             ps.setString(3, description);
@@ -107,7 +107,7 @@ public class UserDAO extends MyDAO {
     public String getEmailByUsername(String username) {
         xSql = "select User.gmail from User where User.username = ?";
         try {
-            ps = con.prepareCall(xSql);
+            ps = con.prepareStatement(xSql);
             ps.setString(1, username);
             rs = ps.executeQuery();
             if (rs.next()) {
@@ -121,7 +121,7 @@ public class UserDAO extends MyDAO {
     public void updatePasswordByUsername(String newPassword, String username) {
         xSql = "UPDATE User SET User.password = ? WHERE User.username = ?";
         try {
-            ps = con.prepareCall(xSql);
+            ps = con.prepareStatement(xSql);
             ps.setString(1, newPassword);
             ps.setString(2, username);
             ps.executeUpdate();
@@ -133,7 +133,7 @@ public class UserDAO extends MyDAO {
     public String getPasswordByUsername(String username) {
         xSql = "select User.password from User where User.username = ?";
         try {
-            ps = con.prepareCall(xSql);
+            ps = con.prepareStatement(xSql);
             ps.setString(1, username);
             rs = ps.executeQuery();
             if (rs.next()) {
@@ -147,7 +147,7 @@ public class UserDAO extends MyDAO {
     public User getUserbyId(int id) {
         xSql = "select * from user where id =?";
         try {
-            ps = con.prepareCall(xSql);
+            ps = con.prepareStatement(xSql);
             ps.setInt(id, 1);
             rs = ps.executeQuery();
             if (rs.next()) {
@@ -168,7 +168,7 @@ public class UserDAO extends MyDAO {
                 + "    `gmail` = ?\n"
                 + "    where id = ?";
         try {
-            ps = con.prepareCall(xSql);
+            ps = con.prepareStatement(xSql);
             ps.setString(1, fullname);
             ps.setString(2, phoneNumber);
             ps.setString(3, description);
