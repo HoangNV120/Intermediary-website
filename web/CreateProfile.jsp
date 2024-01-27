@@ -36,16 +36,16 @@
                 <p id="message">${message}</p>
                 
                 <div class="form-floating mb-3">
-                    <input type="text" class="form-control" id="fullname" placeholder="">
+                    <input type="text" class="form-control" name="fullName" id="fullname" placeholder="">
                     <label for="fullname">Nhập họ và tên</label>
                 </div>
                 <div class="form-floating mb-3">
-                    <input type="text" class="form-control" id="phoneNumber" pattern="^0[0-9]{9}$" placeholder="">
+                    <input type="text" class="form-control" id="phoneNumber" name="phoneNumber" pattern="^0[0-9]{9}$" placeholder="">
                     <label for="phoneNumber">Nhập số điện thoại</label>
                 </div>
                 
                 <div class="form-floating mb-4">
-                    <textarea class="form-control" placeholder="Mô tả về bạn" id="floatingTextarea2" style="height: 300px"></textarea>
+                    <textarea class="form-control" placeholder="Mô tả về bạn" name="description" id="floatingTextarea2" style="height: 300px"></textarea>
                     <label for="floatingTextarea2">Mô tả về bạn</label>
                 </div>
 

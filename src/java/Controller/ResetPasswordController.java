@@ -12,7 +12,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-
+import utils.*;
 /**
  *
  * @author ADMIN
@@ -94,6 +94,7 @@ public class ResetPasswordController extends HttpServlet {
         HttpSession session = request.getSession();
         String verify = (String) session.getAttribute("verify");
         String username = (String) session.getAttribute("username") + "";
+        pass=Encryption.toSHA1(pass);
         
         //Xử lí khi verify đúng
         if (verify.equals("ok")) {
