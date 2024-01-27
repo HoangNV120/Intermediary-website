@@ -71,6 +71,11 @@ public class Verification extends HttpServlet {
         String passwordSignup = (String) session.getAttribute("passwordSignup");
         String emailSignup = (String) session.getAttribute("emailSignup");
 
+        Encryption encrypt = new Encryption();
+        //Mã hoá mật khẩu và lưu tạm vào session
+        String encryptedPass = encrypt.toSHA1(passwordSignup);
+        
+        
         String otpSignup = (String) session.getAttribute("otpSignup");
         // lấy OTP từ web confirm về servlet
         String otpConfirm = "";
@@ -85,13 +90,14 @@ public class Verification extends HttpServlet {
 
             session.removeAttribute("otpSignup");
 
-            uDAO.insertNewAccount(usernameSignup, passwordSignup, emailSignup);
+            //chèn account mới sau khi đã sign up thành công
+            uDAO.insertNewAccount(usernameSignup, encryptedPass, emailSignup);
             
             session.removeAttribute("passwordSignup");
             session.removeAttribute("emailSignup");
             
             out.print(usernameSignup + ", " + passwordSignup + ", " + emailSignup);
-            request.setAttribute("message", "Mã OTP hợp lệ! Chúc mừng bạn đã dăng ký thành công!");
+            request.setAttribute("message", "Mã OTP hợp lệ!");
             response.sendRedirect("CreateProfile.jsp");
         } else {
             request.setAttribute("message", "Mã OTP không hợp lệ! Vui lòng thử lại!");

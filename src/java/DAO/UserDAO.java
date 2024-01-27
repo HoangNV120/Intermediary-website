@@ -5,10 +5,9 @@
 package DAO;
 
 import Model.User;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import utils.Encryption;
 
 /**
  *
@@ -32,9 +31,10 @@ public class UserDAO extends MyDAO {
     }
 
     public User login(String accountName, String password) {
+        xSql = "select * from User where username = ? and password = ?";
         try {
             xSql = "SELECT * FROM User where User.username = ? and User.password = ?";
-            ps = con.prepareCall(xSql);
+            ps = con.prepareStatement(xSql);
             ps.setString(1, accountName);
             ps.setString(2, password);
             rs = ps.executeQuery();
@@ -49,11 +49,27 @@ public class UserDAO extends MyDAO {
         return null;
     }
 
+    public String getHashedPassword(String accountName, String password) {
+        try {
+            xSql = "SELECT * FROM User where User.username = ? and User.password = ?";
+            ps = con.prepareStatement(xSql);
+            ps.setString(1, accountName);
+            ps.setString(2, password);
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                return password;
+            }
+        } catch (SQLException e) {
+            System.out.println("Error: " + e);
+        }
+        return null;
+    }
+
     public void insertNewAccount(String username, String password, String gmail) {
         xSql = "insert into user(`username`, `password`, `gmail`)\n"
                 + "values (?,?,?);";
         try {
-            ps = con.prepareCall(xSql);
+            ps = con.prepareStatement(xSql);
             ps.setString(1, username);
             ps.setString(2, password);
             ps.setString(3, gmail);
@@ -72,7 +88,7 @@ public class UserDAO extends MyDAO {
                 + "    `description` = ?\n"
                 + "where `username` = ?";
         try {
-            ps = con.prepareCall(xSql);
+            ps = con.prepareStatement(xSql);
             ps.setString(1, fullname);
             ps.setString(2, phoneNumber);
             ps.setString(3, description);
@@ -80,13 +96,17 @@ public class UserDAO extends MyDAO {
             ps.executeUpdate();
             ps.close();
         } catch (SQLException e) {
+            System.out.println("Error: " + e);
         }
     }
+
+       
+
 
     public String getEmailByUsername(String username) {
         xSql = "select User.gmail from User where User.username = ?";
         try {
-            ps = con.prepareCall(xSql);
+            ps = con.prepareStatement(xSql);
             ps.setString(1, username);
             rs = ps.executeQuery();
             if (rs.next()) {
@@ -100,7 +120,7 @@ public class UserDAO extends MyDAO {
     public void updatePasswordByUsername(String newPassword, String username) {
         xSql = "UPDATE User SET User.password = ? WHERE User.username = ?";
         try {
-            ps = con.prepareCall(xSql);
+            ps = con.prepareStatement(xSql);
             ps.setString(1, newPassword);
             ps.setString(2, username);
             ps.executeUpdate();
@@ -112,7 +132,7 @@ public class UserDAO extends MyDAO {
     public String getPasswordByUsername(String username) {
         xSql = "select User.password from User where User.username = ?";
         try {
-            ps = con.prepareCall(xSql);
+            ps = con.prepareStatement(xSql);
             ps.setString(1, username);
             rs = ps.executeQuery();
             if (rs.next()) {
@@ -123,18 +143,36 @@ public class UserDAO extends MyDAO {
         return null;
     }
 
-    public User getUserbyUserName(String username) {
-        xSql = "select * from user where username =?";
+    public User getUserbyId(int id) {
+        xSql = "select * from user where id =?";
         try {
-            ps = con.prepareCall(xSql);
-            ps.setString(1, username);
+            ps = con.prepareStatement(xSql);
+            ps.setInt(id, 1);
             rs = ps.executeQuery();
-            if (rs.next()) {
+            while (rs.next()) {
                 return new User(rs.getInt(1), rs.getTimestamp(2), rs.getTimestamp(3), rs.getString(4), rs.getString(5),
                         rs.getString(6), rs.getInt(7), rs.getString(8), rs.getString(9), rs.getDouble(10), rs.getString(11), rs.getString(12),
                         rs.getTimestamp(13));
             }
         } catch (SQLException e) {
+            System.out.println(e);
+        }
+        return null;
+    }
+    
+    public User getUserByUsername(String username) {
+        xSql = "select * from user where username =?";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setString(1, username);
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                return new User(rs.getInt(1), rs.getTimestamp(2), rs.getTimestamp(3), rs.getString(4), rs.getString(5),
+                        rs.getString(6), rs.getInt(7), rs.getString(8), rs.getString(9), rs.getDouble(10), rs.getString(11), rs.getString(12),
+                        rs.getTimestamp(13));
+            }
+        } catch (SQLException e) {
+            System.out.println(e);
         }
         return null;
     }
@@ -147,7 +185,7 @@ public class UserDAO extends MyDAO {
                 + "    `gmail` = ?\n"
                 + "    where id = ?";
         try {
-            ps = con.prepareCall(xSql);
+            ps = con.prepareStatement(xSql);
             ps.setString(1, fullname);
             ps.setString(2, phoneNumber);
             ps.setString(3, description);
@@ -160,7 +198,26 @@ public class UserDAO extends MyDAO {
     }
 
     public static void main(String[] args) {
-        UserDAO dao = new UserDAO();
+//        UserDAO dao = new UserDAO();
+//        //test case for Encryption
+//        Encryption encrypt = new Encryption();
+//        String username = "vvv";
+//        String password = "1111";
+////
+////        //Mã hoá mật khẩu nhập vào
+//        String encryptedPass = encrypt.toSHA1(password);
+////        User user = new User();
+////        
+////        //kiểm tra pass được encrypt có khớp với pass trong database hay không?
+//        if (encryptedPass == dao.getHashedPassword(username, encryptedPass)) {
+//            System.out.println("true");
+//        }
+//        dao.updatePasswordByUsername(encryptedPass, username);
+//        //kiểm tra đăng nhập với mật khẩu đã được mã hoá => kiểm tra có khớp với mật khẩu trong database hay không
+//        User user = dao.login(username, encryptedPass);
+//        System.out.println(user.getFullName());
+//    }
+
 //        ArrayList<User> userList = dao.getAllUser();
 //        for (User obj : userList) {
 //            System.out.println(obj);
@@ -168,7 +225,11 @@ public class UserDAO extends MyDAO {
 
 //        User anUser = dao.login("u", "123");
 //        System.out.println(anUser);
-        dao.updateInformationbyId("Tô Trọng Nghĩa", "0985783409", "fdfddf", "tonghia2003@gmail.com", "1");
+
+//        User user = dao.login("peterparker", "234211");
+//        System.out.println(user);
+
+//      dao.updateInformationbyId("Tô Trọng Nghĩa", "0985783409", "fdfddf", "tonghia2003@gmail.com", "1");
 
 //        boolean checkUserNameExist = dao.checkUserNameExist("xx");
     }
