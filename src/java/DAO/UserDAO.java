@@ -233,17 +233,17 @@ public class UserDAO extends MyDAO {
 
 //        boolean checkUserNameExist = dao.checkUserNameExist("xx");
  
-User u = dao.getUserByUsername("vueovi");
-        System.out.println(u);
-        
-        String username = "vueovi";
-        String password = "123";
-        Encryption encrypt = new Encryption();
-        //Mã hoá mật khẩu nhập vào
-        String encryptedPass = encrypt.toSHA1(password);
-
-        //cập nhật mật khẩu đã được mã hoá vào database
-        dao.updatePasswordByUsername(encryptedPass, username);
-        
+//User u = dao.getUserByUsername("vueovi");
+//        System.out.println(u);
+//        
+//        String username = "vueovi";
+//        String password = "123";
+//        Encryption encrypt = new Encryption();
+//        //Mã hoá mật khẩu nhập vào
+//        String encryptedPass = encrypt.toSHA1(password);
+//
+//        //cập nhật mật khẩu đã được mã hoá vào database
+//        dao.updatePasswordByUsername(encryptedPass, username);
+//        
 }
 }

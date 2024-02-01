@@ -83,29 +83,26 @@ public class UpdatePasswordController extends HttpServlet {
 
         String oldPassInput = request.getParameter("oldPassword");//nhập vào pass cũ
         String newPassword = request.getParameter("newPassword");//nhập vào pass mới
-        String confirmNewPass = request.getParameter("confirmNewPass");//nhập lại pas mới
+        String confirmNewPass = request.getParameter("confirmNewPass");//nhập lại pass mới
 
         UserDAO dao = new UserDAO();
-        //Mã hoá mật mới
-        String encryptedPass = Encryption.toSHA1(newPassword);
+        //Mã hoá mật khẩu mới
+        String encryptedNewPass = Encryption.toSHA1(newPassword);
         String passInputEncrypted = Encryption.toSHA1(oldPassInput);
-        
-        // ----------------Cần kiểm tra lại logic-------------------------------
-        
-//        if (oldPassword == passInputEncrypted) {//Nhập đúng mật khẩu cũ
-//            if (newPassword == confirmNewPass) {//xác nhận mật khẩu mới trùng khớp 
-                //cập nhật mật khẩu đã được mã hoá vào database
-                dao.updatePasswordByUsername(encryptedPass, username);
-                request.getRequestDispatcher("Profile.jsp").forward(request, response);
-                request.setAttribute("message", "Đổi mật khẩu thành công!");
-                request.getRequestDispatcher("Profile.jsp").forward(request, response);
-//            } else {
-//                request.setAttribute("message", "Mật khẩu mới không trùng khớp");
-//                request.getRequestDispatcher("Profile.jsp").forward(request, response);
-//            }
-//        } else {//Nhập sai mật khẩu cũ
-//            request.setAttribute("message", "Mật khẩu cũ không đúng");
-//            request.getRequestDispatcher("Profile.jsp").forward(request, response);
+
+        if (!oldPassword.equals(passInputEncrypted)) {//pass nhập vào (encrypted) không khớp với pass cũ (encrypted)
+            request.setAttribute("message", "Mật khẩu cũ không đúng");
+            request.getRequestDispatcher("Profile.jsp").forward(request, response);
+        } else if (!newPassword.equals(confirmNewPass)) {//pass mới không khớp với confirm pass mới
+            request.setAttribute("oldPass", oldPassInput);
+            request.setAttribute("message", "Mật khẩu mới không trùng khớp");
+            request.getRequestDispatcher("Profile.jsp").forward(request, response);
+        } else {
+            dao.updatePasswordByUsername(encryptedNewPass, username);
+            //cập nhật password mới cho session
+            session.setAttribute("oldPassEncrypted", encryptedNewPass);
+            request.setAttribute("message", "Đổi mật khẩu thành công!");
+            request.getRequestDispatcher("Profile.jsp").forward(request, response);
         }
     }
 
