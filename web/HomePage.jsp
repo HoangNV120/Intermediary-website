@@ -28,20 +28,31 @@
         <div class="header header-top d-flex bg-success">
             <div class="header-left">
                 <div class="logo-home-page">
-                    <i id="logo-homepage" class="fas fa-balance-scale"></i> 
+                    <a id="logo-homepage" class="fas fa-balance-scale" href="homepage" style="text-decoration: none; color: aqua">ITS</a> 
                 </div>
             </div>
             <div class="header-center">
-                <h1 class="text-white">Trang giao dịch trung gian - ITS</h1>
+                <h1 class="text-white">GIAO DỊCH TRUNG GIAN</h1>
             </div>
             <div class="header-right">
-                <c:if test="${sessionScope.accountSession !=null}">
+                <c:if test="${sessionScope.accountSession == 1}">
                     <div class="dropdown">
                         <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
                             <i id="iconuser" class="fa-solid fa-user"></i>
                         </a>
                         <ul class="dropdown-menu dropdown-menu-dark text-small shadow">
-                            <c:set var="account" value="${sessionScope.account}"/>
+                            <li><a class="dropdown-item" href="#">Hồ Sơ</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="logout">Đăng xuất</a></li>
+                        </ul>
+                    </div>
+                </c:if>
+                <c:if test="${sessionScope.accountSession == 0}">
+                    <div class="dropdown">
+                        <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i id="iconuser" class="fa-solid fa-user"></i>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark text-small shadow">
                             <li><a class="dropdown-item" href="profile">Hồ Sơ</a></li>
                             <li><hr class="dropdown-divider"></li>
                             <li><a class="dropdown-item" href="logout">Đăng xuất</a></li>
@@ -55,434 +66,178 @@
                 </c:if>
             </div>
         </div>
-        <div class="header-bottom">
+        <div class="header-bottom" style="border-radius: 0">
             <div class="header-bottom-center">
                 <nav class="nav nav-pills nav-fill">
-                    <a class="nav-link active" aria-current="page" href="#">Trang chủ</a>
+                    <a class="nav-link" href="#">Trang chủ</a>
                     <a class="nav-link" href="#">Đơn hàng</a>
                     <a class="nav-link" href="#">Giao dịch</a>
-                    <a class="nav-link disabled" aria-disabled="true">Quản lý thanh toán</a>
-                    <a class="nav-link disabled">Quản lý thanh toán</a>
+                    <a class="nav-link" href="#">Quản lý thanh toán</a>
                 </nav>
             </div>
         </div>
-
-        <div id="carouselExampleCaptions" class="carousel slide">
-            <div class="carousel-indicators">
-                <button
-                    type="button"
-                    data-bs-target="#carouselExampleCaptions"
-                    data-bs-slide-to="0"
-                    class="active"
-                    aria-current="true"
-                    aria-label="Slide 1"
-                    ></button>
-                <button
-                    type="button"
-                    data-bs-target="#carouselExampleCaptions"
-                    data-bs-slide-to="1"
-                    aria-label="Slide 2"
-                    ></button>
-                <button
-                    type="button"
-                    data-bs-target="#carouselExampleCaptions"
-                    data-bs-slide-to="2"
-                    aria-label="Slide 3"
-                    ></button>
-            </div>
-            <div class="carousel-inner">
-                <div class="carousel-item active">
-                    <img src="./logo_icon_blabla/wallpaper4k_dawn.jpg" class="d-block w-100" alt="..." />
-
-                    <div class="carousel-caption d-none d-md-block"> 
-                        <div class="d-flex" style="gap: 5%;margin: 2% 0%;">
-                            <div class="card card-item" style="width: 15rem">
-                                <img
-                                    src="./logo_icon_blabla/wallpaper4k_universe.jpg"
-                                    class="card-img-top"
-                                    alt="..."
-                                    />
-                                <div class="card-body">
-                                    <h5 class="card-title">Card-title</h5>
-                                    <p class="card-text">
-                                        Lorem, ipsum dolor sit amet consectetur adipisicing elit.
-                                    </p>
-                                    <a href="#" class="btn btn-primary">Click</a>
-                                </div>
-                            </div>
-                            <div class="card card-item" style="width: 15rem">
-                                <img
-                                    src="./logo_icon_blabla/wallpaper4k_nature.jpg"
-                                    class="card-img-top"
-                                    alt="..."
-                                    />
-                                <div class="card-body">
-                                    <h5 class="card-title">Card-title</h5>
-                                    <p class="card-text">
-                                        Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                                    </p>
-                                    <a href="#" class="btn btn-primary">Click</a>
-                                </div>
-                            </div>
-                            <div class="card card-item" style="width: 15rem">
-                                <img
-                                    src="./logo_icon_blabla/wallpaper4k_dawn.jpg"
-                                    class="card-img-top"
-                                    alt="..."
-                                    />
-                                <div class="card-body">
-                                    <h5 class="card-title">Card-title</h5>
-                                    <p class="card-text">
-                                        Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                                    </p>
-                                    <a href="#" class="btn btn-primary">Click</a>
-                                </div>
-                            </div>
-                            <div class="card card-item" style="width: 15rem">
-                                <img
-                                    src="./logo_icon_blabla/wallpaper4k.jpg"
-                                    class="card-img-top"
-                                    alt="..."
-                                    />
-                                <div class="card-body">
-                                    <h5 class="card-title">Card-title</h5>
-                                    <p class="card-text">
-                                        Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                                    </p>
-                                    <a href="#" class="btn btn-primary">Click</a>
-                                </div>
+        <div class="body-productlist container mb-3 mt-3">
+            <div class="">
+                <h3 class="text-center">Danh sách sản phẩm</h3>
+                <div class="row">
+                    <div class="col-md-3 col-6 d-flex justify-content-center">
+                        <div class="card card-item">
+                            <img
+                                src="./logo_icon_blabla/wallpaper4k_universe.jpg"
+                                class="card-img-top"
+                                alt="..."
+                                />
+                            <div class="card-body">
+                                <h5 class="card-title">Card-title</h5>
+                                <p class="card-text">
+                                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                                </p>
+                                <a href="#" class="btn btn-primary">Click</a>
                             </div>
                         </div>
-                        <div class="d-flex" style="gap: 5%;margin: 2% 0%;">
-                            <div class="card card-item" style="width: 15rem">
-                                <img
-                                    src="./logo_icon_blabla/wallpaper4k_universe.jpg"
-                                    class="card-img-top"
-                                    alt="..."
-                                    />
-                                <div class="card-body">
-                                    <h5 class="card-title">Card-title</h5>
-                                    <p class="card-text">
-                                        Lorem, ipsum dolor sit amet consectetur adipisicing elit.
-                                    </p>
-                                    <a href="#" class="btn btn-primary">Click</a>
-                                </div>
+                    </div>
+                    <div class="col-md-3 col-6 d-flex justify-content-center">
+                        <div class="card card-item">
+                            <img
+                                src="./logo_icon_blabla/wallpaper4k_universe.jpg"
+                                class="card-img-top"
+                                alt="..."
+                                />
+                            <div class="card-body">
+                                <h5 class="card-title">Card-title</h5>
+                                <p class="card-text">
+                                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                                </p>
+                                <a href="#" class="btn btn-primary">Click</a>
                             </div>
-                            <div class="card card-item" style="width: 15rem">
-                                <img
-                                    src="./logo_icon_blabla/wallpaper4k_nature.jpg"
-                                    class="card-img-top"
-                                    alt="..."
-                                    />
-                                <div class="card-body">
-                                    <h5 class="card-title">Card-title</h5>
-                                    <p class="card-text">
-                                        Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                                    </p>
-                                    <a href="#" class="btn btn-primary">Click</a>
-                                </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6 d-flex justify-content-center">
+                        <div class="card card-item">
+                            <img
+                                src="./logo_icon_blabla/wallpaper4k_universe.jpg"
+                                class="card-img-top"
+                                alt="..."
+                                />
+                            <div class="card-body">
+                                <h5 class="card-title">Card-title</h5>
+                                <p class="card-text">
+                                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                                </p>
+                                <a href="#" class="btn btn-primary">Click</a>
                             </div>
-                            <div class="card card-item" style="width: 15rem">
-                                <img
-                                    src="./logo_icon_blabla/wallpaper4k_dawn.jpg"
-                                    class="card-img-top"
-                                    alt="..."
-                                    />
-                                <div class="card-body">
-                                    <h5 class="card-title">Card-title</h5>
-                                    <p class="card-text">
-                                        Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                                    </p>
-                                    <a href="#" class="btn btn-primary">Click</a>
-                                </div>
-                            </div>
-                            <div class="card card-item" style="width: 15rem">
-                                <img
-                                    src="./logo_icon_blabla/wallpaper4k.jpg"
-                                    class="card-img-top"
-                                    alt="..."
-                                    />
-                                <div class="card-body">
-                                    <h5 class="card-title">Card-title</h5>
-                                    <p class="card-text">
-                                        Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                                    </p>
-                                    <a href="#" class="btn btn-primary">Click</a>
-                                </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6 d-flex justify-content-center">
+                        <div class="card card-item">
+                            <img
+                                src="./logo_icon_blabla/wallpaper4k_universe.jpg"
+                                class="card-img-top"
+                                alt="..."
+                                />
+                            <div class="card-body">
+                                <h5 class="card-title">Card-title</h5>
+                                <p class="card-text">
+                                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                                </p>
+                                <a href="#" class="btn btn-primary">Click</a>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="carousel-item">
-                    <img src="./logo_icon_blabla/wallpaper4k_dawn.jpg" class="d-block w-100" alt="..." />
-                    <div class="carousel-caption d-none d-md-block">
-                        <div class="d-flex" style="gap: 5%;margin: 2% 0%;">
-                            <div class="card card-item" style="width: 15rem">
-                                <img
-                                    src="./logo_icon_blabla/wallpaper4k_universe.jpg"
-                                    class="card-img-top"
-                                    alt="..."
-                                    />
-                                <div class="card-body">
-                                    <h5 class="card-title">Card-title</h5>
-                                    <p class="card-text">
-                                        Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                                    </p>
-                                    <a href="#" class="btn btn-primary">Click</a>
-                                </div>
-                            </div>
-                            <div class="card card-item" style="width: 15rem">
-                                <img
-                                    src="./logo_icon_blabla/wallpaper4k_nature.jpg"
-                                    class="card-img-top"
-                                    alt="..."
-                                    />
-                                <div class="card-body">
-                                    <h5 class="card-title">Card-title</h5>
-                                    <p class="card-text">
-                                        Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                                    </p>
-                                    <a href="#" class="btn btn-primary">Click</a>
-                                </div>
-                            </div>
-                            <div class="card card-item" style="width: 15rem">
-                                <img
-                                    src="./logo_icon_blabla/wallpaper4k_dawn.jpg"
-                                    class="card-img-top"
-                                    alt="..."
-                                    />
-                                <div class="card-body">
-                                    <h5 class="card-title">Card-title</h5>
-                                    <p class="card-text">
-                                        Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                                    </p>
-                                    <a href="#" class="btn btn-primary">Click</a>
-                                </div>
-                            </div>
-                            <div class="card card-item" style="width: 15rem">
-                                <img
-                                    src="./logo_icon_blabla/wallpaper4k.jpg"
-                                    class="card-img-top"
-                                    alt="..."
-                                    />
-                                <div class="card-body">
-                                    <h5 class="card-title">Card-title</h5>
-                                    <p class="card-text">
-                                        Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                                    </p>
-                                    <a href="#" class="btn btn-primary">Click</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="d-flex" style="gap: 5%;margin: 2% 0%;">
-                            <div class="card card-item" style="width: 15rem">
-                                <img
-                                    src="./logo_icon_blabla/wallpaper4k_universe.jpg"
-                                    class="card-img-top"
-                                    alt="..."
-                                    />
-                                <div class="card-body">
-                                    <h5 class="card-title">Card-title</h5>
-                                    <p class="card-text">
-                                        Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                                    </p>
-                                    <a href="#" class="btn btn-primary">Click</a>
-                                </div>
-                            </div>
-                            <div class="card card-item" style="width: 15rem">
-                                <img
-                                    src="./logo_icon_blabla/wallpaper4k_nature.jpg"
-                                    class="card-img-top"
-                                    alt="..."
-                                    />
-                                <div class="card-body">
-                                    <h5 class="card-title">Card-title</h5>
-                                    <p class="card-text">
-                                        Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                                    </p>
-                                    <a href="#" class="btn btn-primary">Click</a>
-                                </div>
-                            </div>
-                            <div class="card card-item" style="width: 15rem">
-                                <img
-                                    src="./logo_icon_blabla/wallpaper4k_dawn.jpg"
-                                    class="card-img-top"
-                                    alt="..."
-                                    />
-                                <div class="card-body">
-                                    <h5 class="card-title">Card-title</h5>
-                                    <p class="card-text">
-                                        Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                                    </p>
-                                    <a href="#" class="btn btn-primary">Click</a>
-                                </div>
-                            </div>
-                            <div class="card card-item" style="width: 15rem">
-                                <img
-                                    src="./logo_icon_blabla/wallpaper4k.jpg"
-                                    class="card-img-top"
-                                    alt="..."
-                                    />
-                                <div class="card-body">
-                                    <h5 class="card-title">Card-title</h5>
-                                    <p class="card-text">
-                                        Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                                    </p>
-                                    <a href="#" class="btn btn-primary">Click</a>
-                                </div>
+                <div class="row">
+                    <div class="col-md-3 col-6 d-flex justify-content-center">
+                        <div class="card card-item">
+                            <img
+                                src="./logo_icon_blabla/wallpaper4k_universe.jpg"
+                                class="card-img-top"
+                                alt="..."
+                                />
+                            <div class="card-body">
+                                <h5 class="card-title">Card-title</h5>
+                                <p class="card-text">
+                                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                                </p>
+                                <a href="#" class="btn btn-primary">Click</a>
                             </div>
                         </div>
                     </div>
-                </div>
-                <div class="carousel-item">
-                    <img
-                        src="./logo_icon_blabla/wallpaper4k_universe.jpg"
-                        class="d-block w-100"
-                        alt="..."
-                        />
-                    <div class="carousel-caption d-none d-md-block">
-                        <div class="d-flex" style="gap: 5%;margin: 2% 0%;">
-                            <div class="card card-item" style="width: 15rem">
-                                <img
-                                    src="./logo_icon_blabla/wallpaper4k_universe.jpg"
-                                    class="card-img-top"
-                                    alt="..."
-                                    />
-                                <div class="card-body">
-                                    <h5 class="card-title">Card-title</h5>
-                                    <p class="card-text">
-                                        Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                                    </p>
-                                    <a href="#" class="btn btn-primary">Click</a>
-                                </div>
-                            </div>
-                            <div class="card card-item" style="width: 15rem">
-                                <img
-                                    src="./logo_icon_blabla/wallpaper4k_nature.jpg"
-                                    class="card-img-top"
-                                    alt="..."
-                                    />
-                                <div class="card-body">
-                                    <h5 class="card-title">Card-title</h5>
-                                    <p class="card-text">
-                                        Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                                    </p>
-                                    <a href="#" class="btn btn-primary">Click</a>
-                                </div>
-                            </div>
-                            <div class="card card-item" style="width: 15rem">
-                                <img
-                                    src="./logo_icon_blabla/wallpaper4k_dawn.jpg"
-                                    class="card-img-top"
-                                    alt="..."
-                                    />
-                                <div class="card-body">
-                                    <h5 class="card-title">Card-title</h5>
-                                    <p class="card-text">
-                                        Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                                    </p>
-                                    <a href="#" class="btn btn-primary">Click</a>
-                                </div>
-                            </div>
-                            <div class="card card-item" style="width: 15rem">
-                                <img
-                                    src="./logo_icon_blabla/wallpaper4k.jpg"
-                                    class="card-img-top"
-                                    alt="..."
-                                    />
-                                <div class="card-body">
-                                    <h5 class="card-title">Card-title</h5>
-                                    <p class="card-text">
-                                        Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                                    </p>
-                                    <a href="#" class="btn btn-primary">Click</a>
-                                </div>
+                    <div class="col-md-3 col-6 d-flex justify-content-center">
+                        <div class="card card-item">
+                            <img
+                                src="./logo_icon_blabla/wallpaper4k_universe.jpg"
+                                class="card-img-top"
+                                alt="..."
+                                />
+                            <div class="card-body">
+                                <h5 class="card-title">Card-title</h5>
+                                <p class="card-text">
+                                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                                </p>
+                                <a href="#" class="btn btn-primary">Click</a>
                             </div>
                         </div>
-                        <div class="d-flex" style="gap: 5%;margin: 2% 0%;">
-                            <div class="card card-item" style="width: 15rem">
-                                <img
-                                    src="./logo_icon_blabla/wallpaper4k_universe.jpg"
-                                    class="card-img-top"
-                                    alt="..."
-                                    />
-                                <div class="card-body">
-                                    <h5 class="card-title">Card-title</h5>
-                                    <p class="card-text">
-                                        Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                                    </p>
-                                    <a href="#" class="btn btn-primary">Click</a>
-                                </div>
+                    </div>
+                    <div class="col-md-3 col-6 d-flex justify-content-center">
+                        <div class="card card-item">
+                            <img
+                                src="./logo_icon_blabla/wallpaper4k_universe.jpg"
+                                class="card-img-top"
+                                alt="..."
+                                />
+                            <div class="card-body">
+                                <h5 class="card-title">Card-title</h5>
+                                <p class="card-text">
+                                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                                </p>
+                                <a href="#" class="btn btn-primary">Click</a>
                             </div>
-                            <div class="card card-item" style="width: 15rem">
-                                <img
-                                    src="./logo_icon_blabla/wallpaper4k_nature.jpg"
-                                    class="card-img-top"
-                                    alt="..."
-                                    />
-                                <div class="card-body">
-                                    <h5 class="card-title">Card-title</h5>
-                                    <p class="card-text">
-                                        Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                                    </p>
-                                    <a href="#" class="btn btn-primary">Click</a>
-                                </div>
-                            </div>
-                            <div class="card card-item" style="width: 15rem">
-                                <img
-                                    src="./logo_icon_blabla/wallpaper4k_dawn.jpg"
-                                    class="card-img-top"
-                                    alt="..."
-                                    />
-                                <div class="card-body">
-                                    <h5 class="card-title">Card-title</h5>
-                                    <p class="card-text">
-                                        Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                                    </p>
-                                    <a href="#" class="btn btn-primary">Click</a>
-                                </div>
-                            </div>
-                            <div class="card card-item" style="width: 15rem">
-                                <img
-                                    src="./logo_icon_blabla/wallpaper4k.jpg"
-                                    class="card-img-top"
-                                    alt="..."
-                                    />
-                                <div class="card-body">
-                                    <h5 class="card-title">Card-title</h5>
-                                    <p class="card-text">
-                                        Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                                    </p>
-                                    <a href="#" class="btn btn-primary">Click</a>
-                                </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6 d-flex justify-content-center">
+                        <div class="card card-item">
+                            <img
+                                src="./logo_icon_blabla/wallpaper4k_universe.jpg"
+                                class="card-img-top"
+                                alt="..."
+                                />
+                            <div class="card-body">
+                                <h5 class="card-title">Card-title</h5>
+                                <p class="card-text">
+                                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                                </p>
+                                <a href="#" class="btn btn-primary">Click</a>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <button
-                class="carousel-control-prev"
-                type="button"
-                data-bs-target="#carouselExampleCaptions"
-                data-bs-slide="prev"
-                >
-                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Previous</span>
-            </button>
-            <button
-                class="carousel-control-next"
-                type="button"
-                data-bs-target="#carouselExampleCaptions"
-                data-bs-slide="next"
-                >
-                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Next</span>
-            </button>
+        </div>
+        <div class="footer container">
+            <h6 class="text-center">Copyright <i class="fa-regular fa-copyright"></i> ITS 2024 | All Rights Reserved.</h6>
         </div>
         <script
             src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
             integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
             crossorigin="anonymous"
         ></script>
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                let navLinks = document.getElementsByClassName("nav-link");
+
+                for (let i = 0; i < navLinks.length; i++) {
+                    navLinks[i].addEventListener("click", function () {
+                        // Xóa class "active" từ tất cả các phần tử có tên nav-link
+                        for (let j = 0; j < navLinks.length; j++) {
+                            navLinks[j].classList.remove("active");
+                        }
+
+                        // Thêm class "active" vào phần tử được nhấn
+                        this.classList.add("active");
+                    });
+                }
+            });
+
+        </script>
     </body>
 </html>

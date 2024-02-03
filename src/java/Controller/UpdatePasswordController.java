@@ -75,6 +75,7 @@ public class UpdatePasswordController extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 //        processRequest(request, response);
+response.setContentType("text/html;charset=UTF-8");
         HttpSession session = request.getSession();
         //lấy tài khoản của phiên đăng nhập hiện tại
         User user = (User) session.getAttribute("account");
@@ -90,19 +91,14 @@ public class UpdatePasswordController extends HttpServlet {
         String encryptedNewPass = Encryption.toSHA1(newPassword);
         String passInputEncrypted = Encryption.toSHA1(oldPassInput);
 
-        if (!oldPassword.equals(passInputEncrypted)) {//pass nhập vào (encrypted) không khớp với pass cũ (encrypted)
-            request.setAttribute("message", "Mật khẩu cũ không đúng");
-            request.getRequestDispatcher("Profile.jsp").forward(request, response);
-        } else if (!newPassword.equals(confirmNewPass)) {//pass mới không khớp với confirm pass mới
-            request.setAttribute("oldPass", oldPassInput);
-            request.setAttribute("message", "Mật khẩu mới không trùng khớp");
-            request.getRequestDispatcher("Profile.jsp").forward(request, response);
+        if (!oldPassword.equals(passInputEncrypted)) {
+            response.getWriter().write("Mật khẩu cũ không đúng");
+        } else if (!newPassword.equals(confirmNewPass)) {
+            response.getWriter().write("Mật khẩu mới không trùng khớp");
         } else {
             dao.updatePasswordByUsername(encryptedNewPass, username);
-            //cập nhật password mới cho session
             session.setAttribute("oldPassEncrypted", encryptedNewPass);
-            request.setAttribute("message", "Đổi mật khẩu thành công!");
-            request.getRequestDispatcher("Profile.jsp").forward(request, response);
+            response.getWriter().write("Đổi mật khẩu thành công!");
         }
     }
 
