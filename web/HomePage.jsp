@@ -25,57 +25,7 @@
     </head>
     <!------------------------------new body-------------------------------------->
     <body>
-        <div class="header header-top d-flex bg-success">
-            <div class="header-left">
-                <div class="logo-home-page">
-                    <a id="logo-homepage" class="fas fa-balance-scale" href="homepage" style="text-decoration: none; color: aqua">ITS</a> 
-                </div>
-            </div>
-            <div class="header-center">
-                <h1 class="text-white">GIAO DỊCH TRUNG GIAN</h1>
-            </div>
-            <div class="header-right">
-                <c:if test="${sessionScope.accountSession == 1}">
-                    <div class="dropdown">
-                        <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-                            <i id="iconuser" class="fa-solid fa-user"></i>
-                        </a>
-                        <ul class="dropdown-menu dropdown-menu-dark text-small shadow">
-                            <li><a class="dropdown-item" href="#">Hồ Sơ</a></li>
-                            <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item" href="logout">Đăng xuất</a></li>
-                        </ul>
-                    </div>
-                </c:if>
-                <c:if test="${sessionScope.accountSession == 0}">
-                    <div class="dropdown">
-                        <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-                            <i id="iconuser" class="fa-solid fa-user"></i>
-                        </a>
-                        <ul class="dropdown-menu dropdown-menu-dark text-small shadow">
-                            <li><a class="dropdown-item" href="profile">Hồ Sơ</a></li>
-                            <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item" href="logout">Đăng xuất</a></li>
-                        </ul>
-                    </div>
-                </c:if>
-                <c:if test="${sessionScope.accountSession == null}">
-                    <div class="login">
-                        <a class="btn btn-primary" href="login">Đăng nhập</a>
-                    </div>
-                </c:if>
-            </div>
-        </div>
-        <div class="header-bottom" style="border-radius: 0">
-            <div class="header-bottom-center">
-                <nav class="nav nav-pills nav-fill">
-                    <a class="nav-link" href="#">Trang chủ</a>
-                    <a class="nav-link" href="#">Đơn hàng</a>
-                    <a class="nav-link" href="#">Giao dịch</a>
-                    <a class="nav-link" href="#">Quản lý thanh toán</a>
-                </nav>
-            </div>
-        </div>
+        <jsp:include page="header.jsp"></jsp:include>
         <div class="body-productlist container mb-3 mt-3">
             <div class="">
                 <h3 class="text-center">Danh sách sản phẩm</h3>
@@ -221,23 +171,5 @@
             integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
             crossorigin="anonymous"
         ></script>
-        <script>
-            document.addEventListener("DOMContentLoaded", function () {
-                let navLinks = document.getElementsByClassName("nav-link");
-
-                for (let i = 0; i < navLinks.length; i++) {
-                    navLinks[i].addEventListener("click", function () {
-                        // Xóa class "active" từ tất cả các phần tử có tên nav-link
-                        for (let j = 0; j < navLinks.length; j++) {
-                            navLinks[j].classList.remove("active");
-                        }
-
-                        // Thêm class "active" vào phần tử được nhấn
-                        this.classList.add("active");
-                    });
-                }
-            });
-
-        </script>
     </body>
 </html>

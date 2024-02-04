@@ -1,0 +1,109 @@
+<%-- 
+    Document   : header
+    Created on : Jan 28, 2024, 4:10:58 PM
+    Author     : ADMIN
+--%>
+<%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+
+        <div class="header header-top d-flex bg-success">
+            <div class="header-left">
+                <div class="logo-home-page">
+                    <a id="logo-homepage" class="fas fa-balance-scale" href="homepage" style="text-decoration: none; color: aqua">ITS</a> 
+                </div>
+            </div>
+            <div class="header-center">
+                <h1 class="text-white">GIAO DỊCH TRUNG GIAN</h1>
+            </div>
+
+            <div class="header-right">
+                <c:if test="${sessionScope.accountSession != null}">
+                    <div id="walletValue" class="wallet-info">
+                        <!--                        <span class="wallet-label">Số dư:</span>-->
+                        <span class="wallet-amount"><b>${sessionScope.accountWallet}VNĐ</b></span> 
+                    </div>
+                    <div>
+                        <i style="font-size: 22px;" class="fa-regular fa-bell mx-3" onclick=""></i>
+                    </div>
+                    <div class="dropdown">
+                        <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i id="iconuser" class="fa-solid fa-user"></i>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark text-small shadow">
+                            <li><a class="dropdown-item" href="profile">Hồ Sơ</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="logout">Đăng xuất</a></li>
+                        </ul>
+                    </div>
+                </c:if>          
+                <c:if test="${sessionScope.accountSession == null}">
+                    <div class="login">
+                        <a class="btn btn-primary" href="login">Đăng nhập</a>
+                    </div>
+                </c:if>
+            </div>
+        </div>
+        <nav class="navbar navbar-expand-md navbar-dark bg-dark" aria-label="Fourth navbar example">
+            <div class="container-fluid">
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsExample04" aria-controls="navbarsExample04" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarsExample04">
+                    <ul class="navbar-nav me-auto mb-2 mb-md-0">
+                        <li class="nav-item">
+                            <a class="nav-link" aria-current="page" href="homepage">Trang chủ</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" aria-current="page" href="">Chợ công khai</a>
+                        </li>
+                        <c:if test="${sessionScope.accountSession != null}">
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Giao Dịch</a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="#">Đơn mua của tôi</a></li>
+                                    <li><a class="dropdown-item" href="#">Đơn bán của tôi</a></li>
+
+                                </ul>
+                            </li>
+                        </c:if>
+
+                        <c:if test="${sessionScope.accountSession == 1}">
+
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Thanh Toán</a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="#">Nạp Tiền</a></li>
+                                    <li><a class="dropdown-item" href="#">Yêu Cầu Rút Tiền</a></li>
+
+                                </ul>
+                            </li>
+                        </c:if>
+
+                        <c:if test="${sessionScope.accountSession == 0}">
+                            <li class="nav-item">
+                                <a class="nav-link" aria-current="page" href="">Quản lý giao dịch</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="UserManagement.jsp">Quản lý tài khoản</a>
+                            </li> 
+
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Thanh Toán</a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="#">Nạp Tiền</a></li>
+                                    <li><a class="dropdown-item" href="#">Rút tiền</a></li>
+                                    <li><a class="dropdown-item" href="#">Hoàn tiền cho người dùng</a></li>
+
+                                </ul>
+                            </li>
+
+                        </c:if>
+
+                    </ul>
+
+                </div>
+            </div>
+        </nav>
+
