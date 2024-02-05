@@ -27,8 +27,7 @@
     <body>
         <jsp:include page="header.jsp"></jsp:include>
         <div class="body-productlist container mb-3 mt-3">
-            <div class="">
-                <h3 class="text-center">Danh sách sản phẩm</h3>
+            <h3 class="text-center">Danh mục sản phẩm</h3>
                 <div class="row">
                     <div class="col-md-3 col-6 d-flex justify-content-center">
                         <div class="card card-item">
@@ -38,11 +37,11 @@
                                 alt="..."
                                 />
                             <div class="card-body">
-                                <h5 class="card-title">Card-title</h5>
+                                <h5 class="card-title">Tài liệu</h5>
                                 <p class="card-text">
-                                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                                    Tài liệu học tập cho các môn học, chuyên ngành...
                                 </p>
-                                <a href="#" class="btn btn-primary">Click</a>
+                                <a href="#" class="btn btn-primary d-block text-center">Chi tiết</a>
                             </div>
                         </div>
                     </div>
@@ -54,11 +53,11 @@
                                 alt="..."
                                 />
                             <div class="card-body">
-                                <h5 class="card-title">Card-title</h5>
+                                <h5 class="card-title">Tài khoản</h5>
                                 <p class="card-text">
-                                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                                    Tài khoản mạng xã hội, giáo dục, thương mại điện tử...
                                 </p>
-                                <a href="#" class="btn btn-primary">Click</a>
+                                <a href="#" class="btn btn-primary d-block text-center">Chi tiết</a>
                             </div>
                         </div>
                     </div>
@@ -70,11 +69,11 @@
                                 alt="..."
                                 />
                             <div class="card-body">
-                                <h5 class="card-title">Card-title</h5>
+                                <h5 class="card-title">Phần mềm</h5>
                                 <p class="card-text">
-                                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                                    Các phần mềm, công cụ hỗ trợ quản lý...
                                 </p>
-                                <a href="#" class="btn btn-primary">Click</a>
+                                <a href="#" class="btn btn-primary d-block text-center">Chi tiết</a>
                             </div>
                         </div>
                     </div>
@@ -86,82 +85,15 @@
                                 alt="..."
                                 />
                             <div class="card-body">
-                                <h5 class="card-title">Card-title</h5>
+                                <h5 class="card-title">Khác</h5>
                                 <p class="card-text">
-                                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                                    Các loại sản phẩm giao dịch trung gian khác
                                 </p>
-                                <a href="#" class="btn btn-primary">Click</a>
+                                <a href="#" class="btn btn-primary d-block text-center">Chi tiết</a>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="row">
-                    <div class="col-md-3 col-6 d-flex justify-content-center">
-                        <div class="card card-item">
-                            <img
-                                src="./logo_icon_blabla/wallpaper4k_universe.jpg"
-                                class="card-img-top"
-                                alt="..."
-                                />
-                            <div class="card-body">
-                                <h5 class="card-title">Card-title</h5>
-                                <p class="card-text">
-                                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                                </p>
-                                <a href="#" class="btn btn-primary">Click</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-3 col-6 d-flex justify-content-center">
-                        <div class="card card-item">
-                            <img
-                                src="./logo_icon_blabla/wallpaper4k_universe.jpg"
-                                class="card-img-top"
-                                alt="..."
-                                />
-                            <div class="card-body">
-                                <h5 class="card-title">Card-title</h5>
-                                <p class="card-text">
-                                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                                </p>
-                                <a href="#" class="btn btn-primary">Click</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-3 col-6 d-flex justify-content-center">
-                        <div class="card card-item">
-                            <img
-                                src="./logo_icon_blabla/wallpaper4k_universe.jpg"
-                                class="card-img-top"
-                                alt="..."
-                                />
-                            <div class="card-body">
-                                <h5 class="card-title">Card-title</h5>
-                                <p class="card-text">
-                                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                                </p>
-                                <a href="#" class="btn btn-primary">Click</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-3 col-6 d-flex justify-content-center">
-                        <div class="card card-item">
-                            <img
-                                src="./logo_icon_blabla/wallpaper4k_universe.jpg"
-                                class="card-img-top"
-                                alt="..."
-                                />
-                            <div class="card-body">
-                                <h5 class="card-title">Card-title</h5>
-                                <p class="card-text">
-                                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                                </p>
-                                <a href="#" class="btn btn-primary">Click</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
         </div>
         <div class="footer container">
             <h6 class="text-center">Copyright <i class="fa-regular fa-copyright"></i> ITS 2024 | All Rights Reserved.</h6>

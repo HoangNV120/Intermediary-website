@@ -40,6 +40,10 @@
         <servlet-name>UpdatePasswordController</servlet-name>
         <servlet-class>Controller.UpdatePasswordController</servlet-class>
     </servlet>
+    <servlet>
+        <servlet-name>PublicMarketController</servlet-name>
+        <servlet-class>Controller.PublicMarketController</servlet-class>
+    </servlet>
     <servlet-mapping>
         <servlet-name>Captcha</servlet-name>
         <url-pattern>/captcha</url-pattern>
@@ -103,6 +107,10 @@
     <servlet-mapping>
         <servlet-name>UpdatePasswordController</servlet-name>
         <url-pattern>/updatepassword</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>PublicMarketController</servlet-name>
+        <url-pattern>/publicmarket</url-pattern>
     </servlet-mapping>
     <session-config>
         <session-timeout>

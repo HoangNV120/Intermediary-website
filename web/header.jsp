@@ -51,12 +51,12 @@
                 </button>
 
                 <div class="collapse navbar-collapse" id="navbarsExample04">
-                    <ul class="navbar-nav me-auto mb-2 mb-md-0">
+                    <ul class="navbar-nav me-auto mb-2 mb-md-0" style="margin: auto; gap: 0 35px">
                         <li class="nav-item">
                             <a class="nav-link" aria-current="page" href="homepage">Trang chủ</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" aria-current="page" href="">Chợ công khai</a>
+                            <a class="nav-link" aria-current="page" href="publicmarket">Chợ công khai</a>
                         </li>
                         <c:if test="${sessionScope.accountSession != null}">
                             <li class="nav-item dropdown">
