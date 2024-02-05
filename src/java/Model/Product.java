@@ -21,6 +21,7 @@ public class Product {
     private String hiddenField;
     private double price;
     private String contact;
+    private String type; //phân loại sản phẩm
     private boolean isDeleted;
     private int createdBy; //userId of user table
     private Timestamp createdAt;
@@ -30,7 +31,7 @@ public class Product {
     public Product() {
     }
 
-    public Product(String id, String topic, String name, String description, boolean feePayer, int isPrivate, String hiddenField, double price, String contact, boolean isDeleted, int createdBy, Timestamp createdAt, Timestamp updatedAt, Timestamp deletedAt) {
+    public Product(String id, String topic, String name, String description, boolean feePayer, int isPrivate, String hiddenField, double price, String contact, String type, boolean isDeleted, int createdBy, Timestamp createdAt, Timestamp updatedAt, Timestamp deletedAt) {
         this.id = id;
         this.topic = topic;
         this.name = name;
@@ -40,11 +41,20 @@ public class Product {
         this.hiddenField = hiddenField;
         this.price = price;
         this.contact = contact;
+        this.type = type;
         this.isDeleted = isDeleted;
         this.createdBy = createdBy;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
         this.deletedAt = deletedAt;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
     }
 
     public String getId() {
@@ -161,9 +171,7 @@ public class Product {
 
     @Override
     public String toString() {
-        return "Product{" + "id=" + id + ", topic=" + topic + ", name=" + name + ", description=" + description + ", feePayer=" + feePayer + ", isPrivate=" + isPrivate + ", hiddenField=" + hiddenField + ", price=" + price + ", contact=" + contact + ", isDeleted=" + isDeleted + ", createdBy=" + createdBy + ", createdAt=" + createdAt + ", updatedAt=" + updatedAt + ", deletedAt=" + deletedAt + '}';
+        return "Product{" + "id=" + id + ", topic=" + topic + ", name=" + name + ", description=" + description + ", feePayer=" + feePayer + ", isPrivate=" + isPrivate + ", hiddenField=" + hiddenField + ", price=" + price + ", contact=" + contact + ", type=" + type + ", isDeleted=" + isDeleted + ", createdBy=" + createdBy + ", createdAt=" + createdAt + ", updatedAt=" + updatedAt + ", deletedAt=" + deletedAt + '}';
     }
-    
-    
 }
 
