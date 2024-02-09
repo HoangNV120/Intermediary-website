@@ -83,7 +83,7 @@
 
                         <c:if test="${sessionScope.accountSession == 0}">
                             <li class="nav-item">
-                                <a class="nav-link" aria-current="page" href="">Quản lý giao dịch</a>
+                                <a class="nav-link" aria-current="page" href="transactionmanagement">Quản lý giao dịch</a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link" href="UserManagement.jsp">Quản lý tài khoản</a>
