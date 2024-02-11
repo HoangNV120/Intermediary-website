@@ -147,7 +147,7 @@ public class UserDAO extends MyDAO {
         xSql = "select * from user where id =?";
         try {
             ps = con.prepareStatement(xSql);
-            ps.setInt(id, 1);
+            ps.setInt(1, id);
             rs = ps.executeQuery();
             while (rs.next()) {
                 return new User(rs.getInt(1), rs.getTimestamp(2), rs.getTimestamp(3), rs.getString(4), rs.getString(5),
@@ -198,7 +198,7 @@ public class UserDAO extends MyDAO {
     }
 
     public static void main(String[] args) {
-//        UserDAO dao = new UserDAO();
+        UserDAO dao = new UserDAO();
 //        //test case for Encryption
 //        Encryption encrypt = new Encryption();
 //        String username = "vvv";
@@ -244,6 +244,8 @@ public class UserDAO extends MyDAO {
 //
 //        //cập nhật mật khẩu đã được mã hoá vào database
 //        dao.updatePasswordByUsername(encryptedPass, username);
-//        
+//
+//            User anUser = dao.getUserbyId(1);
+//            System.out.println(anUser);
 }
 }

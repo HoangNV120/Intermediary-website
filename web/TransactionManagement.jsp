@@ -12,12 +12,8 @@
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
         <title>Quản lý giao dịch</title>
         <link rel="icon" href="./logo_icon_blabla/ITS_logo_4.jpg">
-        <link
-            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
-            rel="stylesheet"
-            integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
-            crossorigin="anonymous"
-            />
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
         <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
         <link rel="stylesheet" href="./style_CSS/homePage.css">
@@ -83,7 +79,7 @@
                 <th>Loại giao dịch</th>
                 <th>Trạng thái xử lý</th>
                 <th>Người tạo giao dịch</th>
-                <th>Thời gian tạo</th>
+                <th>Thời gian tạo</th>  
                 <th>Cập nhật cuối</th>
                 <th>Hành động</th>
                 </thead>
@@ -166,15 +162,20 @@
                     }
                 });
             }
-            function clearFilter(){
+            function clearFilter() {
                 document.getElementById("optionType").value = "";
                 document.getElementById('input-valid-price-from').value = "";
                 document.getElementById('input-valid-price-to').value = "";
                 document.getElementById('transactionType').value = "";
                 document.getElementById('productName').value = "";
-                
+
                 // Gọi lại hàm search để xoá bỏ dữ liệu trong bảng
                 search();
+            }
+            function openModal(transactionNo) {
+                // You can fetch additional details based on the transactionNo and update modal content here
+                var modalBody = document.getElementById('modalBody');
+                modalBody.innerHTML = 'Transaction details for ' + transactionNo;
             }
         </script>
     </body>
