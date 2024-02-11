@@ -264,6 +264,8 @@ public class UserDAO extends MyDAO {
 //
 //        //cập nhật mật khẩu đã được mã hoá vào database
 //        dao.updatePasswordByUsername(encryptedPass, username);
-//        
+//
+//            User anUser = dao.getUserbyId(1);
+//            System.out.println(anUser);
 }
 }
