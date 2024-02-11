@@ -79,6 +79,8 @@
                                                         <th scope="col">USERNAME</th>
                                                         <th scope="col">PHONE</th>
                                                         <th scope="col">GMAIL</th>
+                                                        <th scope="col">CREATED AT</th>
+                                                        <th scope="">UPDATED AT</th>
                                                         <th scope="col">Delete</th>
                                                     </tr>
                                                 </thead>
@@ -94,6 +96,8 @@
                                                         <td>System Architect</td>
                                                         <td>61</td>
                                                         <td>Edinburgh</td>
+                                                        <td></td>
+                                                        <td></td>
                                                         <td>
                                                             <button type="button" class="btn btn-danger btn-sm px-3">
                                                                 <i class="fas fa-times"></i>
@@ -111,6 +115,8 @@
                                                         <td>Software Engineer</td>
                                                         <td>23</td>
                                                         <td>Edinburgh</td>
+                                                        <td></td>
+                                                        <td></td>
                                                         <td>
                                                             <button type="button" class="btn btn-danger btn-sm px-3">
                                                                 <i class="fas fa-times"></i>
@@ -128,6 +134,8 @@
                                                         <td>Office Manager</td>
                                                         <td>30</td>
                                                         <td>London</td>
+                                                        <td></td>
+                                                        <td></td>
                                                         <td>
                                                             <button type="button" class="btn btn-danger btn-sm px-3">
                                                                 <i class="fas fa-times"></i>
@@ -145,6 +153,8 @@
                                                         <td>Support Lead</td>
                                                         <td>22</td>
                                                         <td>Edinburgh</td>
+                                                        <td></td>
+                                                        <td></td>
                                                         <td>
                                                             <button type="button" class="btn btn-danger btn-sm px-3">
                                                                 <i class="fas fa-times"></i>
@@ -162,6 +172,8 @@
                                                         <td>Regional Director</td>
                                                         <td>36</td>
                                                         <td>San Francisco</td>
+                                                        <td></td>
+                                                        <td></td>
                                                         <td>
                                                             <button type="button" class="btn btn-danger btn-sm px-3">
                                                                 <i class="fas fa-times"></i>
@@ -179,6 +191,8 @@
                                                         <td>Senior Marketing Designer</td>
                                                         <td>43</td>
                                                         <td>London</td>
+                                                        <td></td>
+                                                        <td></td>
                                                         <td>
                                                             <button type="button" class="btn btn-danger btn-sm px-3">
                                                                 <i class="fas fa-times"></i>
@@ -196,6 +210,8 @@
                                                         <td>Regional Director</td>
                                                         <td>0393984218</td>
                                                         <td>Warsaw</td>
+                                                        <td></td>
+                                                        <td></td>
                                                         <td>
                                                             <button type="button" class="btn btn-danger btn-sm px-3">
                                                                 <i class="fas fa-times"></i>

@@ -6,7 +6,7 @@ package DAO;
 
 import Model.User;
 import java.sql.SQLException;
-import java.util.ArrayList;
+import java.util.*;
 import utils.Encryption;
 
 /**
@@ -195,18 +195,38 @@ public class UserDAO extends MyDAO {
             ps.close();
         } catch (SQLException e) {
         }
+        
     }
+    
+    public ArrayList<User> getAllUserInformation(){
+            ArrayList<User> list = new ArrayList<>();
+            User u = null;
+            xSql = "select * from User";
+            try{
+                ps = con.prepareStatement(xSql);
+                rs = ps.executeQuery();
+                while(rs.next()){
+                    u = new User(rs.getInt(1), rs.getTimestamp(2), rs.getTimestamp(3), rs.getString(4), rs.getString(5),
+                        rs.getString(6), rs.getInt(7), rs.getString(8), rs.getString(9), rs.getDouble(10), rs.getString(11),
+                        rs.getString(12), rs.getTimestamp(13));
+                    list.add(u);
+                }
+            }catch(Exception e){
+                System.out.println(e);
+            }
+            return list;
+        }
 
     public static void main(String[] args) {
 //        UserDAO dao = new UserDAO();
-//        //test case for Encryption
+////        //test case for Encryption
 //        Encryption encrypt = new Encryption();
-//        String username = "vvv";
-//        String password = "1111";
-////
-////        //Mã hoá mật khẩu nhập vào
+//        String username = "admin";
+//        String password = "123";
+//////
+//////        //Mã hoá mật khẩu nhập vào
 //        String encryptedPass = encrypt.toSHA1(password);
-////        User user = new User();
+//        User user = new User();
 ////        
 ////        //kiểm tra pass được encrypt có khớp với pass trong database hay không?
 //        if (encryptedPass == dao.getHashedPassword(username, encryptedPass)) {
@@ -229,7 +249,7 @@ public class UserDAO extends MyDAO {
 //        User user = dao.login("peterparker", "234211");
 //        System.out.println(user);
 
-//      dao.updateInformationbyId("Tô Trọng Nghĩa", "0985783409", "fdfddf", "tonghia2003@gmail.com", "1");
+//      dao.updateUserInformation("Admin", "0393984218", "Tôi là Admin của hệ thống này!", "admin");
 
 //        boolean checkUserNameExist = dao.checkUserNameExist("xx");
  
