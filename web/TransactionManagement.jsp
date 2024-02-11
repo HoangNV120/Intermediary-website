@@ -87,18 +87,21 @@
                     <!----- Dữ liệu được phản hồi lại từ servlet sau khi gửi yêu cầu ajax ----->
                 </tbody>
             </table>
+            <h5 id="notification" class="text-center mt-3 mb-3"></h5>
         </div>
-        <nav class="mt-4">
+        <nav class="mt-4" id="nav-pagination" style="display: none">
             <ul class="pagination justify-content-center">
+                <!-- Nút "Previous" -->
                 <li class="page-item">
-                    <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Previous</a>
+                    <a id="preButton" class="page-link button-fake" onclick="updateDirection('previous')">Previous</a>
                 </li>
-                <li class="page-item"><a class="page-link" href="#">1</a></li>
-                <li class="page-item"><a class="page-link" href="#">2</a></li>
-                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item"><a id="currentPage" class="page-link button-fake">1</a></li>
+                <!-- Nút "Next" -->
                 <li class="page-item">
-                    <a class="page-link" href="#">Next</a>
+                    <a id="nextButton" class="page-link button-fake" onclick="updateDirection('next')">Next</a>
+
                 </li>
+
             </ul>
         </nav>
         <script>
@@ -138,6 +141,8 @@
                 let priceTo = document.getElementById('input-valid-price-to').value;
                 let transactionType = document.getElementById('transactionType').value;
                 let productName = document.getElementById('productName').value;
+                let currentPage = document.getElementById('currentPage').innerHTML;
+                let notification = document.getElementById('notification');
 
                 $.ajax({
                     url: 'transactionmanagement',
@@ -147,15 +152,24 @@
                         priceFrom: priceFrom,
                         priceTo: priceTo,
                         optionTransactionType: transactionType,
-                        productName: productName
+                        productName: productName,
+                        currentPage: currentPage
                     },
                     success: function (response) {
                         // Xóa nội dung cũ trong bảng trước khi hiển thị dữ liệu mới
                         let row = document.getElementById("transactionTableBody");
                         row.innerHTML = "";
 
-                        // Thêm dữ liệu mới vào bảng
-                        row.innerHTML += response;
+                        if (response !== null && response.trim() !== "") {
+                            // Thêm dữ liệu mới vào bảng
+                            row.innerHTML += response;
+                            document.getElementById("nav-pagination").style.display = 'block';
+                            notification.innerHTML = "";
+                        }else {//chưa có dữ liệu, không hiển thị pagination
+//                            document.getElementById("nav-pagination").style.display = 'none';
+                            notification.innerHTML = "--- Đã hiển thị hết bản ghi ---";
+                            document.getElementById("nextButton").style.display = 'none';
+                        }
                     },
                     error: function () {
                         console.log("Error in Ajax request");
@@ -171,12 +185,27 @@
 
                 // Gọi lại hàm search để xoá bỏ dữ liệu trong bảng
                 search();
+                 document.getElementById("nav-pagination").style.display = 'none';
             }
-            function openModal(transactionNo) {
-                // You can fetch additional details based on the transactionNo and update modal content here
-                var modalBody = document.getElementById('modalBody');
-                modalBody.innerHTML = 'Transaction details for ' + transactionNo;
+            function updateDirection(direction) {
+                let currentPageElement = document.getElementById('currentPage');
+                let currentPage = parseInt(currentPageElement.innerHTML);
+
+                if (direction === 'previous') {
+                    if (currentPage > 1) {
+                        currentPage--;
+                        document.getElementById("nextButton").style.display = 'block';
+                    }
+                } else {
+                    currentPage++;
+                }
+
+                currentPageElement.innerHTML = currentPage.toString();
+
+                // Gọi hàm search để thực hiện truy vấn với trang mới
+                search();
             }
+
         </script>
     </body>
 </html>

@@ -83,18 +83,24 @@ public class TransactionManagementController extends HttpServlet {
 
         PaymentDAO paymentDao = new PaymentDAO();
         UserDAO userDao = new UserDAO();
-        
-        
+
         String optionType = request.getParameter("optionType");
         String priceFrom = request.getParameter("priceFrom");
         String priceTo = request.getParameter("priceTo");
         String transactionType = request.getParameter("optionTransactionType");
         String productName = request.getParameter("productName");
+        String currentPage = request.getParameter("currentPage");
+        int recordsPerPage = 10;
 
         // Tìm kiếm và lấy dữ liệu từ cơ sở dữ liệu dựa trên các trường được chọn
         if (optionType != null && !optionType.isEmpty()) {
-            
-            ArrayList<Payment> paymentList1 = paymentDao.getUserTransactionHistoryByTypeOfProduct(optionType);
+
+            ArrayList<Payment> paymentList1 = paymentDao.getUserTransactionHistoryByTypeOfProduct(optionType, currentPage, recordsPerPage);
+            // Kiểm tra xem có đủ bản ghi hay không
+            boolean endReached = (paymentList1.size() < recordsPerPage);
+
+            // Đặt biến endReached trong request để sử dụng trong JSP
+//            request.setAttribute("endReached", endReached);
             StringBuilder htmlBuilder = new StringBuilder();
 
             for (Payment o : paymentList1) {
@@ -161,7 +167,12 @@ public class TransactionManagementController extends HttpServlet {
             out.println(htmlBuilder.toString());
 
         } else if (priceFrom != null && priceTo != null && !priceFrom.isEmpty() && !priceTo.isEmpty()) {
-            ArrayList<Payment> paymentList2 = paymentDao.getUserTransactionHistoryByPriceOfProduct(priceFrom, priceTo);
+            ArrayList<Payment> paymentList2 = paymentDao.getUserTransactionHistoryByPriceOfProduct(priceFrom, priceTo, currentPage, recordsPerPage);
+            // Kiểm tra xem có đủ bản ghi hay không
+            boolean endReached = (paymentList2.size() < recordsPerPage);
+
+            // Đặt biến endReached trong request để sử dụng trong JSP
+//            request.setAttribute("endReached", endReached);
             StringBuilder htmlBuilder = new StringBuilder();
 
             for (Payment o : paymentList2) {
@@ -226,7 +237,12 @@ public class TransactionManagementController extends HttpServlet {
             }
             out.println(htmlBuilder.toString());
         } else if (transactionType != null && !transactionType.isEmpty()) {
-            ArrayList<Payment> paymentList3 = paymentDao.getUserTransactionHistoryByTypeOfTransaction(transactionType);
+            ArrayList<Payment> paymentList3 = paymentDao.getUserTransactionHistoryByTypeOfTransaction(transactionType, currentPage, recordsPerPage);
+            // Kiểm tra xem có đủ bản ghi hay không
+            boolean endReached = (paymentList3.size() < recordsPerPage);
+
+            // Đặt biến endReached trong request để sử dụng trong JSP
+//            request.setAttribute("endReached", endReached);
             StringBuilder htmlBuilder = new StringBuilder();
 
             for (Payment o : paymentList3) {
@@ -292,12 +308,16 @@ public class TransactionManagementController extends HttpServlet {
 
             out.println(htmlBuilder.toString());
         } else if (productName != null && !productName.isEmpty()) {
-            User anUser = new User();
-            ArrayList<Payment> paymentList4 = paymentDao.getUserTransactionHistoryByNameOfProduct(productName);
+            ArrayList<Payment> paymentList4 = paymentDao.getUserTransactionHistoryByNameOfProduct(productName, currentPage, recordsPerPage);
+            // Kiểm tra xem có đủ bản ghi hay không
+            boolean endReached = (paymentList4.size() < recordsPerPage);
+
+            // Đặt biến endReached trong request để sử dụng trong JSP
+//            request.setAttribute("endReached", endReached);
             StringBuilder htmlBuilder = new StringBuilder();
 
             for (Payment o : paymentList4) {
-                anUser = userDao.getUserbyId(o.getCreatedBy());
+                User anUser = userDao.getUserbyId(o.getCreatedBy());
                 htmlBuilder.append("<tr class=\"text-center\">\n")
                         .append("    <td>").append(o.getTransactionNo()).append("</td>\n")
                         .append("    <td>").append(o.getAmount()).append("</td>\n");

@@ -16,3 +16,6 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css
 .font-size-icon{
     font-size: 1.5rem;
 }
+.button-fake{
+    cursor: pointer;
+}
