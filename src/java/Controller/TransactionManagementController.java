@@ -61,9 +61,9 @@ public class TransactionManagementController extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 //        processRequest(request, response);
-        PaymentDAO dao = new PaymentDAO();
-        ArrayList<Payment> paymentList = dao.getAllPayment();
-        request.setAttribute("transactionHistory", paymentList);
+//        PaymentDAO dao = new PaymentDAO();
+//        ArrayList<Payment> paymentList = dao.getAllPayment();
+//        request.setAttribute("transactionHistory", paymentList);
         request.getRequestDispatcher("TransactionManagement.jsp").forward(request, response);
     }
 
@@ -96,11 +96,6 @@ public class TransactionManagementController extends HttpServlet {
         if (optionType != null && !optionType.isEmpty()) {
 
             ArrayList<Payment> paymentList1 = paymentDao.getUserTransactionHistoryByTypeOfProduct(optionType, currentPage, recordsPerPage);
-            // Kiểm tra xem có đủ bản ghi hay không
-            boolean endReached = (paymentList1.size() < recordsPerPage);
-
-            // Đặt biến endReached trong request để sử dụng trong JSP
-//            request.setAttribute("endReached", endReached);
             StringBuilder htmlBuilder = new StringBuilder();
 
             for (Payment o : paymentList1) {
@@ -169,10 +164,6 @@ public class TransactionManagementController extends HttpServlet {
         } else if (priceFrom != null && priceTo != null && !priceFrom.isEmpty() && !priceTo.isEmpty()) {
             ArrayList<Payment> paymentList2 = paymentDao.getUserTransactionHistoryByPriceOfProduct(priceFrom, priceTo, currentPage, recordsPerPage);
             // Kiểm tra xem có đủ bản ghi hay không
-            boolean endReached = (paymentList2.size() < recordsPerPage);
-
-            // Đặt biến endReached trong request để sử dụng trong JSP
-//            request.setAttribute("endReached", endReached);
             StringBuilder htmlBuilder = new StringBuilder();
 
             for (Payment o : paymentList2) {
@@ -238,11 +229,6 @@ public class TransactionManagementController extends HttpServlet {
             out.println(htmlBuilder.toString());
         } else if (transactionType != null && !transactionType.isEmpty()) {
             ArrayList<Payment> paymentList3 = paymentDao.getUserTransactionHistoryByTypeOfTransaction(transactionType, currentPage, recordsPerPage);
-            // Kiểm tra xem có đủ bản ghi hay không
-            boolean endReached = (paymentList3.size() < recordsPerPage);
-
-            // Đặt biến endReached trong request để sử dụng trong JSP
-//            request.setAttribute("endReached", endReached);
             StringBuilder htmlBuilder = new StringBuilder();
 
             for (Payment o : paymentList3) {
@@ -309,11 +295,6 @@ public class TransactionManagementController extends HttpServlet {
             out.println(htmlBuilder.toString());
         } else if (productName != null && !productName.isEmpty()) {
             ArrayList<Payment> paymentList4 = paymentDao.getUserTransactionHistoryByNameOfProduct(productName, currentPage, recordsPerPage);
-            // Kiểm tra xem có đủ bản ghi hay không
-            boolean endReached = (paymentList4.size() < recordsPerPage);
-
-            // Đặt biến endReached trong request để sử dụng trong JSP
-//            request.setAttribute("endReached", endReached);
             StringBuilder htmlBuilder = new StringBuilder();
 
             for (Payment o : paymentList4) {

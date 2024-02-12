@@ -142,7 +142,7 @@
                 let transactionType = document.getElementById('transactionType').value;
                 let productName = document.getElementById('productName').value;
                 let currentPage = document.getElementById('currentPage').innerHTML;
-                let notification = document.getElementById('notification');
+                let notifications = document.getElementById('notification');
 
                 $.ajax({
                     url: 'transactionmanagement',
@@ -159,16 +159,21 @@
                         // Xóa nội dung cũ trong bảng trước khi hiển thị dữ liệu mới
                         let row = document.getElementById("transactionTableBody");
                         row.innerHTML = "";
-
                         if (response !== null && response.trim() !== "") {
                             // Thêm dữ liệu mới vào bảng
                             row.innerHTML += response;
                             document.getElementById("nav-pagination").style.display = 'block';
-                            notification.innerHTML = "";
-                        }else {//chưa có dữ liệu, không hiển thị pagination
-//                            document.getElementById("nav-pagination").style.display = 'none';
-                            notification.innerHTML = "--- Đã hiển thị hết bản ghi ---";
+                            notifications.innerHTML = "";
+                        } else {//hết dữ liệu để hiển thị
+
+                            notifications.innerHTML = "--- Đã hiển thị hết bản ghi ---";
                             document.getElementById("nextButton").style.display = 'none';
+                        }
+                        // Ẩn nút "Previous" khi ở trang đầu tiên
+                        if (currentPage === "1") {
+                            preButton.style.display = 'none';
+                        } else {
+                            preButton.style.display = 'block';
                         }
                     },
                     error: function () {
@@ -177,15 +182,7 @@
                 });
             }
             function clearFilter() {
-                document.getElementById("optionType").value = "";
-                document.getElementById('input-valid-price-from').value = "";
-                document.getElementById('input-valid-price-to').value = "";
-                document.getElementById('transactionType').value = "";
-                document.getElementById('productName').value = "";
-
-                // Gọi lại hàm search để xoá bỏ dữ liệu trong bảng
-                search();
-                 document.getElementById("nav-pagination").style.display = 'none';
+                window.location.href = "transactionmanagement";
             }
             function updateDirection(direction) {
                 let currentPageElement = document.getElementById('currentPage');
@@ -199,13 +196,11 @@
                 } else {
                     currentPage++;
                 }
-
                 currentPageElement.innerHTML = currentPage.toString();
 
                 // Gọi hàm search để thực hiện truy vấn với trang mới
                 search();
             }
-
         </script>
     </body>
 </html>
