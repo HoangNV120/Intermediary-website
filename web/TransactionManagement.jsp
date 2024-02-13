@@ -6,6 +6,9 @@
 
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<c:if test="${sessionScope.accountSession == null}">
+    <c:redirect url="login"/> <!-- Chuyển hướng đến trang login nếu session không tồn tại -->
+</c:if>
 <!DOCTYPE html>
 <html>
     <head>
@@ -171,6 +174,10 @@
                         }
                         // Ẩn nút "Previous" khi ở trang đầu tiên
                         if (currentPage === "1") {
+//                            JavaScript có khả năng truy cập các biến toàn cục (global variables) từ bất kỳ hàm nào, 
+//                            kể cả khi biến đó được khai báo bên ngoài hoặc trong một hàm khác.
+//                            Ở đây preButton đã được gọi thông qua câu lệnh document.getElementById("preButton")
+//                              Vì vậy có thể trỏ tới nó bằng id "preButton" mà không cần khai báo lại
                             preButton.style.display = 'none';
                         } else {
                             preButton.style.display = 'block';
@@ -182,8 +189,28 @@
                 });
             }
             function clearFilter() {
-                window.location.href = "transactionmanagement";
+                // Xóa giá trị của tất cả các ô input và select-option
+                var allInputs = document.querySelectorAll("input, select");
+                for (var i = 0; i < allInputs.length; i++) {
+                    var currentInput = allInputs[i];
+                    if (currentInput.tagName.toLowerCase() === "input" && currentInput.type === "text") {
+                        currentInput.value = "";
+                    } else if (currentInput.tagName.toLowerCase() === "select") {
+                        currentInput.selectedIndex = 0; // Chọn lại option mặc định
+                    }
+                }
+
+                // Đặt lại trang về trang đầu tiên
+                document.getElementById("currentPage").innerHTML = "1";
+
+                // Ẩn thông báo và bảng kết quả
+                document.getElementById("notification").innerHTML = "";
+                document.getElementById("transactionTableBody").innerHTML = "";
+                document.getElementById("nav-pagination").style.display = 'none';
+                document.getElementById("preButton").style.display = 'none';
+                document.getElementById("nextButton").style.display = 'block';
             }
+
             function updateDirection(direction) {
                 let currentPageElement = document.getElementById('currentPage');
                 let currentPage = parseInt(currentPageElement.innerHTML);

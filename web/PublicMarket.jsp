@@ -21,7 +21,7 @@
         <jsp:include page="header.jsp"></jsp:include>
 
             <div class="container mt-5">
-                <div class="container d-flex justify-content-around justify-content-center">
+                <div class="container d-flex justify-content-around justify-content-center mt-4 mb-4">
                     <div class="row">
                         <!-------------------  ----------------------------->
                         <form class="col" onsubmit="searchValidation1(); search(); return false">  
@@ -63,21 +63,21 @@
                     </div>
                 </div>
                 <table> 
-                    
-                <!--Lưu ý: Nếu đã gửi yêu cầu ajax từ jsp tới servlet, thì việc sử dụng form - tức là gửi yêu cầu từ jsp tới servlet theo cách truyền thống, sẽ không có tác dụng-->                   
-                    
+
+                    <!--Lưu ý: Nếu đã gửi yêu cầu ajax từ jsp tới servlet, thì việc sử dụng form - tức là gửi yêu cầu từ jsp tới servlet theo cách truyền thống, sẽ không có tác dụng-->                   
+
                     <div class="row" id="tableBody"> <!--có thể là để id tableBody ở đây hoặc chỗ khác -->
                         <!--dùng để hiển thị phần dữ liệu (response) được phản hồi từ servlet sau khi gửi yêu cầu ajax thành công tới servlet từ jsp-->
-                    
+
                         <!--đống dưới này sẽ cần được convert sang mã java (viết ở bên trang servlet - tương tự như trang transaction management 
                         với những điều kiện như if else, để phục vụ cho việc tạo các thẻ html (từ servlet) 
                         sau đó mới phản hồi lại jsp khi yêu cầu ajax thành công-->
-                        
+
                         <!--và đương nhiên là sẽ cần xoá đoạn mã trong id="tableBody" này vì nó sẽ không có tác động gì sau khi đã có ajax-->
-                        
-<!--                        việc cần làm là copy đoạn mã này sang phần println("") của mã java, và nó sẽ tự viết hầu hết những phần html đã có => thành mã java
-                        sau đó những đoạn liên quan tới jsp, jstl thì cần kết hợp mã java để thực hiện...-->
-                        
+
+                        <!--                        việc cần làm là copy đoạn mã này sang phần println("") của mã java, và nó sẽ tự viết hầu hết những phần html đã có => thành mã java
+                                                sau đó những đoạn liên quan tới jsp, jstl thì cần kết hợp mã java để thực hiện...-->
+
                     <c:forEach var="product" items="${requestScope.pdList}" varStatus="loop">
                         <div class="col-md-3 mb-4">
                             <div class="card" style="height: 100%">
@@ -126,6 +126,7 @@
                     </ul>
                 </nav>-->
         <nav class="mt-4" id="nav-pagination" style="display: none">
+            <!--mặc định là để display none cho pagination vì lúc này chưa hiển thị bản ghi-->
             <ul class="pagination justify-content-center">
                 <!-- Nút "Previous" -->
                 <li class="page-item">
@@ -194,7 +195,7 @@
 //                            let priceTo = document.getElementById('input-valid-price-to').value;
 //                            let transactionType = document.getElementById('transactionType').value;
 //                            let productName = document.getElementById('productName').value;
-//                            let currentPage = document.getElementById('currentPage').innerHTML;
+                            let currentPage = document.getElementById('currentPage').innerHTML;
 //                            let notifications = document.getElementById('notification');
 
                             $.ajax({
@@ -208,7 +209,7 @@
 //                                    priceTo: priceTo,       
 //                                    optionTransactionType: transactionType,
 //                                    productName: productName,
-//                                    currentPage: currentPage
+                                    currentPage: currentPage
                                 },
                                 success: function (response) {
                                     // Xóa nội dung cũ trong bảng trước khi hiển thị dữ liệu mới
@@ -225,6 +226,10 @@
                                         document.getElementById("nextButton").style.display = 'none';
                                     }
                                     // Ẩn nút "Previous" khi ở trang đầu tiên
+//                            JavaScript có khả năng truy cập các biến toàn cục (global variables) từ bất kỳ hàm nào, 
+//                            kể cả khi biến đó được khai báo bên ngoài hoặc trong một hàm khác.
+//                            Ở đây preButton đã được gọi thông qua câu lệnh document.getElementById("preButton")
+//                              Vì vậy có thể trỏ tới nó bằng id "preButton" mà không cần khai báo lại
                                     if (currentPage === "1") {
                                         preButton.style.display = 'none';
                                     } else {
