@@ -166,7 +166,7 @@
                             notifications.innerHTML = "";
                         } else {//hết dữ liệu để hiển thị
 
-                            notifications.innerHTML = "--- Đã hiển thị hết bản ghi ---";
+                            notifications.innerHTML = "--- Không còn bản ghi phù hợp ---";
                             document.getElementById("nextButton").style.display = 'none';
                         }
                         // Ẩn nút "Previous" khi ở trang đầu tiên
