@@ -6,6 +6,9 @@
 
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<c:if test="${sessionScope.accountSession == null}">
+    <c:redirect url="login"/> <!-- Chuyển hướng đến trang login nếu session không tồn tại -->
+</c:if>
 <!DOCTYPE html>
 <html>
     <head>
@@ -142,7 +145,7 @@
                 let transactionType = document.getElementById('transactionType').value;
                 let productName = document.getElementById('productName').value;
                 let currentPage = document.getElementById('currentPage').innerHTML;
-                let notification = document.getElementById('notification');
+                let notifications = document.getElementById('notification');
 
                 $.ajax({
                     url: 'transactionmanagement',
@@ -159,16 +162,25 @@
                         // Xóa nội dung cũ trong bảng trước khi hiển thị dữ liệu mới
                         let row = document.getElementById("transactionTableBody");
                         row.innerHTML = "";
-
                         if (response !== null && response.trim() !== "") {
                             // Thêm dữ liệu mới vào bảng
                             row.innerHTML += response;
                             document.getElementById("nav-pagination").style.display = 'block';
-                            notification.innerHTML = "";
-                        }else {//chưa có dữ liệu, không hiển thị pagination
-//                            document.getElementById("nav-pagination").style.display = 'none';
-                            notification.innerHTML = "--- Đã hiển thị hết bản ghi ---";
+                            notifications.innerHTML = "";
+                        } else {//hết dữ liệu để hiển thị
+
+                            notifications.innerHTML = "--- Không còn bản ghi phù hợp ---";
                             document.getElementById("nextButton").style.display = 'none';
+                        }
+                        // Ẩn nút "Previous" khi ở trang đầu tiên
+                        if (currentPage === "1") {
+//                            JavaScript có khả năng truy cập các biến toàn cục (global variables) từ bất kỳ hàm nào, 
+//                            kể cả khi biến đó được khai báo bên ngoài hoặc trong một hàm khác.
+//                            Ở đây preButton đã được gọi thông qua câu lệnh document.getElementById("preButton")
+//                              Vì vậy có thể trỏ tới nó bằng id "preButton" mà không cần khai báo lại
+                            preButton.style.display = 'none';
+                        } else {
+                            preButton.style.display = 'block';
                         }
                     },
                     error: function () {
@@ -177,16 +189,28 @@
                 });
             }
             function clearFilter() {
-                document.getElementById("optionType").value = "";
-                document.getElementById('input-valid-price-from').value = "";
-                document.getElementById('input-valid-price-to').value = "";
-                document.getElementById('transactionType').value = "";
-                document.getElementById('productName').value = "";
+                // Xóa giá trị của tất cả các ô input và select-option
+                var allInputs = document.querySelectorAll("input, select");
+                for (var i = 0; i < allInputs.length; i++) {
+                    var currentInput = allInputs[i];
+                    if (currentInput.tagName.toLowerCase() === "input" && currentInput.type === "text") {
+                        currentInput.value = "";
+                    } else if (currentInput.tagName.toLowerCase() === "select") {
+                        currentInput.selectedIndex = 0; // Chọn lại option mặc định
+                    }
+                }
 
-                // Gọi lại hàm search để xoá bỏ dữ liệu trong bảng
-                search();
-                 document.getElementById("nav-pagination").style.display = 'none';
+                // Đặt lại trang về trang đầu tiên
+                document.getElementById("currentPage").innerHTML = "1";
+
+                // Ẩn thông báo và bảng kết quả
+                document.getElementById("notification").innerHTML = "";
+                document.getElementById("transactionTableBody").innerHTML = "";
+                document.getElementById("nav-pagination").style.display = 'none';
+                document.getElementById("preButton").style.display = 'none';
+                document.getElementById("nextButton").style.display = 'block';
             }
+
             function updateDirection(direction) {
                 let currentPageElement = document.getElementById('currentPage');
                 let currentPage = parseInt(currentPageElement.innerHTML);
@@ -199,13 +223,11 @@
                 } else {
                     currentPage++;
                 }
-
                 currentPageElement.innerHTML = currentPage.toString();
 
                 // Gọi hàm search để thực hiện truy vấn với trang mới
                 search();
             }
-
         </script>
     </body>
 </html>

@@ -26,74 +26,86 @@
     <!------------------------------new body-------------------------------------->
     <body>
         <jsp:include page="header.jsp"></jsp:include>
-        <div class="body-productlist container mb-3 mt-3">
-            <h3 class="text-center">Danh mục sản phẩm</h3>
+            <div class="body-productlist container mb-3 mt-3">
+                <h3 class="text-center">Danh mục sản phẩm</h3>
                 <div class="row">
                     <div class="col-md-3 col-6 d-flex justify-content-center">
-                        <div class="card card-item">
-                            <img
-                                src="./logo_icon_blabla/wallpaper4k_universe.jpg"
-                                class="card-img-top"
-                                alt="..."
-                                />
+                        <div class="card card-item" style="height: 100%">
+                            <img style="height: 65%"
+                                 src="./logo_icon_blabla/document.jpg"
+                                 class="card-img-top"
+                                 alt="..."
+                                 />
                             <div class="card-body">
                                 <h5 class="card-title">Tài liệu</h5>
                                 <p class="card-text">
                                     Tài liệu học tập cho các môn học, chuyên ngành...
                                 </p>
-                                <a href="#" class="btn btn-primary d-block text-center">Chi tiết</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-3 col-6 d-flex justify-content-center">
-                        <div class="card card-item">
-                            <img
-                                src="./logo_icon_blabla/wallpaper4k_universe.jpg"
-                                class="card-img-top"
-                                alt="..."
-                                />
-                            <div class="card-body">
-                                <h5 class="card-title">Tài khoản</h5>
-                                <p class="card-text">
-                                    Tài khoản mạng xã hội, giáo dục, thương mại điện tử...
-                                </p>
-                                <a href="#" class="btn btn-primary d-block text-center">Chi tiết</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-3 col-6 d-flex justify-content-center">
-                        <div class="card card-item">
-                            <img
-                                src="./logo_icon_blabla/wallpaper4k_universe.jpg"
-                                class="card-img-top"
-                                alt="..."
-                                />
-                            <div class="card-body">
-                                <h5 class="card-title">Phần mềm</h5>
-                                <p class="card-text">
-                                    Các phần mềm, công cụ hỗ trợ quản lý...
-                                </p>
-                                <a href="#" class="btn btn-primary d-block text-center">Chi tiết</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-3 col-6 d-flex justify-content-center">
-                        <div class="card card-item">
-                            <img
-                                src="./logo_icon_blabla/wallpaper4k_universe.jpg"
-                                class="card-img-top"
-                                alt="..."
-                                />
-                            <div class="card-body">
-                                <h5 class="card-title">Khác</h5>
-                                <p class="card-text">
-                                    Các loại sản phẩm giao dịch trung gian khác
-                                </p>
-                                <a href="#" class="btn btn-primary d-block text-center">Chi tiết</a>
-                            </div>
+                            <c:url value="publicmarket" var="productTypeURL">
+                                <c:param name="productType" value="Tài liệu" />
+                            </c:url>
+                            <a href="${productTypeURL}" class="btn btn-primary d-block text-center">Chi tiết</a>
                         </div>
                     </div>
                 </div>
+                <div class="col-md-3 col-6 d-flex justify-content-center">
+                    <div class="card card-item" style="height: 100%">
+                        <img style="height: 65%"
+                             src="./logo_icon_blabla/account.jpg"
+                             class="card-img-top"
+                             alt="..."
+                             />
+                        <div class="card-body">
+                            <h5 class="card-title">Tài khoản</h5>
+                            <p class="card-text">
+                                Tài khoản mạng xã hội, giáo dục, thương mại điện tử...
+                            </p>
+                            <c:url value="publicmarket" var="productTypeURL">
+                                <c:param name="productType" value="Tài khoản" />
+                            </c:url>
+                            <a href="${productTypeURL}" class="btn btn-primary d-block text-center">Chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 d-flex justify-content-center">
+                    <div class="card card-item" style="height: 100%">
+                        <img style="height: 65%"
+                             src="./logo_icon_blabla/software.jpg"
+                             class="card-img-top"
+                             alt="..."
+                             />
+                        <div class="card-body">
+                            <h5 class="card-title">Phần mềm</h5>
+                            <p class="card-text">
+                                Các phần mềm, công cụ hỗ trợ quản lý...
+                            </p>
+                            <c:url value="publicmarket" var="productTypeURL">
+                                <c:param name="productType" value="Phần mềm" />
+                            </c:url>
+                            <a href="${productTypeURL}" class="btn btn-primary d-block text-center">Chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 d-flex justify-content-center">
+                    <div class="card card-item" style="height: 100%">
+                        <img style="height: 65%"
+                             src="./logo_icon_blabla/other.jpg"
+                             class="card-img-top"
+                             alt="..."
+                             />
+                        <div class="card-body">
+                            <h5 class="card-title">Khác</h5>
+                            <p class="card-text">
+                                Các loại sản phẩm giao dịch trung gian khác
+                            </p>
+                            <c:url value="publicmarket" var="productTypeURL">
+                                <c:param name="productType" value="Khác" />
+                            </c:url>
+                            <a href="${productTypeURL}" class="btn btn-primary d-block text-center">Chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
         <div class="footer container">
             <h6 class="text-center">Copyright <i class="fa-regular fa-copyright"></i> ITS 2024 | All Rights Reserved.</h6>
