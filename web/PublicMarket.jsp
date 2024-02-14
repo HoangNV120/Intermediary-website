@@ -28,7 +28,7 @@
                             <!--return false: ngăn chặn sự kiện submit mặc định. Chỉ khi "searchValidation1(); search();" thành công-->
                             <div class="d-flex justify-content-center align-items-center gap-select-search" style="margin: auto">
                                 <input id="productName" class="select-input form-control" name="productName" placeholder="Tên sản phẩm" type="text">
-                                <button class="btn btn-primary">Tìm</button>
+                                <button class="btn btn-outline-success">Tìm</button>
                             </div>
                         </form>
                         <!-------------------  ----------------------------->
@@ -36,7 +36,7 @@
                             <!--return false: ngăn chặn sự kiện submit mặc định. Chỉ khi "searchValidation1(); search();" thành công-->
                             <div class="d-flex justify-content-center align-items-center gap-select-search" style="margin: auto">
                                 <input id="productName" class="select-input form-control" name="productName" placeholder="Tên sản phẩm" type="text">
-                                <button class="btn btn-primary">Tìm</button>
+                                <button class="btn btn-outline-success">Tìm</button>
                             </div>
                         </form>
                     </div>
@@ -46,7 +46,7 @@
                             <!--return false: ngăn chặn sự kiện submit mặc định. Chỉ khi "searchValidation1(); search();" thành công-->
                             <div class="d-flex justify-content-center align-items-center gap-select-search" style="margin: auto">
                                 <input id="productName" class="select-input form-control" name="productName" placeholder="Tên sản phẩm" type="text">
-                                <button class="btn btn-primary">Tìm</button>
+                                <button class="btn btn-outline-success">Tìm</button>
                             </div>
                         </form>
                         <!------------------- ----------------------------->
@@ -54,12 +54,12 @@
                             <!--return false: ngăn chặn sự kiện submit mặc định. Chỉ khi "searchValidation1(); search();" thành công-->
                             <div class="d-flex justify-content-center align-items-center gap-select-search" style="margin: auto">
                                 <input id="productName" class="select-input form-control" name="productName" placeholder="Tên sản phẩm" type="text">
-                                <button class="btn btn-primary">Tìm</button>
+                                <button class="btn btn-outline-success">Tìm</button>
                             </div>
                         </form>
                     </div>
                     <div class="row">
-                        <button class="btn btn-primary" onclick="clearFilter();">Bỏ lọc</button>
+                        <button class="btn btn-outline-success" onclick="clearFilter();">Bỏ lọc</button>
                     </div>
                 </div>
                 <table> 
@@ -98,7 +98,7 @@
                                     <p class="card-text">Người bán: ${product.createdBy}</p>
                                     <p class="card-text product-description" id="productDescription_${loop.index}">Mô tả: ${product.description}</p>
                                     <p class="card-text">Giá: ${product.price}</p>
-                                    <a href="#" class="btn btn-primary d-block text-center">Chi tiết</a>
+                                    <a href="#" class="btn btn-success d-block text-center">Chi tiết</a>
                                 </div>
                             </div>
 

@@ -38,7 +38,7 @@
         </c:if>          
         <c:if test="${sessionScope.accountSession == null}">
             <div class="login">
-                <a class="btn btn-primary" href="login">Đăng nhập</a>
+                <a class="btn btn-dark" href="login">Đăng nhập</a>
             </div>
         </c:if>
     </div>

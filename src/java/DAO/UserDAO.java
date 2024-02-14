@@ -242,7 +242,7 @@ public class UserDAO extends MyDAO {
 //        for (User obj : userList) {
 //            System.out.println(obj);
 //        }
-
+//     dao.insertNewAccount(username, encryptedPass, "intermediarysystem1755@gmail.com");
 //        User anUser = dao.login("u", "123");
 //        System.out.println(anUser);
 
