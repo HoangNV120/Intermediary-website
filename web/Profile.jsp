@@ -37,7 +37,7 @@
                                 <div  class="col-md-12"><label class="labels fw-bold ">Mô tả</label><input type="text" name="des" class="form-control" rows="5" placeholder="" value="${profile.description}" required=""/></div>                   
                             </div>
                             <div class="d-flex justify-content-around">
-                                <div class="mt-5 text-center"><button id="back" class="btn btn-primary profile-button" type="button">Quay lại</button></div>
+                                <div class="mt-5 text-center"><button id="back" class="btn btn-primary profile-button" type="button">Về trang chủ</button></div>
                                 <div class="mt-5 text-center"><button class="btn btn-primary profile-button" type="submit">Lưu</button></div>
                             </div>
                         </form>

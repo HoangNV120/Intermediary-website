@@ -80,7 +80,6 @@
                         <ul class="dropdown-menu">
                             <li><a class="dropdown-item" href="#">Nạp Tiền</a></li>
                             <li><a class="dropdown-item" href="#">Yêu Cầu Rút Tiền</a></li>
-
                         </ul>
                     </li>
                 </c:if>

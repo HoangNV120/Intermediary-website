@@ -26,8 +26,8 @@
         <jsp:include page="header.jsp"></jsp:include>
         <h3 class="text-center mt-3 mb-3">Lịch sử giao dịch</h3>
         <div class="container" style="margin: auto">
-            <div class="container d-flex justify-content-around justify-content-center">
-                <div class="row">
+            <div class="container d-flex justify-content-around justify-content-center" style="gap: 0 1rem">
+                <div class="row" style="gap: 1rem 1rem">
                     <!------------------- Tìm lịch sử giao dịch theo loại sản phẩm ----------------------------->
                     <form class="col" onsubmit="searchValidation1(); search(); return false">
                         <div class="d-flex justify-content-center align-items-center gap-select-search" style="margin: auto">
@@ -50,7 +50,7 @@
                         </div>
                     </form>
                 </div>
-                <div class="row">
+                <div class="row" style="gap: 1rem 1rem">
                     <!------------------- Tìm lịch sử giao dịch theo loại giao dịch (+ hoặc -) ----------------------------->
                     <form class="col" onsubmit="searchValidation3(); search(); return false">
                         <div class="d-flex justify-content-center align-items-center gap-select-search" style="margin: auto">
