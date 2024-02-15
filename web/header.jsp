@@ -56,15 +56,11 @@
                     <a class="nav-link" aria-current="page" href="homepage">Trang chủ</a>
                 </li>
                 <li class="nav-item">
-                    <!--<a class="nav-link" aria-current="page" href="publicmarket">Chợ công khai</a>-->
-                    <c:url value="publicmarket" var="allProductsURL">
-                        <!-- Không cần tham số cho productType => chuyển hướng tới publicmarket với list of all product -->
-                    </c:url>
-                    <a class="nav-link" aria-current="page" href="${allProductsURL}" class="btn btn-primary d-block text-center">Chợ công khai</a>
+                    <a class="nav-link" aria-current="page" href="PublicMarket.jsp">Chợ công khai</a>
                 </li>
                 <c:if test="${sessionScope.accountSession != null}">
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Giao Dịch</a>
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Đơn hàng</a>
                         <ul class="dropdown-menu">
                             <li><a class="dropdown-item" href="#">Đơn mua của tôi</a></li>
                             <li><a class="dropdown-item" href="#">Đơn bán của tôi</a></li>

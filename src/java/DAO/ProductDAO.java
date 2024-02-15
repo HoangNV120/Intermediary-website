@@ -150,7 +150,7 @@ public class ProductDAO extends MyDAO {
 
     public static void main(String[] args) {
         ProductDAO dao = new ProductDAO();
-        ArrayList<Product> pdList = dao.getAllProductByProductOwnerEveryone(1, "1", 100);
+        ArrayList<Product> pdList = dao.getAllProduct("1", 100);
         for (Product product : pdList) {
             System.out.println(product);
         }

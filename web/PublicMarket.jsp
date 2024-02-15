@@ -33,7 +33,6 @@
         </style>
     </head>
     <body>
-
         <jsp:include page="header.jsp"></jsp:include>
 
             <div class="container mt-5">
@@ -44,7 +43,7 @@
                             <!--return false: ngăn chặn sự kiện submit mặc định. Chỉ khi "searchValidation1(); search();" thành công-->
                             <div class="d-flex justify-content-center align-items-center gap-select-search" style="margin: auto">
                                 <input id="nameProduct" class="select-input form-control" name="nameProduct" placeholder="Tên sản phẩm" type="text">
-                                <button class="btn btn-primary">Tìm</button>
+                                <button class="btn btn-outline-success">Tìm</button>
                             </div>
                         </form>
 
@@ -59,48 +58,33 @@
                                     <option value="Phần mềm">Phần mềm</option>
                                     <option value="Khác">Khác</option>
                                 </select>
-                                <button class="btn btn-primary">Tìm</button>
+                                <button class="btn btn-outline-success">Tìm</button>
                             </div>
                         </form>
-                    </div>
-                    <div class="row" style="gap: 1rem 1rem">
-                        <!------------------- Tìm kiếm sản phẩm theo mức giá ----------------------------->
+                           <!------------------- Tìm kiếm sản phẩm theo mức giá ----------------------------->
                         <form class="col" onsubmit="searchValidation3(); search(); return false">
                             <!--return false: ngăn chặn sự kiện submit mặc định. Chỉ khi "searchValidation1(); search();" thành công-->
                             <div class="d-flex justify-content-center align-items-center gap-select-search" style="margin: auto">
                                 <input id="priceProductFrom" class="select-input form-control" style="width: 6.3rem;" placeholder="Giá SP từ" pattern="^[0-9]+(\.[0-9]+)?$" name="priceProductFrom">
                                 <input id="priceProductTo" class="select-input form-control" style="width: 6.3rem;" placeholder="Giá SP đến" pattern="^[0-9]+(\.[0-9]+)?$" name="priceProductTo">
-                                <button class="btn btn-primary">Tìm</button>
+                                <button class="btn btn-outline-success">Tìm</button>
                             </div>
                         </form>
+                    </div>
+                    <!--<div class="row" style="gap: 1rem 1rem">-->
+                     
+                        
 
-                    <c:if test="${sessionScope.accountSession != null}">
-                        <!------------------- Tìm kiếm theo phân quyền: Của tôi/Của mọi người ----------------------------->
-                        <form class="col" onsubmit="searchValidation4(); search(); return false">
-                            <!--return false: ngăn chặn sự kiện submit mặc định. Chỉ khi "searchValidation1(); search();" thành công-->
-                            <div class="d-flex justify-content-center align-items-center gap-select-search" style="margin: auto">
-                                <select id="productOwner" name="productOwner" class="select-input form-control">
-                                    <option value="">-- Người sở hữu --</option>
-                                    <option value="Me">Tôi</option>
-                                    <option value="Everyone">Mọi người</option>
-                                </select>
-                                <button class="btn btn-primary">Tìm</button>
-                            </div>
-                        </form>
-                    </c:if>
-                </div>
                 <div class="row">
                     <div class="col d-flex justify-content-center align-items-center gap-select-search" style="gap: 1rem 1rem">
-                        <button style="height: 100%" class="btn btn-primary" onclick="clearFilter();">Bỏ lọc</button>
+                        <button style="height: 100%" class="btn btn-outline-success" onclick="clearFilter();">Bỏ lọc</button>
                         <c:if test="${sessionScope.accountSession != null}">
-                            <button style="height: 100%" class="btn btn-primary" onclick="">Quản lý</button>
+                            <button style="height: 100%" class="btn btn-outline-success" onclick="">Thêm mới</button>
                         </c:if>
                     </div>
 
                 </div>
             </div>
-
-            <!--Lưu ý: Nếu đã gửi yêu cầu ajax từ jsp tới servlet, thì việc sử dụng form - tức là gửi yêu cầu từ jsp tới servlet theo cách truyền thống, sẽ không có tác dụng-->                   
 
             <div class="row" id="tableBody"> 
                 <!--hiển thị phần dữ liệu (response) được phản hồi từ servlet sau khi gửi yêu cầu ajax thành công tới servlet từ jsp-->
@@ -124,7 +108,7 @@
                                 <p class="card-text">Người bán: ${product.createdBy}</p>
                                 <p class="card-text product-description" id="productDescription_${loop.index}">Mô tả: ${product.description}</p>
                                 <p class="card-text">Giá: ${product.price}</p>
-                                <a href="#" class="btn btn-primary d-block text-center">Chi tiết</a>
+                                <a href="#" class="btn btn-outline-success d-block text-center">Chi tiết</a>
                             </div>
                         </div>
                     </div>
@@ -134,6 +118,7 @@
                     </c:if>
                 </c:forEach>
             </div>
+            <h5 id="notification" class="text-center mt-3 mb-3"></h5>
         </div>
         <nav class="mt-4" id="nav-pagination" style="display: none">
             <!--mặc định là để display none cho pagination vì lúc này chưa hiển thị bản ghi-->
@@ -165,6 +150,10 @@
                     }
                 });
             });
+            
+            //gửi yêu cầu ajax tới servlet để hiển thị toàn bộ dữ liệu trong danh sách product ngay khi load trang PublicMarket.
+            document.addEventListener("DOMContentLoaded", search());
+            
             function searchValidation1() {
                 let nameProduct = document.getElementById("nameProduct").value;
                 if (nameProduct === "") {
@@ -200,21 +189,17 @@
                 let optionProductType = document.getElementById("optionProductType").value;
                 let priceProductFrom = document.getElementById('priceProductFrom').value;
                 let priceProductTo = document.getElementById('priceProductTo').value;
-                let productOwner = document.getElementById('productOwner').value;
                 let currentPage = document.getElementById('currentPage').innerHTML;
                 let notifications = document.getElementById('notification');
 
                 $.ajax({
                     url: 'publicmarket',
                     type: 'POST',
-                    data: {//key - value
-                        ////key: tên/tham số - parameter - được gửi từ jsp tới servlet thông qua yêu cầu ajax => request.getParameter(tham số đó);
-                        // //value: giá trị của 1 phần tử nào đó trong trang jsp
+                    data: {
                         nameProduct: nameProduct,
                         optionProductType: optionProductType,
                         priceProductFrom: priceProductFrom,
                         priceProductTo: priceProductTo,
-                        productOwner: productOwner,
                         currentPage: currentPage
                     },
                     success: function (response) {
@@ -223,18 +208,56 @@
                         row.innerHTML = "";
                         if (response !== null && response.trim() !== "") {//nếu có dữ liệu phản hồi từ servlet 
                             // Thêm dữ liệu mới vào bảng
-                            row.innerHTML += response;
+                            row.innerHTML = response;
                             document.getElementById("nav-pagination").style.display = 'block';
                             notifications.innerHTML = "";
                         } else {//hết dữ liệu để hiển thị
                             notifications.innerHTML = "--- Không còn bản ghi phù hợp ---";
                             document.getElementById("nextButton").style.display = 'none';
                         }
-                        // Ẩn nút "Previous" khi ở trang đầu tiên
-//                            JavaScript có khả năng truy cập các biến toàn cục (global variables) từ bất kỳ hàm nào, 
-//                            kể cả khi biến đó được khai báo bên ngoài hoặc trong một hàm khác.
-//                            Ở đây preButton đã được gọi thông qua câu lệnh document.getElementById("preButton")
-//                              Vì vậy có thể trỏ tới nó bằng id "preButton" mà không cần khai báo lại
+                        if (currentPage === "1") {
+                            preButton.style.display = 'none';
+                        } else {
+                            preButton.style.display = 'block';
+                        }
+                    },
+                    error: function () {
+                        console.log("Error in Ajax request");
+                    }
+                });
+                
+            }
+            function searchAgain() {
+                let nameProduct = document.getElementById("nameProduct").value;
+                let optionProductType = document.getElementById("optionProductType").value;
+                let priceProductFrom = document.getElementById('priceProductFrom').value;
+                let priceProductTo = document.getElementById('priceProductTo').value;
+                let currentPage = "1";//khi clear bộ lọc thì quay trở lại trang đầu tiên, hiển thị dữ liệu từ page 1
+                let notifications = document.getElementById('notification');
+
+                $.ajax({
+                    url: 'publicmarket',
+                    type: 'POST',
+                    data: {
+                        nameProduct: nameProduct,
+                        optionProductType: optionProductType,
+                        priceProductFrom: priceProductFrom,
+                        priceProductTo: priceProductTo,
+                        currentPage: currentPage
+                    },
+                    success: function (response) {
+                        // Xóa nội dung cũ trong bảng trước khi hiển thị dữ liệu mới
+                        let row = document.getElementById("tableBody");
+                        row.innerHTML = "";
+                        if (response !== null && response.trim() !== "") {//nếu có dữ liệu phản hồi từ servlet 
+                            // Thêm dữ liệu mới vào bảng
+                            row.innerHTML = response;
+                            document.getElementById("nav-pagination").style.display = 'block';
+                            notifications.innerHTML = "";
+                        } else {//hết dữ liệu để hiển thị
+                            notifications.innerHTML = "--- Không còn bản ghi phù hợp ---";
+                            document.getElementById("nextButton").style.display = 'none';
+                        }
                         if (currentPage === "1") {
                             preButton.style.display = 'none';
                         } else {
@@ -261,13 +284,8 @@
 
                 // Đặt lại trang về trang đầu tiên
                 document.getElementById("currentPage").innerHTML = "1";
-
-                // Ẩn thông báo và bảng kết quả
-//                            document.getElementById("notification").innerHTML = "";
-//                            document.getElementById("transactionTableBody").innerHTML = "";
-                document.getElementById("nav-pagination").style.display = 'none';
-                document.getElementById("preButton").style.display = 'none';
                 document.getElementById("nextButton").style.display = 'block';
+                searchAgain();
             }
 
             function updateDirection(direction) {

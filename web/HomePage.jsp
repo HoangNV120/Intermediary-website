@@ -44,7 +44,7 @@
                             <c:url value="publicmarket" var="productTypeURL">
                                 <c:param name="productType" value="Tài liệu" />
                             </c:url>
-                            <a href="${productTypeURL}" class="btn btn-primary d-block text-center">Chi tiết</a>
+                            <a href="${productTypeURL}" class="btn btn-success d-block text-center">Chi tiết</a>
                         </div>
                     </div>
                 </div>
@@ -63,7 +63,7 @@
                             <c:url value="publicmarket" var="productTypeURL">
                                 <c:param name="productType" value="Tài khoản" />
                             </c:url>
-                            <a href="${productTypeURL}" class="btn btn-primary d-block text-center">Chi tiết</a>
+                            <a href="${productTypeURL}" class="btn btn-success d-block text-center">Chi tiết</a>
                         </div>
                     </div>
                 </div>
@@ -82,7 +82,7 @@
                             <c:url value="publicmarket" var="productTypeURL">
                                 <c:param name="productType" value="Phần mềm" />
                             </c:url>
-                            <a href="${productTypeURL}" class="btn btn-primary d-block text-center">Chi tiết</a>
+                            <a href="${productTypeURL}" class="btn btn-success d-block text-center">Chi tiết</a>
                         </div>
                     </div>
                 </div>
@@ -101,7 +101,7 @@
                             <c:url value="publicmarket" var="productTypeURL">
                                 <c:param name="productType" value="Khác" />
                             </c:url>
-                            <a href="${productTypeURL}" class="btn btn-primary d-block text-center">Chi tiết</a>
+                            <a href="${productTypeURL}" class="btn btn-success d-block text-center">Chi tiết</a>
                         </div>
                     </div>
                 </div>

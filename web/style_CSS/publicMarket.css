@@ -61,3 +61,16 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css
 #logo-homepage{
     font-size: 35px;
 }
+
+.select-input{
+    width: 10rem;
+}
+.gap-select-search{
+    gap: 0.5rem;
+}
+.font-size-icon{
+    font-size: 1.5rem;
+}
+.button-fake{
+    cursor: pointer;
+}
