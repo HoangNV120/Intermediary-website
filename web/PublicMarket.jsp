@@ -5,6 +5,7 @@
 --%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+
 <!DOCTYPE html>
 <html>
     <head>
@@ -61,7 +62,7 @@
                                 <button class="btn btn-outline-success">Tìm</button>
                             </div>
                         </form>
-                           <!------------------- Tìm kiếm sản phẩm theo mức giá ----------------------------->
+                        <!------------------- Tìm kiếm sản phẩm theo mức giá ----------------------------->
                         <form class="col" onsubmit="searchValidation3(); search(); return false">
                             <!--return false: ngăn chặn sự kiện submit mặc định. Chỉ khi "searchValidation1(); search();" thành công-->
                             <div class="d-flex justify-content-center align-items-center gap-select-search" style="margin: auto">
@@ -72,12 +73,12 @@
                         </form>
                     </div>
                     <!--<div class="row" style="gap: 1rem 1rem">-->
-                     
-                        
 
-                <div class="row">
-                    <div class="col d-flex justify-content-center align-items-center gap-select-search" style="gap: 1rem 1rem">
-                        <button style="height: 100%" class="btn btn-outline-success" onclick="clearFilter();">Bỏ lọc</button>
+
+
+                    <div class="row">
+                        <div class="col d-flex justify-content-center align-items-center gap-select-search" style="gap: 1rem 1rem">
+                            <button style="height: 100%" class="btn btn-outline-success" onclick="clearFilter();">Bỏ lọc</button>
                         <c:if test="${sessionScope.accountSession != null}">
                             <button style="height: 100%" class="btn btn-outline-success" onclick="">Thêm mới</button>
                         </c:if>
@@ -135,12 +136,13 @@
             </ul>
         </nav>
         <script>
-            //hiển thị độ dài kí tự tối đa cho phần mô tả sản phẩm: 100 kí tự
+            
+            <% String productType = request.getParameter("productType");%>
+                let productType = '<%=productType%>';
             document.addEventListener("DOMContentLoaded", function () {
-                var maxDescriptionLength = 100; // Số ký tự tối đa 
-
+                var maxDescriptionLength = 100;
                 var descriptions = document.querySelectorAll('.product-description');
-
+                //hiển thị độ dài kí tự tối đa cho phần mô tả sản phẩm: 100 kí tự
                 descriptions.forEach(function (description) {
                     var text = description.innerText;
 
@@ -149,11 +151,9 @@
                         description.innerHTML = shortenedText;
                     }
                 });
+                    search();
             });
-            
-            //gửi yêu cầu ajax tới servlet để hiển thị toàn bộ dữ liệu trong danh sách product ngay khi load trang PublicMarket.
-            document.addEventListener("DOMContentLoaded", search());
-            
+
             function searchValidation1() {
                 let nameProduct = document.getElementById("nameProduct").value;
                 if (nameProduct === "") {
@@ -161,6 +161,7 @@
                     return;
                 }
             }
+
             function searchValidation2() {
                 let optionProductType = document.getElementById("optionProductType").value;
                 if (optionProductType === "") {
@@ -203,6 +204,7 @@
                         currentPage: currentPage
                     },
                     success: function (response) {
+                        console.log('Khong co loi gi');
                         // Xóa nội dung cũ trong bảng trước khi hiển thị dữ liệu mới
                         let row = document.getElementById("tableBody");
                         row.innerHTML = "";
@@ -211,22 +213,25 @@
                             row.innerHTML = response;
                             document.getElementById("nav-pagination").style.display = 'block';
                             notifications.innerHTML = "";
+                             console.log('respone not null');
                         } else {//hết dữ liệu để hiển thị
                             notifications.innerHTML = "--- Không còn bản ghi phù hợp ---";
                             document.getElementById("nextButton").style.display = 'none';
+                            console.log('respone null');
                         }
                         if (currentPage === "1") {
                             preButton.style.display = 'none';
                         } else {
                             preButton.style.display = 'block';
                         }
+                        
                     },
                     error: function () {
                         console.log("Error in Ajax request");
                     }
                 });
-                
             }
+            
             function searchAgain() {
                 let nameProduct = document.getElementById("nameProduct").value;
                 let optionProductType = document.getElementById("optionProductType").value;
@@ -268,7 +273,7 @@
                         console.log("Error in Ajax request");
                     }
                 });
-                
+
             }
             function clearFilter() {
                 // Xóa giá trị của tất cả các ô input và select-option
@@ -303,9 +308,8 @@
                 currentPageElement.innerHTML = currentPage.toString();
 
                 // Gọi hàm search để thực hiện truy vấn với trang mới
-                search();
+                    search();
             }
         </script>
-
     </body>
 </html>

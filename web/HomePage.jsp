@@ -41,7 +41,7 @@
                                 <p class="card-text">
                                     Tài liệu học tập cho các môn học, chuyên ngành...
                                 </p>
-                            <c:url value="publicmarket" var="productTypeURL">
+                            <c:url value="PublicMarketFilter.jsp" var="productTypeURL">
                                 <c:param name="productType" value="Tài liệu" />
                             </c:url>
                             <a href="${productTypeURL}" class="btn btn-success d-block text-center">Chi tiết</a>
@@ -60,7 +60,7 @@
                             <p class="card-text">
                                 Tài khoản mạng xã hội, giáo dục, thương mại điện tử...
                             </p>
-                            <c:url value="publicmarket" var="productTypeURL">
+                            <c:url value="PublicMarketFilter.jsp" var="productTypeURL">
                                 <c:param name="productType" value="Tài khoản" />
                             </c:url>
                             <a href="${productTypeURL}" class="btn btn-success d-block text-center">Chi tiết</a>
@@ -79,7 +79,7 @@
                             <p class="card-text">
                                 Các phần mềm, công cụ hỗ trợ quản lý...
                             </p>
-                            <c:url value="publicmarket" var="productTypeURL">
+                            <c:url value="PublicMarketFilter.jsp" var="productTypeURL">
                                 <c:param name="productType" value="Phần mềm" />
                             </c:url>
                             <a href="${productTypeURL}" class="btn btn-success d-block text-center">Chi tiết</a>
@@ -98,7 +98,7 @@
                             <p class="card-text">
                                 Các loại sản phẩm giao dịch trung gian khác
                             </p>
-                            <c:url value="publicmarket" var="productTypeURL">
+                            <c:url value="PublicMarketFilter.jsp" var="productTypeURL">
                                 <c:param name="productType" value="Khác" />
                             </c:url>
                             <a href="${productTypeURL}" class="btn btn-success d-block text-center">Chi tiết</a>

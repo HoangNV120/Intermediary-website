@@ -6,14 +6,12 @@ package Controller;
 
 import DAO.ProductDAO;
 import Model.Product;
-import Model.User;
 import java.io.IOException;
 import java.io.PrintWriter;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
 import java.util.ArrayList;
 
 /**
@@ -60,12 +58,60 @@ public class PublicMarketController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        response.setContentType("text/html;charset=UTF-8");
+        PrintWriter out = response.getWriter();
 
-//        String currentPage = request.getParameter("currentPage");
-//        else {
-//            // Handle the case where currentPage is null or empty
-//            out.println("Invalid currentPage parameter");
-//        }
+        ProductDAO productdao = new ProductDAO();
+
+        String productType = request.getParameter("productType");
+        String currentPage = request.getParameter("currentPage");
+        
+        int recordsPerPage = 8;
+        StringBuilder htmlBuilder = new StringBuilder();
+        ArrayList<Product> pdList;
+        
+        //tìm kiếm theo productType từ việc click vào type cụ thể ở trang home
+        if (productType != "" && productType != null) {
+            pdList = productdao.getAllProductBySpecificType(productType, currentPage, recordsPerPage);
+            for (Product o : pdList) {
+                htmlBuilder.append("<div class=\"col-md-3 mb-4\">")
+                        .append("<div class=\"card\" style=\"height: 100%\">");
+
+                // Add your image logic here based on product type
+                switch (o.getType()) {
+                    case "Phần mềm":
+                        htmlBuilder.append("<img style=\"height: 65%\" src=\"./logo_icon_blabla/software.jpg\" class=\"card-img-left img-fluid\" alt=\"...\">");
+                        break;
+                    case "Tài liệu":
+                        htmlBuilder.append("<img style=\"height: 65%\" src=\"./logo_icon_blabla/document.jpg\" class=\"card-img-left img-fluid\" alt=\"...\">");
+                        break;
+                    case "Tài khoản":
+                        htmlBuilder.append("<img style=\"height: 65%\" src=\"./logo_icon_blabla/account.jpg\" class=\"card-img-left img-fluid\" alt=\"...\">");
+                        break;
+                    case "Khác":
+                        htmlBuilder.append("<img style=\"height: 65%\" src=\"./logo_icon_blabla/other.jpg\" class=\"card-img-left img-fluid\" alt=\"...\">");
+                        break;
+                    default:
+                        break;
+                }
+
+                htmlBuilder.append("<div class=\"card-body\">")
+                        .append("<h5 class=\"card-title\">Tên sản phẩm: ").append(o.getName()).append("</h5>")
+                        .append("<p class=\"card-text\">Người bán: ").append(o.getCreatedBy()).append("</p>")
+                        .append("<p class=\"card-text product-description\" id=\"productDescription_").append(o.getId()).append("\">Mô tả: ").append(o.getDescription()).append("</p>")
+                        .append("<p class=\"card-text\">Giá: ").append(o.getPrice()).append("</p>")
+                        .append("<a href=\"#\" class=\"btn btn-primary d-block text-center\">Chi tiết</a>")
+                        .append("</div>")
+                        .append("</div>")
+                        .append("</div>");
+
+                // Close row and start a new row after every 4 products
+                if (pdList.indexOf(o) % 4 == 3) {
+                    htmlBuilder.append("</div><div class=\"row\">");
+                }
+            }
+        }
+          out.println(htmlBuilder.toString());
     }
 
     /**
@@ -88,241 +134,182 @@ public class PublicMarketController extends HttpServlet {
         String optionProductType = request.getParameter("optionProductType");
         String priceProductFrom = request.getParameter("priceProductFrom");
         String priceProductTo = request.getParameter("priceProductTo");
-//        String productOwner = request.getParameter("productOwner");
         String currentPage = request.getParameter("currentPage");
         int recordsPerPage = 8;
         StringBuilder htmlBuilder = new StringBuilder();
-        // Check if currentPage is not null or empty before fetching products
-//            if (currentPage != null && !currentPage.isEmpty()) {
-        // Fetch products based on the currentPage
         ArrayList<Product> pdList;
 
-        if(nameProduct == "" && optionProductType == "" && priceProductFrom == "" && priceProductTo == ""){
-            pdList = productdao.getAllProduct(currentPage, recordsPerPage);
-            for (Product o : pdList) {
-            htmlBuilder.append("<div class=\"col-md-3 mb-4\">")
-                    .append("<div class=\"card\" style=\"height: 100%\">");
+        
+            //Tìm kiếm trong phạm vi trang public market
+            if (nameProduct == "" && optionProductType == "" && priceProductFrom == "" && priceProductTo == "") {
+                //Hiển thị all sản phẩm khi mới load page
+                pdList = productdao.getAllProduct(currentPage, recordsPerPage);
+                for (Product o : pdList) {
+                    htmlBuilder.append("<div class=\"col-md-3 mb-4\">")
+                            .append("<div class=\"card\" style=\"height: 100%\">");
 
-            // Add your image logic here based on product type
-            switch (o.getType()) {
-                case "Phần mềm":
-                    htmlBuilder.append("<img style=\"height: 65%\" src=\"./logo_icon_blabla/software.jpg\" class=\"card-img-left img-fluid\" alt=\"...\">");
-                    break;
-                case "Tài liệu":
-                    htmlBuilder.append("<img style=\"height: 65%\" src=\"./logo_icon_blabla/document.jpg\" class=\"card-img-left img-fluid\" alt=\"...\">");
-                    break;
-                case "Tài khoản":
-                    htmlBuilder.append("<img style=\"height: 65%\" src=\"./logo_icon_blabla/account.jpg\" class=\"card-img-left img-fluid\" alt=\"...\">");
-                    break;
-                case "Khác":
-                    htmlBuilder.append("<img style=\"height: 65%\" src=\"./logo_icon_blabla/other.jpg\" class=\"card-img-left img-fluid\" alt=\"...\">");
-                    break;
-                default:
-                    break;
+                    switch (o.getType()) {
+                        case "Phần mềm":
+                            htmlBuilder.append("<img style=\"height: 65%\" src=\"./logo_icon_blabla/software.jpg\" class=\"card-img-left img-fluid\" alt=\"...\">");
+                            break;
+                        case "Tài liệu":
+                            htmlBuilder.append("<img style=\"height: 65%\" src=\"./logo_icon_blabla/document.jpg\" class=\"card-img-left img-fluid\" alt=\"...\">");
+                            break;
+                        case "Tài khoản":
+                            htmlBuilder.append("<img style=\"height: 65%\" src=\"./logo_icon_blabla/account.jpg\" class=\"card-img-left img-fluid\" alt=\"...\">");
+                            break;
+                        case "Khác":
+                            htmlBuilder.append("<img style=\"height: 65%\" src=\"./logo_icon_blabla/other.jpg\" class=\"card-img-left img-fluid\" alt=\"...\">");
+                            break;
+                        default:
+                            break;
+                    }
+
+                    htmlBuilder.append("<div class=\"card-body\">")
+                            .append("<h5 class=\"card-title\">Tên sản phẩm: ").append(o.getName()).append("</h5>")
+                            .append("<p class=\"card-text\">Người bán: ").append(o.getCreatedBy()).append("</p>")
+                            .append("<p class=\"card-text product-description\" id=\"productDescription_").append(o.getId()).append("\">Mô tả: ").append(o.getDescription()).append("</p>")
+                            .append("<p class=\"card-text\">Giá: ").append(o.getPrice()).append("</p>")
+                            .append("<a href=\"#\" class=\"btn btn-primary d-block text-center\">Chi tiết</a>")
+                            .append("</div>")
+                            .append("</div>")
+                            .append("</div>");
+
+                    // Close row and start a new row after every 4 products
+                    if (pdList.indexOf(o) % 4 == 3) {
+                        htmlBuilder.append("</div><div class=\"row\">");
+                    }
+                }
             }
 
-            htmlBuilder.append("<div class=\"card-body\">")
-                    .append("<h5 class=\"card-title\">Tên sản phẩm: ").append(o.getName()).append("</h5>")
-                    .append("<p class=\"card-text\">Người bán: ").append(o.getCreatedBy()).append("</p>")
-                    .append("<p class=\"card-text product-description\" id=\"productDescription_").append(o.getId()).append("\">Mô tả: ").append(o.getDescription()).append("</p>")
-                    .append("<p class=\"card-text\">Giá: ").append(o.getPrice()).append("</p>")
-                    .append("<a href=\"#\" class=\"btn btn-primary d-block text-center\">Chi tiết</a>")
-                    .append("</div>")
-                    .append("</div>")
-                    .append("</div>");
+            // Tìm kiếm và lấy dữ liệu từ cơ sở dữ liệu dựa trên các trường được chọn
+            if (nameProduct != null && !nameProduct.isEmpty()) {
+                pdList = productdao.getAllProductByName(nameProduct, currentPage, recordsPerPage);
+                for (Product o : pdList) {
+                    htmlBuilder.append("<div class=\"col-md-3 mb-4\">")
+                            .append("<div class=\"card\" style=\"height: 100%\">");
 
-            // Close row and start a new row after every 4 products
-            if (pdList.indexOf(o) % 4 == 3) {
-                htmlBuilder.append("</div><div class=\"row\">");
-            }
-//                }
+                    // Add your image logic here based on product type
+                    switch (o.getType()) {
+                        case "Phần mềm":
+                            htmlBuilder.append("<img style=\"height: 65%\" src=\"./logo_icon_blabla/software.jpg\" class=\"card-img-left img-fluid\" alt=\"...\">");
+                            break;
+                        case "Tài liệu":
+                            htmlBuilder.append("<img style=\"height: 65%\" src=\"./logo_icon_blabla/document.jpg\" class=\"card-img-left img-fluid\" alt=\"...\">");
+                            break;
+                        case "Tài khoản":
+                            htmlBuilder.append("<img style=\"height: 65%\" src=\"./logo_icon_blabla/account.jpg\" class=\"card-img-left img-fluid\" alt=\"...\">");
+                            break;
+                        case "Khác":
+                            htmlBuilder.append("<img style=\"height: 65%\" src=\"./logo_icon_blabla/other.jpg\" class=\"card-img-left img-fluid\" alt=\"...\">");
+                            break;
+                        default:
+                            break;
+                    }
 
-        }
-        }
+                    htmlBuilder.append("<div class=\"card-body\">")
+                            .append("<h5 class=\"card-title\">Tên sản phẩm: ").append(o.getName()).append("</h5>")
+                            .append("<p class=\"card-text\">Người bán: ").append(o.getCreatedBy()).append("</p>")
+                            .append("<p class=\"card-text product-description\" id=\"productDescription_").append(o.getId()).append("\">Mô tả: ").append(o.getDescription()).append("</p>")
+                            .append("<p class=\"card-text\">Giá: ").append(o.getPrice()).append("</p>")
+                            .append("<a href=\"#\" class=\"btn btn-primary d-block text-center\">Chi tiết</a>")
+                            .append("</div>")
+                            .append("</div>")
+                            .append("</div>");
 
-        // Tìm kiếm và lấy dữ liệu từ cơ sở dữ liệu dựa trên các trường được chọn
-        if (nameProduct != null && !nameProduct.isEmpty()) {
-            pdList = productdao.getAllProductByName(nameProduct, currentPage, recordsPerPage);
+                    // Close row and start a new row after every 4 products
+                    if (pdList.indexOf(o) % 4 == 3) {
+                        htmlBuilder.append("</div><div class=\"row\">");
+                    }
+                }
+
+            } 
+            if (priceProductFrom != null && priceProductTo != null && !priceProductFrom.isEmpty() && !priceProductTo.isEmpty()) {
+                pdList = productdao.getAllProductByPriceFromTo(priceProductFrom, priceProductTo, currentPage, recordsPerPage);
+                for (Product o : pdList) {
+                    htmlBuilder.append("<div class=\"col-md-3 mb-4\">")
+                            .append("<div class=\"card\" style=\"height: 100%\">");
+
+                    // Add your image logic here based on product type
+                    switch (o.getType()) {
+                        case "Phần mềm":
+                            htmlBuilder.append("<img style=\"height: 65%\" src=\"./logo_icon_blabla/software.jpg\" class=\"card-img-left img-fluid\" alt=\"...\">");
+                            break;
+                        case "Tài liệu":
+                            htmlBuilder.append("<img style=\"height: 65%\" src=\"./logo_icon_blabla/document.jpg\" class=\"card-img-left img-fluid\" alt=\"...\">");
+                            break;
+                        case "Tài khoản":
+                            htmlBuilder.append("<img style=\"height: 65%\" src=\"./logo_icon_blabla/account.jpg\" class=\"card-img-left img-fluid\" alt=\"...\">");
+                            break;
+                        case "Khác":
+                            htmlBuilder.append("<img style=\"height: 65%\" src=\"./logo_icon_blabla/other.jpg\" class=\"card-img-left img-fluid\" alt=\"...\">");
+                            break;
+                        default:
+                            break;
+                    }
+
+                    htmlBuilder.append("<div class=\"card-body\">")
+                            .append("<h5 class=\"card-title\">Tên sản phẩm: ").append(o.getName()).append("</h5>")
+                            .append("<p class=\"card-text\">Người bán: ").append(o.getCreatedBy()).append("</p>")
+                            .append("<p class=\"card-text product-description\" id=\"productDescription_").append(o.getId()).append("\">Mô tả: ").append(o.getDescription()).append("</p>")
+                            .append("<p class=\"card-text\">Giá: ").append(o.getPrice()).append("</p>")
+                            .append("<a href=\"#\" class=\"btn btn-primary d-block text-center\">Chi tiết</a>")
+                            .append("</div>")
+                            .append("</div>")
+                            .append("</div>");
+
+                    // Close row and start a new row after every 4 products
+                    if (pdList.indexOf(o) % 4 == 3) {
+                        htmlBuilder.append("</div><div class=\"row\">");
+                    }
+                }
+//            out.println(htmlBuilder.toString());
+            } 
+            if (optionProductType != null && !optionProductType.isEmpty()) {
+                pdList = productdao.getAllProductBySpecificType(optionProductType, currentPage, recordsPerPage);
 //            StringBuilder htmlBuilder = new StringBuilder();
 
-            for (Product o : pdList) {
-                htmlBuilder.append("<div class=\"col-md-3 mb-4\">")
-                        .append("<div class=\"card\" style=\"height: 100%\">");
+                for (Product o : pdList) {
+                    htmlBuilder.append("<div class=\"col-md-3 mb-4\">")
+                            .append("<div class=\"card\" style=\"height: 100%\">");
 
-                // Add your image logic here based on product type
-                switch (o.getType()) {
-                    case "Phần mềm":
-                        htmlBuilder.append("<img style=\"height: 65%\" src=\"./logo_icon_blabla/software.jpg\" class=\"card-img-left img-fluid\" alt=\"...\">");
-                        break;
-                    case "Tài liệu":
-                        htmlBuilder.append("<img style=\"height: 65%\" src=\"./logo_icon_blabla/document.jpg\" class=\"card-img-left img-fluid\" alt=\"...\">");
-                        break;
-                    case "Tài khoản":
-                        htmlBuilder.append("<img style=\"height: 65%\" src=\"./logo_icon_blabla/account.jpg\" class=\"card-img-left img-fluid\" alt=\"...\">");
-                        break;
-                    case "Khác":
-                        htmlBuilder.append("<img style=\"height: 65%\" src=\"./logo_icon_blabla/other.jpg\" class=\"card-img-left img-fluid\" alt=\"...\">");
-                        break;
-                    default:
-                        break;
+                    // Add your image logic here based on product type
+                    switch (o.getType()) {
+                        case "Phần mềm":
+                            htmlBuilder.append("<img style=\"height: 65%\" src=\"./logo_icon_blabla/software.jpg\" class=\"card-img-left img-fluid\" alt=\"...\">");
+                            break;
+                        case "Tài liệu":
+                            htmlBuilder.append("<img style=\"height: 65%\" src=\"./logo_icon_blabla/document.jpg\" class=\"card-img-left img-fluid\" alt=\"...\">");
+                            break;
+                        case "Tài khoản":
+                            htmlBuilder.append("<img style=\"height: 65%\" src=\"./logo_icon_blabla/account.jpg\" class=\"card-img-left img-fluid\" alt=\"...\">");
+                            break;
+                        case "Khác":
+                            htmlBuilder.append("<img style=\"height: 65%\" src=\"./logo_icon_blabla/other.jpg\" class=\"card-img-left img-fluid\" alt=\"...\">");
+                            break;
+                        default:
+                            break;
+                    }
+
+                    htmlBuilder.append("<div class=\"card-body\">")
+                            .append("<h5 class=\"card-title\">Tên sản phẩm: ").append(o.getName()).append("</h5>")
+                            .append("<p class=\"card-text\">Người bán: ").append(o.getCreatedBy()).append("</p>")
+                            .append("<p class=\"card-text product-description\" id=\"productDescription_").append(o.getId()).append("\">Mô tả: ").append(o.getDescription()).append("</p>")
+                            .append("<p class=\"card-text\">Giá: ").append(o.getPrice()).append("</p>")
+                            .append("<a href=\"#\" class=\"btn btn-primary d-block text-center\">Chi tiết</a>")
+                            .append("</div>")
+                            .append("</div>")
+                            .append("</div>");
+
+                    // Close row and start a new row after every 4 products
+                    if (pdList.indexOf(o) % 4 == 3) {
+                        htmlBuilder.append("</div><div class=\"row\">");
+                    }
                 }
 
-                htmlBuilder.append("<div class=\"card-body\">")
-                        .append("<h5 class=\"card-title\">Tên sản phẩm: ").append(o.getName()).append("</h5>")
-                        .append("<p class=\"card-text\">Người bán: ").append(o.getCreatedBy()).append("</p>")
-                        .append("<p class=\"card-text product-description\" id=\"productDescription_").append(o.getId()).append("\">Mô tả: ").append(o.getDescription()).append("</p>")
-                        .append("<p class=\"card-text\">Giá: ").append(o.getPrice()).append("</p>")
-                        .append("<a href=\"#\" class=\"btn btn-primary d-block text-center\">Chi tiết</a>")
-                        .append("</div>")
-                        .append("</div>")
-                        .append("</div>");
-
-                // Close row and start a new row after every 4 products
-                if (pdList.indexOf(o) % 4 == 3) {
-                    htmlBuilder.append("</div><div class=\"row\">");
-                }
             }
 
-//            out.println(htmlBuilder.toString());
-        } else if (priceProductFrom != null && priceProductTo != null && !priceProductFrom.isEmpty() && !priceProductTo.isEmpty()) {
-            pdList = productdao.getAllProductByPriceFromTo(priceProductFrom, priceProductTo, currentPage, recordsPerPage);
-            // Kiểm tra xem có đủ bản ghi hay không
-//            StringBuilder htmlBuilder = new StringBuilder();
-
-            for (Product o : pdList) {
-                htmlBuilder.append("<div class=\"col-md-3 mb-4\">")
-                        .append("<div class=\"card\" style=\"height: 100%\">");
-
-                // Add your image logic here based on product type
-                switch (o.getType()) {
-                    case "Phần mềm":
-                        htmlBuilder.append("<img style=\"height: 65%\" src=\"./logo_icon_blabla/software.jpg\" class=\"card-img-left img-fluid\" alt=\"...\">");
-                        break;
-                    case "Tài liệu":
-                        htmlBuilder.append("<img style=\"height: 65%\" src=\"./logo_icon_blabla/document.jpg\" class=\"card-img-left img-fluid\" alt=\"...\">");
-                        break;
-                    case "Tài khoản":
-                        htmlBuilder.append("<img style=\"height: 65%\" src=\"./logo_icon_blabla/account.jpg\" class=\"card-img-left img-fluid\" alt=\"...\">");
-                        break;
-                    case "Khác":
-                        htmlBuilder.append("<img style=\"height: 65%\" src=\"./logo_icon_blabla/other.jpg\" class=\"card-img-left img-fluid\" alt=\"...\">");
-                        break;
-                    default:
-                        break;
-                }
-
-                htmlBuilder.append("<div class=\"card-body\">")
-                        .append("<h5 class=\"card-title\">Tên sản phẩm: ").append(o.getName()).append("</h5>")
-                        .append("<p class=\"card-text\">Người bán: ").append(o.getCreatedBy()).append("</p>")
-                        .append("<p class=\"card-text product-description\" id=\"productDescription_").append(o.getId()).append("\">Mô tả: ").append(o.getDescription()).append("</p>")
-                        .append("<p class=\"card-text\">Giá: ").append(o.getPrice()).append("</p>")
-                        .append("<a href=\"#\" class=\"btn btn-primary d-block text-center\">Chi tiết</a>")
-                        .append("</div>")
-                        .append("</div>")
-                        .append("</div>");
-
-                // Close row and start a new row after every 4 products
-                if (pdList.indexOf(o) % 4 == 3) {
-                    htmlBuilder.append("</div><div class=\"row\">");
-                }
-            }
-//            out.println(htmlBuilder.toString());
-        } else if (optionProductType != null && !optionProductType.isEmpty()) {
-            pdList = productdao.getAllProductBySpecificType(optionProductType, currentPage, recordsPerPage);
-//            StringBuilder htmlBuilder = new StringBuilder();
-
-            for (Product o : pdList) {
-                htmlBuilder.append("<div class=\"col-md-3 mb-4\">")
-                        .append("<div class=\"card\" style=\"height: 100%\">");
-
-                // Add your image logic here based on product type
-                switch (o.getType()) {
-                    case "Phần mềm":
-                        htmlBuilder.append("<img style=\"height: 65%\" src=\"./logo_icon_blabla/software.jpg\" class=\"card-img-left img-fluid\" alt=\"...\">");
-                        break;
-                    case "Tài liệu":
-                        htmlBuilder.append("<img style=\"height: 65%\" src=\"./logo_icon_blabla/document.jpg\" class=\"card-img-left img-fluid\" alt=\"...\">");
-                        break;
-                    case "Tài khoản":
-                        htmlBuilder.append("<img style=\"height: 65%\" src=\"./logo_icon_blabla/account.jpg\" class=\"card-img-left img-fluid\" alt=\"...\">");
-                        break;
-                    case "Khác":
-                        htmlBuilder.append("<img style=\"height: 65%\" src=\"./logo_icon_blabla/other.jpg\" class=\"card-img-left img-fluid\" alt=\"...\">");
-                        break;
-                    default:
-                        break;
-                }
-
-                htmlBuilder.append("<div class=\"card-body\">")
-                        .append("<h5 class=\"card-title\">Tên sản phẩm: ").append(o.getName()).append("</h5>")
-                        .append("<p class=\"card-text\">Người bán: ").append(o.getCreatedBy()).append("</p>")
-                        .append("<p class=\"card-text product-description\" id=\"productDescription_").append(o.getId()).append("\">Mô tả: ").append(o.getDescription()).append("</p>")
-                        .append("<p class=\"card-text\">Giá: ").append(o.getPrice()).append("</p>")
-                        .append("<a href=\"#\" class=\"btn btn-primary d-block text-center\">Chi tiết</a>")
-                        .append("</div>")
-                        .append("</div>")
-                        .append("</div>");
-
-                // Close row and start a new row after every 4 products
-                if (pdList.indexOf(o) % 4 == 3) {
-                    htmlBuilder.append("</div><div class=\"row\">");
-                }
-            }
-
-//            out.println(htmlBuilder.toString());
-        }
         out.println(htmlBuilder.toString());
-//        else if (!"".equals(productOwner) || !productOwner.isEmpty()) {
-//            ArrayList<Product> productList4 = null;
-//            HttpSession session = request.getSession();
-//            User anAccount = (User) session.getAttribute("account");
-//            if (productOwner.equalsIgnoreCase("Me")) {// Sản phẩm tôi bán
-//                productList4 = productdao.getAllProductByProductOwner(anAccount.getUserId(), currentPage, recordsPerPage);
-//            }
-//            if (productOwner.equalsIgnoreCase("Everyone")) {// Sản phẩm người khác bán
-//                productList4 = productdao.getAllProductByProductOwnerEveryone(anAccount.getUserId(), currentPage, recordsPerPage);
-//            }
-//            StringBuilder htmlBuilder = new StringBuilder();
-//
-//            for (Product o : productList4) {
-//                htmlBuilder.append("<div class=\"col-md-3 mb-4\">")
-//                        .append("<div class=\"card\" style=\"height: 100%\">");
-//
-//                // Add your image logic here based on product type
-//                switch (o.getType()) {
-//                    case "Phần mềm":
-//                        htmlBuilder.append("<img style=\"height: 65%\" src=\"./logo_icon_blabla/software.jpg\" class=\"card-img-left img-fluid\" alt=\"...\">");
-//                        break;
-//                    case "Tài liệu":
-//                        htmlBuilder.append("<img style=\"height: 65%\" src=\"./logo_icon_blabla/document.jpg\" class=\"card-img-left img-fluid\" alt=\"...\">");
-//                        break;
-//                    case "Tài khoản":
-//                        htmlBuilder.append("<img style=\"height: 65%\" src=\"./logo_icon_blabla/account.jpg\" class=\"card-img-left img-fluid\" alt=\"...\">");
-//                        break;
-//                    case "Khác":
-//                        htmlBuilder.append("<img style=\"height: 65%\" src=\"./logo_icon_blabla/other.jpg\" class=\"card-img-left img-fluid\" alt=\"...\">");
-//                        break;
-//                    default:
-//                        break;
-//                }
-//
-//                htmlBuilder.append("<div class=\"card-body\">")
-//                        .append("<h5 class=\"card-title\">Tên sản phẩm: ").append(o.getName()).append("</h5>")
-//                        .append("<p class=\"card-text\">Người bán: ").append(o.getCreatedBy()).append("</p>")
-//                        .append("<p class=\"card-text product-description\" id=\"productDescription_").append(o.getId()).append("\">Mô tả: ").append(o.getDescription()).append("</p>")
-//                        .append("<p class=\"card-text\">Giá: ").append(o.getPrice()).append("</p>")
-//                        .append("<a href=\"#\" class=\"btn btn-primary d-block text-center\">Chi tiết</a>")
-//                        .append("</div>")
-//                        .append("</div>")
-//                        .append("</div>");
-//
-//                // Close row and start a new row after every 4 products
-//                if (productList4.indexOf(o) % 4 == 3) {
-//                    htmlBuilder.append("</div><div class=\"row\">");
-//                }
-//            }
-//            out.println(htmlBuilder.toString());
-//        }
     }
 
     /**
