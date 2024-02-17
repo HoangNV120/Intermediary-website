@@ -90,7 +90,7 @@
                         <a class="nav-link" aria-current="page" href="transactionmanagement">Quản lý giao dịch</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="UserManagement.jsp">Quản lý tài khoản</a>
+                        <a class="nav-link" href="userinformation">Quản lý người dùng</a>
                     </li> 
 
                     <li class="nav-item dropdown">

@@ -100,9 +100,6 @@ public class UserDAO extends MyDAO {
         }
     }
 
-       
-
-
     public String getEmailByUsername(String username) {
         xSql = "select User.gmail from User where User.username = ?";
         try {
@@ -159,7 +156,7 @@ public class UserDAO extends MyDAO {
         }
         return null;
     }
-    
+
     public User getUserByUsername(String username) {
         xSql = "select * from user where username =?";
         try {
@@ -195,27 +192,51 @@ public class UserDAO extends MyDAO {
             ps.close();
         } catch (SQLException e) {
         }
-        
+
     }
-    
-    public ArrayList<User> getAllUserInformation(){
-            ArrayList<User> list = new ArrayList<>();
-            User u = null;
-            xSql = "select * from User";
-            try{
-                ps = con.prepareStatement(xSql);
-                rs = ps.executeQuery();
-                while(rs.next()){
-                    u = new User(rs.getInt(1), rs.getTimestamp(2), rs.getTimestamp(3), rs.getString(4), rs.getString(5),
+
+
+    public ArrayList<User> getAllUserInformation(int indexPage, int recordsPerPage) {
+        ArrayList<User> list = new ArrayList<>();
+        User u = null;
+        // tính offset để set tối đa bao nhiêu bản ghi có thể hiển thị trong 1 trang
+        int offset = (indexPage - 1) * recordsPerPage;
+
+        xSql = "SELECT * \n"
+                + "FROM `user`\n"
+                + "order by id \n"
+                + "limit ? offset ?;";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setInt(1, recordsPerPage);
+            ps.setInt(2, offset);
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                u = new User(rs.getInt(1), rs.getTimestamp(2), rs.getTimestamp(3), rs.getString(4), rs.getString(5),
                         rs.getString(6), rs.getInt(7), rs.getString(8), rs.getString(9), rs.getDouble(10), rs.getString(11),
                         rs.getString(12), rs.getTimestamp(13));
-                    list.add(u);
-                }
-            }catch(Exception e){
-                System.out.println(e);
+                list.add(u);
             }
-            return list;
+        } catch (Exception e) {
+            System.out.println(e);
         }
+        return list;
+    }
+    
+    public int countAllUser(){
+        xSql = "select count(*) from user;";
+        
+        try{
+            ps = con.prepareStatement(xSql);
+            rs = ps.executeQuery();
+            while(rs.next()){
+                return rs.getInt(1);
+            }
+        }catch(Exception e){
+            System.out.println(e);
+        }
+        return 0;
+    }
 
     public static void main(String[] args) {
 //        UserDAO dao = new UserDAO();
@@ -245,14 +266,10 @@ public class UserDAO extends MyDAO {
 //     dao.insertNewAccount(username, encryptedPass, "intermediarysystem1755@gmail.com");
 //        User anUser = dao.login("u", "123");
 //        System.out.println(anUser);
-
 //        User user = dao.login("peterparker", "234211");
 //        System.out.println(user);
-
 //      dao.updateUserInformation("Admin", "0393984218", "Tôi là Admin của hệ thống này!", "admin");
-
 //        boolean checkUserNameExist = dao.checkUserNameExist("xx");
- 
 //User u = dao.getUserByUsername("vueovi");
 //        System.out.println(u);
 //        
@@ -264,8 +281,7 @@ public class UserDAO extends MyDAO {
 //
 //        //cập nhật mật khẩu đã được mã hoá vào database
 //        dao.updatePasswordByUsername(encryptedPass, username);
-//
 //            User anUser = dao.getUserbyId(1);
 //            System.out.println(anUser);
-}
+    }
 }
