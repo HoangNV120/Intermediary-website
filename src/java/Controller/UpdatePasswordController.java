@@ -100,7 +100,7 @@ response.setContentType("text/html;charset=UTF-8");
             session.setAttribute("oldPassEncrypted", encryptedNewPass);
             response.getWriter().write("Đổi mật khẩu thành công!");
         }
-    
+    }
         
     /**
      * Returns a short description of the servlet.
@@ -112,4 +112,4 @@ response.setContentType("text/html;charset=UTF-8");
         return "Short description";
     }// </editor-fold>
 
-}
+    }
