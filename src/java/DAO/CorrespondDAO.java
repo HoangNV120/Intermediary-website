@@ -1,0 +1,39 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package DAO;
+
+import Model.Correspond;
+import java.sql.SQLException;
+import java.util.ArrayList;
+
+/**
+ *
+ * @author User
+ */
+public class CorrespondDAO extends MyDAO{
+    ArrayList<Correspond> list = new ArrayList<>();
+ 
+    public ArrayList<Correspond> getAllCorrespond() {
+        xSql = "select * from `Correspond`";
+        try {
+            ps = con.prepareStatement(xSql);
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                list.add(new Correspond(rs.getInt(1), rs.getInt(2)));
+            }
+        } catch (SQLException e) {
+            System.out.println(e);
+        }
+        return list;
+    }
+    
+    public static void main(String[] args) {
+        CorrespondDAO dao = new CorrespondDAO();
+        ArrayList<Correspond> correspondList = dao.getAllCorrespond();
+        for (Correspond correspond : correspondList) {
+            System.out.println(correspond);
+        }
+    }
+}

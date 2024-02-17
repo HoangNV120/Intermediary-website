@@ -147,7 +147,7 @@ public class UserDAO extends MyDAO {
         xSql = "select * from user where id =?";
         try {
             ps = con.prepareStatement(xSql);
-            ps.setInt(id, 1);
+            ps.setInt(1, id);
             rs = ps.executeQuery();
             while (rs.next()) {
                 return new User(rs.getInt(1), rs.getTimestamp(2), rs.getTimestamp(3), rs.getString(4), rs.getString(5),
