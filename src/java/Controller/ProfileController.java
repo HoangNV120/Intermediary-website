@@ -61,7 +61,7 @@ public class ProfileController extends HttpServlet {
         User user = (User) session.getAttribute("account");
         String username = user.getUserName();
         UserDAO dao = new UserDAO();
-        User user1 = dao.getUserbyUserName(username);
+        User user1 = dao.getUserByUsername(username);
         request.setAttribute("profile", user1);
         request.getRequestDispatcher("Profile.jsp").forward(request, response);     
     } 

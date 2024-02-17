@@ -107,8 +107,8 @@ public class UpdatePasswordController extends HttpServlet {
 //            request.setAttribute("message", "Mật khẩu cũ không đúng");
 //            request.getRequestDispatcher("Profile.jsp").forward(request, response);
         }
-    }
-
+    
+        
     /**
      * Returns a short description of the servlet.
      *
