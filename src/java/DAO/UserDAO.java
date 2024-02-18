@@ -195,7 +195,6 @@ public class UserDAO extends MyDAO {
 
     }
 
-
     public ArrayList<User> getAllUserInformation(int indexPage, int recordsPerPage) {
         ArrayList<User> list = new ArrayList<>();
         User u = null;
@@ -204,6 +203,7 @@ public class UserDAO extends MyDAO {
 
         xSql = "SELECT * \n"
                 + "FROM `user`\n"
+                + "where isDeleted = 0\n"
                 + "order by id \n"
                 + "limit ? offset ?;";
         try {
@@ -222,20 +222,35 @@ public class UserDAO extends MyDAO {
         }
         return list;
     }
-    
-    public int countAllUser(){
+
+    public int countAllUser() {
         xSql = "select count(*) from user;";
-        
-        try{
+
+        try {
             ps = con.prepareStatement(xSql);
             rs = ps.executeQuery();
-            while(rs.next()){
+            while (rs.next()) {
                 return rs.getInt(1);
             }
-        }catch(Exception e){
+        } catch (Exception e) {
             System.out.println(e);
         }
         return 0;
+    }
+
+    public void deleteAnUser(int id) {
+        xSql = "update user\n"
+                + "set `isDeleted` = 1\n"
+                + "where id = ?;";
+        try {
+                ps = con.prepareStatement(xSql);
+                ps.setInt(1, id);
+                ps.executeUpdate();
+                ps.close();
+                
+        } catch (Exception e) {
+            System.out.println(e);
+        }
     }
 
     public static void main(String[] args) {

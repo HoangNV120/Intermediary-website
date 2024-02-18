@@ -73,7 +73,7 @@
                     </li>
                 </c:if>
 
-                <c:if test="${sessionScope.accountSession == 1}">
+                <c:if test="${sessionScope.accountSession == 0}">
 
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Thanh Toán</a>
@@ -85,7 +85,7 @@
                     </li>
                 </c:if>
 
-                <c:if test="${sessionScope.accountSession == 0}">
+                <c:if test="${sessionScope.accountSession == 1}">
                     <li class="nav-item">
                         <a class="nav-link" aria-current="page" href="transactionmanagement">Quản lý giao dịch</a>
                     </li>

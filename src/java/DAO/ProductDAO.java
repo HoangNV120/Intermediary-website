@@ -55,6 +55,34 @@ public class ProductDAO extends MyDAO {
         return list;
     }
 
+    public ArrayList<Product> getListProductOfAnUser() {
+        xSql = "select user.id, user.username, user.fullname , user.wallet, product.pId, product.name, product.type, product.description \n"
+                + "from user inner join product on user.id = product.createdBy\n"
+                + "where user.id = ?;";
+
+        return list;
+    }
+
+    public Product getProductInformation(int pid) {
+
+        xSql = "select * from product\n"
+                + "where pid = ?;";
+        
+        try{
+            ps = con.prepareStatement(xSql);
+            ps.setInt(1, pid);
+            rs = ps.executeQuery();
+            while(rs.next()){
+                return new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getString(4), rs.getBoolean(5), rs.getInt(6), rs.getString(7), 
+                        rs.getDouble(8), rs.getString(9), rs.getString(10), rs.getBoolean(11), rs.getInt(12), rs.getTimestamp(13), rs.getTimestamp(14), rs.getTimestamp(15));
+            }
+            
+        }catch(Exception e){
+            System.out.println(e);
+        }                    
+        return null;
+    }
+
     public static void main(String[] args) {
         ProductDAO dao = new ProductDAO();
         ArrayList<Product> pdList = dao.getAllProduct("2", 3);

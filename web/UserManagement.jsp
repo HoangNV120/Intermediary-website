@@ -112,7 +112,7 @@
                                                 </tbody>
                                             </table>
                                             <!-- phần modal xác nhận xem có xóa bản ghi này không -->
-                                            <div id="deletePopup" class="modal" tabindex="-1">
+                                            <div id="deleteConfirmationModal" class="modal" tabindex="-1">
                                                 <div class="modal-dialog">
                                                     <div class="modal-content">
                                                         <div class="modal-header">
@@ -124,7 +124,7 @@
                                                         </div>
                                                         <div class="modal-footer">
                                                             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
-                                                            <button type="button" class="btn btn-success" id="deleteBtn">Xóa</button>
+                                                            <button type="button" class="btn btn-success" id="confirmDeleteBtn">Xóa</button>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -172,12 +172,12 @@
                                             currentPageElement.innerHTML = currentPage.toString();
 
                                             // Gọi hàm search để thực hiện truy vấn với trang mới
-                                            console.log(currentPage);
+
                                             loadUser(currentPage);
                                         }
 
                                         function loadUser(currentPage) {
-                                            
+
                                             $.ajax({
                                                 url: 'userinformation',
                                                 type: 'post',
@@ -205,7 +205,8 @@
                                                             tableHtml += '<td>' + user.createdAt + '</td>';
                                                             tableHtml += '<td>' + user.updatedAt + '</td>';
                                                             tableHtml += '<td>' +
-                                                                    '<button type="button" class="btn btn-danger btn-sm px-3" data-bs-toggle="modal" data-bs-target="#deletePopup">' +
+                                                                    '<button type="button" class="btn btn-danger btn-sm px-3 delete-btn" \n\
+                                                                     value="' + user.userId + '" data-bs-toggle="modal" data-bs-target="#deleteConfirmationModal">' +
                                                                     '<i class="fas fa-times"></i>' +
                                                                     '</button>' +
                                                                     '</td>';
@@ -234,7 +235,41 @@
                                                 }
                                             });
                                         }
+                                        // vì toàn bộ dữ liệu bao gồm class delete-btn không nằm trong file jsp/html mà 
+                                        // được đẩy từ servlet lên và viết vào trong bảng, thế nên gọi bằng $('.delete-btn').click()...
+                                        // thì nó sẽ không hiểu, vậy nên phải gọi qua document để gọi toàn bộ lại trang 1 lần và chỉ địng rõ
+                                        // trang sẽ bắt sự kiện nào và class nào
+                                        $(document).on('click', '.delete-btn', function () {
+                                            let userId = $(this).val();
 
-        </script>
+                                            $('#deleteConfirmationModal').data('user-id', userId);
+                                        });
+
+                                        $('#confirmDeleteBtn').click(function () {
+
+                                            let userId = $('#deleteConfirmationModal').data('user-id');
+                                            console.log(userId);
+                                        $.ajax({
+                                            url: 'deleteuser',
+                                            type: 'get',
+                                            data: {
+                                                userId : userId
+                                            },
+                                            success: function (response) {
+                                                console.log('xoa thanh cong!');
+                                                
+                                                loadUser();
+                                                
+                                                $('#deleteConfirmationModal').modal('hide');
+                                          },
+                                          error: function(xhr){
+                                              console.error('Đã xảy ra lỗi: ' + xhr.status);
+                                          }
+                                            
+                                        })
+                                            
+                                        })
+        </script>                   
+
     </body>
 </html>
