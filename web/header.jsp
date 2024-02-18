@@ -38,7 +38,7 @@
         </c:if>          
         <c:if test="${sessionScope.accountSession == null}">
             <div class="login">
-                <a class="btn btn-primary" href="login">Đăng nhập</a>
+                <a class="btn btn-dark" href="login">Đăng nhập</a>
             </div>
         </c:if>
     </div>
@@ -60,7 +60,7 @@
                 </li>
                 <c:if test="${sessionScope.accountSession != null}">
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Đơn hàng</a>
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Giao Dịch</a>
                         <ul class="dropdown-menu">
                             <li><a class="dropdown-item" href="#">Đơn mua của tôi</a></li>
                             <li><a class="dropdown-item" href="#">Đơn bán của tôi</a></li>
@@ -76,6 +76,7 @@
                         <ul class="dropdown-menu">
                             <li><a class="dropdown-item" href="#">Nạp Tiền</a></li>
                             <li><a class="dropdown-item" href="#">Yêu Cầu Rút Tiền</a></li>
+
                         </ul>
                     </li>
                 </c:if>

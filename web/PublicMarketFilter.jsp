@@ -37,22 +37,6 @@
         <jsp:include page="header.jsp"></jsp:include>
 
             <div class="container mt-5">
-                <div class="container d-flex justify-content-center mt-4 mb-4" style="gap: 0 3rem">
-                    <div class="row">
-                        <div class="col d-flex justify-content-center align-items-center gap-select-search" style="gap: 1rem 1rem">
-                            <a style="width: 100%" class="btn btn-outline-success" href="HomePage.jsp">Về trang chủ</a>
-
-                        </div>
-                    </div>
-                <c:if test="${sessionScope.accountSession != null}">
-                    <div class="row">
-                        <div class="col d-flex justify-content-center align-items-center gap-select-search" style="gap: 1rem 1rem">
-                            <button style="width: 100%" class="btn btn-outline-success" onclick="">Thêm mới</button>
-                            <!--<a style="width: 100%" class="btn btn-outline-success" href="HomePage.jsp">Thêm mới</a>-->
-                        </div>
-                    </div>
-                </c:if>
-            </div>
             <h3 class="text-center">Gian hàng: <%=productType%></h3>
 
             <div class="row" id="tableBody"> 
