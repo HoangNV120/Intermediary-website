@@ -59,7 +59,7 @@
                     <td></td>
                     <td></td>
                     <td></td>
-                    <td><buttontype="button" class="btn btn-primary">Bỏ lọc</button></td>                  
+                    <td><button class="btn btn-outline-success">Bỏ lọc</button></td>                  
                 </tr>  
             <c:forEach items="${listS}" var="x">
                 <tr>

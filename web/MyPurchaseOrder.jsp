@@ -25,33 +25,54 @@
             <h3>Đơn mua của tôi</h3>
         </div>
 
-        <table class="table mt-5 mx-auto">
+        <div class="container-fluid" >
+        <table class="table table-responsive table-bordered table-hover">
             <thead>
                 <tr>
-                    <th scope="col">#</th>
-                    <th scope="col">First</th>
-                    <th scope="col">Last</th>
-                    <th scope="col">Handle</th>
+                    <th scope="col">Chủ đề trung gian</th>
+                    <th scope="col">Trạng thái</th>
+                    <th scope="col">Người mua</th>
+                    <th scope="col">Phương thức liên hệ</th>
+                    <th scope="col">Công khai/Riêng tư</th>
+                    <th scope="col">Giá tiền</th>
+                    <th scope="col">Bên chịu phí</th>
+                    <th scope="col">Tổng phí đã thanh toán </th>
+                    <th scope="col">Loại sản phẩm</th>                 
+                    <th scope="col">Thời gian tạo</th>
+                    <th scope="col">Hành động</th>          
                 </tr>
             </thead>
             <tbody>
+              <tr>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td><button class="btn btn-outline-success">Bỏ lọc</button></td>                  
+                </tr>  
+            <c:forEach items="${listS}" var="x">
                 <tr>
-                    <th scope="row">1</th>
-                    <td>Mark</td>
-                    <td>Otto</td>
-                    <td>@mdo</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>                  
                 </tr>
-                <tr>
-                    <th scope="row">2</th>
-                    <td>Jacob</td>
-                    <td>Thornton</td>
-                    <td>@fat</td>
-                </tr>
-                <tr>
-                    <th scope="row">3</th>
-                    <td colspan="2">Larry the Bird</td>
-                    <td>@twitter</td>
-                </tr>
+            </c:forEach>
             </tbody>
         </table>
 
