@@ -1,5 +1,5 @@
 <%-- 
-    Document   : PublicMarket
+    Document   : PublicMarket.jsp
     Created on : Feb 5, 2024, 4:02:55 PM
     Author     : User
 --%>
@@ -79,9 +79,6 @@
                     <div class="row">
                         <div class="col d-flex justify-content-center align-items-center gap-select-search" style="gap: 1rem 1rem">
                             <button style="height: 100%" class="btn btn-outline-success" onclick="clearFilter();">Bỏ lọc</button>
-                        <c:if test="${sessionScope.accountSession != null}">
-                            <button style="height: 100%" class="btn btn-outline-success" onclick="">Thêm mới</button>
-                        </c:if>
                     </div>
 
                 </div>

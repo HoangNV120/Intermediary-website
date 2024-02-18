@@ -38,7 +38,7 @@
                                 <option value="Phần mềm">Phần mềm</option>
                                 <option value="Khác">Khác</option>
                             </select>
-                            <button class="btn btn-primary">Tìm</button>
+                            <button class="btn btn-outline-success">Tìm</button>
                         </div>
                     </form>
                     <!------------------- Tìm lịch sử giao dịch theo giá sản phẩm from - to ----------------------------->
@@ -46,7 +46,7 @@
                         <div class="d-flex justify-content-center align-items-center gap-select-search" style="margin: auto">
                             <input id="input-valid-price-from" class="select-input form-control" style="width: 6.3rem;" placeholder="Giá SP từ" pattern="^[0-9]+(\.[0-9]+)?$" name="priceFrom">
                             <input id="input-valid-price-to" class="select-input form-control" style="width: 6.3rem;" placeholder="Giá SP đến" pattern="^[0-9]+(\.[0-9]+)?$" name="priceTo">
-                            <button class="btn btn-primary">Tìm</button>
+                            <button class="btn btn-outline-success">Tìm</button>
                         </div>
                     </form>
                 </div>
@@ -59,19 +59,19 @@
                                 <option value="true">+</option>
                                 <option value="false">-</option>
                             </select>
-                            <button class="btn btn-primary">Tìm</button>
+                            <button class="btn btn-outline-success">Tìm</button>
                         </div>
                     </form> 
                     <!------------------- Tìm lịch sử giao dịch theo tên sản phẩm ----------------------------->
                     <form class="col" onsubmit="searchValidation4(); search(); return false">
                         <div class="d-flex justify-content-center align-items-center gap-select-search" style="margin: auto">
                             <input id="productName" class="select-input form-control" name="productName" placeholder="Tên sản phẩm" type="text">
-                            <button class="btn btn-primary">Tìm</button>
+                            <button class="btn btn-outline-success">Tìm</button>
                         </div>
                     </form>
                 </div>
                 <div class="row">
-                    <button class="btn btn-primary" onclick="clearFilter();">Bỏ lọc</button>
+                    <button class="btn btn-outline-success" onclick="clearFilter();">Bỏ lọc</button>
                 </div>
             </div>
             <!-- Bảng hiển thị lịch sử giao dịch -->

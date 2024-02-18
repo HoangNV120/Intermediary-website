@@ -100,7 +100,7 @@ public class PublicMarketController extends HttpServlet {
                         .append("<p class=\"card-text\">Người bán: ").append(o.getCreatedBy()).append("</p>")
                         .append("<p class=\"card-text product-description\" id=\"productDescription_").append(o.getId()).append("\">Mô tả: ").append(o.getDescription()).append("</p>")
                         .append("<p class=\"card-text\">Giá: ").append(o.getPrice()).append("</p>")
-                        .append("<a href=\"#\" class=\"btn btn-primary d-block text-center\">Chi tiết</a>")
+                        .append("<a href=\"#\" class=\"btn btn-outline-success d-block text-center\">Chi tiết</a>")
                         .append("</div>")
                         .append("</div>")
                         .append("</div>");
@@ -170,7 +170,7 @@ public class PublicMarketController extends HttpServlet {
                             .append("<p class=\"card-text\">Người bán: ").append(o.getCreatedBy()).append("</p>")
                             .append("<p class=\"card-text product-description\" id=\"productDescription_").append(o.getId()).append("\">Mô tả: ").append(o.getDescription()).append("</p>")
                             .append("<p class=\"card-text\">Giá: ").append(o.getPrice()).append("</p>")
-                            .append("<a href=\"#\" class=\"btn btn-primary d-block text-center\">Chi tiết</a>")
+                            .append("<a href=\"#\" class=\"btn btn-outline-success d-block text-center\">Chi tiết</a>")
                             .append("</div>")
                             .append("</div>")
                             .append("</div>");
@@ -212,7 +212,7 @@ public class PublicMarketController extends HttpServlet {
                             .append("<p class=\"card-text\">Người bán: ").append(o.getCreatedBy()).append("</p>")
                             .append("<p class=\"card-text product-description\" id=\"productDescription_").append(o.getId()).append("\">Mô tả: ").append(o.getDescription()).append("</p>")
                             .append("<p class=\"card-text\">Giá: ").append(o.getPrice()).append("</p>")
-                            .append("<a href=\"#\" class=\"btn btn-primary d-block text-center\">Chi tiết</a>")
+                            .append("<a href=\"#\" class=\"btn btn-outline-success d-block text-center\">Chi tiết</a>")
                             .append("</div>")
                             .append("</div>")
                             .append("</div>");
@@ -253,7 +253,7 @@ public class PublicMarketController extends HttpServlet {
                             .append("<p class=\"card-text\">Người bán: ").append(o.getCreatedBy()).append("</p>")
                             .append("<p class=\"card-text product-description\" id=\"productDescription_").append(o.getId()).append("\">Mô tả: ").append(o.getDescription()).append("</p>")
                             .append("<p class=\"card-text\">Giá: ").append(o.getPrice()).append("</p>")
-                            .append("<a href=\"#\" class=\"btn btn-primary d-block text-center\">Chi tiết</a>")
+                            .append("<a href=\"#\" class=\"btn btn-outline-success d-block text-center\">Chi tiết</a>")
                             .append("</div>")
                             .append("</div>")
                             .append("</div>");
@@ -296,7 +296,7 @@ public class PublicMarketController extends HttpServlet {
                             .append("<p class=\"card-text\">Người bán: ").append(o.getCreatedBy()).append("</p>")
                             .append("<p class=\"card-text product-description\" id=\"productDescription_").append(o.getId()).append("\">Mô tả: ").append(o.getDescription()).append("</p>")
                             .append("<p class=\"card-text\">Giá: ").append(o.getPrice()).append("</p>")
-                            .append("<a href=\"#\" class=\"btn btn-primary d-block text-center\">Chi tiết</a>")
+                            .append("<a href=\"#\" class=\"btn btn-outline-success d-block text-center\">Chi tiết</a>")
                             .append("</div>")
                             .append("</div>")
                             .append("</div>");

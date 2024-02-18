@@ -78,7 +78,7 @@
                                 <p id="message">${message}</p>
                                 <div class="field">
                                     <p class="control has-icons-left has-icons-right">
-                                        <input id="username" class="input is-medium" type="text" placeholder="Tên đăng nhập" name="username" value="${userNameValue}"/>
+                                        <input autofocus id="username" class="input is-medium" type="text" placeholder="Tên đăng nhập" name="username" value="${userNameValue}"/>
                                         <span class="icon is-medium is-left">
                                             <i class="fas fa-user"></i>
                                         </span>
