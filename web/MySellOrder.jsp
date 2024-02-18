@@ -3,7 +3,7 @@
     Created on : Feb 17, 2024, 11:02:54 PM
     Author     : HP
 --%>
-
+<%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
@@ -17,8 +17,70 @@
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
         <!--<link rel="stylesheet" href="./style_CSS/publicMarket.css">-->
         <link rel="stylesheet" href="./style_CSS/homePage.css">
+        <link rel="stylesheet" href="./style_CSS/mysellorder.css">
     </head>
     <body>
         <jsp:include page="header.jsp"></jsp:include>
+        <!-- Header -->
+        <div class="d-flex mt-5 mx-5 mb-4" style="margin: auto" >
+            <h3>Đơn bán của tôi</h3>
+            <button id="add"type="button" class="btn btn-primary">Thêm mới</button>
+        </div>
+        <div class="container-fluid" >
+        <table class="table table-responsive table-bordered table-hover">
+            <thead>
+                <tr>
+                    <th scope="col">Chủ đề trung gian</th>
+                    <th scope="col">Trạng thái</th>
+                    <th scope="col">Người mua</th>
+                    <th scope="col">Phương thức liên hệ</th>
+                    <th scope="col">Công khai/Riêng tư</th>
+                    <th scope="col">Giá tiền</th>
+                    <th scope="col">Bên chịu phí</th>
+                    <th scope="col">Phí giao dịch</th>
+                    <th scope="col">Tổng phí thu người mua</th>
+                    <th scope="col">Tiền thực nhận</th>
+                    <th scope="col">Loại sản phẩm</th>                 
+                    <th scope="col">Thời gian tạo</th>
+                    <th scope="col">Hành động</th>          
+                </tr>
+            </thead>
+            <tbody>
+              <tr>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td><buttontype="button" class="btn btn-primary">Bỏ lọc</button></td>                  
+                </tr>  
+            <c:forEach items="${listS}" var="x">
+                <tr>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>                  
+                </tr>
+            </c:forEach>
+            </tbody>
+        </table>
+        </div>
+
     </body>
 </html>
