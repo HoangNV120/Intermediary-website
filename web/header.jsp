@@ -43,67 +43,125 @@
         </c:if>
     </div>
 </div>
-<nav class="navbar navbar-expand-md navbar-dark bg-dark" aria-label="Fourth navbar example">
-    <div class="container-fluid">
 
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsExample04" aria-controls="navbarsExample04" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
+<!--đã đăng nhập  - user / admin --> 
+<c:if test="${sessionScope.account != null}">
+    <!--thằng 1 làm admin--> 
+    <c:if test="${sessionScope.accountSession == 1}">
+        <nav class="navbar navbar-expand-md navbar-dark bg-dark" aria-label="Fourth navbar example">
+            <div class="container-fluid">
 
-        <div class="collapse navbar-collapse" id="navbarsExample04">
-            <ul class="navbar-nav me-auto mb-2 mb-md-0" style="margin: auto; gap: 0 35px">
-                <li class="nav-item">
-                    <a class="nav-link" aria-current="page" href="homepage">Trang chủ</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" aria-current="page" href="PublicMarket.jsp">Chợ công khai</a>
-                </li>
-                <c:if test="${sessionScope.accountSession != null}">
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Giao Dịch</a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="#">Đơn mua của tôi</a></li>
-                            <li><a class="dropdown-item" href="#">Đơn bán của tôi</a></li>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsExample04" aria-controls="navbarsExample04" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
 
-                        </ul>
-                    </li>
-                </c:if>
+                <div class="collapse navbar-collapse" id="navbarsExample04">
+                    <ul class="navbar-nav me-auto mb-2 mb-md-0" style="margin: auto; gap: 0 35px">
+                        <li class="nav-item">
+                            <a class="nav-link" aria-current="page" href="homepage">Trang chủ</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" aria-current="page" href="PublicMarket.jsp">Chợ công khai</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Giao Dịch</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Đơn mua của tôi</a></li>
+                                <li><a class="dropdown-item" href="#">Đơn bán của tôi</a></li>
 
-                <c:if test="${sessionScope.accountSession == 1}">
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" aria-current="page" href="TransactionManagement.jsp">Quản lý giao dịch</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="userinformation">Quản lý người dùng</a>
+                        </li> 
 
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Thanh Toán</a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="#">Nạp Tiền</a></li>
-                            <li><a class="dropdown-item" href="#">Yêu Cầu Rút Tiền</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Thanh Toán</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Nạp Tiền</a></li>
+                                <li><a class="dropdown-item" href="#">Rút tiền</a></li>
+                                <li><a class="dropdown-item" href="#">Hoàn tiền cho người dùng</a></li>
 
-                        </ul>
-                    </li>
-                </c:if>
+                            </ul>
+                        </li>
+                    </ul>
 
-                <c:if test="${sessionScope.accountSession == 0}">
+                </div>
+            </div>
+        </nav>
+    </c:if>
+
+    <!--thằng 0 làm user-->
+    <c:if test="${sessionScope.accountSession == 0}">
+        <nav class="navbar navbar-expand-md navbar-dark bg-dark" aria-label="Fourth navbar example">
+            <div class="container-fluid">
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsExample04" aria-controls="navbarsExample04" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarsExample04">
+                    <ul class="navbar-nav me-auto mb-2 mb-md-0" style="margin: auto; gap: 0 35px">
+                        <li class="nav-item">
+                            <a class="nav-link" aria-current="page" href="homepage">Trang chủ</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" aria-current="page" href="PublicMarket.jsp">Chợ công khai</a>
+                        </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Giao Dịch</a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="#">Đơn mua của tôi</a></li>
+                                    <li><a class="dropdown-item" href="#">Đơn bán của tôi</a></li>
+
+                                </ul>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" aria-current="page" href="TransactionManagement.jsp">Quản lý giao dịch</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="UserManagement.jsp">Quản lý tài khoản</a>
+                            </li> 
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Thanh Toán</a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="#">Nạp Tiền</a></li>
+                                    <li><a class="dropdown-item" href="#">Yêu Cầu Rút Tiền</a></li>
+
+                                </ul>
+                            </li>
+                    </ul>
+
+                </div>
+            </div>
+        </nav>
+    </c:if>
+</c:if>
+
+<!----chưa đăng nhập - guest ---->
+<c:if test="${sessionScope.accountSession == null}">
+    <nav class="navbar navbar-expand-md navbar-dark bg-dark" aria-label="Fourth navbar example">
+        <div class="container-fluid">
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsExample04" aria-controls="navbarsExample04" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarsExample04">
+                <ul class="navbar-nav me-auto mb-2 mb-md-0" style="margin: auto; gap: 0 35px">
                     <li class="nav-item">
-                        <a class="nav-link" aria-current="page" href="TransactionManagement.jsp">Quản lý giao dịch</a>
+                        <a class="nav-link" aria-current="page" href="homepage">Trang chủ</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="UserManagement.jsp">Quản lý tài khoản</a>
-                    </li> 
-
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Thanh Toán</a>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="#">Nạp Tiền</a></li>
-                            <li><a class="dropdown-item" href="#">Rút tiền</a></li>
-                            <li><a class="dropdown-item" href="#">Hoàn tiền cho người dùng</a></li>
-
-                        </ul>
+                        <a class="nav-link" aria-current="page" href="PublicMarket.jsp">Chợ công khai</a>
                     </li>
+                </ul>
 
-                </c:if>
-
-            </ul>
-
+            </div>
         </div>
-    </div>
-</nav>
-
+    </nav>
+</c:if>
