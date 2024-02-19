@@ -14,6 +14,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import java.util.ArrayList;
 
 /**
@@ -60,11 +61,50 @@ public class TransactionManagementController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-//        processRequest(request, response);
-//        PaymentDAO dao = new PaymentDAO();
-//        ArrayList<Payment> paymentList = dao.getAllPayment();
-//        request.setAttribute("transactionHistory", paymentList);
-        request.getRequestDispatcher("TransactionManagement.jsp").forward(request, response);
+        response.setContentType("text/html;charset=UTF-8");
+        PrintWriter out = response.getWriter();
+
+        HttpSession session = request.getSession();
+        User accountAttribute = (User) session.getAttribute("account");
+        System.out.println(accountAttribute.getFullName());//ok
+        PaymentDAO paymentDao = new PaymentDAO();
+        UserDAO userDao = new UserDAO();
+
+        String currentPage = request.getParameter("currentPage");
+        int recordsPerPage = 10;
+
+            ArrayList<Payment> paymentList1 = paymentDao.getUserTransactionHistoryById(accountAttribute.getUserId(), currentPage, recordsPerPage);
+            if(paymentList1.isEmpty()){
+                System.out.println("null");
+            }else{
+                System.out.println("not null");
+            }
+            StringBuilder htmlBuilder = new StringBuilder();
+
+            for (Payment o : paymentList1) {
+                User anUser = userDao.getUserbyId(o.getCreatedBy());
+                htmlBuilder.append("<tr class=\"text-center\">\n")
+                        .append("    <td>").append(o.getTransactionNo()).append("</td>\n")
+                        .append("    <td>").append(o.getAmount()).append("</td>\n");
+
+                if (!o.isType()) {
+                    htmlBuilder.append("    <td>-</td>\n");
+                } else {
+                    htmlBuilder.append("    <td>+</td>\n");
+                }
+
+                if (!o.isStatus()) {
+                    htmlBuilder.append("    <td>Chưa xử lý</td>\n");
+                } else {
+                    htmlBuilder.append("    <td>Đã xử lý</td>\n");
+                }
+
+                htmlBuilder.append("    <td>").append(anUser.getFullName()).append("</td>\n")
+                        .append("    <td>").append(o.getCreatedAt()).append("</td>\n")
+                        .append("    <td>").append(o.getUpdatedAt()).append("</td>\n");
+            }
+
+            out.println(htmlBuilder.toString());
     }
 
     /**
