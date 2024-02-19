@@ -14,6 +14,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import java.util.ArrayList;
 
 /**
@@ -60,11 +61,46 @@ public class TransactionManagementController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-//        processRequest(request, response);
-//        PaymentDAO dao = new PaymentDAO();
-//        ArrayList<Payment> paymentList = dao.getAllPayment();
-//        request.setAttribute("transactionHistory", paymentList);
-        request.getRequestDispatcher("TransactionManagement.jsp").forward(request, response);
+        response.setContentType("text/html;charset=UTF-8");
+        PrintWriter out = response.getWriter();
+
+        HttpSession session = request.getSession();
+        User accountAttribute = (User) session.getAttribute("account");
+        System.out.println(accountAttribute.getFullName());//ok
+        PaymentDAO paymentDao = new PaymentDAO();
+        UserDAO userDao = new UserDAO();
+
+        String currentPage = request.getParameter("currentPage");
+        int recordsPerPage = 10;
+
+        //Hiển thị tất cả bản ghi của người đăng nhập hiện tại
+        ArrayList<Payment> paymentList1 = paymentDao.getUserTransactionHistoryById(accountAttribute.getUserId(), currentPage, recordsPerPage);
+        StringBuilder htmlBuilder = new StringBuilder();
+
+        for (Payment o : paymentList1) {
+            User anUser = userDao.getUserbyId(o.getCreatedBy());
+            htmlBuilder.append("<tr class=\"text-center\">\n")
+                    .append("    <td>").append(o.getTransactionNo()).append("</td>\n")
+                    .append("    <td>").append(o.getAmount()).append("</td>\n");
+
+            if (!o.isType()) {
+                htmlBuilder.append("    <td>-</td>\n");
+            } else {
+                htmlBuilder.append("    <td>+</td>\n");
+            }
+
+            if (!o.isStatus()) {
+                htmlBuilder.append("    <td>Chưa xử lý</td>\n");
+            } else {
+                htmlBuilder.append("    <td>Đã xử lý</td>\n");
+            }
+
+            htmlBuilder.append("    <td>").append(anUser.getFullName()).append("</td>\n")
+                    .append("    <td>").append(o.getCreatedAt()).append("</td>\n")
+                    .append("    <td>").append(o.getUpdatedAt()).append("</td>\n");
+        }
+
+        out.println(htmlBuilder.toString());
     }
 
     /**
@@ -91,123 +127,124 @@ public class TransactionManagementController extends HttpServlet {
         String productName = request.getParameter("productName");
         String currentPage = request.getParameter("currentPage");
         int recordsPerPage = 10;
+        HttpSession session = request.getSession();
+        User account = (User) session.getAttribute("account");
+        
+            // Tìm kiếm và lấy dữ liệu từ cơ sở dữ liệu dựa trên các trường được chọn
+            if (optionType != null && !optionType.isEmpty()) {
+                ArrayList<Payment> paymentList1 = paymentDao.getUserTransactionHistoryByTypeOfProduct(optionType, currentPage, recordsPerPage, account);
+                StringBuilder htmlBuilder = new StringBuilder();
 
-        // Tìm kiếm và lấy dữ liệu từ cơ sở dữ liệu dựa trên các trường được chọn
-        if (optionType != null && !optionType.isEmpty()) {
+                for (Payment o : paymentList1) {
+                    User anUser = userDao.getUserbyId(o.getCreatedBy());
+                    htmlBuilder.append("<tr class=\"text-center\">\n")
+                            .append("    <td>").append(o.getTransactionNo()).append("</td>\n")
+                            .append("    <td>").append(o.getAmount()).append("</td>\n");
 
-            ArrayList<Payment> paymentList1 = paymentDao.getUserTransactionHistoryByTypeOfProduct(optionType, currentPage, recordsPerPage);
-            StringBuilder htmlBuilder = new StringBuilder();
+                    if (!o.isType()) {
+                        htmlBuilder.append("    <td>-</td>\n");
+                    } else {
+                        htmlBuilder.append("    <td>+</td>\n");
+                    }
 
-            for (Payment o : paymentList1) {
-                User anUser = userDao.getUserbyId(o.getCreatedBy());
-                htmlBuilder.append("<tr class=\"text-center\">\n")
-                        .append("    <td>").append(o.getTransactionNo()).append("</td>\n")
-                        .append("    <td>").append(o.getAmount()).append("</td>\n");
+                    if (!o.isStatus()) {
+                        htmlBuilder.append("    <td>Chưa xử lý</td>\n");
+                    } else {
+                        htmlBuilder.append("    <td>Đã xử lý</td>\n");
+                    }
 
-                if (!o.isType()) {
-                    htmlBuilder.append("    <td>-</td>\n");
-                } else {
-                    htmlBuilder.append("    <td>+</td>\n");
+                    htmlBuilder.append("    <td>").append(anUser.getFullName()).append("</td>\n")
+                            .append("    <td>").append(o.getCreatedAt()).append("</td>\n")
+                            .append("    <td>").append(o.getUpdatedAt()).append("</td>\n");
                 }
 
-                if (!o.isStatus()) {
-                    htmlBuilder.append("    <td>Chưa xử lý</td>\n");
-                } else {
-                    htmlBuilder.append("    <td>Đã xử lý</td>\n");
+                out.println(htmlBuilder.toString());
+
+            } else if (priceFrom != null && priceTo != null && !priceFrom.isEmpty() && !priceTo.isEmpty()) {
+                ArrayList<Payment> paymentList2 = paymentDao.getUserTransactionHistoryByPriceOfProduct(priceFrom, priceTo, currentPage, recordsPerPage, account);
+                // Kiểm tra xem có đủ bản ghi hay không
+                StringBuilder htmlBuilder = new StringBuilder();
+
+                for (Payment o : paymentList2) {
+                    User anUser = userDao.getUserbyId(o.getCreatedBy());
+                    htmlBuilder.append("<tr class=\"text-center\">\n")
+                            .append("    <td>").append(o.getTransactionNo()).append("</td>\n")
+                            .append("    <td>").append(o.getAmount()).append("</td>\n");
+
+                    if (!o.isType()) {
+                        htmlBuilder.append("    <td>-</td>\n");
+                    } else {
+                        htmlBuilder.append("    <td>+</td>\n");
+                    }
+
+                    if (!o.isStatus()) {
+                        htmlBuilder.append("    <td>Chưa xử lý</td>\n");
+                    } else {
+                        htmlBuilder.append("    <td>Đã xử lý</td>\n");
+                    }
+
+                    htmlBuilder.append("    <td>").append(anUser.getFullName()).append("</td>\n")
+                            .append("    <td>").append(o.getCreatedAt()).append("</td>\n")
+                            .append("    <td>").append(o.getUpdatedAt()).append("</td>\n");
+                }
+                out.println(htmlBuilder.toString());
+            } else if (transactionType != null && !transactionType.isEmpty()) {
+                ArrayList<Payment> paymentList3 = paymentDao.getUserTransactionHistoryByTypeOfTransaction(transactionType, currentPage, recordsPerPage, account);
+                StringBuilder htmlBuilder = new StringBuilder();
+
+                for (Payment o : paymentList3) {
+                    User anUser = userDao.getUserbyId(o.getCreatedBy());
+                    htmlBuilder.append("<tr class=\"text-center\">\n")
+                            .append("    <td>").append(o.getTransactionNo()).append("</td>\n")
+                            .append("    <td>").append(o.getAmount()).append("</td>\n");
+
+                    if (!o.isType()) {
+                        htmlBuilder.append("    <td>-</td>\n");
+                    } else {
+                        htmlBuilder.append("    <td>+</td>\n");
+                    }
+
+                    if (!o.isStatus()) {
+                        htmlBuilder.append("    <td>Chưa xử lý</td>\n");
+                    } else {
+                        htmlBuilder.append("    <td>Đã xử lý</td>\n");
+                    }
+
+                    htmlBuilder.append("    <td>").append(anUser.getFullName()).append("</td>\n")
+                            .append("    <td>").append(o.getCreatedAt()).append("</td>\n")
+                            .append("    <td>").append(o.getUpdatedAt()).append("</td>\n");
                 }
 
-                htmlBuilder.append("    <td>").append(anUser.getFullName()).append("</td>\n")
-                        .append("    <td>").append(o.getCreatedAt()).append("</td>\n")
-                        .append("    <td>").append(o.getUpdatedAt()).append("</td>\n");
+                out.println(htmlBuilder.toString());
+            } else if (productName != null && !productName.isEmpty()) {
+                ArrayList<Payment> paymentList4 = paymentDao.getUserTransactionHistoryByNameOfProduct(productName, currentPage, recordsPerPage, account);
+                StringBuilder htmlBuilder = new StringBuilder();
+
+                for (Payment o : paymentList4) {
+                    User anUser = userDao.getUserbyId(o.getCreatedBy());
+                    htmlBuilder.append("<tr class=\"text-center\">\n")
+                            .append("    <td>").append(o.getTransactionNo()).append("</td>\n")
+                            .append("    <td>").append(o.getAmount()).append("</td>\n");
+
+                    if (!o.isType()) {
+                        htmlBuilder.append("    <td>-</td>\n");
+                    } else {
+                        htmlBuilder.append("    <td>+</td>\n");
+                    }
+
+                    if (!o.isStatus()) {
+                        htmlBuilder.append("    <td>Chưa xử lý</td>\n");
+                    } else {
+                        htmlBuilder.append("    <td>Đã xử lý</td>\n");
+                    }
+
+                    htmlBuilder.append("    <td>").append(anUser.getFullName()).append("</td>\n")
+                            .append("    <td>").append(o.getCreatedAt()).append("</td>\n")
+                            .append("    <td>").append(o.getUpdatedAt()).append("</td>\n");
+                }
+
+                out.println(htmlBuilder.toString());
             }
-
-            out.println(htmlBuilder.toString());
-
-        } else if (priceFrom != null && priceTo != null && !priceFrom.isEmpty() && !priceTo.isEmpty()) {
-            ArrayList<Payment> paymentList2 = paymentDao.getUserTransactionHistoryByPriceOfProduct(priceFrom, priceTo, currentPage, recordsPerPage);
-            // Kiểm tra xem có đủ bản ghi hay không
-            StringBuilder htmlBuilder = new StringBuilder();
-
-            for (Payment o : paymentList2) {
-                User anUser = userDao.getUserbyId(o.getCreatedBy());
-                htmlBuilder.append("<tr class=\"text-center\">\n")
-                        .append("    <td>").append(o.getTransactionNo()).append("</td>\n")
-                        .append("    <td>").append(o.getAmount()).append("</td>\n");
-
-                if (!o.isType()) {
-                    htmlBuilder.append("    <td>-</td>\n");
-                } else {
-                    htmlBuilder.append("    <td>+</td>\n");
-                }
-
-                if (!o.isStatus()) {
-                    htmlBuilder.append("    <td>Chưa xử lý</td>\n");
-                } else {
-                    htmlBuilder.append("    <td>Đã xử lý</td>\n");
-                }
-
-                htmlBuilder.append("    <td>").append(anUser.getFullName()).append("</td>\n")
-                        .append("    <td>").append(o.getCreatedAt()).append("</td>\n")
-                        .append("    <td>").append(o.getUpdatedAt()).append("</td>\n");
-            }
-            out.println(htmlBuilder.toString());
-        } else if (transactionType != null && !transactionType.isEmpty()) {
-            ArrayList<Payment> paymentList3 = paymentDao.getUserTransactionHistoryByTypeOfTransaction(transactionType, currentPage, recordsPerPage);
-            StringBuilder htmlBuilder = new StringBuilder();
-
-            for (Payment o : paymentList3) {
-                User anUser = userDao.getUserbyId(o.getCreatedBy());
-                htmlBuilder.append("<tr class=\"text-center\">\n")
-                        .append("    <td>").append(o.getTransactionNo()).append("</td>\n")
-                        .append("    <td>").append(o.getAmount()).append("</td>\n");
-
-                if (!o.isType()) {
-                    htmlBuilder.append("    <td>-</td>\n");
-                } else {
-                    htmlBuilder.append("    <td>+</td>\n");
-                }
-
-                if (!o.isStatus()) {
-                    htmlBuilder.append("    <td>Chưa xử lý</td>\n");
-                } else {
-                    htmlBuilder.append("    <td>Đã xử lý</td>\n");
-                }
-
-                htmlBuilder.append("    <td>").append(anUser.getFullName()).append("</td>\n")
-                        .append("    <td>").append(o.getCreatedAt()).append("</td>\n")
-                        .append("    <td>").append(o.getUpdatedAt()).append("</td>\n");
-            }
-
-            out.println(htmlBuilder.toString());
-        } else if (productName != null && !productName.isEmpty()) {
-            ArrayList<Payment> paymentList4 = paymentDao.getUserTransactionHistoryByNameOfProduct(productName, currentPage, recordsPerPage);
-            StringBuilder htmlBuilder = new StringBuilder();
-
-            for (Payment o : paymentList4) {
-                User anUser = userDao.getUserbyId(o.getCreatedBy());
-                htmlBuilder.append("<tr class=\"text-center\">\n")
-                        .append("    <td>").append(o.getTransactionNo()).append("</td>\n")
-                        .append("    <td>").append(o.getAmount()).append("</td>\n");
-
-                if (!o.isType()) {
-                    htmlBuilder.append("    <td>-</td>\n");
-                } else {
-                    htmlBuilder.append("    <td>+</td>\n");
-                }
-
-                if (!o.isStatus()) {
-                    htmlBuilder.append("    <td>Chưa xử lý</td>\n");
-                } else {
-                    htmlBuilder.append("    <td>Đã xử lý</td>\n");
-                }
-
-                htmlBuilder.append("    <td>").append(anUser.getFullName()).append("</td>\n")
-                        .append("    <td>").append(o.getCreatedAt()).append("</td>\n")
-                        .append("    <td>").append(o.getUpdatedAt()).append("</td>\n");
-            }
-
-            out.println(htmlBuilder.toString());
-        }
     }
 
     /**

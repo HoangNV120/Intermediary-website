@@ -138,6 +138,45 @@
                 }
             }
 
+            document.addEventListener("DOMContentLoaded", loadContent());
+
+            function loadContent() {
+                let currentPage = document.getElementById('currentPage').innerHTML;
+                let notifications = document.getElementById('notification');
+
+                $.ajax({
+                    url: 'transactionmanagement',
+                    type: 'GET',
+                    data: {
+                        currentPage: currentPage
+                    },
+                    success: function (response) {
+                        // Xóa nội dung cũ trong bảng trước khi hiển thị dữ liệu mới
+                        let row = document.getElementById("transactionTableBody");
+                        row.innerHTML = "";
+                        if (response !== null && response.trim() !== "") {
+                            // Thêm dữ liệu mới vào bảng
+                            row.innerHTML += response;
+                            document.getElementById("nav-pagination").style.display = 'block';
+                            notifications.innerHTML = "";
+                        } else {//hết dữ liệu để hiển thị
+                            notifications.innerHTML = "--- Không còn bản ghi phù hợp ---";
+                            document.getElementById("nextButton").style.display = 'none';
+                        }
+                        // Ẩn nút "Previous" khi ở trang đầu tiên
+                        if (currentPage === "1") {
+                            preButton.style.display = 'none';
+                        } else {
+                            preButton.style.display = 'block';
+                        }
+                    },
+                    error: function () {
+                        console.log("Error in Ajax request");
+                    }
+                });
+            }
+
+
             function search() {
                 let optionType = document.getElementById("optionType").value;
                 let priceFrom = document.getElementById('input-valid-price-from').value;
@@ -209,11 +248,14 @@
                 document.getElementById("nav-pagination").style.display = 'none';
                 document.getElementById("preButton").style.display = 'none';
                 document.getElementById("nextButton").style.display = 'block';
+                loadContent();
             }
 
             function updateDirection(direction) {
                 let currentPageElement = document.getElementById('currentPage');
                 let currentPage = parseInt(currentPageElement.innerHTML);
+                let preButton = document.getElementById('preButton');
+                let nextButton = document.getElementById('nextButton');
 
                 if (direction === 'previous') {
                     if (currentPage > 1) {
@@ -224,9 +266,18 @@
                     currentPage++;
                 }
                 currentPageElement.innerHTML = currentPage.toString();
-
                 // Gọi hàm search để thực hiện truy vấn với trang mới
-                search();
+//                search();
+                let optionType = document.getElementById("optionType").value;
+                let priceFrom = document.getElementById('input-valid-price-from').value;
+                let priceTo = document.getElementById('input-valid-price-to').value;
+                let transactionType = document.getElementById('transactionType').value;
+                let productName = document.getElementById('productName').value;
+                if (!optionType.trim() && !priceFrom.trim() && !priceTo.trim() && !transactionType.trim() && !productName.trim()) {
+                    loadContent();
+                } else {
+                    search();
+                }
             }
         </script>
     </body>
