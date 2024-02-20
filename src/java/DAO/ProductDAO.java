@@ -114,23 +114,22 @@ public class ProductDAO extends MyDAO {
         }
         return list;
     }
-    
-    //Tìm kiếm sản phẩm theo người sở hữu:của mọi người
-    public ArrayList<Product> getAllProductByProductOwnerEveryone(int userId, String page, int recordsPerPage) {
-        int offset = calculateOffset(page, recordsPerPage);
-        xSql = "SELECT *\n"
-                + "FROM `Product`\n"
-                + "WHERE `createdBy` <> ? OR `createdBy` IS NULL LIMIT ? OFFSET ?";
-        try {
+
+    public Product getProductInformation(int pid) {
+
+        xSql = "select * from product\n"
+                + "where pid = ?;";
+        
+        try{
             ps = con.prepareStatement(xSql);
-            ps.setInt(1, userId);
-            ps.setInt(2, recordsPerPage);
-            ps.setInt(3, offset);
+            ps.setInt(1, pid);
             rs = ps.executeQuery();
-            while (rs.next()) {
-                list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getString(4), rs.getBoolean(5), rs.getInt(6), rs.getString(7), rs.getDouble(8), rs.getString(9), rs.getString(10), rs.getBoolean(11), rs.getInt(12), rs.getTimestamp(13), rs.getTimestamp(14), rs.getTimestamp(15)));
+            while(rs.next()){
+                return new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getString(4), rs.getBoolean(5), rs.getInt(6), rs.getString(7), 
+                        rs.getDouble(8), rs.getString(9), rs.getString(10), rs.getBoolean(11), rs.getInt(12), rs.getTimestamp(13), rs.getTimestamp(14), rs.getTimestamp(15));
             }
-        } catch (SQLException e) {
+            
+        }catch(Exception e){
             System.out.println(e);
         }
         return list;
@@ -146,6 +145,23 @@ public class ProductDAO extends MyDAO {
         }
 
         return offset;
+    }
+
+    public Product getProductInforById(int pId) {
+        xSql = "select * from product\n"
+                + "where pid = ?;";
+        try{
+            ps = con.prepareStatement(xSql);
+            ps.setInt(1, pId);
+            rs = ps.executeQuery();
+            while(rs.next()){
+                return new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getString(4), rs.getBoolean(5), rs.getInt(6), rs.getString(7), rs.getDouble(8),
+                        rs.getString(9), rs.getString(10), rs.getBoolean(11), rs.getInt(12), rs.getTimestamp(13), rs.getTimestamp(14), rs.getTimestamp(15));
+            }
+        }catch(Exception e){
+            System.out.println(e);
+        }
+        return null;
     }
 
     public static void main(String[] args) {

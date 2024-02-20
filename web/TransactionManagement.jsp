@@ -104,7 +104,6 @@
                     <a id="nextButton" class="page-link button-fake" onclick="updateDirection('next')">Next</a>
 
                 </li>
-
             </ul>
         </nav>
         <script>

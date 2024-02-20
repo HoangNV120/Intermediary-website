@@ -58,13 +58,32 @@
     <body>
         <jsp:include page="header.jsp"></jsp:include>
         <section class="intro">
-            <div class="bg-image h-100">
-                <div class="mask d-flex align-items-center justify-content-end h-100">
+            <div class="h-100">
+                <h3 class="text-center mt-3 mb-3">Quản lý người dùng hệ thống</h3>
+                <div class="mask d-flex justify-content-end h-100">
                     <div class="container">
-                        <div class="input-group mb-3">
-                            <input type="text" style="max-width: 200px" class="form-control" placeholder="Search user" aria-label="Type something" aria-describedby="button-addon2">
-                            <button class="btn btn-outline-success" type="button" id="button-addon2">Searh</button>
+                        <div class="row">
+                            <div class="input-group mb-3 col">
+                                <input type="text" style="max-width: 250px" class="form-control" placeholder="Tìm thông qua username" aria-label="Type something" aria-describedby="button-addon2">
+                                <button class="btn btn-outline-success" type="button" id="button-addon2">Tìm</button>    
+                            </div>
+                            <!--                            <form class="col" onsubmit="searchValidation(); search(); return false">
+                                                            <div class="d-flex justify-content-center align-items-center gap-select-search" style="margin: auto">
+                                                                <select id="transactionType" name="optionTransactionType" class="select-input form-control">
+                                                                    <option value="">-- Số lượng bản ghi hiển thị --</option>
+                                                                    <option value="5">5</option>
+                                                                    <option value="6">6</option>
+                                                                    <option value="5">7</option>
+                                                                    <option value="6">8</option>
+                                                                    <option value="5">9</option>
+                                                                    <option value="6">10</option>
+                                                                </select>
+                                                                <button class="btn btn-outline-success">OK</button>
+                                                            </div>
+                                                        </form>-->
                         </div>
+
+
                         <div class="row justify-content-center">
                             <div class="col-12">
                                 <div class="card shadow-2-strong" style="background-color: #f5f7fa;">
@@ -81,148 +100,56 @@
                                                         <th scope="col">ID</th>
                                                         <th scope="col">FULLNAME</th>
                                                         <th scope="col">USERNAME</th>
-                                                        <th scope="col">PHONE</th>
+                                                        <th scope="col">SỐ ĐIỆN THOẠI</th>
                                                         <th scope="col">GMAIL</th>
-                                                        <th scope="col">Delete</th>
+                                                        <th scope="col">THỜI GIAN TẠO</th>
+                                                        <th scope="">CẬP NHẬT CUỐI</th>
+                                                        <th scope="col">XÓA</th>
                                                     </tr>
                                                 </thead>
-                                                <tbody>
-                                                    <tr>
-                                                        <th scope="row">
-                                                            <div class="form-check">
-                                                                <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault1"/>
-                                                            </div>
-                                                        </th>
-                                                        <td>1</td>
-                                                        <td>Tiger Nixon</td>
-                                                        <td>System Architect</td>
-                                                        <td>61</td>
-                                                        <td>Edinburgh</td>
-                                                        <td>
-                                                            <button type="button" class="btn btn-danger btn-sm px-3">
-                                                                <i class="fas fa-times"></i>
-                                                            </button>
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <th scope="row">
-                                                            <div class="form-check">
-                                                                <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault2" />
-                                                            </div>
-                                                        </th>
-                                                        <td>1</td>
-                                                        <td>Sonya Frost</td>
-                                                        <td>Software Engineer</td>
-                                                        <td>23</td>
-                                                        <td>Edinburgh</td>
-                                                        <td>
-                                                            <button type="button" class="btn btn-danger btn-sm px-3">
-                                                                <i class="fas fa-times"></i>
-                                                            </button>
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <th scope="row">
-                                                            <div class="form-check">
-                                                                <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault3"/>
-                                                            </div>
-                                                        </th>
-                                                        <td>1</td>
-                                                        <td>Jena Gaines</td>
-                                                        <td>Office Manager</td>
-                                                        <td>30</td>
-                                                        <td>London</td>
-                                                        <td>
-                                                            <button type="button" class="btn btn-danger btn-sm px-3">
-                                                                <i class="fas fa-times"></i>
-                                                            </button>
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <th scope="row">
-                                                            <div class="form-check">
-                                                                <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault4"/>
-                                                            </div>
-                                                        </th>
-                                                        <td>1</td>
-                                                        <td>Quinn Flynn</td>
-                                                        <td>Support Lead</td>
-                                                        <td>22</td>
-                                                        <td>Edinburgh</td>
-                                                        <td>
-                                                            <button type="button" class="btn btn-danger btn-sm px-3">
-                                                                <i class="fas fa-times"></i>
-                                                            </button>
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <th scope="row">
-                                                            <div class="form-check">
-                                                                <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault5"/>
-                                                            </div>
-                                                        </th>
-                                                        <td>1</td>
-                                                        <td>Charde Marshall</td>
-                                                        <td>Regional Director</td>
-                                                        <td>36</td>
-                                                        <td>San Francisco</td>
-                                                        <td>
-                                                            <button type="button" class="btn btn-danger btn-sm px-3">
-                                                                <i class="fas fa-times"></i>
-                                                            </button>
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <th scope="row">
-                                                            <div class="form-check">
-                                                                <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault6" />
-                                                            </div>
-                                                        </th>
-                                                        <td>1</td>
-                                                        <td>Haley Kennedy</td>
-                                                        <td>Senior Marketing Designer</td>
-                                                        <td>43</td>
-                                                        <td>London</td>
-                                                        <td>
-                                                            <button type="button" class="btn btn-danger btn-sm px-3">
-                                                                <i class="fas fa-times"></i>
-                                                            </button>
-                                                        </td>
-                                                    </tr>
-                                                    <tr>
-                                                        <th scope="row">
-                                                            <div class="form-check">
-                                                                <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault7"/>
-                                                            </div>
-                                                        </th>
-                                                        <td>1</td>
-                                                        <td>Tatyana Fitzpatrick</td>
-                                                        <td>Regional Director</td>
-                                                        <td>0393984218</td>
-                                                        <td>Warsaw</td>
-                                                        <td>
-                                                            <button type="button" class="btn btn-danger btn-sm px-3">
-                                                                <i class="fas fa-times"></i>
-                                                            </button>
-                                                        </td>
-                                                    </tr>
+                                                <tbody id="userTable">
+                                                    <!-- phần này được fill bởi ajax bên dưới  -->
+                                                    
+                                                    
+                                                    
+                                                    
+                                                    
                                                 </tbody>
                                             </table>
+                                            <!-- phần modal xác nhận xem có xóa bản ghi này không -->
+                                            <div id="deleteConfirmationModal" class="modal" tabindex="-1">
+                                                <div class="modal-dialog">
+                                                    <div class="modal-content">
+                                                        <div class="modal-header">
+                                                            <h5 class="modal-title">Xác nhận việc xóa tài khoản</h5>
+                                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                        </div>
+                                                        <div class="modal-body">
+                                                            <p>Bạn có chắc chắn rằng muốn xóa tài khoản này ra khỏi hệ thống?</p>
+                                                        </div>
+                                                        <div class="modal-footer">
+                                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                                                            <button type="button" class="btn btn-success" id="confirmDeleteBtn">Xóa</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <nav class="mt-4">
+                        <nav class="mt-4" id="nav-pagination">
                             <ul class="pagination justify-content-center">
+                                <!-- Nút "Previous" -->
                                 <li class="page-item">
-                                    <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Previous</a>
+                                    <a id="preButton" class="page-link button-fake" onclick="updateDirection('previous')">Previous</a>
                                 </li>
-                                <li class="page-item"><a class="page-link" href="#">1</a></li>
-                                <li class="page-item"><a class="page-link" href="#">2</a></li>
-                                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                                <li class="page-item"><a id="currentPage" class="page-link button-fake">1</a></li>
+                                <!-- Nút "Next" -->
                                 <li class="page-item">
-                                    <a class="page-link" href="#">Next</a>
+                                    <a id="nextButton" class="page-link button-fake" onclick="updateDirection('next')">Next</a>
+
                                 </li>
                             </ul>
                         </nav>
@@ -230,8 +157,124 @@
                 </div>
             </div>
         </section>
+
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"></script>
+        <script>
+                                        function updateDirection(direction) {
+                                            let currentPageElement = document.getElementById('currentPage');
+                                            let currentPage = parseInt(currentPageElement.innerHTML);
+
+                                            if (direction === 'previous') {
+                                                if (currentPage > 1) {
+                                                    currentPage--;
+                                                    document.getElementById("nextButton").style.display = 'block';
+                                                }
+                                            } else {
+                                                currentPage++;
+                                            }
+                                            currentPageElement.innerHTML = currentPage.toString();
+
+                                            // Gọi hàm search để thực hiện truy vấn với trang mới
+
+                                            loadUser(currentPage);
+                                        }
+
+                                        function loadUser(currentPage) {
+
+                                            $.ajax({
+                                                url: 'userinformation',
+                                                type: 'post',
+                                                data: {
+                                                    index: currentPage
+                                                },
+                                                success: function (users) {
+//                                        let users = JSON.parse(jsonResult);
+                                                    let table = document.getElementById('userTable');
+                                                    table.innerHTML = "";
+                                                    let tableHtml = '';
+                                                    if (users.length > 0) {
+                                                        users.forEach(user => {
+                                                            tableHtml += '<tr>';
+                                                            tableHtml += '<th scope="row">' +
+                                                                    '<div class="form-check">' +
+                                                                    '<input class="form-check-input" type="checkbox" value="" id="flexCheckDefault1"/>' +
+                                                                    '</div>' +
+                                                                    '</th>';
+                                                            tableHtml += '<td>' + user.userId + '</td>';
+                                                            tableHtml += '<td>' + user.fullName + '</td>';
+                                                            tableHtml += '<td>' + user.userName + '</td>';
+                                                            tableHtml += '<td>' + user.phoneNumber + '</td>';
+                                                            tableHtml += '<td>' + user.gmail + '</td>';
+                                                            tableHtml += '<td>' + user.createdAt + '</td>';
+                                                            tableHtml += '<td>' + user.updatedAt + '</td>';
+                                                            tableHtml += '<td>' +
+                                                                    '<button type="button" class="btn btn-danger btn-sm px-3 delete-btn" \n\
+                                                                     value="' + user.userId + '" data-bs-toggle="modal" data-bs-target="#deleteConfirmationModal">' +
+                                                                    '<i class="fas fa-times"></i>' +
+                                                                    '</button>' +
+                                                                    '</td>';
+                                                            tableHtml += '</tr>';
+
+                                                        });
+                                                        document.getElementById("nav-pagination").style.display = 'block';
+                                                    } else {
+                                                        document.getElementById("nextButton").style.display = 'none';
+                                                    }
+                                                    if (currentPage === 1) {
+//                            JavaScript có khả năng truy cập các biến toàn cục (global variables) từ bất kỳ hàm nào, 
+//                            kể cả khi biến đó được khai báo bên ngoài hoặc trong một hàm khác.
+//                            Ở đây preButton đã được gọi thông qua câu lệnh document.getElementById("preButton")
+//                              Vì vậy có thể trỏ tới nó bằng id "preButton" mà không cần khai báo lại
+                                                        preButton.style.display = 'none';
+                                                    } else {
+                                                        preButton.style.display = 'block';
+                                                    }
+
+                                                    $('#userTable').html(tableHtml);
+                                                },
+                                                error: function (xhr) {
+                                                    // Xử lý lỗi
+                                                    console.error('Đã xảy ra lỗi: ' + xhr.status);
+                                                }
+                                            });
+                                        }
+                                        // vì toàn bộ dữ liệu bao gồm class delete-btn không nằm trong file jsp/html mà 
+                                        // được đẩy từ servlet lên và viết vào trong bảng, thế nên gọi bằng $('.delete-btn').click()...
+                                        // thì nó sẽ không hiểu, vậy nên phải gọi qua document để gọi toàn bộ lại trang 1 lần và chỉ địng rõ
+                                        // trang sẽ bắt sự kiện nào và class nào
+                                        $(document).on('click', '.delete-btn', function () {
+                                            let userId = $(this).val();
+
+                                            $('#deleteConfirmationModal').data('user-id', userId);
+                                        });
+
+                                        $('#confirmDeleteBtn').click(function () {
+
+                                            let userId = $('#deleteConfirmationModal').data('user-id');
+                                            console.log(userId);
+                                        $.ajax({
+                                            url: 'deleteuser',
+                                            type: 'get',
+                                            data: {
+                                                userId : userId
+                                            },
+                                            success: function (response) {
+                                                console.log('xoa thanh cong!');
+                                                
+                                                loadUser();
+                                                
+                                                $('#deleteConfirmationModal').modal('hide');
+                                          },
+                                          error: function(xhr){
+                                              console.error('Đã xảy ra lỗi: ' + xhr.status);
+                                          }
+                                            
+                                        })
+                                            
+                                        })
+        </script>                   
+
     </body>
 </html>
