@@ -141,10 +141,10 @@ public class UserDAO extends MyDAO {
     }
 
     public User getUserbyId(int id) {
-        xSql = "select * from user where id =?";
+        xSql = "select * from user where id =?;";
         try {
             ps = con.prepareStatement(xSql);
-            ps.setInt(id, 1);
+            ps.setInt(1, id);
             rs = ps.executeQuery();
             while (rs.next()) {
                 return new User(rs.getInt(1), rs.getTimestamp(2), rs.getTimestamp(3), rs.getString(4), rs.getString(5),
@@ -262,8 +262,10 @@ public class UserDAO extends MyDAO {
 //////
 //////        //Mã hoá mật khẩu nhập vào
 //        String encryptedPass = encrypt.toSHA1(password);
-//        User user = new User();
-////        
+////        User user = new User();
+//            for (int i = 0; i < 20; i++) {
+//            System.out.println(dao.getUserbyId(i));
+//        }
 ////        //kiểm tra pass được encrypt có khớp với pass trong database hay không?
 //        if (encryptedPass == dao.getHashedPassword(username, encryptedPass)) {
 //            System.out.println("true");

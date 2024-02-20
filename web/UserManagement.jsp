@@ -109,6 +109,11 @@
                                                 </thead>
                                                 <tbody id="userTable">
                                                     <!-- phần này được fill bởi ajax bên dưới  -->
+                                                    
+                                                    
+                                                    
+                                                    
+                                                    
                                                 </tbody>
                                             </table>
                                             <!-- phần modal xác nhận xem có xóa bản ghi này không -->

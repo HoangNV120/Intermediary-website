@@ -115,7 +115,7 @@ public class TransactionManagementController extends HttpServlet {
                 } else {
                     htmlBuilder.append("    <td>Đã xử lý</td>\n");
                 }
-
+                
                 htmlBuilder.append("    <td>").append(anUser.getFullName()).append("</td>\n")
                         .append("    <td>").append(o.getCreatedAt()).append("</td>\n")
                         .append("    <td>").append(o.getUpdatedAt()).append("</td>\n");

@@ -28,7 +28,7 @@
         <jsp:include page="header.jsp"></jsp:include>
             <div class="body-productlist container mb-3 mt-3">
                 <h3 class="text-center">Danh mục sản phẩm</h3>
-                <div class="row">
+                <div class="row mt-3">
                     <div class="col-md-3 col-6 d-flex justify-content-center">
                         <div class="card card-item" style="height: 100%">
                             <img style="height: 65%"

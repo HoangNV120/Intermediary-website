@@ -1,0 +1,333 @@
+<%-- 
+    Document   : PublicMarketFilter.jsp
+    Created on : Feb 16, 2024, 5:11:27 PM
+    Author     : User
+--%>
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<% String productType = request.getParameter("productType");%>
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <title>Chợ công khai</title>
+        <link rel="icon" href="./logo_icon_blabla/ITS_logo_4.jpg">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+        <link rel="stylesheet" href="./style_CSS/publicMarket.css">
+        <link rel="stylesheet" href="./style_CSS/homePage.css">
+        <style>
+            .select-input{
+                width: 10rem;
+            }
+            .gap-select-search{
+                gap: 0.5rem;
+            }
+            .font-size-icon{
+                font-size: 1.5rem;
+            }
+            .button-fake{
+                cursor: pointer;
+            }
+            .position-relative{
+                margin-bottom: 20px
+            }
+        </style>
+    </head>
+    <body>
+        <jsp:include page="header.jsp"></jsp:include>
+
+            <div class="container mt-5">
+                <h3 class="text-center">Gian hàng: <%=productType%></h3>
+
+            <div class="row" id="tableBody"> 
+                <!--hiển thị phần dữ liệu (product) được phản hồi từ servlet sau khi gửi yêu cầu ajax thành công tới servlet từ jsp-->
+                <c:forEach var="product" items="${requestScope.pdList}" varStatus="loop">
+                    <div class="col-md-3 mb-4">
+                        <div class="card" style="height: 100%">
+                            <c:if test="${product.type.equals('Phần mềm')}">
+                                <img style="height: 65%" src="./logo_icon_blabla/software.jpg" class="card-img-left img-fluid" alt="...">
+                            </c:if>
+                            <c:if test="${product.type.equals('Tài liệu')}">
+                                <img style="height: 65%" src="./logo_icon_blabla/document.jpg" class="card-img-left img-fluid" alt="...">
+                            </c:if>
+                            <c:if test="${product.type.equals('Tài khoản')}">
+                                <img style="height: 65%" src="./logo_icon_blabla/account.jpg" class="card-img-left img-fluid" alt="...">
+                            </c:if>
+                            <c:if test="${product.type.equals('Khác')}">
+                                <img style="height: 65%" src="./logo_icon_blabla/other.jpg" class="card-img-left img-fluid" alt="...">
+                            </c:if>
+                            <div class="card-body">
+
+
+                                <!--<!-- đoạn này sẽ load từ ajax lên -->
+
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Đóng row và bắt đầu row mới sau mỗi 4 sản phẩm -->
+                    <c:if test="${loop.index % 4 == 3}">
+                    </div><div class="row">
+                    </c:if>
+                </c:forEach>
+            </div>
+            <h5 id="notification" class="text-center mt-3 mb-3"></h5>
+        </div>
+        <nav class="mt-4" id="nav-pagination" style="display: none">
+            <!--mặc định là để display none cho pagination vì lúc này chưa hiển thị bản ghi-->
+            <ul class="pagination justify-content-center">
+                <!-- Nút "Previous" -->
+                <li class="page-item">
+                    <a id="preButton" class="page-link button-fake" onclick="updateDirection('previous')">Previous</a>
+                </li>
+                <li class="page-item"><a id="currentPage" class="page-link button-fake">1</a></li>
+                <!-- Nút "Next" -->
+                <li class="page-item">
+                    <a id="nextButton" class="page-link button-fake" onclick="updateDirection('next')">Next</a>
+                </li>
+            </ul>
+        </nav>
+
+        <div id="openProductDetail" class="modal" tabindex="-1">
+            <div class="modal-dialog modal-dialog-scrollable modal-lg">
+                <div class="modal-content">
+
+                    <div class="modal-body" id="productDetail">
+                        
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                        <button type="button" class="btn btn-success" id="">Mua</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+                <script>
+                    let productType = '<%=productType%>';
+                    document.addEventListener("DOMContentLoaded", function () {
+                        var maxDescriptionLength = 100;
+                        var descriptions = document.querySelectorAll('.product-description');
+                        //hiển thị độ dài kí tự tối đa cho phần mô tả sản phẩm: 100 kí tự
+                        descriptions.forEach(function (description) {
+                            var text = description.innerText;
+                            if (text.length > maxDescriptionLength) {
+                                var shortenedText = text.substring(0, maxDescriptionLength - 3) + '...';
+                                description.innerHTML = shortenedText;
+                            }
+                        });
+                        searchOnlyProductType();
+                    });
+                    function searchOnlyProductType() {
+                        let currentPage = document.getElementById('currentPage').innerHTML;
+                        let notifications = document.getElementById('notification');
+                        $.ajax({
+                            url: 'publicmarket',
+                            type: 'GET',
+                            data: {
+                                productType: productType,
+                                currentPage: currentPage
+                            },
+                            success: function (product) {
+                                console.log('Khong co loi gi');
+                                // Xóa nội dung cũ trong bảng trước khi hiển thị dữ liệu mới
+                                let row = document.getElementById("tableBody");
+                                row.innerHTML = "";
+                                if (product !== null && product.trim() !== "") {//nếu có dữ liệu phản hồi từ servlet 
+                                    // Thêm dữ liệu mới vào bảng
+                                    row.innerHTML = product;
+                                    document.getElementById("nav-pagination").style.display = 'block';
+                                    notifications.innerHTML = "";
+                                    console.log('respone not null');
+                                } else {//hết dữ liệu để hiển thị
+                                    notifications.innerHTML = "--- Không còn bản ghi phù hợp ---";
+                                    document.getElementById("nextButton").style.display = 'none';
+                                    console.log('respone null');
+                                }
+                                if (currentPage === "1") {
+                                    preButton.style.display = 'none';
+                                } else {
+                                    preButton.style.display = 'block';
+                                }
+
+                            },
+                            error: function () {
+                                console.log("Error in Ajax request");
+                            }
+                        });
+                    }
+
+
+                    function updateDirection(direction) {
+                        let currentPageElement = document.getElementById('currentPage');
+                        let currentPage = parseInt(currentPageElement.innerHTML);
+                        if (direction === 'previous') {
+                            if (currentPage > 1) {
+                                currentPage--;
+                                document.getElementById("nextButton").style.display = 'block';
+                            }
+                        } else {
+                            currentPage++;
+                        }
+                        currentPageElement.innerHTML = currentPage.toString();
+                        // Gọi hàm search để thực hiện truy vấn với trang mới
+                        searchOnlyProductType();
+                    }
+
+                    // đoạn này để lấy pid từ 1 sản phẩm cụ thể
+                    $(document).on('click', '.product-detail', function () {
+                        let pid = $(this).val();
+                        console.log(pid);
+                        $.ajax({
+                            url: 'productdetail',
+                            type: 'GET',
+                            data: {
+                                pid: pid
+                            },
+                            success: function (product) {
+                                let detail = document.getElementById('productDetail');
+                                let detailHtml = '';
+                                if (product !== null) {
+                                    
+                                    detailHtml += '<div class="row">';
+                                    detailHtml += '<div class="col-md-12">';
+                                    detailHtml += '<div class="card-group">';
+                                    detailHtml += '<div class="card">';
+                                    detailHtml += '<div class="card-header">';
+                                    detailHtml += '<h3 class="mb-0">Thông tin mặt hàng trung gian</h3>';
+                                    detailHtml += '</div>';
+                                    detailHtml += '<div class="card-body">';
+                                    // Thêm các thông tin chi tiết của sản phẩm
+                                    detailHtml += '<div class="position-relative row form-group">';
+                                    detailHtml += '<div class="form-label-horizontal col-md-3">';
+                                    detailHtml += '<label><b>Mã trung gian</b></label>';
+                                    detailHtml += '</div>';
+                                    detailHtml += '<div class="col-md-9">';
+                                    detailHtml += '<input type="text" class="form-control" disabled value="' + product.id + '">';
+                                    detailHtml += '</div>';
+                                    detailHtml += '</div>';
+                                    //
+                                    detailHtml += '<div class="position-relative row form-group">';
+                                    detailHtml += '<div class="form-label-horizontal col-md-3">';
+                                    detailHtml += '<label><b>Người bán</b></label>';
+                                    detailHtml += '</div>';
+                                    detailHtml += '<div class="col-md-9">';
+                                    detailHtml += '<input type="text" class="form-control" disabled value="' + product.createdBy + '">';
+                                    detailHtml += '</div>';
+                                    detailHtml += '</div>';
+                                    //
+                                    detailHtml += '<div class="position-relative row form-group">';
+                                    detailHtml += '<div class="form-label-horizontal col-md-3">';
+                                    detailHtml += '<label><b>Chủ đề trung gian</b></label>';
+                                    detailHtml += '</div>';
+                                    detailHtml += '<div class="col-md-9">';
+                                    detailHtml += '<textarea rows="2" class="form-control" disabled >'+ product.name +'</textarea>';
+                                    detailHtml += '</div>';
+                                    detailHtml += '</div>';
+                                    //
+                                    detailHtml += '<div class="position-relative row form-group">';
+                                    detailHtml += '<div class="form-label-horizontal col-md-3">';
+                                    detailHtml += '<label><b>Giá tiền</b></label>';
+                                    detailHtml += '</div>';
+                                    detailHtml += '<div class="col-md-9">';
+                                    detailHtml += '<input type="text" class="form-control" disabled value="' + product.price + '">';
+                                    detailHtml += '</div>';
+                                    detailHtml += '</div>';
+                                    //
+                                    detailHtml += '<div class="position-relative row form-group">';
+                                    detailHtml += '<div class="form-label-horizontal col-md-3">';
+                                    detailHtml += '<label><b>Bên chịu phí trung gian</b></label>';
+                                    detailHtml += '</div>';
+                                    detailHtml += '<div class="col-md-9">';
+                                    detailHtml += '<button type="button" disabled class="' + (product.feePayer === false ? 'btn btn-success' : 'btn btn-secondary') + '">BÊN BÁN</button>';
+                                    detailHtml += '<button type="button" disabled class="' + (product.feePayer !== false ? 'btn btn-success' : 'btn btn-secondary') + '">BÊN MUA</button>';
+                                    detailHtml += '</div>';
+                                    detailHtml += '</div>';
+                                    //
+                                    detailHtml += '<div class="position-relative row form-group">';
+                                    detailHtml += '<div class="form-label-horizontal col-md-3">';
+                                    detailHtml += '<label><b>Phí trung gian</b></label>';
+                                    detailHtml += '</div>';
+                                    detailHtml += '<div class="col-md-9">';
+                                    detailHtml += '<input type="text" class="form-control" disabled value="' + (product.price * 5 / 100) + '">';
+                                    detailHtml += '</div>';
+                                    detailHtml += '</div>';
+                                    // 
+                                    detailHtml += '<div class="position-relative row form-group">';
+                                    detailHtml += '<div class="form-label-horizontal col-md-3">';
+                                    detailHtml += '<label><b>Tổng tiền cần thanh toán</b></label>';
+                                    detailHtml += '</div>';
+                                    detailHtml += '<div class="col-md-9">';
+                                    detailHtml += '<input type="text" class="form-control" disabled value="' + ((product.price * 5 / 100) + product.price) + '">';
+                                    detailHtml += '</div>';
+                                    detailHtml += '</div>';
+                                    // 
+                                    detailHtml += '<div class="position-relative row form-group">';
+                                    detailHtml += '<div class="form-label-horizontal col-md-3">';
+                                    detailHtml += '<label><b>Mô tả</b></label>';
+                                    detailHtml += '</div>';
+                                    detailHtml += '<div class="col-md-9">';
+                                    detailHtml += '<input type="text" class="form-control overflow-auto" value="' + product.description + '" disabled>';
+                                    detailHtml += '</div>';
+                                    detailHtml += '</div>';
+                                    //
+                                    detailHtml += '<div class="position-relative row form-group">';
+                                    detailHtml += '<div class="form-label-horizontal col-md-3">';
+                                    detailHtml += '<label><b>Phương thức liên hệ</b></label>';
+                                    detailHtml += '</div>';
+                                    detailHtml += '<div class="col-md-9">';
+                                    detailHtml += '<textarea rows="2" placeholder="Số điện thoại/Zalo/Facebook/Telegram/Discord..." class="form-control" disabled >' + product.contact + '</textarea>';
+                                    detailHtml += '</div>';
+                                    detailHtml += '</div>';
+                                    //
+                                    detailHtml += '<div class="position-relative row form-group">';
+                                    detailHtml += '<div class="form-label-horizontal col-md-3">';
+                                    detailHtml += '<label><b>Thời gian tạo</b></label>';
+                                    detailHtml += '</div>';
+                                    detailHtml += '<div class="col-md-9">';
+                                    detailHtml += '<input type="text" class="form-control" value="' + product.createdAt + '" disabled>';
+                                    detailHtml += '</div>';
+                                    detailHtml += '</div>';
+                                    //
+                                    detailHtml += '<div class="position-relative row form-group">';
+                                    detailHtml += '<div class="form-label-horizontal col-md-3">';
+                                    detailHtml += '<label><b>Cập nhật lần cuối</b></label>';
+                                    detailHtml += '</div>';
+                                    detailHtml += '<div class="col-md-9">';
+                                    detailHtml += '<input type="text" class="form-control" value="' + product.updatedAt + '" disabled>';
+                                    detailHtml += '</div>';
+                                    detailHtml += '</div>';
+                                    //
+                                    detailHtml += '<div class="position-relative row form-group">';
+                                    detailHtml += '<div class="form-label-horizontal col-md-3">';
+                                    detailHtml += '<label><b>Link của đơn trung gian (dùng khi ở đơn ở trạng thái riêng tư)</b></label>';
+                                    detailHtml += '</div>';
+                                    detailHtml += '<div class="col-md-9">';
+                                    detailHtml += '<input type="text" class="form-control" value=>';
+                                    detailHtml += '</div>';
+                                    detailHtml += '</div>';
+                                    detailHtml += '</div>'; // Kết thúc card-body
+                                    detailHtml += '</div>'; // Kết thúc card
+                                    detailHtml += '</div>'; // Kết thúc card-group
+                                    detailHtml += '</div>'; // Kết thúc col-md-12
+                                    detailHtml += '</div>'; // Kết thúc row
+                                   
+                                }
+                                
+                                console.log(product.name);
+                                // Đặt nội dung HTML vào phần tử detail
+                                $('#productDetail').html(detailHtml);
+                            },
+                            error: function () {
+
+                            }
+                        });
+                    }
+                    );
+
+
+
+                </script>
+                </body>
+                </html>
