@@ -70,15 +70,7 @@ public class PublicMarketController extends HttpServlet {
         StringBuilder htmlBuilder = new StringBuilder();
         ArrayList<Product> pdList;
         
-        //tìm kiếm theo productType từ việc click vào type cụ thể ở trang home
-        if (productType != "" && productType != null) {
-            pdList = productdao.getAllProductBySpecificType(productType, currentPage, recordsPerPage);
-            for (Product o : pdList) {
-                htmlBuilder.append("<div class=\"col-md-3 mb-4\">")
-                        .append("<div class=\"card\" style=\"height: 100%\">");
 
-
-        
         //tìm kiếm theo productType từ việc click vào type cụ thể ở trang home
         if (productType != "" && productType != null) {
             pdList = productdao.getAllProductBySpecificType(productType, currentPage, recordsPerPage);
@@ -122,7 +114,8 @@ public class PublicMarketController extends HttpServlet {
         }
           out.println(htmlBuilder.toString());
     }
-
+        
+    
     /**
      * Handles the HTTP <code>POST</code> method.
      *

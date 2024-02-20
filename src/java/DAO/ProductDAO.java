@@ -132,7 +132,7 @@ public class ProductDAO extends MyDAO {
         }catch(Exception e){
             System.out.println(e);
         }
-        return list;
+        return null;
     }
 
     private int calculateOffset(String page, int recordsPerPage) {
