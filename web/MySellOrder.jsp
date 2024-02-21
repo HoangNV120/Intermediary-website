@@ -84,9 +84,9 @@
 
             </table>
         </div>
-            <nav class="mt-4" id="nav-pagination">
+            <nav class="mt-4" id="nav-pagination" style="display: none">
             <!--mặc định là để display none cho pagination vì lúc này chưa hiển thị bản ghi-->
-            <ul class="pagination justify-content-center">
+            <ul class="pagination justify-content-center>
                 <!-- Nút "Previous" -->
                 <li class="page-item">
                     <a id="preButton" class="page-link button-fake" onclick="updateDirection('previous')">Previous</a>

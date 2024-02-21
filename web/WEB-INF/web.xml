@@ -52,6 +52,10 @@
         <servlet-name>UserInformationController</servlet-name>
         <servlet-class>Controller.UserInformationController</servlet-class>
     </servlet>
+    <servlet>
+        <servlet-name>MySellOrderController</servlet-name>
+        <servlet-class>Controller.MySellOrderController</servlet-class>
+    </servlet>
     <servlet-mapping>
         <servlet-name>Captcha</servlet-name>
         <url-pattern>/captcha</url-pattern>
@@ -127,6 +131,10 @@
     <servlet-mapping>
         <servlet-name>UserInformationController</servlet-name>
         <url-pattern>/userinformation</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>MySellOrderController</servlet-name>
+        <url-pattern>/sell</url-pattern>
     </servlet-mapping>
     <session-config>
         <session-timeout>
