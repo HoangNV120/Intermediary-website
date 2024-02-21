@@ -70,6 +70,7 @@ public class PublicMarketController extends HttpServlet {
         StringBuilder htmlBuilder = new StringBuilder();
         ArrayList<Product> pdList;
         
+
         //tìm kiếm theo productType từ việc click vào type cụ thể ở trang home
         if (productType != "" && productType != null) {
             pdList = productdao.getAllProductBySpecificType(productType, currentPage, recordsPerPage);
@@ -100,7 +101,7 @@ public class PublicMarketController extends HttpServlet {
                         .append("<p class=\"card-text\">Người bán: ").append(o.getCreatedBy()).append("</p>")
                         .append("<p class=\"card-text product-description\" id=\"productDescription_").append(o.getId()).append("\">Mô tả: ").append(o.getDescription()).append("</p>")
                         .append("<p class=\"card-text\">Giá: ").append(o.getPrice()).append("</p>")
-                        .append("<a href=\"#\" class=\"btn btn-outline-success d-block text-center\">Chi tiết</a>")
+                        .append("<button type=\"button\" value=\"").append(o.getId()).append("\" class=\"btn btn-outline-success d-block text-center product-detail\" data-bs-toggle=\"modal\" data-bs-target=\"#openProductDetail\">Chi tiết</button>")
                         .append("</div>")
                         .append("</div>")
                         .append("</div>");
@@ -113,7 +114,8 @@ public class PublicMarketController extends HttpServlet {
         }
           out.println(htmlBuilder.toString());
     }
-
+        
+    
     /**
      * Handles the HTTP <code>POST</code> method.
      *
@@ -170,7 +172,7 @@ public class PublicMarketController extends HttpServlet {
                             .append("<p class=\"card-text\">Người bán: ").append(o.getCreatedBy()).append("</p>")
                             .append("<p class=\"card-text product-description\" id=\"productDescription_").append(o.getId()).append("\">Mô tả: ").append(o.getDescription()).append("</p>")
                             .append("<p class=\"card-text\">Giá: ").append(o.getPrice()).append("</p>")
-                            .append("<a href=\"#\" class=\"btn btn-outline-success d-block text-center\">Chi tiết</a>")
+                            .append("<button type=\"button\" value=\"").append(o.getId()).append("\" class=\"btn btn-outline-success d-block text-center product-detail\" data-bs-toggle=\"modal\" data-bs-target=\"#openProductDetail\">Chi tiết</button>")
                             .append("</div>")
                             .append("</div>")
                             .append("</div>");
@@ -212,7 +214,7 @@ public class PublicMarketController extends HttpServlet {
                             .append("<p class=\"card-text\">Người bán: ").append(o.getCreatedBy()).append("</p>")
                             .append("<p class=\"card-text product-description\" id=\"productDescription_").append(o.getId()).append("\">Mô tả: ").append(o.getDescription()).append("</p>")
                             .append("<p class=\"card-text\">Giá: ").append(o.getPrice()).append("</p>")
-                            .append("<a href=\"#\" class=\"btn btn-outline-success d-block text-center\">Chi tiết</a>")
+                            .append("<button type=\"button\" value=\"").append(o.getId()).append("\" class=\"btn btn-outline-success d-block text-center product-detail\" data-bs-toggle=\"modal\" data-bs-target=\"#openProductDetail\">Chi tiết</button>")
                             .append("</div>")
                             .append("</div>")
                             .append("</div>");
@@ -253,7 +255,7 @@ public class PublicMarketController extends HttpServlet {
                             .append("<p class=\"card-text\">Người bán: ").append(o.getCreatedBy()).append("</p>")
                             .append("<p class=\"card-text product-description\" id=\"productDescription_").append(o.getId()).append("\">Mô tả: ").append(o.getDescription()).append("</p>")
                             .append("<p class=\"card-text\">Giá: ").append(o.getPrice()).append("</p>")
-                            .append("<a href=\"#\" class=\"btn btn-outline-success d-block text-center\">Chi tiết</a>")
+                            .append("<button type=\"button\" value=\"").append(o.getId()).append("\" class=\"btn btn-outline-success d-block text-center product-detail\" data-bs-toggle=\"modal\" data-bs-target=\"#openProductDetail\">Chi tiết</button>")
                             .append("</div>")
                             .append("</div>")
                             .append("</div>");
@@ -296,7 +298,7 @@ public class PublicMarketController extends HttpServlet {
                             .append("<p class=\"card-text\">Người bán: ").append(o.getCreatedBy()).append("</p>")
                             .append("<p class=\"card-text product-description\" id=\"productDescription_").append(o.getId()).append("\">Mô tả: ").append(o.getDescription()).append("</p>")
                             .append("<p class=\"card-text\">Giá: ").append(o.getPrice()).append("</p>")
-                            .append("<a href=\"#\" class=\"btn btn-outline-success d-block text-center\">Chi tiết</a>")
+                            .append("<button type=\"button\" value=\"").append(o.getId()).append("\" class=\"btn btn-outline-success d-block text-center product-detail\" data-bs-toggle=\"modal\" data-bs-target=\"#openProductDetail\">Chi tiết</button>")
                             .append("</div>")
                             .append("</div>")
                             .append("</div>");

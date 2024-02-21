@@ -123,9 +123,9 @@
                             <li class="nav-item">
                                 <a class="nav-link" aria-current="page" href="TransactionManagement.jsp">Quản lý giao dịch</a>
                             </li>
-                            <li class="nav-item">
+<!--                            <li class="nav-item">
                                 <a class="nav-link" href="UserManagement.jsp">Quản lý tài khoản</a>
-                            </li> 
+                            </li> -->
                             <li class="nav-item dropdown">
                                 <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Thanh Toán</a>
                                 <ul class="dropdown-menu">

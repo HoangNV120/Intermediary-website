@@ -84,7 +84,7 @@
                 <th>Người tạo giao dịch</th>
                 <th>Thời gian tạo</th>  
                 <th>Cập nhật cuối</th>
-                <!--<th>Hành động</th>-->
+                <th>Hành động</th>
                 </thead>
                 <tbody id="transactionTableBody">
                     <!----- Dữ liệu được phản hồi lại từ servlet sau khi gửi yêu cầu ajax ----->
@@ -104,7 +104,6 @@
                     <a id="nextButton" class="page-link button-fake" onclick="updateDirection('next')">Next</a>
 
                 </li>
-
             </ul>
         </nav>
         <script>
