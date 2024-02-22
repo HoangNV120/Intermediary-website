@@ -6,9 +6,7 @@
 
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<c:if test="${sessionScope.accountSession == null}">
-    <c:redirect url="login"/> <!-- Chuyển hướng đến trang login nếu session không tồn tại -->
-</c:if>
+
 <!DOCTYPE html>
 <html>
     <head>
