@@ -127,7 +127,7 @@
             });
             
             document.getElementById("forgetpassword").addEventListener('click', function () {
-                window.location.href = 'ForgetPasswordPage.jsp';
+                window.location.href = 'forget-password';
             });
 
             const captchaImage = document.getElementById('captcha-image');
