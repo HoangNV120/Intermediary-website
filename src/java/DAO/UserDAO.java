@@ -255,7 +255,7 @@ public class UserDAO extends MyDAO {
 
     public static void main(String[] args) {
 //        UserDAO dao = new UserDAO();
-////        //test case for Encryption
+//        //test case for Encryption
 //        Encryption encrypt = new Encryption();
 //        String username = "admin";
 //        String password = "123";
@@ -285,20 +285,10 @@ public class UserDAO extends MyDAO {
 //        System.out.println(anUser);
 //        User user = dao.login("peterparker", "234211");
 //        System.out.println(user);
-//      dao.updateUserInformation("Admin", "0393984218", "Tôi là Admin của hệ thống này!", "admin");
+
+//      dao.updateInformationbyId("Tô Trọng Nghĩa", "0985783409", "fdfddf", "tonghia2003@gmail.com", "1");
+
 //        boolean checkUserNameExist = dao.checkUserNameExist("xx");
-//User u = dao.getUserByUsername("vueovi");
-//        System.out.println(u);
-//        
-//        String username = "vueovi";
-//        String password = "123";
-//        Encryption encrypt = new Encryption();
-//        //Mã hoá mật khẩu nhập vào
-//        String encryptedPass = encrypt.toSHA1(password);
-//
-//        //cập nhật mật khẩu đã được mã hoá vào database
-//        dao.updatePasswordByUsername(encryptedPass, username);
-//            User anUser = dao.getUserbyId(1);
-//            System.out.println(anUser);
     }
+
 }

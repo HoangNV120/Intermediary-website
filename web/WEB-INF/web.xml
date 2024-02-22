@@ -53,12 +53,17 @@
         <servlet-class>Controller.UserInformationController</servlet-class>
     </servlet>
     <servlet>
+        <servlet-name>MySellOrderController</servlet-name>
+        <servlet-class>Controller.MySellOrderController</servlet-class>
+ </servlet>
+ <servlet>
         <servlet-name>DeleteUserController</servlet-name>
         <servlet-class>Controller.DeleteUserController</servlet-class>
     </servlet>
     <servlet>
         <servlet-name>ProductDetailController</servlet-name>
         <servlet-class>Controller.ProductDetailController</servlet-class>
+
     </servlet>
     <servlet-mapping>
         <servlet-name>Captcha</servlet-name>
@@ -137,6 +142,10 @@
         <url-pattern>/userinformation</url-pattern>
     </servlet-mapping>
     <servlet-mapping>
+        <servlet-name>MySellOrderController</servlet-name>
+        <url-pattern>/sell</url-pattern>
+       </servlet-mapping>
+        <servlet-mapping>
         <servlet-name>DeleteUserController</servlet-name>
         <url-pattern>/deleteuser</url-pattern>
     </servlet-mapping>

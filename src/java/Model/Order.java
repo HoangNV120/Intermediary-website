@@ -13,11 +13,23 @@ import java.sql.Timestamp;
 public class Order {
     private String id;
     private int createdBy; //userId of user table
-    private double totalPrice;
+    private double totalPrice;//phi san pham + phi giao dich (ben chiu phi)
     private boolean status;
     private Timestamp createdAt;
     private Timestamp updatedAt;
 
+   private String transactionNo;
+   private String productname;
+   private String productcontact;
+   private int isPrivate;
+   private double productprice;
+   private boolean feePayer;
+   private double transactionfee;
+   private double truemoney;
+   private String type;
+   
+   
+    
     public Order() {
     }
 
@@ -28,6 +40,23 @@ public class Order {
         this.status = status;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
+    }
+
+    public Order(String transactionNo,String productname,boolean status,int createdBy,String productcontact, int isPrivate,double productprice,boolean feePayer, String type,Timestamp createdAt, Timestamp updatedAt   ) {
+        this.createdBy = createdBy;
+        this.totalPrice = totalPrice;
+        this.status = status;
+        this.createdAt = createdAt;
+        this.updatedAt = updatedAt;
+        this.transactionNo = transactionNo;
+        this.productname = productname;
+        this.productcontact = productcontact;
+        this.isPrivate = isPrivate;
+        this.productprice = productprice;
+        this.feePayer = feePayer;
+        this.transactionfee = transactionfee;
+        this.truemoney = truemoney;
+        this.type = type;
     }
 
     public String getId() {
@@ -78,9 +107,83 @@ public class Order {
         this.updatedAt = updatedAt;
     }
 
+    public String getTransactionNo() {
+        return transactionNo;
+    }
+
+    public void setTransactionNo(String transactionNo) {
+        this.transactionNo = transactionNo;
+    }
+
+    public String getProductname() {
+        return productname;
+    }
+
+    public void setProductname(String productname) {
+        this.productname = productname;
+    }
+
+    public String getProductcontact() {
+        return productcontact;
+    }
+
+    public void setProductcontact(String productcontact) {
+        this.productcontact = productcontact;
+    }
+
+    public int getIsPrivate() {
+        return isPrivate;
+    }
+
+    public void setIsPrivate(int isPrivate) {
+        this.isPrivate = isPrivate;
+    }
+
+    public double getProductprice() {
+        return productprice;
+    }
+
+    public void setProductprice(double productprice) {
+        this.productprice = productprice;
+    }
+
+    public boolean isFeePayer() {
+        return feePayer;
+    }
+
+    public void setFeePayer(boolean feePayer) {
+        this.feePayer = feePayer;
+    }
+
+    public double getTransactionfee() {
+        return transactionfee;
+    }
+
+    public void setTransactionfee(double transactionfee) {
+        this.transactionfee = transactionfee;
+    }
+
+    public double getTruemoney() {
+        return truemoney;
+    }
+
+    public void setTruemoney(double truemoney) {
+        this.truemoney = truemoney;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
+    }
+
     @Override
     public String toString() {
-        return "Order{" + "id=" + id + ", createdBy=" + createdBy + ", totalPrice=" + totalPrice + ", status=" + status + ", createdAt=" + createdAt + ", updatedAt=" + updatedAt + '}';
+        return "Order{" + "id=" + id + ", createdBy=" + createdBy + ", totalPrice=" + totalPrice + ", status=" + status + ", createdAt=" + createdAt + ", updatedAt=" + updatedAt + ", transactionNo=" + transactionNo + ", productname=" + productname + ", productcontact=" + productcontact + ", isPrivate=" + isPrivate + ", productprice=" + productprice + ", type=" + type + '}';
     }
+
+  
     
 }
