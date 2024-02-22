@@ -27,8 +27,6 @@ public class Order {
    private double transactionfee;
    private double truemoney;
    private String type;
-   
-   
     
     public Order() {
     }

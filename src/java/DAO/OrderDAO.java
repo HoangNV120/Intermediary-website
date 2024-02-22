@@ -42,7 +42,8 @@ public class OrderDAO extends MyDAO {
             while(rs.next()){
                 list.add(new Order(rs.getString(1), rs.getString(2), rs.getInt(3), rs.getInt(4), rs.getString(5), rs.getInt(6), rs.getDouble(7), rs.getBoolean(8),rs.getString(9) , rs.getTimestamp(10), rs.getTimestamp(11)));
             }
-        } catch (Exception e) {
+        } catch (SQLException e) {
+            System.out.println(e);
         }
         return list;
     }
