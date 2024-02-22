@@ -22,7 +22,7 @@ public class OrderDAO extends MyDAO {
             ps = con.prepareStatement(xSql);
             rs = ps.executeQuery();
             while (rs.next()) {
-                list.add(new Order(rs.getString(1), rs.getInt(2), rs.getDouble(3), rs.getBoolean(4), rs.getTimestamp(5), rs.getTimestamp(6)));
+                list.add(new Order(rs.getString(1), rs.getInt(2), rs.getDouble(3), rs.getInt(4), rs.getTimestamp(5), rs.getTimestamp(6)));
             }
         } catch (SQLException e) {
             System.out.println(e);
@@ -31,7 +31,7 @@ public class OrderDAO extends MyDAO {
     }
 
     public ArrayList<Order> getSellOrder() {
-        xSql = "SELECT p.transactionNo,pr.name ,p.status, p.createdBy, pr.contact, pr.isPrivate, pr.price, pr.feePayer,pr.type,pr.createdAt, pr.updatedAt\n"
+        xSql = "SELECT p.transactionNo,pr.name ,o.status, p.createdBy, pr.contact, pr.isPrivate, pr.price, pr.feePayer,pr.type,pr.createdAt, pr.updatedAt\n"
                 + "FROM Payment p \n"
                 + "INNER JOIN `Order` o ON p.createdBy = o.createdBy\n"
                 + "INNER JOIN Correspond c ON o.oId = c.oId\n"
@@ -40,7 +40,7 @@ public class OrderDAO extends MyDAO {
             ps = con.prepareStatement(xSql);
             rs = ps.executeQuery();
             while(rs.next()){
-                list.add(new Order(rs.getString(1), rs.getString(2), rs.getBoolean(3), rs.getInt(4), rs.getString(5), rs.getInt(6), rs.getDouble(7), rs.getBoolean(8),rs.getString(9) , rs.getTimestamp(10), rs.getTimestamp(11)));
+                list.add(new Order(rs.getString(1), rs.getString(2), rs.getInt(3), rs.getInt(4), rs.getString(5), rs.getInt(6), rs.getDouble(7), rs.getBoolean(8),rs.getString(9) , rs.getTimestamp(10), rs.getTimestamp(11)));
             }
         } catch (Exception e) {
         }

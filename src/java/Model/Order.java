@@ -14,7 +14,7 @@ public class Order {
     private String id;
     private int createdBy; //userId of user table
     private double totalPrice;//phi san pham + phi giao dich (ben chiu phi)
-    private boolean status;
+    private int status;
     private Timestamp createdAt;
     private Timestamp updatedAt;
 
@@ -33,7 +33,7 @@ public class Order {
     public Order() {
     }
 
-    public Order(String id, int createdBy, double totalPrice, boolean status, Timestamp createdAt, Timestamp updatedAt) {
+    public Order(String id, int createdBy, double totalPrice, int status, Timestamp createdAt, Timestamp updatedAt) {
         this.id = id;
         this.createdBy = createdBy;
         this.totalPrice = totalPrice;
@@ -42,7 +42,7 @@ public class Order {
         this.updatedAt = updatedAt;
     }
 
-    public Order(String transactionNo,String productname,boolean status,int createdBy,String productcontact, int isPrivate,double productprice,boolean feePayer, String type,Timestamp createdAt, Timestamp updatedAt   ) {
+    public Order(String transactionNo,String productname,int status,int createdBy,String productcontact, int isPrivate,double productprice,boolean feePayer, String type,Timestamp createdAt, Timestamp updatedAt   ) {
         this.createdBy = createdBy;
         this.totalPrice = totalPrice;
         this.status = status;
@@ -83,11 +83,11 @@ public class Order {
         this.totalPrice = totalPrice;
     }
 
-    public boolean isStatus() {
+    public int getStatus() {
         return status;
     }
 
-    public void setStatus(boolean status) {
+    public void setStatus(int status) {
         this.status = status;
     }
 
@@ -179,6 +179,7 @@ public class Order {
         this.type = type;
     }
 
+   
     @Override
     public String toString() {
         return "Order{" + "id=" + id + ", createdBy=" + createdBy + ", totalPrice=" + totalPrice + ", status=" + status + ", createdAt=" + createdAt + ", updatedAt=" + updatedAt + ", transactionNo=" + transactionNo + ", productname=" + productname + ", productcontact=" + productcontact + ", isPrivate=" + isPrivate + ", productprice=" + productprice + ", type=" + type + '}';
