@@ -49,15 +49,15 @@ public class UserInformationController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         UserDAO uDao = new UserDAO();
-        int countUser = uDao.countAllUser();
-        int endPage = countUser / 10;
-        if (countUser % 10 != 0) {
-            endPage++;
-        }
-
-        request.setAttribute("endP", endPage); // trang cuối cùng
-//        request.setAttribute("tag", indexp); // số trang hiện tại
-        request.setAttribute("countAllUser", countUser); // đếm toàn bộ người dùng trong danh sách user
+//        int countUser = uDao.countAllUser();
+//        int endPage = countUser / 10;
+//        if (countUser % 10 != 0) {
+//            endPage++;
+//        }
+//
+//        request.setAttribute("endP", endPage); // trang cuối cùng
+////        request.setAttribute("tag", indexp); // số trang hiện tại
+//        request.setAttribute("countAllUser", countUser); // đếm toàn bộ người dùng trong danh sách user
         request.getRequestDispatcher("UserManagement.jsp").forward(request, response);
     }
 
@@ -72,14 +72,8 @@ public class UserInformationController extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         UserDAO uDao = new UserDAO();
-        String indexP = (String) request.getAttribute("index");
-        if (indexP == null) {
-            indexP = "1";
-        }
-        int indexp = Integer.parseInt(indexP);
-
-        // Xử lý dữ liệu và gửi về trang JSP
-        List<User> list = uDao.getAllUserInformation(indexp, 10);
+      
+        List<User> list = uDao.getAllUserInformation();
         String jsonResult = new Gson().toJson(list);
 
         response.setContentType("application/json");

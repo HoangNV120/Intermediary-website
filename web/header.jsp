@@ -19,8 +19,8 @@
     <div class="header-right">
         <c:if test="${sessionScope.accountSession != null}">
             <div id="walletValue" class="wallet-info">
-                <!--                        <span class="wallet-label">Số dư:</span>-->
-                <span class="wallet-amount"><b>${sessionScope.accountWallet}VNĐ</b></span> 
+                <!--                        <span class="wallet-label">Số  dư:</span>-->
+                <span class="wallet-amount"><b>${sessionScope.account.wallet}VNĐ</b></span> 
             </div>
             <div>
                 <i style="font-size: 22px;" class="fa-regular fa-bell mx-3" onclick=""></i>
