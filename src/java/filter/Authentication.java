@@ -42,7 +42,8 @@ public class Authentication implements Filter {
         HttpSession session = request.getSession();
         User user = (User) session.getAttribute("account");
         String url = request.getRequestURI() + "?" + request.getQueryString();
-        if (url.contains("TransactionManagement.jsp") || url.contains("profile")) {
+        if (url.contains("TransactionManagement.jsp") || url.contains("profile")
+                ||url.contains("MyPurchaseOrder.jsp")||url.contains("sell")) {
             if (user != null) {
                 filterchain.doFilter(servletRequest, servletResponse);
             } else {
