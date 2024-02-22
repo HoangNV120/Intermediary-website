@@ -194,22 +194,22 @@ public class UserDAO extends MyDAO {
         }
 
     }
-
-    public ArrayList<User> getAllUserInformation(int indexPage, int recordsPerPage) {
+//    int indexPage, int recordsPerPage
+    public ArrayList<User> getAllUserInformation() {
         ArrayList<User> list = new ArrayList<>();
         User u = null;
         // tính offset để set tối đa bao nhiêu bản ghi có thể hiển thị trong 1 trang
-        int offset = (indexPage - 1) * recordsPerPage;
+//        int offset = (indexPage - 1) * recordsPerPage;
 
         xSql = "SELECT * \n"
                 + "FROM `user`\n"
                 + "where isDeleted = 0\n"
-                + "order by id \n"
-                + "limit ? offset ?;";
+                + "order by id \n";
+//                + "limit ? offset ?;";
         try {
             ps = con.prepareStatement(xSql);
-            ps.setInt(1, recordsPerPage);
-            ps.setInt(2, offset);
+//            ps.setInt(1, recordsPerPage);
+//            ps.setInt(2, offset);
             rs = ps.executeQuery();
             while (rs.next()) {
                 u = new User(rs.getInt(1), rs.getTimestamp(2), rs.getTimestamp(3), rs.getString(4), rs.getString(5),

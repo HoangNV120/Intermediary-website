@@ -54,6 +54,7 @@
             href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
             />
         <link rel="stylesheet" href="./style_CSS/homePage.css">
+        <link rel="stylesheet" href="Pagination.js/paginationjs-master/dist/pagination.css">
     </head>
     <body>
         <jsp:include page="header.jsp"></jsp:include>
@@ -107,13 +108,13 @@
                                                         <th scope="col">XÓA</th>
                                                     </tr>
                                                 </thead>
-                                                <tbody id="userTable">
+                                                <tbody id="data-container">
                                                     <!-- phần này được fill bởi ajax bên dưới  -->
-                                                    
-                                                    
-                                                    
-                                                    
-                                                    
+
+
+
+
+
                                                 </tbody>
                                             </table>
                                             <!-- phần modal xác nhận xem có xóa bản ghi này không -->
@@ -139,20 +140,10 @@
                                 </div>
                             </div>
                         </div>
-                        <nav class="mt-4" id="nav-pagination">
-                            <ul class="pagination justify-content-center">
-                                <!-- Nút "Previous" -->
-                                <li class="page-item">
-                                    <a id="preButton" class="page-link button-fake" onclick="updateDirection('previous')">Previous</a>
-                                </li>
-                                <li class="page-item"><a id="currentPage" class="page-link button-fake">1</a></li>
-                                <!-- Nút "Next" -->
-                                <li class="page-item">
-                                    <a id="nextButton" class="page-link button-fake" onclick="updateDirection('next')">Next</a>
-
-                                </li>
-                            </ul>
-                        </nav>
+                        <div class="d-flex">
+                            <div class="mt-3 mx-auto" id="pagination-container"></div>
+                        </div>
+                        
                     </div>
                 </div>
             </div>
@@ -161,119 +152,101 @@
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"></script>
+        <script src="Pagination.js/paginationjs-master/dist/pagination.js"></script>
         <script>
-                                        function updateDirection(direction) {
-                                            let currentPageElement = document.getElementById('currentPage');
-                                            let currentPage = parseInt(currentPageElement.innerHTML);
+            $(document).ready(function () {
+                loadDataAndInitializePagination();
+            });
 
-                                            if (direction === 'previous') {
-                                                if (currentPage > 1) {
-                                                    currentPage--;
-                                                    document.getElementById("nextButton").style.display = 'block';
-                                                }
-                                            } else {
-                                                currentPage++;
-                                            }
-                                            currentPageElement.innerHTML = currentPage.toString();
 
-                                            // Gọi hàm search để thực hiện truy vấn với trang mới
+            function loadDataAndInitializePagination() {
+                $.ajax({
+                    url: 'userinformation',
+                    type: 'post',
+                    data: {
 
-                                            loadUser(currentPage);
-                                        }
+                    },
+                    success: function (users) {
+                        window.userData = users;
 
-                                        function loadUser(currentPage) {
+                        initializePagination(users);
+                    },
+                    error: function (xhr) {
+                        console.error('Đã xảy ra lỗi: ' + xhr.status);
+                    }
+                });
+            }
+            ;
 
-                                            $.ajax({
-                                                url: 'userinformation',
-                                                type: 'post',
-                                                data: {
-                                                    index: currentPage
-                                                },
-                                                success: function (users) {
-//                                        let users = JSON.parse(jsonResult);
-                                                    let table = document.getElementById('userTable');
-                                                    table.innerHTML = "";
-                                                    let tableHtml = '';
-                                                    if (users.length > 0) {
-                                                        users.forEach(user => {
-                                                            tableHtml += '<tr>';
-                                                            tableHtml += '<th scope="row">' +
-                                                                    '<div class="form-check">' +
-                                                                    '<input class="form-check-input" type="checkbox" value="" id="flexCheckDefault1"/>' +
-                                                                    '</div>' +
-                                                                    '</th>';
-                                                            tableHtml += '<td>' + user.userId + '</td>';
-                                                            tableHtml += '<td>' + user.fullName + '</td>';
-                                                            tableHtml += '<td>' + user.userName + '</td>';
-                                                            tableHtml += '<td>' + user.phoneNumber + '</td>';
-                                                            tableHtml += '<td>' + user.gmail + '</td>';
-                                                            tableHtml += '<td>' + user.createdAt + '</td>';
-                                                            tableHtml += '<td>' + user.updatedAt + '</td>';
-                                                            tableHtml += '<td>' +
-                                                                    '<button type="button" class="btn btn-danger btn-sm px-3 delete-btn" \n\
+
+
+            function initializePagination(data) {
+                $('#pagination-container').pagination({
+                    dataSource: data,
+                    pageSize: 10,
+                    callback: function (data, pagination) {
+                        $('#data-container').empty();
+                        $.each(data, function (index, user) {
+                            let tableHtml = '';
+                            tableHtml += '<tr>';
+                            tableHtml += '<th scope="row">' +
+                                    '<div class="form-check">' +
+                                    '<input class="form-check-input" type="checkbox" value="" id="flexCheckDefault1"/>' +
+                                    '</div>' +
+                                    '</th>';
+                            tableHtml += '<td>' + user.userId + '</td>';
+                            tableHtml += '<td>' + user.fullName + '</td>';
+                            tableHtml += '<td>' + user.userName + '</td>';
+                            tableHtml += '<td>' + user.phoneNumber + '</td>';
+                            tableHtml += '<td>' + user.gmail + '</td>';
+                            tableHtml += '<td>' + user.createdAt + '</td>';
+                            tableHtml += '<td>' + user.updatedAt + '</td>';
+                            tableHtml += '<td>' +
+                                    '<button type="button" class="btn btn-danger btn-sm px-3 delete-btn" \n\
                                                                      value="' + user.userId + '" data-bs-toggle="modal" data-bs-target="#deleteConfirmationModal">' +
-                                                                    '<i class="fas fa-times"></i>' +
-                                                                    '</button>' +
-                                                                    '</td>';
-                                                            tableHtml += '</tr>';
+                                    '<i class="fas fa-times"></i>' +
+                                    '</button>' +
+                                    '</td>';
+                            tableHtml += '</tr>';
+                            $('#data-container').append(tableHtml);
+                        });
+                    }
+                });
+            }
+            // vì toàn bộ dữ liệu bao gồm class delete-btn không nằm trong file jsp/html mà 
+            // được đẩy từ servlet lên và viết vào trong bảng, thế nên gọi bằng $('.delete-btn').click()...
+            // thì nó sẽ không hiểu, vậy nên phải gọi qua document để gọi toàn bộ lại trang 1 lần và chỉ địng rõ
+            // trang sẽ bắt sự kiện nào và class nào
+            $(document).on('click', '.delete-btn', function () {
+                let userId = $(this).val();
 
-                                                        });
-                                                        document.getElementById("nav-pagination").style.display = 'block';
-                                                    } else {
-                                                        document.getElementById("nextButton").style.display = 'none';
-                                                    }
-                                                    if (currentPage === 1) {
-//                            JavaScript có khả năng truy cập các biến toàn cục (global variables) từ bất kỳ hàm nào, 
-//                            kể cả khi biến đó được khai báo bên ngoài hoặc trong một hàm khác.
-//                            Ở đây preButton đã được gọi thông qua câu lệnh document.getElementById("preButton")
-//                              Vì vậy có thể trỏ tới nó bằng id "preButton" mà không cần khai báo lại
-                                                        preButton.style.display = 'none';
-                                                    } else {
-                                                        preButton.style.display = 'block';
-                                                    }
+                $('#deleteConfirmationModal').data('user-id', userId);
+            });
 
-                                                    $('#userTable').html(tableHtml);
-                                                },
-                                                error: function (xhr) {
-                                                    // Xử lý lỗi
-                                                    console.error('Đã xảy ra lỗi: ' + xhr.status);
-                                                }
-                                            });
-                                        }
-                                        // vì toàn bộ dữ liệu bao gồm class delete-btn không nằm trong file jsp/html mà 
-                                        // được đẩy từ servlet lên và viết vào trong bảng, thế nên gọi bằng $('.delete-btn').click()...
-                                        // thì nó sẽ không hiểu, vậy nên phải gọi qua document để gọi toàn bộ lại trang 1 lần và chỉ địng rõ
-                                        // trang sẽ bắt sự kiện nào và class nào
-                                        $(document).on('click', '.delete-btn', function () {
-                                            let userId = $(this).val();
+            $('#confirmDeleteBtn').click(function () {
 
-                                            $('#deleteConfirmationModal').data('user-id', userId);
-                                        });
+                let userId = $('#deleteConfirmationModal').data('user-id');
+                console.log(userId);
+                $.ajax({
+                    url: 'deleteuser',
+                    type: 'get',
+                    data: {
+                        userId: userId
+                    },
+                    success: function (response) {
+                        console.log('xoa thanh cong!');
 
-                                        $('#confirmDeleteBtn').click(function () {
+                        loadDataAndInitializePagination();
 
-                                            let userId = $('#deleteConfirmationModal').data('user-id');
-                                            console.log(userId);
-                                        $.ajax({
-                                            url: 'deleteuser',
-                                            type: 'get',
-                                            data: {
-                                                userId : userId
-                                            },
-                                            success: function (response) {
-                                                console.log('xoa thanh cong!');
-                                                
-                                                loadUser();
-                                                
-                                                $('#deleteConfirmationModal').modal('hide');
-                                          },
-                                          error: function(xhr){
-                                              console.error('Đã xảy ra lỗi: ' + xhr.status);
-                                          }
-                                            
-                                        })
-                                            
-                                        })
+                        $('#deleteConfirmationModal').modal('hide');
+                    },
+                    error: function (xhr) {
+                        console.error('Đã xảy ra lỗi: ' + xhr.status);
+                    }
+
+                });
+
+            });
         </script>                   
 
     </body>
