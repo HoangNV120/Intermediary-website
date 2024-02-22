@@ -13,7 +13,7 @@
         <link rel="icon" href="./logo_icon_blabla/ITS_logo_4.jpg">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
         <!--<link rel="stylesheet" href="./style_CSS/publicMarket.css">-->
         <link rel="stylesheet" href="./style_CSS/homePage.css">
@@ -63,21 +63,23 @@
                             <td></td>
                             <td></td>                
                         </tr>  
-                    <c:forEach items="${listS}" var="x">
+                    <c:forEach items="${order}" var="o">
                         <tr>
+                            <td>${o.transactionNo}</td>
+                            <td>${o.productname}</td>
+                            <td>${o.status}</td>
+                            <td>${o.createdBy}</td>
+                            <td>${o.productcontact}</td>
+                            <td>${o.isPrivate}</td>
+                            <td>${o.productprice}</td>
+                            <td>${o.feePayer}</td>
                             <td></td>
                             <td></td>
                             <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>                  
+                            <td>${o.type}</td>
+                            <td>${o.createdAt}</td>   
+                            <td>${o.updatedAt}</td> 
+                            <td></td> 
                         </tr>
                     </c:forEach>
                 </tbody>
@@ -99,23 +101,7 @@
             </ul>
         </nav> 
         <script>
-            function updateDirection(direction) {
-                let currentPageElement = document.getElementById('currentPage');
-                let currentPage = parseInt(currentPageElement.innerHTML);
-
-                if (direction === 'previous') {
-                    if (currentPage > 1) {
-                        currentPage--;
-                        document.getElementById("nextButton").style.display = 'block';
-                    }
-                } else {
-                    currentPage++;
-                }
-                currentPageElement.innerHTML = currentPage.toString();
-
-                // Gọi hàm search để thực hiện truy vấn với trang mới
-                search();
-            }
+            
         </script> 
     </body>
 </html>
