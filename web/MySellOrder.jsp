@@ -22,9 +22,13 @@
     <body>
         <jsp:include page="header.jsp"></jsp:include>
             <!-- Header -->
-            <div class="d-flex mt-5 mx-5 mb-4" style="margin: auto" >
-                <h3>Đơn bán của tôi</h3>
-                <button id="add"type="button" class="btn btn-primary">Thêm mới</button>
+            <div class=" row d-flex mt-5 mx-5 mb-4" style="margin: auto" >
+                <div class="col">
+                    <h3>Đơn bán của tôi</h3>
+                </div>
+                <div class="col-md-3 text-center">
+                    <button type="button" class="btn btn-primary ">Thêm mới</button>
+                </div>
             </div>
             <div class="container-fluid" >
                 <table class="table table-responsive table-bordered table-hover">
@@ -86,7 +90,7 @@
 
             </table>
         </div>
-            <nav class="mt-4" id="nav-pagination" style="display: none">
+        <nav class="mt-4" id="nav-pagination" style="display: none">
             <!--mặc định là để display none cho pagination vì lúc này chưa hiển thị bản ghi-->
             <ul class="pagination justify-content-center>
                 <!-- Nút "Previous" -->
@@ -101,7 +105,7 @@
             </ul>
         </nav> 
         <script>
-            
+
         </script> 
     </body>
 </html>
