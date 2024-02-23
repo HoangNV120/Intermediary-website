@@ -73,16 +73,16 @@
         <servlet-class>Controller.ProductDetailController</servlet-class>
     </servlet>
     <servlet>
+        <servlet-name>MyPurchaseOrderController</servlet-name>
+        <servlet-class>Controller.MyPurchaseOrderController</servlet-class>
+    </servlet>
+    <servlet>
         <servlet-name>Error401Controller</servlet-name>
         <servlet-class>Controller.Error401Controller</servlet-class>
     </servlet>
     <servlet>
         <servlet-name>Error404Controller</servlet-name>
         <servlet-class>Controller.Error404Controller</servlet-class>
-    </servlet>
-    <servlet>
-        <servlet-name>MyPurchaseOrderController</servlet-name>
-        <servlet-class>Controller.MyPurchaseOrderController</servlet-class>
     </servlet>
     <servlet-mapping>
         <servlet-name>Captcha</servlet-name>
@@ -173,16 +173,16 @@
         <url-pattern>/productdetail</url-pattern>
     </servlet-mapping>
     <servlet-mapping>
+        <servlet-name>MyPurchaseOrderController</servlet-name>
+        <url-pattern>/purchase</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
         <servlet-name>Error401Controller</servlet-name>
         <url-pattern>/401</url-pattern>
     </servlet-mapping>
     <servlet-mapping>
         <servlet-name>Error404Controller</servlet-name>
         <url-pattern>/404</url-pattern>
-    </servlet-mapping>
-    <servlet-mapping>
-        <servlet-name>MyPurchaseOrderController</servlet-name>
-        <url-pattern>/purchase</url-pattern>
     </servlet-mapping>
     <session-config>
         <session-timeout>
