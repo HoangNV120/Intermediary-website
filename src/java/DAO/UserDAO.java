@@ -243,18 +243,33 @@ public class UserDAO extends MyDAO {
                 + "set `isDeleted` = 1\n"
                 + "where id = ?;";
         try {
-                ps = con.prepareStatement(xSql);
-                ps.setInt(1, id);
-                ps.executeUpdate();
-                ps.close();
-                
+            ps = con.prepareStatement(xSql);
+            ps.setInt(1, id);
+            ps.executeUpdate();
+            ps.close();
+
         } catch (Exception e) {
             System.out.println(e);
         }
     }
 
+    public void updateUserWallet(String username, double newBalance) {
+        xSql = "UPDATE User\n"
+                + "SET wallet = ?\n"
+                + "WHERE username = ?";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setDouble(1, newBalance);
+            ps.setString(2, username);
+            ps.executeUpdate();
+            ps.close();
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
+    
     public static void main(String[] args) {
-//        UserDAO dao = new UserDAO();
+        UserDAO dao = new UserDAO();
 //        //test case for Encryption
 //        Encryption encrypt = new Encryption();
 //        String username = "admin";
@@ -285,10 +300,9 @@ public class UserDAO extends MyDAO {
 //        System.out.println(anUser);
 //        User user = dao.login("peterparker", "234211");
 //        System.out.println(user);
-
 //      dao.updateInformationbyId("Tô Trọng Nghĩa", "0985783409", "fdfddf", "tonghia2003@gmail.com", "1");
-
 //        boolean checkUserNameExist = dao.checkUserNameExist("xx");
+//        dao.updateUserWallet("user1", 9029.0);
     }
 
 }

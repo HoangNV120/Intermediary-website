@@ -7,12 +7,15 @@ package Controller;
 
 import DAO.OrderDAO;
 import Model.Order;
+import Model.User;
 import java.io.IOException;
 import java.io.PrintWriter;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 
 /**
@@ -56,11 +59,47 @@ public class MySellOrderController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
     throws ServletException, IOException {
+        response.setContentType("text/html;charset=UTF-8");
+        PrintWriter out = response.getWriter();
         ArrayList<Order> orderList;
         OrderDAO dao = new OrderDAO();
-        orderList = dao.getSellOrder();
-        request.setAttribute("order", orderList);
-        request.getRequestDispatcher("MySellOrder.jsp").forward(request, response);
+        HttpSession session = request.getSession();
+        User userAccount = (User) session.getAttribute("account");
+        
+        int recordsPerPage = 8;
+        String currentPage = request.getParameter("currentPage");
+        orderList = dao.getSellOrder(userAccount.getUserName(), currentPage, recordsPerPage);
+        
+        StringBuilder htmlBuilder = new StringBuilder();
+        
+        for (Order order : orderList) {
+            htmlBuilder.append("<tr>");
+            htmlBuilder.append("<td>").append(order.getTransactionNo()).append("</td>");
+            htmlBuilder.append("<td>").append(order.getProductname()).append("</td>");
+            htmlBuilder.append("<td>").append(order.getStatus()).append("</td>");
+            htmlBuilder.append("<td>").append(order.getCreatedBy()).append("</td>");
+            htmlBuilder.append("<td>").append(order.getProductcontact()).append("</td>");
+            htmlBuilder.append("<td>").append(order.getIsPrivate()).append("</td>");
+            htmlBuilder.append("<td>").append(order.getProductprice()).append("</td>");
+            
+            if (order.isFeePayer() == false) {
+                htmlBuilder.append("<td>Bên bán</td>");
+            } else {
+                htmlBuilder.append("<td>Bên mua</td>");
+            }
+            
+            htmlBuilder.append("<td>").append(order.getTransactionfee()).append("</td>");
+            htmlBuilder.append("<td>").append(order.getTotalPrice()).append("</td>");
+            htmlBuilder.append("<td>").append(order.getTruemoney()).append("</td>");
+            htmlBuilder.append("<td>").append(order.getType()).append("</td>");
+            htmlBuilder.append("<td>").append(new SimpleDateFormat("dd/MM/yyyy HH:mm:ss").format(order.getCreatedAt())).append("</td>");
+            htmlBuilder.append("<td>").append(new SimpleDateFormat("dd/MM/yyyy HH:mm:ss").format(order.getUpdatedAt())).append("</td>");
+            htmlBuilder.append("<td></td>");
+            htmlBuilder.append("</tr>");
+        }
+
+        //tìm kiếm theo productType từ việc click vào type cụ thể ở trang home
+        out.println(htmlBuilder.toString());
     } 
 
     /** 

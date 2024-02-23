@@ -11,6 +11,7 @@ import java.sql.Timestamp;
  * @author User
  */
 public class Order {
+
     private String id;
     private int createdBy; //userId of user table
     private double totalPrice;//phi san pham + phi giao dich (ben chiu phi)
@@ -18,16 +19,16 @@ public class Order {
     private Timestamp createdAt;
     private Timestamp updatedAt;
 
-   private String transactionNo;
-   private String productname;
-   private String productcontact;
-   private int isPrivate;
-   private double productprice;
-   private boolean feePayer;
-   private double transactionfee;
-   private double truemoney;
-   private String type;
-    
+    private String transactionNo;
+    private String productname;
+    private String productcontact;
+    private int isPrivate;
+    private double productprice;
+    private boolean feePayer;
+    private double transactionfee;
+    private double truemoney;
+    private String type;
+
     public Order() {
     }
 
@@ -40,7 +41,7 @@ public class Order {
         this.updatedAt = updatedAt;
     }
 
-    public Order(String transactionNo,String productname,int status,int createdBy,String productcontact, int isPrivate,double productprice,boolean feePayer, String type,Timestamp createdAt, Timestamp updatedAt   ) {
+    public Order(String transactionNo, String productname, int status, int createdBy, String productcontact, int isPrivate, double productprice, boolean feePayer, double transactionfee, double totalPrice, double truemoney, String type, Timestamp createdAt, Timestamp updatedAt) {
         this.createdBy = createdBy;
         this.totalPrice = totalPrice;
         this.status = status;
@@ -177,12 +178,11 @@ public class Order {
         this.type = type;
     }
 
-   
     @Override
     public String toString() {
-        return "Order{" + "id=" + id + ", createdBy=" + createdBy + ", totalPrice=" + totalPrice + ", status=" + status + ", createdAt=" + createdAt + ", updatedAt=" + updatedAt + ", transactionNo=" + transactionNo + ", productname=" + productname + ", productcontact=" + productcontact + ", isPrivate=" + isPrivate + ", productprice=" + productprice + ", type=" + type + '}';
+        return "Order{" + "id=" + id + ", createdBy=" + createdBy + ", totalPrice=" + totalPrice + ", status=" + status + ", createdAt=" + createdAt + ", updatedAt=" + updatedAt + ", transactionNo=" + transactionNo + ", productname=" + productname + ", productcontact=" + productcontact + ", isPrivate=" + isPrivate + ", productprice=" + productprice + ", feePayer=" + feePayer + ", transactionfee=" + transactionfee + ", truemoney=" + truemoney + ", type=" + type + '}';
     }
 
-  
     
+
 }

@@ -71,7 +71,6 @@
     <servlet>
         <servlet-name>ProductDetailController</servlet-name>
         <servlet-class>Controller.ProductDetailController</servlet-class>
-
     </servlet>
     <servlet>
         <servlet-name>Error401Controller</servlet-name>
@@ -160,8 +159,8 @@
     <servlet-mapping>
         <servlet-name>MySellOrderController</servlet-name>
         <url-pattern>/sell</url-pattern>
-       </servlet-mapping>
-        <servlet-mapping>
+    </servlet-mapping>
+    <servlet-mapping>
         <servlet-name>DeleteUserController</servlet-name>
         <url-pattern>/deleteuser</url-pattern>
     </servlet-mapping>

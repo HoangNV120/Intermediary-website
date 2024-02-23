@@ -109,19 +109,18 @@
             </nav>
 
             <div id="openProductDetail" class="modal" tabindex="-1">
-            <div class="modal-dialog modal-dialog-scrollable modal-lg">
-                <div class="modal-content">
+                <div class="modal-dialog modal-dialog-scrollable modal-lg">
+                    <div class="modal-content">
 
-                    <div class="modal-body" id="productDetail">
-                        
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
-                        <button type="button" class="btn btn-success" id="">Mua</button>
+                        <div class="modal-body" id="productDetail">
+                            <!--                        <div class="modal-footer">
+                                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                                                        <button type="button" class="btn btn-success" id="">Mua</button>
+                                                    </div>-->
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
             <script>
 
             <% String productType = request.getParameter("productType");%>
@@ -297,158 +296,170 @@
                     // Gọi hàm search để thực hiện truy vấn với trang mới
                     search();
                 }
-                
-                
+
+
                 // lấy id của sản phẩm và show ra thông tin của sản phẩm đó
                 $(document).on('click', '.product-detail', function () {
-                        let pid = $(this).val();
-                        $.ajax({
-                            url: 'productdetail',
-                            type: 'GET',
-                            data: {
-                                pid: pid
-                            },
-                            success: function (product) {
-                                let detail = document.getElementById('productDetail');
-                                let detailHtml = '';
-                                if (product !== null) {
-                                    
-                                    detailHtml += '<div class="row">';
-                                    detailHtml += '<div class="col-md-12">';
-                                    detailHtml += '<div class="card-group">';
-                                    detailHtml += '<div class="card">';
-                                    detailHtml += '<div class="card-header">';
-                                    detailHtml += '<h3 class="mb-0">Thông tin mặt hàng trung gian</h3>';
-                                    detailHtml += '</div>';
-                                    detailHtml += '<div class="card-body">';
-                                    // Thêm các thông tin chi tiết của sản phẩm
-                                    detailHtml += '<div class="position-relative row form-group">';
-                                    detailHtml += '<div class="form-label-horizontal col-md-3">';
-                                    detailHtml += '<label><b>Mã trung gian</b></label>';
-                                    detailHtml += '</div>';
-                                    detailHtml += '<div class="col-md-9">';
-                                    detailHtml += '<input type="text" class="form-control" disabled value="' + product.id + '">';
-                                    detailHtml += '</div>';
-                                    detailHtml += '</div>';
-                                    //
-                                    detailHtml += '<div class="position-relative row form-group">';
-                                    detailHtml += '<div class="form-label-horizontal col-md-3">';
-                                    detailHtml += '<label><b>Người bán</b></label>';
-                                    detailHtml += '</div>';
-                                    detailHtml += '<div class="col-md-9">';
-                                    detailHtml += '<input type="text" class="form-control" disabled value="' + product.createdBy + '">';
-                                    detailHtml += '</div>';
-                                    detailHtml += '</div>';
-                                    //
-                                    detailHtml += '<div class="position-relative row form-group">';
-                                    detailHtml += '<div class="form-label-horizontal col-md-3">';
-                                    detailHtml += '<label><b>Chủ đề trung gian</b></label>';
-                                    detailHtml += '</div>';
-                                    detailHtml += '<div class="col-md-9">';
-                                    detailHtml += '<textarea rows="2" class="form-control" disabled >'+ product.name +'</textarea>';
-                                    detailHtml += '</div>';
-                                    detailHtml += '</div>';
-                                    //
-                                    detailHtml += '<div class="position-relative row form-group">';
-                                    detailHtml += '<div class="form-label-horizontal col-md-3">';
-                                    detailHtml += '<label><b>Giá tiền</b></label>';
-                                    detailHtml += '</div>';
-                                    detailHtml += '<div class="col-md-9">';
-                                    detailHtml += '<input type="text" class="form-control" disabled value="' + product.price + '">';
-                                    detailHtml += '</div>';
-                                    detailHtml += '</div>';
-                                    //
-                                    detailHtml += '<div class="position-relative row form-group">';
-                                    detailHtml += '<div class="form-label-horizontal col-md-3">';
-                                    detailHtml += '<label><b>Bên chịu phí trung gian</b></label>';
-                                    detailHtml += '</div>';
-                                    detailHtml += '<div class="col-md-9">';
-                                    detailHtml += '<button type="button" disabled class="' + (product.feePayer === false ? 'btn btn-success' : 'btn btn-secondary') + '">BÊN BÁN</button>';
-                                    detailHtml += '<button type="button" disabled class="' + (product.feePayer !== false ? 'btn btn-success' : 'btn btn-secondary') + '">BÊN MUA</button>';
-                                    detailHtml += '</div>';
-                                    detailHtml += '</div>';
-                                    //
-                                    detailHtml += '<div class="position-relative row form-group">';
-                                    detailHtml += '<div class="form-label-horizontal col-md-3">';
-                                    detailHtml += '<label><b>Phí trung gian</b></label>';
-                                    detailHtml += '</div>';
-                                    detailHtml += '<div class="col-md-9">';
-                                    detailHtml += '<input type="text" class="form-control" disabled value="' + (product.price * 5 / 100) + '">';
-                                    detailHtml += '</div>';
-                                    detailHtml += '</div>';
-                                    // 
-                                    detailHtml += '<div class="position-relative row form-group">';
-                                    detailHtml += '<div class="form-label-horizontal col-md-3">';
-                                    detailHtml += '<label><b>Tổng tiền cần thanh toán</b></label>';
-                                    detailHtml += '</div>';
-                                    detailHtml += '<div class="col-md-9">';
-                                    detailHtml += '<input type="text" class="form-control" disabled value="' + ((product.price * 5 / 100) + product.price) + '">';
-                                    detailHtml += '</div>';
-                                    detailHtml += '</div>';
-                                    // 
-                                    detailHtml += '<div class="position-relative row form-group">';
-                                    detailHtml += '<div class="form-label-horizontal col-md-3">';
-                                    detailHtml += '<label><b>Mô tả</b></label>';
-                                    detailHtml += '</div>';
-                                    detailHtml += '<div class="col-md-9">';
-                                    detailHtml += '<input type="text" class="form-control overflow-auto" value="' + product.description + '" disabled>';
-                                    detailHtml += '</div>';
-                                    detailHtml += '</div>';
-                                    //
-                                    detailHtml += '<div class="position-relative row form-group">';
-                                    detailHtml += '<div class="form-label-horizontal col-md-3">';
-                                    detailHtml += '<label><b>Phương thức liên hệ</b></label>';
-                                    detailHtml += '</div>';
-                                    detailHtml += '<div class="col-md-9">';
-                                    detailHtml += '<textarea rows="2" placeholder="Số điện thoại/Zalo/Facebook/Telegram/Discord..." class="form-control" disabled >' + product.contact + '</textarea>';
-                                    detailHtml += '</div>';
-                                    detailHtml += '</div>';
-                                    //
-                                    detailHtml += '<div class="position-relative row form-group">';
-                                    detailHtml += '<div class="form-label-horizontal col-md-3">';
-                                    detailHtml += '<label><b>Thời gian tạo</b></label>';
-                                    detailHtml += '</div>';
-                                    detailHtml += '<div class="col-md-9">';
-                                    detailHtml += '<input type="text" class="form-control" value="' + product.createdAt + '" disabled>';
-                                    detailHtml += '</div>';
-                                    detailHtml += '</div>';
-                                    //
-                                    detailHtml += '<div class="position-relative row form-group">';
-                                    detailHtml += '<div class="form-label-horizontal col-md-3">';
-                                    detailHtml += '<label><b>Cập nhật lần cuối</b></label>';
-                                    detailHtml += '</div>';
-                                    detailHtml += '<div class="col-md-9">';
-                                    detailHtml += '<input type="text" class="form-control" value="' + product.updatedAt + '" disabled>';
-                                    detailHtml += '</div>';
-                                    detailHtml += '</div>';
-                                    //
-                                    detailHtml += '<div class="position-relative row form-group">';
-                                    detailHtml += '<div class="form-label-horizontal col-md-3">';
-                                    detailHtml += '<label><b>Link của đơn trung gian (dùng khi ở đơn ở trạng thái riêng tư)</b></label>';
-                                    detailHtml += '</div>';
-                                    detailHtml += '<div class="col-md-9">';
-                                    detailHtml += '<input type="text" class="form-control" value=>';
-                                    detailHtml += '</div>';
-                                    detailHtml += '</div>';
-                                    detailHtml += '</div>'; // Kết thúc card-body
-                                    detailHtml += '</div>'; // Kết thúc card
-                                    detailHtml += '</div>'; // Kết thúc card-group
-                                    detailHtml += '</div>'; // Kết thúc col-md-12
-                                    detailHtml += '</div>'; // Kết thúc row
-                                   
-                                }
-                                   console.log(product.name);   
-                                // Đặt nội dung HTML vào phần tử detail
-                                $('#productDetail').html(detailHtml);
-                            },
-                            error: function () {
+                    let pid = $(this).val();
+                    $.ajax({
+                        url: 'productdetail',
+                        type: 'GET',
+                        data: {
+                            pid: pid
+                        },
+                        success: function (product) {
+                            let detail = document.getElementById('productDetail');
+                            let detailHtml = '';
+                            if (product !== null) {
+
+                                detailHtml += '<div class="row">';
+                                detailHtml += '<div class="col-md-12">';
+                                detailHtml += '<div class="card-group">';
+                                detailHtml += '<div class="card">';
+                                detailHtml += '<div class="card-header">';
+                                detailHtml += '<h3 class="mb-0">Thông tin mặt hàng trung gian</h3>';
+                                detailHtml += '</div>';
+                                detailHtml += '<div class="card-body">';
+                                // Thêm các thông tin chi tiết của sản phẩm
+                                detailHtml += '<div class="position-relative row form-group">';
+                                detailHtml += '<div class="form-label-horizontal col-md-3">';
+                                detailHtml += '<label><b>Mã trung gian</b></label>';
+                                detailHtml += '</div>';
+                                detailHtml += '<div class="col-md-9">';
+                                detailHtml += '<input type="text" class="form-control" disabled value="' + product.id + '">';
+                                detailHtml += '</div>';
+                                detailHtml += '</div>';
+                                //
+                                detailHtml += '<div class="position-relative row form-group">';
+                                detailHtml += '<div class="form-label-horizontal col-md-3">';
+                                detailHtml += '<label><b>Người bán</b></label>';
+                                detailHtml += '</div>';
+                                detailHtml += '<div class="col-md-9">';
+                                detailHtml += '<input type="text" class="form-control" disabled value="' + product.createdBy + '">';
+                                detailHtml += '</div>';
+                                detailHtml += '</div>';
+                                //
+                                detailHtml += '<div class="position-relative row form-group">';
+                                detailHtml += '<div class="form-label-horizontal col-md-3">';
+                                detailHtml += '<label><b>Chủ đề trung gian</b></label>';
+                                detailHtml += '</div>';
+                                detailHtml += '<div class="col-md-9">';
+                                detailHtml += '<textarea rows="2" class="form-control" disabled >' + product.name + '</textarea>';
+                                detailHtml += '</div>';
+                                detailHtml += '</div>';
+                                //
+                                detailHtml += '<div class="position-relative row form-group">';
+                                detailHtml += '<div class="form-label-horizontal col-md-3">';
+                                detailHtml += '<label><b>Giá tiền</b></label>';
+                                detailHtml += '</div>';
+                                detailHtml += '<div class="col-md-9">';
+                                detailHtml += '<input type="text" class="form-control" disabled value="' + product.price + '">';
+                                detailHtml += '</div>';
+                                detailHtml += '</div>';
+                                //
+                                detailHtml += '<div class="position-relative row form-group">';
+                                detailHtml += '<div class="form-label-horizontal col-md-3">';
+                                detailHtml += '<label><b>Bên chịu phí trung gian</b></label>';
+                                detailHtml += '</div>';
+                                detailHtml += '<div class="col-md-9">';
+                                detailHtml += '<button type="button" disabled class="' + (product.feePayer === false ? 'btn btn-success' : 'btn btn-secondary') + '">BÊN BÁN</button>';
+                                detailHtml += '<button type="button" disabled class="' + (product.feePayer !== false ? 'btn btn-success' : 'btn btn-secondary') + '">BÊN MUA</button>';
+                                detailHtml += '</div>';
+                                detailHtml += '</div>';
+                                //
+                                detailHtml += '<div class="position-relative row form-group">';
+                                detailHtml += '<div class="form-label-horizontal col-md-3">';
+                                detailHtml += '<label><b>Phí trung gian</b></label>';
+                                detailHtml += '</div>';
+                                detailHtml += '<div class="col-md-9">';
+                                detailHtml += '<input type="text" class="form-control" disabled value="' + (product.price * 5 / 100) + '">';
+                                detailHtml += '</div>';
+                                detailHtml += '</div>';
+                                // 
+                                detailHtml += '<div class="position-relative row form-group">';
+                                detailHtml += '<div class="form-label-horizontal col-md-3">';
+                                detailHtml += '<label><b>Tổng tiền cần thanh toán</b></label>';
+                                detailHtml += '</div>';
+                                detailHtml += '<div class="col-md-9">';
+                                detailHtml += '<input type="text" class="form-control" disabled value="' + ((product.price * 5 / 100) + product.price) + '">';
+                                detailHtml += '</div>';
+                                detailHtml += '</div>';
+                                // 
+                                detailHtml += '<div class="position-relative row form-group">';
+                                detailHtml += '<div class="form-label-horizontal col-md-3">';
+                                detailHtml += '<label><b>Mô tả</b></label>';
+                                detailHtml += '</div>';
+                                detailHtml += '<div class="col-md-9">';
+                                detailHtml += '<input type="text" class="form-control overflow-auto" value="' + product.description + '" disabled>';
+                                detailHtml += '</div>';
+                                detailHtml += '</div>';
+                                //
+                                detailHtml += '<div class="position-relative row form-group">';
+                                detailHtml += '<div class="form-label-horizontal col-md-3">';
+                                detailHtml += '<label><b>Phương thức liên hệ</b></label>';
+                                detailHtml += '</div>';
+                                detailHtml += '<div class="col-md-9">';
+                                detailHtml += '<textarea rows="2" placeholder="Số điện thoại/Zalo/Facebook/Telegram/Discord..." class="form-control" disabled >' + product.contact + '</textarea>';
+                                detailHtml += '</div>';
+                                detailHtml += '</div>';
+                                //
+                                detailHtml += '<div class="position-relative row form-group">';
+                                detailHtml += '<div class="form-label-horizontal col-md-3">';
+                                detailHtml += '<label><b>Thời gian tạo</b></label>';
+                                detailHtml += '</div>';
+                                detailHtml += '<div class="col-md-9">';
+                                detailHtml += '<input type="text" class="form-control" value="' + product.createdAt + '" disabled>';
+                                detailHtml += '</div>';
+                                detailHtml += '</div>';
+                                //
+                                detailHtml += '<div class="position-relative row form-group">';
+                                detailHtml += '<div class="form-label-horizontal col-md-3">';
+                                detailHtml += '<label><b>Cập nhật lần cuối</b></label>';
+                                detailHtml += '</div>';
+                                detailHtml += '<div class="col-md-9">';
+                                detailHtml += '<input type="text" class="form-control" value="' + product.updatedAt + '" disabled>';
+                                detailHtml += '</div>';
+                                detailHtml += '</div>';
+                                //
+                                detailHtml += '<div class="position-relative row form-group">';
+                                detailHtml += '<div class="form-label-horizontal col-md-3">';
+                                detailHtml += '<label><b>Link của đơn trung gian (dùng khi ở đơn ở trạng thái riêng tư)</b></label>';
+                                detailHtml += '</div>';
+                                detailHtml += '<div class="col-md-9">';
+                                detailHtml += '<input type="text" class="form-control" value=>';
+                                detailHtml += '</div>';
+                                detailHtml += '</div>';
+                                detailHtml += '</div>'; // Kết thúc card-body
+
+                                detailHtml += '<div class="modal-footer">';
+                                detailHtml += '<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>';
+                                detailHtml += '<button type="button" class="btn btn-success" id="productNo' + product.id + '" onclick="buyProduct(' + product.id + ')">Mua</button>';
+                                detailHtml += '</div>';
+
+                                detailHtml += '</div>'; // Kết thúc card
+                                detailHtml += '</div>'; // Kết thúc card-group
+                                detailHtml += '</div>'; // Kết thúc col-md-12
+                                detailHtml += '</div>'; // Kết thúc row
 
                             }
-                        });
+                            console.log(product.name);
+                            // Đặt nội dung HTML vào phần tử detail
+                            $('#productDetail').html(detailHtml);
+                        },
+                        error: function () {
+
+                        }
+                    });
+                }
+                );
+
+                function buyProduct(productId) {
+                    let confirmed = confirm('Xác nhận mua sản phẩm và tạo đơn hàng?');
+                    if (confirmed) {
+                        window.location.href = "ordercreated?productId=" + productId;
                     }
-                    );
-                
-                
+                }
+
         </script>
     </body>
 </html>
