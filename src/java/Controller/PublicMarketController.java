@@ -69,7 +69,6 @@ public class PublicMarketController extends HttpServlet {
         int recordsPerPage = 8;
         StringBuilder htmlBuilder = new StringBuilder();
         ArrayList<Product> pdList;
-        
 
         //tìm kiếm theo productType từ việc click vào type cụ thể ở trang home
         if (productType != "" && productType != null) {

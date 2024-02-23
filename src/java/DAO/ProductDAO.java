@@ -18,7 +18,7 @@ public class ProductDAO extends MyDAO {
 
     public ArrayList<Product> getAllProduct(String page, int recordsPerPage) {
         int offset = calculateOffset(page, recordsPerPage);
-        xSql = "select * from `Product` LIMIT ? OFFSET ?";
+        xSql = "select * from `Product` Where pId NOT IN (SELECT pId FROM Correspond) LIMIT ? OFFSET ?";
         try {
             ps = con.prepareStatement(xSql);
             ps.setInt(1, recordsPerPage);
@@ -36,7 +36,7 @@ public class ProductDAO extends MyDAO {
     //Tìm kiếm sản phẩm theo type
     public ArrayList<Product> getAllProductBySpecificType(String type, String page, int recordsPerPage) {
         int offset = calculateOffset(page, recordsPerPage);
-        xSql = "select * from Product where Product.type = ? LIMIT ? OFFSET ?";
+        xSql = "select * from Product where Product.type = ? AND pId NOT IN (SELECT pId FROM Correspond) LIMIT ? OFFSET ?";
         try {
             ps = con.prepareStatement(xSql);
             ps.setString(1, type);
@@ -55,7 +55,7 @@ public class ProductDAO extends MyDAO {
     //Tìm kiếm sản phẩm theo tên
     public ArrayList<Product> getAllProductByName(String productName, String page, int recordsPerPage) {
         int offset = calculateOffset(page, recordsPerPage);
-        xSql = "select * from Product where Product.name LIKE ? LIMIT ? OFFSET ?";
+        xSql = "select * from Product where Product.name LIKE ? AND pId NOT IN (SELECT pId FROM Correspond) LIMIT ? OFFSET ?";
         try {
             ps = con.prepareStatement(xSql);
             ps.setString(1, '%' + productName + '%');
@@ -75,7 +75,7 @@ public class ProductDAO extends MyDAO {
     //Tìm kiếm sản phẩm theo giá from - to
     public ArrayList<Product> getAllProductByPriceFromTo(String priceFrom, String priceTo, String page, int recordsPerPage) {
         int offset = calculateOffset(page, recordsPerPage);
-        xSql = "select * from Product where Product.price BETWEEN ? AND ? LIMIT ? OFFSET ?";
+        xSql = "select * from Product where Product.price BETWEEN (? AND ?) AND pId NOT IN (SELECT pId FROM Correspond) LIMIT ? OFFSET ?";
         try {
             ps = con.prepareStatement(xSql);
             ps.setString(1, priceFrom);

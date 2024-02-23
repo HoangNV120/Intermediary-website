@@ -75,10 +75,6 @@
                             </div>
                         </form>
                     </div>
-                    <!--<div class="row" style="gap: 1rem 1rem">-->
-
-
-
                     <div class="row">
                         <div class="col d-flex justify-content-center align-items-center gap-select-search" style="gap: 1rem 1rem">
                             <button style="height: 100%" class="btn btn-outline-success" onclick="clearFilter();">Bỏ lọc</button>
@@ -362,8 +358,8 @@
                                 detailHtml += '<label><b>Bên chịu phí trung gian</b></label>';
                                 detailHtml += '</div>';
                                 detailHtml += '<div class="col-md-9">';
-                                detailHtml += '<button type="button" disabled class="' + (product.feePayer === false ? 'btn btn-success' : 'btn btn-secondary') + '">BÊN BÁN</button>';
-                                detailHtml += '<button type="button" disabled class="' + (product.feePayer !== false ? 'btn btn-success' : 'btn btn-secondary') + '">BÊN MUA</button>';
+                                detailHtml += '<button type="button" onclick="benban(' + product.id + ')" class="' + (product.feePayer === false ? 'btn btn-success' : 'btn btn-secondary') + '">BÊN BÁN</button>';
+                                detailHtml += '<button type="button" onclick="benmua(' + product.id + ')" class="' + (product.feePayer !== false ? 'btn btn-success' : 'btn btn-secondary') + '">BÊN MUA</button>';
                                 detailHtml += '</div>';
                                 detailHtml += '</div>';
                                 //
@@ -452,11 +448,23 @@
                     });
                 }
                 );
+                let benChiuPhi;
+                function benban(productId) {
+                    benChiuPhi = "benban" + productId;
+                    console.log(benChiuPhi);
+                }
+
+                function benmua(productId) {
+                    benChiuPhi = "benmua" + productId;
+                    console.log(benChiuPhi);
+                }
 
                 function buyProduct(productId) {
-                    let confirmed = confirm('Xác nhận mua sản phẩm và tạo đơn hàng?');
+                    let confirmed = confirm('Xác nhận mua sản phẩm?');
+                          
                     if (confirmed) {
-                        window.location.href = "ordercreated?productId=" + productId;
+                        console.log("ordercreated?productId=" + productId + "&benChiuPhi=" + benChiuPhi);
+                        window.location.href = "ordercreated?productId=" + productId + "&benChiuPhi=" + benChiuPhi;
                     }
                 }
 
