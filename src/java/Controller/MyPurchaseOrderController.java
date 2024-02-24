@@ -5,6 +5,7 @@
 package Controller;
 
 import DAO.OrderDAO;
+import DAO.UserDAO;
 import Model.Order;
 import Model.User;
 import java.io.IOException;
@@ -71,18 +72,29 @@ public class MyPurchaseOrderController extends HttpServlet {
 
         int recordsPerPage = 8;
         String currentPage = request.getParameter("currentPage");
-        orderList = dao.getBuyOrder(userAccount.getUserName(), currentPage, recordsPerPage);
+        orderList = dao.getBuyOrder(userAccount, currentPage, recordsPerPage);
 
         StringBuilder htmlBuilder = new StringBuilder();
 
         for (Order order : orderList) {
             htmlBuilder.append("<tr>");
-            htmlBuilder.append("<td>").append(order.getTransactionNo()).append("</td>");
+            htmlBuilder.append("<td>").append(order.getId()).append("</td>");
             htmlBuilder.append("<td>").append(order.getProductname()).append("</td>");
-            htmlBuilder.append("<td>").append(order.getStatus()).append("</td>");
-            htmlBuilder.append("<td>").append(order.getCreatedBy()).append("</td>");
+            if (order.getStatus() == 2) {
+                htmlBuilder.append("<td>Đang chờ người mua xác nhận</td>");
+            }
+            if (order.getStatus() == 3) {
+                htmlBuilder.append("<td>Hoàn tất</td>");
+            }
+            UserDAO userdao = new UserDAO();
+            User u = userdao.getUserbyId(order.getCreatedBy());
+            htmlBuilder.append("<td>").append(u.getUserName()).append("</td>");
             htmlBuilder.append("<td>").append(order.getProductcontact()).append("</td>");
-            htmlBuilder.append("<td>").append(order.getIsPrivate()).append("</td>");
+            if(order.getIsPrivate() == 0){
+                htmlBuilder.append("<td>Công khai</td>");
+            }else{
+                htmlBuilder.append("<td>Riêng tư</td>");
+            }
             htmlBuilder.append("<td>").append(order.getProductprice()).append("</td>");
 
             if (order.isFeePayer() == false) {

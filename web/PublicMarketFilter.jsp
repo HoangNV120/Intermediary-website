@@ -201,7 +201,7 @@
                             // Thêm các thông tin chi tiết của sản phẩm
                             detailHtml += '<div class="position-relative row form-group">';
                             detailHtml += '<div class="form-label-horizontal col-md-3">';
-                            detailHtml += '<label><b>Mã trung gian</b></label>';
+                            detailHtml += '<label><b>Mã sản phẩm</b></label>';
                             detailHtml += '</div>';
                             detailHtml += '<div class="col-md-9">';
                             detailHtml += '<input type="text" class="form-control" disabled value="' + product.id + '">';
@@ -240,8 +240,8 @@
                             detailHtml += '<label><b>Bên chịu phí trung gian</b></label>';
                             detailHtml += '</div>';
                             detailHtml += '<div class="col-md-9">';
-                            detailHtml += '<button type="button" onclick="benban(' + product.id + ')" class="' + (product.feePayer === false ? 'btn btn-success' : 'btn btn-secondary') + '">BÊN BÁN</button>';
-                            detailHtml += '<button type="button" onclick="benmua(' + product.id + ')" class="' + (product.feePayer !== false ? 'btn btn-success' : 'btn btn-secondary') + '">BÊN MUA</button>';
+                            detailHtml += '<button type="button" disabled id="buttonBenBanNo' + product.id + '" class="' + (product.feePayer === false ? 'btn btn-success' : 'btn btn-secondary') + '">BÊN BÁN</button>';
+                            detailHtml += '<button type="button" disabled id="buttonBenMuaNo' + product.id + '" class="' + (product.feePayer !== false ? 'btn btn-success' : 'btn btn-secondary') + '">BÊN MUA</button>';
                             detailHtml += '</div>';
                             detailHtml += '</div>';
                             //
@@ -308,12 +308,12 @@
                             detailHtml += '</div>';
                             detailHtml += '</div>';
                             detailHtml += '</div>'; // Kết thúc card-body
-                            
+
                             detailHtml += '<div class="modal-footer">';
                             detailHtml += '<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>';
                             detailHtml += '<button type="button" class="btn btn-success" id="productNo' + product.id + '" onclick="buyProduct(' + product.id + ')">Mua</button>';
                             detailHtml += '</div>';
-                                            
+
                             detailHtml += '</div>'; // Kết thúc card
                             detailHtml += '</div>'; // Kết thúc card-group
                             detailHtml += '</div>'; // Kết thúc col-md-12
@@ -331,32 +331,30 @@
                 });
             }
             );
-    
-            function buyProduct(productId){
-                let confirmed = confirm('Xác nhận mua sản phẩm và tạo đơn hàng?');
-                if(confirmed){
-                    window.location.href = "ordercreated?productId=" + productId;
-                }
-            }
-            let benChiuPhi;
-                function benban(productId){
+
+            function buyProduct(productId) {
+                let benChiuPhi;
+                
+                let buttonClassBenBan = document.getElementById('buttonBenBanNo' + productId).className;
+                if (buttonClassBenBan.includes('btn-success')) {
                     benChiuPhi = "benban" + productId;
                     console.log(benChiuPhi);
                 }
                 
-                function benmua(productId){
+                let buttonClassBenMua = document.getElementById('buttonBenMuaNo' + productId).className;
+                if (buttonClassBenMua.includes('btn-success')) {
                     benChiuPhi = "benmua" + productId;
                     console.log(benChiuPhi);
                 }
                 
-                function buyProduct(productId) {
-                    let confirmed = confirm('Xác nhận mua sản phẩm?');
-                    if (confirmed) {
-                        console.log("ordercreated?productId=" + productId + "&benChiuPhi=" + benChiuPhi);
-                        window.location.href = "IntermediateOrderInformation.jsp?productId=" + productId + "&benChiuPhi=" + benChiuPhi;
-                    }
+                
+                let confirmed = confirm('Xác nhận mua sản phẩm?');
+                if (confirmed) {
+                    console.log("ordercreated?productId=" + productId + "&benChiuPhi=" + benChiuPhi);
+                    window.location.href = "IntermediateOrderInformation.jsp?productId=" + productId + "&benChiuPhi=" + benChiuPhi;
                 }
+            }
 
         </script>
     </body>
-                </html>
+</html>

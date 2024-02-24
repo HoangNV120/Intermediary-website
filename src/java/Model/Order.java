@@ -19,7 +19,6 @@ public class Order {
     private Timestamp createdAt;
     private Timestamp updatedAt;
 
-    private String transactionNo;
     private String productname;
     private String productcontact;
     private int isPrivate;
@@ -42,14 +41,14 @@ public class Order {
         this.updatedAt = updatedAt;
     }
 
-    public Order(String transactionNo, String productname, int status, int createdBy, String productcontact, int isPrivate, String hiddenField, double productprice, boolean feePayer, double transactionfee, double totalPrice, double truemoney, String type, Timestamp createdAt, Timestamp updatedAt) {
+    public Order(String id, String productname, int status, int createdBy, String productcontact, int isPrivate, String hiddenField, double productprice, boolean feePayer, double transactionfee, double totalPrice, double truemoney, String type, Timestamp createdAt, Timestamp updatedAt) {
+        this.id = id;
         this.hiddenField = hiddenField;
         this.createdBy = createdBy;
         this.totalPrice = totalPrice;
         this.status = status;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
-        this.transactionNo = transactionNo;
         this.productname = productname;
         this.productcontact = productcontact;
         this.isPrivate = isPrivate;
@@ -106,14 +105,6 @@ public class Order {
 
     public void setUpdatedAt(Timestamp updatedAt) {
         this.updatedAt = updatedAt;
-    }
-
-    public String getTransactionNo() {
-        return transactionNo;
-    }
-
-    public void setTransactionNo(String transactionNo) {
-        this.transactionNo = transactionNo;
     }
 
     public String getProductname() {
@@ -190,7 +181,8 @@ public class Order {
 
     @Override
     public String toString() {
-        return "Order{" + "id=" + id + ", createdBy=" + createdBy + ", totalPrice=" + totalPrice + ", status=" + status + ", createdAt=" + createdAt + ", updatedAt=" + updatedAt + ", transactionNo=" + transactionNo + ", productname=" + productname + ", productcontact=" + productcontact + ", isPrivate=" + isPrivate + ", productprice=" + productprice + ", feePayer=" + feePayer + ", transactionfee=" + transactionfee + ", truemoney=" + truemoney + ", type=" + type + ", hiddenField=" + hiddenField + '}';
+        return "Order{" + "id=" + id + ", createdBy=" + createdBy + ", totalPrice=" + totalPrice + ", status=" + status + ", createdAt=" + createdAt + ", updatedAt=" + updatedAt + ", productname=" + productname + ", productcontact=" + productcontact + ", isPrivate=" + isPrivate + ", productprice=" + productprice + ", feePayer=" + feePayer + ", transactionfee=" + transactionfee + ", truemoney=" + truemoney + ", type=" + type + ", hiddenField=" + hiddenField + '}';
     }
+
 
 }

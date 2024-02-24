@@ -86,13 +86,13 @@ public class OrderCreatedController extends HttpServlet {
         int status = 2; //Đã thanh toán, "Chờ xác nhận" từ phía người mua
         orderDao.createNewBuyOrder(userAccount, product, benChiuPhi, status);//chèn bản ghi vào bảng order và correspond
 
-        ArrayList<Order> orderList = orderDao.getBuyOrder(userAccount.getUserName(), "1", 10);
+        ArrayList<Order> orderList = orderDao.getBuyOrder(userAccount, "1", 10);
         Order newestOrder = orderList.get(orderList.size() - 1);
 
         StringBuilder htmlBuilder = new StringBuilder();
         htmlBuilder.append("<tr>");
-        htmlBuilder.append("<td>Mã giao dịch</td>");
-        htmlBuilder.append("<td>").append(newestOrder.getTransactionNo()).append("</td>");
+        htmlBuilder.append("<td>Mã trung gian</td>");
+        htmlBuilder.append("<td>").append(newestOrder.getId()).append("</td>");
         htmlBuilder.append("</tr>");
         htmlBuilder.append("<tr>");
         htmlBuilder.append("<td>Chủ đề trung gian</td>");
