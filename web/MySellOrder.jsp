@@ -51,7 +51,7 @@
                             <th scope="col" >Hành động</th>          
                         </tr>
                     </thead>
-                    <tbody>
+                    <tbody id="tablebody">
                         <tr>
                             <td></td>
                             <td></td>
@@ -66,7 +66,7 @@
                             <td></td>
                             <td></td>
                             <td></td>                
-                        </tr>  
+                        </tr>                    
                     <c:forEach items="${order}" var="o">
                         <tr>
                             <td>${o.transactionNo}</td>
@@ -114,15 +114,22 @@
                                     </button>
                                 </div>
                             </td>
-                        </tr>
+                        </tr>                       
                     </c:forEach>
                 </tbody>
-
             </table>
         </div>
+
+        <!--        <nav class="mt-4 "id="nav-pagination" style="" >
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item"><a id="preButton" class="page-link " onclick=""><</a></li>
+                        <li class="page-item"><a id="currentPage"class="page-link point">2</a></li>
+                        <li class="page-item"><a id="nextButton" class="page-link point" onclick="Load()">></a></li>
+                    </ul>
+                </nav>-->
         <nav class="mt-4" id="nav-pagination" style="display: none">
             <!--mặc định là để display none cho pagination vì lúc này chưa hiển thị bản ghi-->
-            <ul class="pagination justify-content-center>
+            <ul class="pagination justify-content-center">
                 <!-- Nút "Previous" -->
                 <li class="page-item">
                     <a id="preButton" class="page-link button-fake" onclick="updateDirection('previous')">Previous</a>
@@ -133,9 +140,53 @@
                     <a id="nextButton" class="page-link button-fake" onclick="updateDirection('next')">Next</a>
                 </li>
             </ul>
-        </nav> 
+        </nav>
+        <button onclick="Load()" class="btn btn-primary">load</button>
         <script>
 
+            function log() {
+                var tablebody = document.getElementById("tablebody");
+                console.log(tablebody)
+            }
+
+            function Load() {
+                let currentPage = document.getElementById('currentPage').innerHTML;
+                
+                $.ajax({
+                    url: 'sell',
+                    type: 'POST',
+                    data: {
+                        currentPage: currentPage
+                    },
+                    success: function (data) {
+                        console.log('Khong co loi gi');
+                        let tablebody = document.getElementById("tablebody");
+                        tablebody.innerHTML = data;
+                    },
+                    error: function () {
+                        console.log("Error in Ajax request");
+                    }
+                });
+            }
+            
+
+            function updateDirection(direction) {
+                let currentPageElement = document.getElementById('currentPage');
+                let currentPage = parseInt(currentPageElement.innerHTML);
+
+                if (direction === 'previous') {
+                    if (currentPage > 1) {
+                        currentPage--;
+                        document.getElementById("nextButton").style.display = 'block';
+                    }
+                } else {
+                    currentPage++;
+                }
+                currentPageElement.innerHTML = currentPage.toString();
+
+                // Gọi hàm search để thực hiện truy vấn với trang mới
+                Load();
+            }
         </script> 
     </body>
 </html>

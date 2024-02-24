@@ -41,16 +41,46 @@ public class OrderDAO extends MyDAO {
             ps = con.prepareStatement(xSql);
             rs = ps.executeQuery();
             while (rs.next()) {
-                list.add(new Order(rs.getString(1), rs.getString(2), rs.getInt(3), rs.getInt(4), rs.getString(5), rs.getInt(6), rs.getDouble(7), rs.getBoolean(8), rs.getString(9), rs.getTimestamp(10), rs.getTimestamp(11),rs.getString(12)));
+                list.add(new Order(rs.getString(1), rs.getString(2), rs.getInt(3), rs.getInt(4), rs.getString(5), rs.getInt(6), rs.getDouble(7), rs.getBoolean(8), rs.getString(9), rs.getTimestamp(10), rs.getTimestamp(11), rs.getString(12)));
             }
         } catch (Exception e) {
         }
         return list;
     }
 
+    public ArrayList<Order> getTop10SellOrder(String page) {
+        int offset = getOffset(page);
+        
+        xSql = "SELECT  p.transactionNo,pr.name ,o.status, p.createdBy, pr.contact, pr.isPrivate, pr.price, pr.feePayer,pr.type,pr.createdAt, pr.updatedAt, u.username\n"
+                + "FROM Payment p \n"
+                + "INNER JOIN `Order` o ON p.createdBy = o.createdBy\n"
+                + "INNER JOIN Correspond c ON o.oId = c.oId\n"
+                + "INNER JOIN Product pr ON c.pId = pr.pId\n"
+                + "INNER JOIN user u on p.createdBy = u.id\n"
+                + "Limit 10 Offset ?";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setInt(1,offset);
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                list.add(new Order(rs.getString(1), rs.getString(2), rs.getInt(3), rs.getInt(4), rs.getString(5), rs.getInt(6), rs.getDouble(7), rs.getBoolean(8), rs.getString(9), rs.getTimestamp(10), rs.getTimestamp(11), rs.getString(12)));
+            }
+        } catch (Exception e) {
+        }
+        return list;
+    }
+
+    public int getOffset(String Page){
+        int offset = 0;
+        try {
+            offset = (Integer.parseInt(Page) - 1) * 10;
+        } catch (Exception e) {
+        }
+        return offset;
+    }
     public static void main(String[] args) {
         OrderDAO dao = new OrderDAO();
-        ArrayList<Order> orderList = dao.getSellOrder();
+        ArrayList<Order> orderList = dao.getTop10SellOrder("1");
         for (Order order : orderList) {
             System.out.println(order);
         }
