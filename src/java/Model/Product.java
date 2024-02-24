@@ -13,7 +13,6 @@ import java.sql.Timestamp;
  */
 public class Product {
     private String id;
-    private String topic;
     private String name;
     private String description;
     private boolean feePayer;
@@ -31,9 +30,8 @@ public class Product {
     public Product() {
     }
 
-    public Product(String id, String topic, String name, String description, boolean feePayer, int isPrivate, String hiddenField, double price, String contact, String type, boolean isDeleted, int createdBy, Timestamp createdAt, Timestamp updatedAt, Timestamp deletedAt) {
+    public Product(String id, String name, String description, boolean feePayer, int isPrivate, String hiddenField, double price, String contact, String type, boolean isDeleted, int createdBy, Timestamp createdAt, Timestamp updatedAt, Timestamp deletedAt) {
         this.id = id;
-        this.topic = topic;
         this.name = name;
         this.description = description;
         this.feePayer = feePayer;
@@ -63,14 +61,6 @@ public class Product {
 
     public void setId(String id) {
         this.id = id;
-    }
-
-    public String getTopic() {
-        return topic;
-    }
-
-    public void setTopic(String topic) {
-        this.topic = topic;
     }
 
     public String getName() {
@@ -171,7 +161,9 @@ public class Product {
 
     @Override
     public String toString() {
-        return "Product{" + "id=" + id + ", topic=" + topic + ", name=" + name + ", description=" + description + ", feePayer=" + feePayer + ", isPrivate=" + isPrivate + ", hiddenField=" + hiddenField + ", price=" + price + ", contact=" + contact + ", type=" + type + ", isDeleted=" + isDeleted + ", createdBy=" + createdBy + ", createdAt=" + createdAt + ", updatedAt=" + updatedAt + ", deletedAt=" + deletedAt + '}';
+        return "Product{" + "id=" + id + ", name=" + name + ", description=" + description + ", feePayer=" + feePayer + ", isPrivate=" + isPrivate + ", hiddenField=" + hiddenField + ", price=" + price + ", contact=" + contact + ", type=" + type + ", isDeleted=" + isDeleted + ", createdBy=" + createdBy + ", createdAt=" + createdAt + ", updatedAt=" + updatedAt + ", deletedAt=" + deletedAt + '}';
     }
+
+    
 }
 

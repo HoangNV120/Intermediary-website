@@ -464,7 +464,7 @@
                           
                     if (confirmed) {
                         console.log("ordercreated?productId=" + productId + "&benChiuPhi=" + benChiuPhi);
-                        window.location.href = "ordercreated?productId=" + productId + "&benChiuPhi=" + benChiuPhi;
+                        window.location.href = "IntermediateOrderInformation.jsp?productId=" + productId + "&benChiuPhi=" + benChiuPhi;
                     }
                 }
 

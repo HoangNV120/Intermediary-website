@@ -21,67 +21,44 @@
     </head>
     <body>
         <jsp:include page="header.jsp"></jsp:include>
-        <div class="d-flex mt-5 mx-5 mb-4" style="margin: auto" >
-            <h1>Thông tin đơn trung gian</h1>
-        </div>
-        <div class="container-fluid" >
-            <table class="table table-responsive table-bordered table-hover">
-            <c:forEach items="${newestOrder}" var="o">
-                    <tr>
-                        <td>Mã giao dịch</td>
-                        <td>${o.transactionNo}</td>
-                    </tr>
-                    <tr>
-                        <td>Chủ đề trung gian</td>
-                        <td>${o.productname}</td>
-                    </tr>
-                    <tr>
-                        <td>Trạng thái</td>
-                        <td>${o.status}</td>
-                    </tr>
-                    <tr>
-                        <td>Người bán</td>
-                        <td>${o.createdBy}</td>
-                    </tr>
-                    <tr>
-                        <td>Phương thức liên hệ</td>
-                        <td>${o.productcontact}</td>
-                    </tr>
-                    <tr>
-                        <td>Công khai/Riêng tư</td>
-                        <td>${o.isPrivate}</td>
-                    </tr>
-                    <tr>
-                        <td>Giá tiền</td>
-                        <td>${o.productprice}</td>
-                    </tr>
-                    <tr>
-                        <td>Bên chịu phí</td>
-                        <td>${o.feePayer}</td>
-                    </tr>
-                    <tr>
-                        <td>Phí giao dịch</td>
-                        <td>${o.transactionfee}</td>
-                    </tr>
-                    <tr>
-                        <td>Tổng phí đã thanh toán</td>
-                        <td>${o.totalPrice}</td>
-                    </tr>
-                    <tr>
-                        <td>Loại sản phẩm</td>
-                        <td>${o.type}</td>
-                    </tr>
-                    <tr>
-                        <td>Thời gian tạo</td>
-                        <td>${o.createdAt}</td>
-                    </tr>
-                    <tr>
-                        <td>Cập nhật cuối</td>
-                        <td>${o.updatedAt}</td>
-                    </tr>
-                </c:forEach>
+            <div class="d-flex mt-5 mx-5 mb-4 justify-content-center" style="margin: auto" >
+                <h1>Thông tin đơn trung gian</h1>
+            </div>
+            <div class="container-fluid" >
+                <table class="table table-responsive table-bordered table-hover" id="tableBody">
+                
             </table>
-            
+
         </div>
+        <script>
+            <% 
+                 String productId = request.getParameter("productId");
+                String benChiuPhi = request.getParameter("benChiuPhi");
+            %>
+            let productId = '<%=productId%>';
+            let benChiuPhi = '<%=benChiuPhi%>';
+            document.addEventListener("DOMContentLoaded", function () {
+                $.ajax({
+                    url: 'ordercreated',
+                    type: 'GET',
+                    data: {
+                        productId: productId,
+                        benChiuPhi: benChiuPhi
+                    },
+                    success: function (response) {
+                        console.log('Khong co loi gi');
+                        let row = document.getElementById("tableBody");
+                            // Thêm dữ liệu mới vào bảng
+                            row.innerHTML = response;
+                            console.log('respone not null');
+                    },
+                    error: function () {
+                        console.log("Error in Ajax request");
+                    }
+                });
+            });
+
+
+        </script>
     </body>
 </html>

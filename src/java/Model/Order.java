@@ -28,6 +28,7 @@ public class Order {
     private double transactionfee;
     private double truemoney;
     private String type;
+    private String hiddenField;
 
     public Order() {
     }
@@ -41,7 +42,8 @@ public class Order {
         this.updatedAt = updatedAt;
     }
 
-    public Order(String transactionNo, String productname, int status, int createdBy, String productcontact, int isPrivate, double productprice, boolean feePayer, double transactionfee, double totalPrice, double truemoney, String type, Timestamp createdAt, Timestamp updatedAt) {
+    public Order(String transactionNo, String productname, int status, int createdBy, String productcontact, int isPrivate, String hiddenField, double productprice, boolean feePayer, double transactionfee, double totalPrice, double truemoney, String type, Timestamp createdAt, Timestamp updatedAt) {
+        this.hiddenField = hiddenField;
         this.createdBy = createdBy;
         this.totalPrice = totalPrice;
         this.status = status;
@@ -178,11 +180,17 @@ public class Order {
         this.type = type;
     }
 
-    @Override
-    public String toString() {
-        return "Order{" + "id=" + id + ", createdBy=" + createdBy + ", totalPrice=" + totalPrice + ", status=" + status + ", createdAt=" + createdAt + ", updatedAt=" + updatedAt + ", transactionNo=" + transactionNo + ", productname=" + productname + ", productcontact=" + productcontact + ", isPrivate=" + isPrivate + ", productprice=" + productprice + ", feePayer=" + feePayer + ", transactionfee=" + transactionfee + ", truemoney=" + truemoney + ", type=" + type + '}';
+    public String getHiddenField() {
+        return hiddenField;
     }
 
-    
+    public void setHiddenField(String hiddenField) {
+        this.hiddenField = hiddenField;
+    }
+
+    @Override
+    public String toString() {
+        return "Order{" + "id=" + id + ", createdBy=" + createdBy + ", totalPrice=" + totalPrice + ", status=" + status + ", createdAt=" + createdAt + ", updatedAt=" + updatedAt + ", transactionNo=" + transactionNo + ", productname=" + productname + ", productcontact=" + productcontact + ", isPrivate=" + isPrivate + ", productprice=" + productprice + ", feePayer=" + feePayer + ", transactionfee=" + transactionfee + ", truemoney=" + truemoney + ", type=" + type + ", hiddenField=" + hiddenField + '}';
+    }
 
 }
