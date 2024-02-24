@@ -32,23 +32,23 @@
             </div>
             <div class="container-fluid" >
                 <table class="table table-responsive table-bordered table-hover">
-                    <thead>
+                    <thead class="text-center">
                         <tr>
-                            <th scope="col">Mã trung gian</th>
-                            <th scope="col">Chủ đề trung gian</th>
-                            <th scope="col">Trạng thái</th>
+                            <th scope="col" >Mã trung gian</th>
+                            <th scope="col" >Chủ đề trung gian</th>
+                            <th scope="col" >Trạng thái</th>
                             <th scope="col">Người mua</th>
-                            <th scope="col">Phương thức liên hệ</th>
+                            <th scope="col" >Phương thức liên hệ</th>
                             <th scope="col">Công khai/Riêng tư</th>
-                            <th scope="col">Giá tiền</th>
-                            <th scope="col">Bên chịu phí</th>
+                            <th scope="col" >Giá tiền</th>
+                            <th scope="col" >Bên chịu phí</th>
                             <th scope="col">Phí giao dịch</th>
-                            <th scope="col">Tổng phí thu người mua</th>
-                            <th scope="col">Tiền thực nhận</th>
-                            <th scope="col">Loại sản phẩm</th>                 
-                            <th scope="col">Thời gian tạo</th>
-                            <th scope="col">Cập nhật cuối</th>
-                            <th scope="col">Hành động</th>          
+                            <th scope="col" >Tổng phí thu người mua</th>
+                            <th scope="col" >Tiền thực nhận</th>
+                            <th scope="col" >Loại sản phẩm</th>                 
+                            <th scope="col" >Thời gian tạo</th>
+                            <th scope="col" >Cập nhật cuối</th>
+                            <th scope="col" >Hành động</th>          
                         </tr>
                     </thead>
                     <tbody>
@@ -93,10 +93,10 @@
                             </c:if>
                             <td>${o.productprice}</td>
                             <c:if test="${o.feePayer}">
-                                <td>Người bán</td>
+                                <td>Bên bán</td>
                             </c:if>
                             <c:if test="${!o.feePayer}">
-                                <td>Người mua</td>
+                                <td>Bên mua</td>
                             </c:if>
                             <td>${o.transactionfee}</td>
                             <td>${o.totalPrice}</td>
@@ -104,7 +104,16 @@
                             <td>${o.type}</td>
                             <td>${o.createdAt}</td>   
                             <td>${o.updatedAt}</td> 
-                            <td></td> 
+                            <td>
+                                <div class="d-flex justify-content-center">
+                                    <button class="btn btn-success btn-circle mx-2 " data-bs-toggle="modal" data-bs-target="#detailModal">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn btn-dark btn-circle mx-2 " data-bs-toggle="modal" data-bs-target="#historyModal">
+                                        <i class="fas fa-history"></i>
+                                    </button>
+                                </div>
+                            </td>
                         </tr>
                     </c:forEach>
                 </tbody>
