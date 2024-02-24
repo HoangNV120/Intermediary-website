@@ -59,6 +59,17 @@ public class MySellOrderController extends HttpServlet {
         ArrayList<Order> orderList;
         OrderDAO dao = new OrderDAO();
         orderList = dao.getSellOrder();
+        for (Order order : orderList) {
+            order.setTransactionfee((order.getProductprice()*5)/100);;
+            // Nếu trả về true thì mình chịu phí , người mua ko phải trả phí giao dịch
+            if(order.isFeePayer()){
+                order.setTotalPrice(order.getProductprice());
+                order.setTruemoney(order.getProductprice() - order.getTransactionfee());
+            }else{
+                order.setTotalPrice(order.getProductprice() + order.getTransactionfee());
+                order.setTruemoney(order.getProductprice());
+            }
+        }
         request.setAttribute("order", orderList);
         request.getRequestDispatcher("MySellOrder.jsp").forward(request, response);
     } 

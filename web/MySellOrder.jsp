@@ -71,15 +71,36 @@
                         <tr>
                             <td>${o.transactionNo}</td>
                             <td>${o.productname}</td>
-                            <td>${o.status}</td>
+                            <c:if test="${o.status == 1}">
+                                <td>Trạng thái 1</td>
+                            </c:if>
+                            <c:if test="${o.status == 2}">
+                                <td>Trạng thái 2</td>
+                            </c:if>
+                            <c:if test="${o.status == 3}">
+                                <td>Trạng thái 3</td>
+                            </c:if>
+                            <c:if test="${o.status == 4}">
+                                <td>Trạng thái 4</td>
+                            </c:if>
                             <td>${o.createdBy}</td>
                             <td>${o.productcontact}</td>
-                            <td>${o.isPrivate}</td>
+                            <c:if test="${o.isPrivate == 0}">
+                                <td>Công khai</td>
+                            </c:if>
+                            <c:if test="${o.isPrivate == 1}">
+                                <td>Riêng tư</td>
+                            </c:if>
                             <td>${o.productprice}</td>
-                            <td>${o.feePayer}</td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
+                            <c:if test="${o.feePayer}">
+                                <td>Người bán</td>
+                            </c:if>
+                            <c:if test="${!o.feePayer}">
+                                <td>Người mua</td>
+                            </c:if>
+                            <td>${o.transactionfee}</td>
+                            <td>${o.totalPrice}</td>
+                            <td>${o.truemoney}</td>
                             <td>${o.type}</td>
                             <td>${o.createdAt}</td>   
                             <td>${o.updatedAt}</td> 
