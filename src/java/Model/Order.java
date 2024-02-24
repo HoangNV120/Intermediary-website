@@ -27,6 +27,7 @@ public class Order {
    private double transactionfee;
    private double truemoney;
    private String type;
+   private String sellername;
    
    
     
@@ -42,9 +43,8 @@ public class Order {
         this.updatedAt = updatedAt;
     }
 
-    public Order(String transactionNo,String productname,int status,int createdBy,String productcontact, int isPrivate,double productprice,boolean feePayer, String type,Timestamp createdAt, Timestamp updatedAt   ) {
+    public Order(String transactionNo,String productname,int status,int createdBy,String productcontact, int isPrivate,double productprice,boolean feePayer, String type,Timestamp createdAt, Timestamp updatedAt,String sellername   ) {
         this.createdBy = createdBy;
-        this.totalPrice = totalPrice;
         this.status = status;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
@@ -54,9 +54,16 @@ public class Order {
         this.isPrivate = isPrivate;
         this.productprice = productprice;
         this.feePayer = feePayer;
-        this.transactionfee = transactionfee;
-        this.truemoney = truemoney;
         this.type = type;
+        this.sellername = sellername;
+    }
+
+    public String getSellername() {
+        return sellername;
+    }
+
+    public void setSellername(String sellername) {
+        this.sellername = sellername;
     }
 
     public String getId() {

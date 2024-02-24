@@ -31,16 +31,17 @@ public class OrderDAO extends MyDAO {
     }
 
     public ArrayList<Order> getSellOrder() {
-        xSql = "SELECT p.transactionNo,pr.name ,o.status, p.createdBy, pr.contact, pr.isPrivate, pr.price, pr.feePayer,pr.type,pr.createdAt, pr.updatedAt\n"
+        xSql = "SELECT p.transactionNo,pr.name ,o.status, p.createdBy, pr.contact, pr.isPrivate, pr.price, pr.feePayer,pr.type,pr.createdAt, pr.updatedAt, u.username\n"
                 + "FROM Payment p \n"
                 + "INNER JOIN `Order` o ON p.createdBy = o.createdBy\n"
                 + "INNER JOIN Correspond c ON o.oId = c.oId\n"
-                + "INNER JOIN Product pr ON c.pId = pr.pId";
+                + "INNER JOIN Product pr ON c.pId = pr.pId\n"
+                + "INNER JOIN user u on p.createdBy = u.id";
         try {
             ps = con.prepareStatement(xSql);
             rs = ps.executeQuery();
-            while(rs.next()){
-                list.add(new Order(rs.getString(1), rs.getString(2), rs.getInt(3), rs.getInt(4), rs.getString(5), rs.getInt(6), rs.getDouble(7), rs.getBoolean(8),rs.getString(9) , rs.getTimestamp(10), rs.getTimestamp(11)));
+            while (rs.next()) {
+                list.add(new Order(rs.getString(1), rs.getString(2), rs.getInt(3), rs.getInt(4), rs.getString(5), rs.getInt(6), rs.getDouble(7), rs.getBoolean(8), rs.getString(9), rs.getTimestamp(10), rs.getTimestamp(11),rs.getString(12)));
             }
         } catch (Exception e) {
         }
@@ -53,7 +54,6 @@ public class OrderDAO extends MyDAO {
         for (Order order : orderList) {
             System.out.println(order);
         }
-        
-        
+
     }
 }

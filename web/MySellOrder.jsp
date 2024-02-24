@@ -83,7 +83,7 @@
                             <c:if test="${o.status == 4}">
                                 <td>Trạng thái 4</td>
                             </c:if>
-                            <td>${o.createdBy}</td>
+                            <td>${o.sellername}</td>
                             <td>${o.productcontact}</td>
                             <c:if test="${o.isPrivate == 0}">
                                 <td>Công khai</td>
