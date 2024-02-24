@@ -48,16 +48,6 @@ public class UserInformationController extends HttpServlet {
      */
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        UserDAO uDao = new UserDAO();
-//        int countUser = uDao.countAllUser();
-//        int endPage = countUser / 10;
-//        if (countUser % 10 != 0) {
-//            endPage++;
-//        }
-//
-//        request.setAttribute("endP", endPage); // trang cuối cùng
-////        request.setAttribute("tag", indexp); // số trang hiện tại
-//        request.setAttribute("countAllUser", countUser); // đếm toàn bộ người dùng trong danh sách user
         request.getRequestDispatcher("UserManagement.jsp").forward(request, response);
     }
 

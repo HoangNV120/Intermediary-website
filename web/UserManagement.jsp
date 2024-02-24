@@ -143,7 +143,7 @@
                         <div class="d-flex">
                             <div class="mt-3 mx-auto" id="pagination-container"></div>
                         </div>
-                        
+
                     </div>
                 </div>
             </div>
@@ -167,7 +167,7 @@
 
                     },
                     success: function (users) {
-                        window.userData = users;
+
 
                         initializePagination(users);
                     },

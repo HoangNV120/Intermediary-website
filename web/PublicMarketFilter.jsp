@@ -18,6 +18,7 @@
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
         <link rel="stylesheet" href="./style_CSS/publicMarket.css">
         <link rel="stylesheet" href="./style_CSS/homePage.css">
+        <link rel="stylesheet" href="Pagination.js/paginationjs-master/dist/pagination.css">
         <style>
             .select-input{
                 width: 10rem;
@@ -42,54 +43,16 @@
             <div class="container mt-5">
                 <h3 class="text-center">Gian hàng: <%=productType%></h3>
 
-            <div class="row" id="tableBody"> 
+            <div class="row" id="data-container"> 
                 <!--hiển thị phần dữ liệu (product) được phản hồi từ servlet sau khi gửi yêu cầu ajax thành công tới servlet từ jsp-->
-                <c:forEach var="product" items="${requestScope.pdList}" varStatus="loop">
-                    <div class="col-md-3 mb-4">
-                        <div class="card" style="height: 100%">
-                            <c:if test="${product.type.equals('Phần mềm')}">
-                                <img style="height: 65%" src="./logo_icon_blabla/software.jpg" class="card-img-left img-fluid" alt="...">
-                            </c:if>
-                            <c:if test="${product.type.equals('Tài liệu')}">
-                                <img style="height: 65%" src="./logo_icon_blabla/document.jpg" class="card-img-left img-fluid" alt="...">
-                            </c:if>
-                            <c:if test="${product.type.equals('Tài khoản')}">
-                                <img style="height: 65%" src="./logo_icon_blabla/account.jpg" class="card-img-left img-fluid" alt="...">
-                            </c:if>
-                            <c:if test="${product.type.equals('Khác')}">
-                                <img style="height: 65%" src="./logo_icon_blabla/other.jpg" class="card-img-left img-fluid" alt="...">
-                            </c:if>
-                            <div class="card-body">
-
-
-                                <!--<!-- đoạn này sẽ load từ ajax lên -->
-
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Đóng row và bắt đầu row mới sau mỗi 4 sản phẩm -->
-                    <c:if test="${loop.index % 4 == 3}">
-                    </div><div class="row">
-                    </c:if>
-                </c:forEach>
+                
             </div>
-            <h5 id="notification" class="text-center mt-3 mb-3"></h5>
-        </div>
-        <nav class="mt-4" id="nav-pagination" style="display: none">
-            <!--mặc định là để display none cho pagination vì lúc này chưa hiển thị bản ghi-->
-            <ul class="pagination justify-content-center">
-                <!-- Nút "Previous" -->
-                <li class="page-item">
-                    <a id="preButton" class="page-link button-fake" onclick="updateDirection('previous')">Previous</a>
-                </li>
-                <li class="page-item"><a id="currentPage" class="page-link button-fake">1</a></li>
-                <!-- Nút "Next" -->
-                <li class="page-item">
-                    <a id="nextButton" class="page-link button-fake" onclick="updateDirection('next')">Next</a>
-                </li>
-            </ul>
-        </nav>
 
+        </div>
+
+        <div class="d-flex">
+            <div class="mt-3 mx-auto" id="pagination-container"></div>
+        </div>
         <div id="openProductDetail" class="modal" tabindex="-1">
             <div class="modal-dialog modal-dialog-scrollable modal-lg">
                 <div class="modal-content">
@@ -104,6 +67,7 @@
                 </div>
             </div>
         </div>
+        <script src="Pagination.js/paginationjs-master/dist/pagination.js"></script>
         <script>
             let productType = '<%=productType%>';
             document.addEventListener("DOMContentLoaded", function () {
@@ -120,37 +84,16 @@
                 searchOnlyProductType();
             });
             function searchOnlyProductType() {
-                let currentPage = document.getElementById('currentPage').innerHTML;
-                let notifications = document.getElementById('notification');
                 $.ajax({
                     url: 'publicmarket',
                     type: 'GET',
                     data: {
                         productType: productType,
-                        currentPage: currentPage
                     },
-                    success: function (product) {
+                    success: function (listProduct) {
                         console.log('Khong co loi gi');
                         // Xóa nội dung cũ trong bảng trước khi hiển thị dữ liệu mới
-                        let row = document.getElementById("tableBody");
-                        row.innerHTML = "";
-                        if (product !== null && product.trim() !== "") {//nếu có dữ liệu phản hồi từ servlet 
-                            // Thêm dữ liệu mới vào bảng
-                            row.innerHTML = product;
-                            document.getElementById("nav-pagination").style.display = 'block';
-                            notifications.innerHTML = "";
-                            console.log('respone not null');
-                        } else {//hết dữ liệu để hiển thị
-                            notifications.innerHTML = "--- Không còn bản ghi phù hợp ---";
-                            document.getElementById("nextButton").style.display = 'none';
-                            console.log('respone null');
-                        }
-                        if (currentPage === "1") {
-                            preButton.style.display = 'none';
-                        } else {
-                            preButton.style.display = 'block';
-                        }
-
+                        initializePagination(listProduct);
                     },
                     error: function () {
                         console.log("Error in Ajax request");
@@ -158,23 +101,48 @@
                 });
             }
 
-
-            function updateDirection(direction) {
-                let currentPageElement = document.getElementById('currentPage');
-                let currentPage = parseInt(currentPageElement.innerHTML);
-                if (direction === 'previous') {
-                    if (currentPage > 1) {
-                        currentPage--;
-                        document.getElementById("nextButton").style.display = 'block';
+            function initializePagination(data) {
+                $('#pagination-container').pagination({
+                    dataSource: data,
+                    pageSize: 8,
+                    callback: function (data, pagination) {
+                        $('#data-container').empty();
+                        $.each(data, function (index, product) {
+                            let imageUrl = getImageUrlByType(product.type);
+                            let tableHtml = '';
+                            tableHtml += '<div class="col-md-3 mb-4">';
+                            tableHtml += '<div class="card" style="height: 100%">';
+                            tableHtml += '<img style="height: 65%" src="' + imageUrl + '" class="card-img-left img-fluid" alt="...">';
+                            tableHtml += '<div class="card-body">';
+                            tableHtml += '<h5 class="card-title">Tên sản phẩm:' + product.name + ' </h5>';
+                            tableHtml += '<p class="card-text">Người bán: ' + product.createdBy + '</p>';
+                            tableHtml += '<p class="card-text product-description" id="productDescription_' + product.id + '"> Mô tả:' + product.description + '</p>';
+                            tableHtml += '<p class="card-text">Giá:' + product.price + ' </p>';
+                            tableHtml += '<button type="button" value="' + product.id + '" class=\"btn btn-outline-success d-block text-center product-detail\" data-bs-toggle=\"modal\" data-bs-target=\"#openProductDetail\">Chi tiết</button>';
+                            tableHtml += '</div>';
+                            tableHtml += '</div>';
+                            tableHtml += '</div>';
+                            $('#data-container').append(tableHtml);
+                        });
                     }
-                } else {
-                    currentPage++;
-                }
-                currentPageElement.innerHTML = currentPage.toString();
-                // Gọi hàm search để thực hiện truy vấn với trang mới
-                searchOnlyProductType();
+                });
             }
 
+            function getImageUrlByType(type){
+                                switch (type){
+                                case "Phần mềm":
+                                        return  "./logo_icon_blabla/software.jpg";
+                                        case "Tài liệu":
+                                        return "./logo_icon_blabla/document.jpg";
+                                        case "Tài khoản":
+                                        return "./logo_icon_blabla/account.jpg";
+                                        case "Khác":
+                                        return "./logo_icon_blabla/other.jpg";
+                                        default:
+                                        return "";
+                                }
+                                }
+            
             // đoạn này để lấy pid từ 1 sản phẩm cụ thể
             $(document).on('click', '.product-detail', function () {
                 let pid = $(this).val();
@@ -190,7 +158,7 @@
                         let detailHtml = '';
                         if (product !== null) {
 
-                            ddetailHtml += '<div class="row">';
+                            detailHtml += '<div class="row">';
                             detailHtml += '<div class="col-md-12">';
                             detailHtml += '<div class="card-group">';
                             detailHtml += '<div class="card">';
