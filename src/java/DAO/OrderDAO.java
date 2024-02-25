@@ -78,12 +78,21 @@ public class OrderDAO extends MyDAO {
         }
         return offset;
     }
+    
+    public double getTotalPage(int total, int recordPage){
+        double devied = (double)total/recordPage;        
+        return Math.ceil(devied);
+    }
+    
     public static void main(String[] args) {
         OrderDAO dao = new OrderDAO();
-        ArrayList<Order> orderList = dao.getTop10SellOrder("1");
-        for (Order order : orderList) {
-            System.out.println(order);
-        }
+        ArrayList<Order> orderList = dao.getSellOrder();
+//        for (Order order : orderList) {
+//            System.out.println(order);
+//        }
+    
+        double page = dao.getTotalPage(orderList.size(), 10);
+        System.out.println(page);
 
     }
 }

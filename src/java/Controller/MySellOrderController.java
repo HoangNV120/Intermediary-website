@@ -12,6 +12,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import java.util.ArrayList;
 
 /**
@@ -60,7 +61,8 @@ public class MySellOrderController extends HttpServlet {
             throws ServletException, IOException {
         ArrayList<Order> orderList;
         OrderDAO dao = new OrderDAO();
-        orderList = dao.getSellOrder();
+        orderList = dao.getTop10SellOrder("1");
+//        totalList = dao.getSellOrder();
         for (Order order : orderList) {
             order.setTransactionfee((order.getProductprice() * 5) / 100);;
             // Nếu trả về true thì mình chịu phí , người mua ko phải trả phí giao dịch
@@ -74,6 +76,10 @@ public class MySellOrderController extends HttpServlet {
         }
         request.setAttribute("order", orderList);
         request.getRequestDispatcher("MySellOrder.jsp").forward(request, response);
+        double totalPage = dao.getTotalPage(dao.getSellOrder().size(), 10);
+        HttpSession session = request.getSession();
+        session.setAttribute("totalPage", totalPage);
+
     }
 
     /**

@@ -19,7 +19,7 @@
         <link rel="stylesheet" href="./style_CSS/homePage.css">
         <link rel="stylesheet" href="./style_CSS/mysellorder.css">
     </head>
-    <body onload="FirstLoad()">
+    <body>
         <jsp:include page="header.jsp"></jsp:include>
             <!-- Header -->
             <div class=" row d-flex mt-5 mx-5 mb-4" style="margin: auto" >
@@ -127,43 +127,24 @@
                         <li class="page-item"><a id="nextButton" class="page-link point" onclick="Load()">></a></li>
                     </ul>
                 </nav>-->
-        <nav class="mt-4" id="nav-pagination" style="display: none">
+        <nav class="mt-4" id="nav-pagination">
             <!--mặc định là để display none cho pagination vì lúc này chưa hiển thị bản ghi-->
             <ul class="pagination justify-content-center">
                 <!-- Nút "Previous" -->
                 <li class="page-item">
-                    <a id="preButton" class="page-link button-fake" onclick="updateDirection('previous')">Previous</a>
+                    <a id="preButton" class="page-link " style="display: none"  onclick="updateDirection('previous')"><</a>
                 </li>
                 <li class="page-item"><a id="currentPage" class="page-link button-fake">1</a></li>
                 <!-- Nút "Next" -->
-                <li class="page-item">
-                    <a id="nextButton" class="page-link button-fake" onclick="updateDirection('next')">Next</a>
+                <li class="page-item ">
+                    <a id="nextButton" class="page-link " onclick="updateDirection('next')">></a>
                 </li>
             </ul>
         </nav>
-        <script>
 
-            function FirstLoad() {
-                let currentPage = '1';
-                let nav = document.getElementById("nav-pagination");
-                $.ajax({
-                    url: 'sell',
-                    type: 'POST',
-                    data: {
-                        currentPage: currentPage
-                    },
-                    success: function (data) {
-                        console.log('Khong co loi gi');
-                        let tablebody = document.getElementById("tablebody");
-                        tablebody.innerHTML = data;
-                        nav.style.display ='block'
-                        
-                    },
-                    error: function () {
-                        console.log("Error in Ajax request");
-                    }
-                });
-            }
+        <script>
+            let totalPage = <%= session.getAttribute("totalPage") %>;
+            let currentPage = document.getElementById('currentPage').innerHTML;
             
             function Load() {
                 let currentPage = document.getElementById('currentPage').innerHTML;
@@ -177,14 +158,25 @@
                         console.log('Khong co loi gi');
                         let tablebody = document.getElementById("tablebody");
                         tablebody.innerHTML = data;
-                        
+                        if (currentPage.toString() === "1") {
+                            preButton.style.display = 'none';
+                        } else {
+                            preButton.style.display = 'block';
+                        }
+                        if (currentPage === totalPage.toString().trim()) {
+                            nextButton.style.display = 'none';
+                        } else {
+                            nextButton.style.display = 'block';
+                        }
                     },
                     error: function () {
                         console.log("Error in Ajax request");
                     }
+
+
                 });
             }
-            
+
 
             function updateDirection(direction) {
                 let currentPageElement = document.getElementById('currentPage');
@@ -193,7 +185,6 @@
                 if (direction === 'previous') {
                     if (currentPage > 1) {
                         currentPage--;
-                        document.getElementById("nextButton").style.display = 'block';
                     }
                 } else {
                     currentPage++;
