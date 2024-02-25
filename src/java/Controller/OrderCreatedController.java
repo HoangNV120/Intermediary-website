@@ -68,7 +68,7 @@ public class OrderCreatedController extends HttpServlet {
         PrintWriter out = response.getWriter();
         String productId = request.getParameter("productId");
         String benChiuPhi = request.getParameter("benChiuPhi");
-
+UserDAO userdao = new UserDAO();
         OrderDAO orderDao = new OrderDAO();
 
         HttpSession session = request.getSession();
@@ -86,8 +86,8 @@ public class OrderCreatedController extends HttpServlet {
         int status = 2; //Đã thanh toán, "Chờ xác nhận" từ phía người mua
         orderDao.createNewBuyOrder(userAccount, product, benChiuPhi, status);//chèn bản ghi vào bảng order và correspond
 
-        ArrayList<Order> orderList = orderDao.getBuyOrder(userAccount, "1", 10);
-        Order newestOrder = orderList.get(orderList.size() - 1);
+        User user = userdao.getUserbyId(userAccount.getUserId());
+        Order newestOrder = orderDao.getLastestBuyOrder(product);
 
         StringBuilder htmlBuilder = new StringBuilder();
         htmlBuilder.append("<tr>");
@@ -112,8 +112,8 @@ public class OrderCreatedController extends HttpServlet {
         htmlBuilder.append("</tr>");
         htmlBuilder.append("<tr>");
         htmlBuilder.append("<td>Người bán</td>");
-        UserDAO userdao = new UserDAO();
-        User u = userdao.getUserbyId(newestOrder.getCreatedBy());
+        
+        User u = userdao.getUserbyId(newestOrder.getProductCreatedBy());
         htmlBuilder.append("<td>").append(u.getUserName()).append("</td>");
         htmlBuilder.append("</tr>");
         htmlBuilder.append("<tr>");

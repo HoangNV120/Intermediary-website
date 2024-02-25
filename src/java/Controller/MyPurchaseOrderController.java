@@ -80,6 +80,9 @@ public class MyPurchaseOrderController extends HttpServlet {
             htmlBuilder.append("<tr>");
             htmlBuilder.append("<td>").append(order.getId()).append("</td>");
             htmlBuilder.append("<td>").append(order.getProductname()).append("</td>");
+            if (order.getStatus() == 1) {
+                htmlBuilder.append("<td>Sẵn sàng giao dịch</td>");
+            }
             if (order.getStatus() == 2) {
                 htmlBuilder.append("<td>Đang chờ người mua xác nhận</td>");
             }

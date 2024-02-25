@@ -4,7 +4,9 @@
  */
 package DAO;
 
+import Model.Order;
 import Model.Product;
+import Model.User;
 import java.sql.SQLException;
 import java.util.ArrayList;
 
@@ -16,188 +18,121 @@ public class ProductDAO extends MyDAO {
 
     ArrayList<Product> list = new ArrayList<>();
 
-    public ArrayList<Product> getAllProduct(String page, int recordsPerPage) {
-        int offset = calculateOffset(page, recordsPerPage);
-        xSql = "select * from `Product` Where pId NOT IN (SELECT pId FROM Correspond) LIMIT ? OFFSET ?";
-        try {
-            ps = con.prepareStatement(xSql);
-            ps.setInt(1, recordsPerPage);
-            ps.setInt(2, offset);
-            rs = ps.executeQuery();
-            while (rs.next()) {
-                list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getString(8), rs.getString(9), rs.getBoolean(10), rs.getInt(11), rs.getTimestamp(12), rs.getTimestamp(13), rs.getTimestamp(14)));
-            }
-        } catch (SQLException e) {
-            System.out.println(e);
+    public ArrayList<Product> getAllProduct(String page, int recordsPerPage, User userAccount) {
+    int offset = calculateOffset(page, recordsPerPage);
+     xSql = "select * from `Product` p "
+         + "where p.pId not in (select pId from Correspond) "
+         + "and p.createdBy <> ? "
+         + "limit ? offset ?";
+    try {
+        ps = con.prepareStatement(xSql);
+        ps.setInt(1, userAccount.getUserId());
+        ps.setInt(2, recordsPerPage);
+        ps.setInt(3, offset);
+        rs = ps.executeQuery();
+        while (rs.next()) {
+            list.add(new Product(
+                    rs.getString(1), rs.getString(2), rs.getString(3),
+                    rs.getBoolean(4), rs.getInt(5), rs.getString(6),
+                    rs.getDouble(7), rs.getString(8), rs.getString(9),
+                    rs.getBoolean(10), rs.getInt(11), rs.getTimestamp(12),
+                    rs.getTimestamp(13), rs.getTimestamp(14)
+            ));
         }
-        return list;
+    } catch (SQLException e) {
+        System.out.println(e);
     }
+    return list;
+}
 
-//    //Tìm kiếm sản phẩm theo type
-//    public ArrayList<Product> getAllProductBySpecificType(String type, String page, int recordsPerPage) {
-//        int offset = calculateOffset(page, recordsPerPage);
-//        xSql = "select * from Product where Product.type = ? AND pId NOT IN (SELECT pId FROM Correspond) LIMIT ? OFFSET ?";
-//        try {
-//            ps = con.prepareStatement(xSql);
-//            ps.setString(1, type);
-//            ps.setInt(2, recordsPerPage);
-//            ps.setInt(3, offset);
-//            rs = ps.executeQuery();
-//            while (rs.next()) {
-//                list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getString(8), rs.getString(9), rs.getBoolean(10), rs.getInt(11), rs.getTimestamp(12), rs.getTimestamp(13), rs.getTimestamp(14)));
-//            }
-//        } catch (SQLException e) {
-//            System.out.println(e);
-//        }
-//        return list;
-//    }
-//
-//    //Tìm kiếm sản phẩm theo tên
-//    public ArrayList<Product> getAllProductByName(String productName, String page, int recordsPerPage) {
-//        int offset = calculateOffset(page, recordsPerPage);
-//        xSql = "select * from Product where Product.name LIKE ? AND pId NOT IN (SELECT pId FROM Correspond) LIMIT ? OFFSET ?";
-//        try {
-//            ps = con.prepareStatement(xSql);
-//            ps.setString(1, '%' + productName + '%');
-//            ps.setInt(2, recordsPerPage);
-//            ps.setInt(3, offset);
-//            rs = ps.executeQuery();
-//            while (rs.next()) {
-//                list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getString(8), rs.getString(9), rs.getBoolean(10), rs.getInt(11), rs.getTimestamp(12), rs.getTimestamp(13), rs.getTimestamp(14)));
-//            }
-//        } catch (SQLException e) {
-//            System.out.println(e);
-//        }
-//        return list;
-//
-//    }
-//
-//    //Tìm kiếm sản phẩm theo giá from - to
-//    public ArrayList<Product> getAllProductByPriceFromTo(String priceFrom, String priceTo, String page, int recordsPerPage) {
-//        int offset = calculateOffset(page, recordsPerPage);
-//        xSql = "select * from Product where Product.price BETWEEN (? AND ?) AND pId NOT IN (SELECT pId FROM Correspond) LIMIT ? OFFSET ?";
-//        try {
-//            ps = con.prepareStatement(xSql);
-//            ps.setString(1, priceFrom);
-//            ps.setString(2, priceTo);
-//            ps.setInt(3, recordsPerPage);
-//            ps.setInt(4, offset);
-//            rs = ps.executeQuery();
-//            while (rs.next()) {
-//                list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getString(8), rs.getString(9), rs.getBoolean(10), rs.getInt(11), rs.getTimestamp(12), rs.getTimestamp(13), rs.getTimestamp(14)));
-//            }
-//        } catch (SQLException e) {
-//            System.out.println(e);
-//        }
-//        return list;
-//    }
-//    public ArrayList<Product> getAllProduct(String page, int recordsPerPage) {
-//        int offset = calculateOffset(page, recordsPerPage);
-//        xSql = "SELECT * FROM `Product` p "
-//                + "WHERE NOT EXISTS (SELECT 1 FROM `Correspond` c WHERE c.`pId` = p.`pId`) "
-//                + "AND NOT EXISTS (SELECT 1 FROM `Order` o WHERE o.`pId` = p.`pId`) "
-//                + "LIMIT ? OFFSET ?";
-//        try {
-//            ps = con.prepareStatement(xSql);
-//            ps.setInt(1, recordsPerPage);
-//            ps.setInt(2, offset);
-//            rs = ps.executeQuery();
-//            while (rs.next()) {
-//                list.add(new Product(
-//                        rs.getString(1), rs.getString(2), rs.getString(3),
-//                        rs.getBoolean(4), rs.getInt(5), rs.getString(6),
-//                        rs.getDouble(7), rs.getString(8), rs.getString(9),
-//                        rs.getBoolean(10), rs.getInt(11), rs.getTimestamp(12),
-//                        rs.getTimestamp(13), rs.getTimestamp(14)
-//                ));
-//            }
-//        } catch (SQLException e) {
-//            System.out.println(e);
-//        }
-//        return list;
-//    }
-//
-    public ArrayList<Product> getAllProductBySpecificType(String type, String page, int recordsPerPage) {
-        int offset = calculateOffset(page, recordsPerPage);
-        xSql = "SELECT * FROM `Product` p "
-                + "WHERE p.`type` = ? "
-                + "AND NOT EXISTS (SELECT 1 FROM `Correspond` c WHERE c.`pId` = p.`pId`) "
-                + "LIMIT ? OFFSET ?";
-        try {
-            ps = con.prepareStatement(xSql);
-            ps.setString(1, type);
-            ps.setInt(2, recordsPerPage);
-            ps.setInt(3, offset);
-            rs = ps.executeQuery();
-            while (rs.next()) {
-                list.add(new Product(
-                        rs.getString(1), rs.getString(2), rs.getString(3),
-                        rs.getBoolean(4), rs.getInt(5), rs.getString(6),
-                        rs.getDouble(7), rs.getString(8), rs.getString(9),
-                        rs.getBoolean(10), rs.getInt(11), rs.getTimestamp(12),
-                        rs.getTimestamp(13), rs.getTimestamp(14)
-                ));
-            }
-        } catch (SQLException e) {
-            System.out.println(e);
+    public ArrayList<Product> getAllProductBySpecificType(String type, String page, int recordsPerPage, User userAccount) {
+    int offset = calculateOffset(page, recordsPerPage);
+    xSql = "select * from `Product` p "
+         + "where p.type = ? "
+         + "and not exists (select 1 from Correspond c where c.pId = p.pId) "
+         + "and p.createdBy <> ? "
+         + "limit ? offset ?";
+    try {
+        ps = con.prepareStatement(xSql);
+        ps.setString(1, type);
+        ps.setInt(2, userAccount.getUserId());
+        ps.setInt(3, recordsPerPage);
+        ps.setInt(4, offset);
+        rs = ps.executeQuery();
+        while (rs.next()) {
+            list.add(new Product(
+                    rs.getString(1), rs.getString(2), rs.getString(3),
+                    rs.getBoolean(4), rs.getInt(5), rs.getString(6),
+                    rs.getDouble(7), rs.getString(8), rs.getString(9),
+                    rs.getBoolean(10), rs.getInt(11), rs.getTimestamp(12),
+                    rs.getTimestamp(13), rs.getTimestamp(14)
+            ));
         }
-        return list;
+    } catch (SQLException e) {
+        System.out.println(e);
     }
+    return list;
+}
 
-    public ArrayList<Product> getAllProductByName(String productName, String page, int recordsPerPage) {
-        int offset = calculateOffset(page, recordsPerPage);
-        xSql = "SELECT * FROM `Product` p "
-                + "WHERE p.`name` LIKE ? "
-                + "AND NOT EXISTS (SELECT 1 FROM `Correspond` c WHERE c.`pId` = p.`pId`) "
-                + "LIMIT ? OFFSET ?";
-        try {
-            ps = con.prepareStatement(xSql);
-            ps.setString(1, '%' + productName + '%');
-            ps.setInt(2, recordsPerPage);
-            ps.setInt(3, offset);
-            rs = ps.executeQuery();
-            while (rs.next()) {
-                list.add(new Product(
-                        rs.getString(1), rs.getString(2), rs.getString(3),
-                        rs.getBoolean(4), rs.getInt(5), rs.getString(6),
-                        rs.getDouble(7), rs.getString(8), rs.getString(9),
-                        rs.getBoolean(10), rs.getInt(11), rs.getTimestamp(12),
-                        rs.getTimestamp(13), rs.getTimestamp(14)
-                ));
-            }
-        } catch (SQLException e) {
-            System.out.println(e);
+public ArrayList<Product> getAllProductByName(String productName, String page, int recordsPerPage, User userAccount) {
+    int offset = calculateOffset(page, recordsPerPage);
+    xSql = "select * from `Product` p "
+         + "where p.name like ? "
+         + "and not exists (select 1 from Correspond c where c.pId = p.pId) "
+         + "and p.createdBy <> ? "
+         + "limit ? offset ?";
+    try {
+        ps = con.prepareStatement(xSql);
+        ps.setString(1, '%' + productName + '%');
+        ps.setInt(2, userAccount.getUserId());
+        ps.setInt(3, recordsPerPage);
+        ps.setInt(4, offset);
+        rs = ps.executeQuery();
+        while (rs.next()) {
+            list.add(new Product(
+                    rs.getString(1), rs.getString(2), rs.getString(3),
+                    rs.getBoolean(4), rs.getInt(5), rs.getString(6),
+                    rs.getDouble(7), rs.getString(8), rs.getString(9),
+                    rs.getBoolean(10), rs.getInt(11), rs.getTimestamp(12),
+                    rs.getTimestamp(13), rs.getTimestamp(14)
+            ));
         }
-        return list;
+    } catch (SQLException e) {
+        System.out.println(e);
     }
+    return list;
+}
 
-    public ArrayList<Product> getAllProductByPriceFromTo(String priceFrom, String priceTo, String page, int recordsPerPage) {
-        int offset = calculateOffset(page, recordsPerPage);
-        xSql = "SELECT * FROM `Product` p "
-                + "WHERE p.`price` BETWEEN ? AND ? "
-                + "AND NOT EXISTS (SELECT 1 FROM `Correspond` c WHERE c.`pId` = p.`pId`) "
-                + "LIMIT ? OFFSET ?";
-        try {
-            ps = con.prepareStatement(xSql);
-            ps.setString(1, priceFrom);
-            ps.setString(2, priceTo);
-            ps.setInt(3, recordsPerPage);
-            ps.setInt(4, offset);
-            rs = ps.executeQuery();
-            while (rs.next()) {
-                list.add(new Product(
-                        rs.getString(1), rs.getString(2), rs.getString(3),
-                        rs.getBoolean(4), rs.getInt(5), rs.getString(6),
-                        rs.getDouble(7), rs.getString(8), rs.getString(9),
-                        rs.getBoolean(10), rs.getInt(11), rs.getTimestamp(12),
-                        rs.getTimestamp(13), rs.getTimestamp(14)
-                ));
-            }
-        } catch (SQLException e) {
-            System.out.println(e);
+public ArrayList<Product> getAllProductByPriceFromTo(String priceFrom, String priceTo, String page, int recordsPerPage, User userAccount) {
+    int offset = calculateOffset(page, recordsPerPage);
+    xSql = "select * from `Product` p "
+         + "where p.price between ? and ? "
+         + "and not exists (select 1 from Correspond c where c.pId = p.pId) "
+         + "and p.createdBy <> ? "
+         + "limit ? offset ?";
+    try {
+        ps = con.prepareStatement(xSql);
+        ps.setString(1, priceFrom);
+        ps.setString(2, priceTo);
+        ps.setInt(3, userAccount.getUserId());
+        ps.setInt(4, recordsPerPage);
+        ps.setInt(5, offset);
+        rs = ps.executeQuery();
+        while (rs.next()) {
+            list.add(new Product(
+                    rs.getString(1), rs.getString(2), rs.getString(3),
+                    rs.getBoolean(4), rs.getInt(5), rs.getString(6),
+                    rs.getDouble(7), rs.getString(8), rs.getString(9),
+                    rs.getBoolean(10), rs.getInt(11), rs.getTimestamp(12),
+                    rs.getTimestamp(13), rs.getTimestamp(14)
+            ));
         }
-        return list;
+    } catch (SQLException e) {
+        System.out.println(e);
     }
+    return list;
+}
+
 
     public Product getProductInformation(int pid) {
 
@@ -250,10 +185,19 @@ public class ProductDAO extends MyDAO {
     public static void main(String[] args) {
         ProductDAO dao = new ProductDAO();
 //        ArrayList<Product> pdList = dao.getAllProduct("1", 100);
-        ArrayList<Product> pdList = dao.getAllProductBySpecificType("Tài khoản", "1", 10);
-        for (Product product : pdList) {
-            System.out.println(product);
-        }
+            UserDAO userdao = new UserDAO();
+        User user = userdao.getUserbyId(1);
+        ArrayList<Product> pdList = dao.getAllProductBySpecificType("Tài khoản", "1", 10, user);
+        Product pd = dao.getProductInformation(1);
+        System.out.println(pd);
+
+//    OrderDAO orderdao = new OrderDAO();
+//    int status = 2; //Đã thanh toán, "Chờ xác nhận" từ phía người mua
+//        orderdao.createNewBuyOrder(user, pd, "benmua7", status);//chèn bản ghi vào bảng order và correspond
+//
+//        Order newestOrder = orderdao.getLastestBuyOrder(user);
+//        System.out.println(newestOrder);
+    }
     }
 
-}
+

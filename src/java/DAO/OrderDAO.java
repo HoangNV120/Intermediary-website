@@ -37,6 +37,7 @@ public class OrderDAO extends MyDAO {
         return list;
     }
 
+//    //Tạo đơn mua mới
     public void createNewBuyOrder(User user, Product product, String benChiuPhi, int transactionStatus) {
         xSql = "INSERT INTO `Order` (`oId`, `createdBy`, `totalPrice`, `status`) VALUES (?, ?, ?, ?)";
 
@@ -102,7 +103,7 @@ public class OrderDAO extends MyDAO {
                     }
                     ps.setBoolean(3, false);
                     ps.setString(4, "Tạo giao dịch thành công");
-                    ps.setInt(5, transactionStatus);
+                    ps.setInt(5, 1);
                     ps.setInt(6, user.getUserId());
                     ps.executeUpdate();
                 }
@@ -139,6 +140,7 @@ public class OrderDAO extends MyDAO {
         return false;
     }
 
+    //Hiển thị trên đơn bán của tôi
     public ArrayList<Order> getSellOrder(User user, String page, int recordsPerPage) {
         int offset = (Integer.parseInt(page) - 1) * recordsPerPage;// xác định điểm bắt đầu của bản ghi tiếp theo
         //ví dụ: page hiện tại - page 1 => offset = 0 (bỏ qua 0 bản ghi đầu tiên) => hiển thị 10 bản ghi đầu ở page 1
@@ -191,41 +193,45 @@ public class OrderDAO extends MyDAO {
         return list;
     }
 
+    //Hiển thị trên đơn mua của tôi
+
     public ArrayList<Order> getBuyOrder(User user, String page, int recordsPerPage) {
         int offset = (Integer.parseInt(page) - 1) * recordsPerPage;// xác định điểm bắt đầu của bản ghi tiếp theo
         //ví dụ: page hiện tại - page 1 => offset = 0 (bỏ qua 0 bản ghi đầu tiên) => hiển thị 10 bản ghi đầu ở page 1
         //       page hiện tại - page 2 => offset = 10 (bỏ qua 10 bản ghi đầu tiên) => hiển thị 10 bản ghi tiếp theo ở page 2 (tính từ bản ghi thứ 11)
 
         xSql = "SELECT \n"
-                + "                   `order`.oId, -- mã trung gian \n"
-                + "                   product.name, -- chủ đề trung gian\n"
-                + "                   `order`.status, -- trạng thái đơn hàng: 1 - sẵn sàng giao dịch, 2 - đang chờ xác nhận từ người mua, 3 - hoàn tất\n"
-                + "				product.createdBy, -- người bán - tạo sản phẩm\n"
-                + "                   product.contact, -- phương thức liên hệ\n"
-                + "				product.isPrivate, -- công khai riêgn tư\n"
-                + "                   product.hiddenField, -- nội dung ẩn\n"
-                + "                   product.price, -- giá sản phẩm\n"
-                + "                    product.feePayer, -- bên chịu phí: do người bán lựa chọn khi tạo sản phẩm\n"
-                + "                    product.price * 0.05 AS transactionFee, -- phí giao dịch: 5% tiền của sản phẩm\n"
-                + "                  CASE \n"
-                + "                       WHEN product.feePayer = 0 THEN product.price + (product.price * 0.05) \n"
-                + "                        ELSE product.price - (product.price * 0.05) \n"
-                + "                   END AS totalPrice, \n"
-                + "                product.type, -- loại sản phẩm\n"
-                + "                product.createdAt, -- tạo lúc\n"
-                + "                product.updatedAt  -- cập nhật cuối lúc\n"
-                + "               FROM \n"
-                + "					Product\n"
-                + "				JOIN \n"
-                + "					`Order` ON product.pId = `order`.oId\n"
-                + "				JOIN \n"
-                + "					`User` u ON product.createdBy = u.id\n"
-                + "				WHERE \n"
-                + "					`order`.createdBy = ? "
+                + "    o.oId, \n"
+                + "    product.name,\n"
+                + "    o.status,\n"
+                + "    product.createdBy,\n"
+                + "    product.contact,\n"
+                + "    product.isPrivate,\n"
+                + "    product.hiddenField,\n"
+                + "    product.price,\n"
+                + "    product.feePayer,\n"
+                + "    product.price * 0.05 AS transactionFee,\n"
+                + "    CASE \n"
+                + "        WHEN product.feePayer = 0 THEN product.price + (product.price * 0.05) \n"
+                + "        ELSE product.price - (product.price * 0.05) \n"
+                + "    END AS totalPrice,\n"
+                + "    product.type,\n"
+                + "    product.createdAt,\n"
+                + "    product.updatedAt\n"
+                + "FROM \n"
+                + "    `Order` o\n"
+                + "JOIN \n"
+                + "    `Correspond` c ON o.oId = c.oId\n"
+                + "JOIN \n"
+                + "    `Product` product ON c.pId = product.pId\n"
+                + "JOIN \n"
+                + "    `User` u ON o.createdBy = u.id\n"
+                + "WHERE \n"
+                + "    u.username = ? "
                 + "LIMIT ? OFFSET ?";
         try {
             ps = con.prepareStatement(xSql);
-            ps.setInt(1, user.getUserId());
+            ps.setString(1, user.getUserName());
             ps.setInt(2, recordsPerPage);
             ps.setInt(3, offset);
             rs = ps.executeQuery();
@@ -239,19 +245,53 @@ public class OrderDAO extends MyDAO {
         return list;
     }
 
+    //Lấy đơn mới nhất vừa được buyer tạo
+    public Order getLastestBuyOrder(Product product) {
+        // Assuming createNewBuyOrder function adds records to Order, Correspond, etc.
+        // Retrieve information for the recently purchased product
+        xSql = "SELECT `order`.oId, product.name, product.hiddenField, `order`.status, \n"
+                + "                product.createdBy, product.contact, product.isPrivate, product.price, \n"
+                + "                product.feePayer, product.price * 0.05 AS transactionFee, \n"
+                + "                CASE WHEN product.feePayer = 0 THEN product.price + (product.price * 0.05) \n"
+                + "                ELSE product.price - (product.price * 0.05) END AS totalPrice, \n"
+                + "                product.type, product.createdAt, product.updatedAt \n"
+                + "                FROM Product \n"
+                + "                JOIN `Correspond` correspond ON product.pId = correspond.pid\n"
+                + "                 JOIN `Order` ON correspond.oId = `order`.oId \n"
+                + "                WHERE `order`.oId = (SELECT MAX(oId) FROM `Order` WHERE `order`.oId = correspond.oId) AND product.pId = ?";
+
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setString(1, product.getId());  // Use the correct method to set the product ID
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                return new Order(
+                        rs.getString(1), rs.getString(2), rs.getString(3), rs.getInt(4),
+                        rs.getInt(5), rs.getString(6), rs.getInt(7), rs.getDouble(8),
+                        rs.getBoolean(9), rs.getDouble(10), rs.getDouble(11),
+                        rs.getString(12), rs.getTimestamp(13), rs.getTimestamp(14)
+                );
+            }
+        } catch (SQLException e) {
+            System.out.println(e);
+        }
+        return null;
+    }
+
     public static void main(String[] args) {
         OrderDAO dao = new OrderDAO();
 //        ArrayList<Order> orderList = dao.getSellOrder("user1", "1", 1);
         UserDAO userdao = new UserDAO();
         User user = userdao.getUserbyId(1);
-        ArrayList<Order> orderList = dao.getBuyOrder(user, "1", 10);
-//        ArrayList<Order> orderList = dao.getAllOrder();
-        Order newestOrder = orderList.get(orderList.size() - 1);
+        ProductDAO pddao = new ProductDAO();
+        Product pd = pddao.getProductInformation(10);
+//        Order newestOrder = dao.getLastestBuyOrder(pd);
+////        ArrayList<Order> orderList = dao.getAllOrder();
+//        System.out.println("Đơn mới nhất: \n" + newestOrder);
+        ArrayList<Order> orderList = dao.getSellOrder(user, "1", 1);
         for (Order order : orderList) {
             System.out.println(order);
         }
-        System.out.println("Đơn mới nhất: \n" + newestOrder);
-
 //        ProductDAO productdao = new ProductDAO();
 ////        ArrayList<Product> pdList = dao.getAllProduct("1", 100);
 //        Product product = productdao.getProductInformation(38);
