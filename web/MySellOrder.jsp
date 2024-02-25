@@ -19,7 +19,7 @@
         <link rel="stylesheet" href="./style_CSS/homePage.css">
         <link rel="stylesheet" href="./style_CSS/mysellorder.css">
     </head>
-    <body>
+    <body onload="FirstLoad()">
         <jsp:include page="header.jsp"></jsp:include>
             <!-- Header -->
             <div class=" row d-flex mt-5 mx-5 mb-4" style="margin: auto" >
@@ -141,17 +141,11 @@
                 </li>
             </ul>
         </nav>
-        <button onclick="Load()" class="btn btn-primary">load</button>
         <script>
 
-            function log() {
-                var tablebody = document.getElementById("tablebody");
-                console.log(tablebody)
-            }
-
-            function Load() {
-                let currentPage = document.getElementById('currentPage').innerHTML;
-                
+            function FirstLoad() {
+                let currentPage = '1';
+                let nav = document.getElementById("nav-pagination");
                 $.ajax({
                     url: 'sell',
                     type: 'POST',
@@ -162,6 +156,28 @@
                         console.log('Khong co loi gi');
                         let tablebody = document.getElementById("tablebody");
                         tablebody.innerHTML = data;
+                        nav.style.display ='block'
+                        
+                    },
+                    error: function () {
+                        console.log("Error in Ajax request");
+                    }
+                });
+            }
+            
+            function Load() {
+                let currentPage = document.getElementById('currentPage').innerHTML;
+                $.ajax({
+                    url: 'sell',
+                    type: 'POST',
+                    data: {
+                        currentPage: currentPage
+                    },
+                    success: function (data) {
+                        console.log('Khong co loi gi');
+                        let tablebody = document.getElementById("tablebody");
+                        tablebody.innerHTML = data;
+                        
                     },
                     error: function () {
                         console.log("Error in Ajax request");
