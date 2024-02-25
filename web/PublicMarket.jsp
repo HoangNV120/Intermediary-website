@@ -18,7 +18,7 @@
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
         <link rel="stylesheet" href="./style_CSS/publicMarket.css">
         <link rel="stylesheet" href="./style_CSS/homePage.css">
-        <link rel="stylesheet" href="Pagination.js/paginationjs-master/dist/pagination.css">
+        <link rel="stylesheet" href="Pagination.js/pagination.css">
 
         <style>
             .select-input{
@@ -127,7 +127,7 @@
                     </div>
                 </div>
             </div>
-            <script src="Pagination.js/paginationjs-master/dist/pagination.js"></script>
+            <script src="Pagination.js/pagination.js"></script>
 
             <script>
 
