@@ -11,6 +11,7 @@ import java.sql.Timestamp;
  * @author User
  */
 public class Order {
+
     private String id;
     private int createdBy; //userId of user table
     private double totalPrice;//phi san pham + phi giao dich (ben chiu phi)
@@ -18,18 +19,17 @@ public class Order {
     private Timestamp createdAt;
     private Timestamp updatedAt;
 
-   private String transactionNo;
-   private String productname;
-   private String productcontact;
-   private int isPrivate;
-   private double productprice;
-   private boolean feePayer;
-   private double transactionfee;
-   private double truemoney;
-   private String type;
-   
-   
-    
+    private String productname;
+    private String productcontact;
+    private int isPrivate;
+    private double productprice;
+    private boolean feePayer;
+    private double transactionfee;
+    private double truemoney;
+    private String type;
+    private String hiddenField;
+    private int productCreatedBy;
+
     public Order() {
     }
 
@@ -42,13 +42,31 @@ public class Order {
         this.updatedAt = updatedAt;
     }
 
-    public Order(String transactionNo,String productname,int status,int createdBy,String productcontact, int isPrivate,double productprice,boolean feePayer, String type,Timestamp createdAt, Timestamp updatedAt   ) {
+    public Order(String id,String productname, String hiddenField,int status, int productCreatedBy, String productcontact, int isPrivate, double productprice,boolean feePayer, double transactionfee, double totalPrice,  String type,  Timestamp createdAt, Timestamp updatedAt    ) {
+        this.id = id;
+        this.totalPrice = totalPrice;
+        this.status = status;
+        this.createdAt = createdAt;
+        this.updatedAt = updatedAt;
+        this.productname = productname;
+        this.productcontact = productcontact;
+        this.isPrivate = isPrivate;
+        this.productprice = productprice;
+        this.feePayer = feePayer;
+        this.transactionfee = transactionfee;
+        this.type = type;
+        this.hiddenField = hiddenField;
+        this.productCreatedBy = productCreatedBy;
+    }
+
+    public Order(String id, String productname, int status, int createdBy, String productcontact, int isPrivate, String hiddenField, double productprice, boolean feePayer, double transactionfee, double totalPrice, double truemoney, String type, Timestamp createdAt, Timestamp updatedAt) {
+        this.id = id;
+        this.hiddenField = hiddenField;
         this.createdBy = createdBy;
         this.totalPrice = totalPrice;
         this.status = status;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
-        this.transactionNo = transactionNo;
         this.productname = productname;
         this.productcontact = productcontact;
         this.isPrivate = isPrivate;
@@ -59,6 +77,8 @@ public class Order {
         this.type = type;
     }
 
+    
+    
     public String getId() {
         return id;
     }
@@ -106,14 +126,6 @@ public class Order {
 
     public void setUpdatedAt(Timestamp updatedAt) {
         this.updatedAt = updatedAt;
-    }
-
-    public String getTransactionNo() {
-        return transactionNo;
-    }
-
-    public void setTransactionNo(String transactionNo) {
-        this.transactionNo = transactionNo;
     }
 
     public String getProductname() {
@@ -180,11 +192,28 @@ public class Order {
         this.type = type;
     }
 
-    @Override
-    public String toString() {
-        return "Order{" + "id=" + id + ", createdBy=" + createdBy + ", totalPrice=" + totalPrice + ", status=" + status + ", createdAt=" + createdAt + ", updatedAt=" + updatedAt + ", transactionNo=" + transactionNo + ", productname=" + productname + ", productcontact=" + productcontact + ", isPrivate=" + isPrivate + ", productprice=" + productprice + ", type=" + type + '}';
+    public String getHiddenField() {
+        return hiddenField;
     }
 
-  
-    
+    public void setHiddenField(String hiddenField) {
+        this.hiddenField = hiddenField;
+    }
+
+    public int getProductCreatedBy() {
+        return productCreatedBy;
+    }
+
+    public void setProductCreatedBy(int productCreatedBy) {
+        this.productCreatedBy = productCreatedBy;
+    }
+
+    @Override
+    public String toString() {
+        return "Order{" + "id=" + id + ", createdBy=" + createdBy + ", totalPrice=" + totalPrice + ", status=" + status + ", createdAt=" + createdAt + ", updatedAt=" + updatedAt + ", productname=" + productname + ", productcontact=" + productcontact + ", isPrivate=" + isPrivate + ", productprice=" + productprice + ", feePayer=" + feePayer + ", transactionfee=" + transactionfee + ", truemoney=" + truemoney + ", type=" + type + ", hiddenField=" + hiddenField + ", productCreatedBy=" + productCreatedBy + '}';
+    }
+
+   
+
+
 }

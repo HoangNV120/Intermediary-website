@@ -5,7 +5,9 @@
 package Controller;
 
 import DAO.ProductDAO;
+import DAO.UserDAO;
 import Model.Product;
+import Model.User;
 import com.google.gson.Gson;
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -13,6 +15,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import java.util.ArrayList;
 
 /**
@@ -63,13 +66,20 @@ public class PublicMarketController extends HttpServlet {
         PrintWriter out = response.getWriter();
 
         ProductDAO productdao = new ProductDAO();
+        HttpSession session = request.getSession();
+        User userAccount = (User) session.getAttribute("account");
 
         String productType = request.getParameter("productType");
 
         StringBuilder htmlBuilder = new StringBuilder();
         ArrayList<Product> pdList = null;
 
+
         pdList = productdao.getAllProductBySpecificType(productType);
+
+        
+        pdList = productdao.getAllProductBySpecificType(productType, userAccount);
+
 
         String pdListJson = new Gson().toJson(pdList);
 
@@ -94,7 +104,8 @@ public class PublicMarketController extends HttpServlet {
         PrintWriter out = response.getWriter();
 
         ProductDAO productdao = new ProductDAO();
-
+        HttpSession session = request.getSession();
+        User userAccount = (User) session.getAttribute("account");
         String nameProduct = request.getParameter("nameProduct");
         String optionProductType = request.getParameter("optionProductType");
         String priceProductFrom = request.getParameter("priceProductFrom");
@@ -105,25 +116,44 @@ public class PublicMarketController extends HttpServlet {
         //Tìm kiếm trong phạm vi trang public market
         if (nameProduct == "" && optionProductType == "" && priceProductFrom == "" && priceProductTo == "") {
             //Hiển thị all sản phẩm khi mới load page
+
             pdList = productdao.getAllProduct();
 
         } else {
             pdList = productdao.getAllProductBySearching(nameProduct, priceProductFrom, priceProductTo, optionProductType);
+
+            pdList = productdao.getAllProduct(userAccount);
+            
         }
 
-//        // Tìm kiếm và lấy dữ liệu từ cơ sở dữ liệu dựa trên các trường được chọn
-//        if (nameProduct != null && !nameProduct.isEmpty()) {
-//            pdList = productdao.getAllProductByName(nameProduct);
-//            
-//        }
-//        if (priceProductFrom != null && priceProductTo != null && !priceProductFrom.isEmpty() && !priceProductTo.isEmpty()) {
-//            pdList = productdao.getAllProductByPriceFromTo(priceProductFrom, priceProductTo);
-//
-////          
-//        }
-//        if (optionProductType != null && !optionProductType.isEmpty()) {
-//            pdList = productdao.getAllProductBySpecificType(optionProductType);
-//        }
+        // Tìm kiếm và lấy dữ liệu từ cơ sở dữ liệu dựa trên các trường được chọn
+        if (nameProduct != null && !nameProduct.isEmpty()) {
+            pdList = productdao.getAllProductByName(nameProduct, userAccount);
+            
+        }
+        if (priceProductFrom != null && priceProductTo != null && !priceProductFrom.isEmpty() && !priceProductTo.isEmpty()) {
+            pdList = productdao.getAllProductByPriceFromTo(priceProductFrom, priceProductTo, userAccount);
+            
+//          
+        }
+        if (optionProductType != null && !optionProductType.isEmpty()) {
+            pdList = productdao.getAllProductBySpecificType(optionProductType, userAccount);
+
+
+        // Tìm kiếm và lấy dữ liệu từ cơ sở dữ liệu dựa trên các trường được chọn
+        if (nameProduct != null && !nameProduct.isEmpty()) {
+            pdList = productdao.getAllProductByName(nameProduct, userAccount);
+            
+        }
+        if (priceProductFrom != null && priceProductTo != null && !priceProductFrom.isEmpty() && !priceProductTo.isEmpty()) {
+            pdList = productdao.getAllProductByPriceFromTo(priceProductFrom, priceProductTo, userAccount);
+            
+//          
+        }
+        if (optionProductType != null && !optionProductType.isEmpty()) {
+            pdList = productdao.getAllProductBySpecificType(optionProductType, userAccount);
+        }
+
         String pdListJson = new Gson().toJson(pdList);
 
         response.setContentType("application/json");

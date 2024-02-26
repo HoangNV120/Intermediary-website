@@ -67,7 +67,7 @@
                             <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Giao Dịch</a>
                             <ul class="dropdown-menu">
                                 <li><a class="dropdown-item" href="MyPurchaseOrder.jsp">Đơn mua của tôi</a></li>
-                                <li><a class="dropdown-item" href="sell">Đơn bán của tôi</a></li>
+                                <li><a class="dropdown-item" href="MySellOrder.jsp">Đơn bán của tôi</a></li>
 
                             </ul>
                         </li>

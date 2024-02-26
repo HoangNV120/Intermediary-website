@@ -30,7 +30,7 @@ public class Product {
     public Product() {
     }
 
-    public Product(String id,  String name, String description, boolean feePayer, int isPrivate, String hiddenField, double price, String contact, String type, boolean isDeleted, int createdBy, Timestamp createdAt, Timestamp updatedAt, Timestamp deletedAt) {
+    public Product(String id, String name, String description, boolean feePayer, int isPrivate, String hiddenField, double price, String contact, String type, boolean isDeleted, int createdBy, Timestamp createdAt, Timestamp updatedAt, Timestamp deletedAt) {
         this.id = id;
         this.name = name;
         this.description = description;
@@ -62,8 +62,6 @@ public class Product {
     public void setId(String id) {
         this.id = id;
     }
-
-
 
     public String getName() {
         return name;
@@ -165,5 +163,7 @@ public class Product {
     public String toString() {
         return "Product{" + "id=" + id + ", name=" + name + ", description=" + description + ", feePayer=" + feePayer + ", isPrivate=" + isPrivate + ", hiddenField=" + hiddenField + ", price=" + price + ", contact=" + contact + ", type=" + type + ", isDeleted=" + isDeleted + ", createdBy=" + createdBy + ", createdAt=" + createdAt + ", updatedAt=" + updatedAt + ", deletedAt=" + deletedAt + '}';
     }
+
+    
 }
 
