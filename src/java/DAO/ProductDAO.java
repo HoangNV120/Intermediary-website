@@ -104,8 +104,15 @@ public class ProductDAO extends MyDAO {
             xSql += " AND Product.name LIKE ?";
         }
 
-        if (!priceFrom.isEmpty() && !priceTo.isEmpty()) {
-            xSql += " AND Product.price BETWEEN ? AND ?";
+//        if (!priceFrom.isEmpty() && !priceTo.isEmpty()) {
+//            xSql += " AND Product.price BETWEEN ? AND ?";
+//        }
+        if (!priceFrom.isEmpty()) {
+            xSql += " AND Product.price >= ?";
+        }
+
+        if (!priceTo.isEmpty()) {
+            xSql += " AND Product.price <= ?";
         }
 
         if (!type.isEmpty()) {
@@ -115,26 +122,30 @@ public class ProductDAO extends MyDAO {
         try {
             ps = con.prepareStatement(xSql);
             if (!productName.isEmpty()) {
-                System.out.println(paramIndex);
                 ps.setString(paramIndex, '%' + productName + '%');
                 paramIndex++;
             }
-            if (!priceFrom.isEmpty() && !priceTo.isEmpty()) {
-                System.out.println(paramIndex);
-                ps.setString(paramIndex, priceFrom);
+//            if (!priceFrom.isEmpty() && !priceTo.isEmpty()) {
+//                ps.setString(paramIndex, priceFrom);
+//                paramIndex++;
+//                ps.setString(paramIndex, priceTo);
+//                paramIndex++;
+//            }
+            if (!priceFrom.isEmpty()) {
+                Double priceFromDouble = Double.parseDouble(priceFrom);
+                ps.setDouble(paramIndex, priceFromDouble);
                 paramIndex++;
-                System.out.println(paramIndex);
-                ps.setString(paramIndex, priceTo);
+            }
+
+            if (!priceTo.isEmpty()) {
+                Double priceToDouble = Double.parseDouble(priceTo);
+                ps.setDouble(paramIndex, priceToDouble);
                 paramIndex++;
             }
             if (!type.isEmpty()) {
                 System.out.println(paramIndex);
                 ps.setString(paramIndex, type);
             }
-//            ps.setString(1, '%' + productName + '%');
-//            ps.setString(2, priceFrom);
-//            ps.setString(3, priceTo);
-//            ps.setString(4, type);
             rs = ps.executeQuery();
             while (rs.next()) {
                 list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getString(8), rs.getString(9), rs.getBoolean(10), rs.getInt(11), rs.getTimestamp(12), rs.getTimestamp(13), rs.getTimestamp(14)));
@@ -145,9 +156,10 @@ public class ProductDAO extends MyDAO {
         return list;
 
     }
+
     public static void main(String[] args) {
         ProductDAO productdao = new ProductDAO();
-        ArrayList<Product>p =  productdao.getAllProductBySearching("", "1", "3", "4");
+        ArrayList<Product> p = productdao.getAllProductBySearching("", "1", "3", "4");
     }
 
 }

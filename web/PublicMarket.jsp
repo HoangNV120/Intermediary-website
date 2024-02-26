@@ -170,12 +170,10 @@
                                     if (nameProduct === "") {
                                         alert('Vui lòng nhập tên sản phẩm.');
                                         return;
-                                    }
-                                    else if (optionProductType === "") {
+                                    } else if (optionProductType === "") {
                                         alert('Vui lòng chọn loại sản phẩm.');
                                         return;
-                                    }
-                                    else if (priceProductFrom === "" || priceProductTo === "") {
+                                    } else if (priceProductFrom === "" || priceProductTo === "") {
                                         alert('Vui lòng nhập đầy đủ giá sản phẩm.');
                                         return;
                                     }
@@ -258,6 +256,10 @@
                                         pageSize: 8,
                                         callback: function (data, pagination) {
                                             $('#data-container').empty();
+                                            if (data.length === 0) {
+                                                $('#data-container').html('<div class="text-center" role="alert">--- Không còn bản ghi phù hợp ---</div>');
+                                                return;
+                                            }
                                             $.each(data, function (index, product) {
                                                 let imageUrl = getImageUrlByType(product.type);
                                                 let tableHtml = '';
