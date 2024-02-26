@@ -88,7 +88,7 @@
                     url: 'publicmarket',
                     type: 'GET',
                     data: {
-                        productType: productType,
+                        productType: productType
                     },
                     success: function (listProduct) {
                         console.log('Khong co loi gi');
@@ -113,6 +113,35 @@
                             tableHtml += '<div class="col-md-3 mb-4">';
                             tableHtml += '<div class="card" style="height: 100%">';
                             tableHtml += '<img style="height: 65%" src="' + imageUrl + '" class="card-img-left img-fluid" alt="...">';
+                            tableHtml += '<div class="card-body">';
+                            tableHtml += '<h5 class="card-title">Tên sản phẩm:' + product.name + ' </h5>';
+                            tableHtml += '<p class="card-text">Người bán: ' + product.createdBy + '</p>';
+                            tableHtml += '<p class="card-text product-description" id="productDescription_' + product.id + '"> Mô tả:' + product.description + '</p>';
+                            tableHtml += '<p class="card-text">Giá:' + product.price + ' </p>';
+                            tableHtml += '<button type="button" value="' + product.id + '" class=\"btn btn-outline-success d-block text-center product-detail\" data-bs-toggle=\"modal\" data-bs-target=\"#openProductDetail\">Chi tiết</button>';
+                            tableHtml += '</div>';
+                            tableHtml += '</div>';
+                            tableHtml += '</div>';
+                            $('#data-container').append(tableHtml);
+                        });
+                    }
+                });
+            }
+
+             function getImageUrlByType(type){
+                                switch (type){
+                                case "Phần mềm":
+                                        return  "./logo_icon_blabla/software.jpg";
+                                        case "Tài liệu":
+                                        return "./logo_icon_blabla/document.jpg";
+                                        case "Tài khoản":
+                                        return "./logo_icon_blabla/account.jpg";
+                                        case "Khác":
+                                        return "./logo_icon_blabla/other.jpg";
+                                        default:
+                                        return "";
+                                }
+                                }
 
            // đoạn này để lấy pid từ 1 sản phẩm cụ thể
             $(document).on('click', '.product-detail', function () {
