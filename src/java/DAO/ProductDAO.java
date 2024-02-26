@@ -30,11 +30,9 @@ public class ProductDAO extends MyDAO {
         } catch (SQLException e) {
             System.out.println(e);
                   }
-    } catch (SQLException e) {
-        System.out.println(e);
-    }
+    
     return list;
-}
+    }
 
     public ArrayList<Product> getAllProduct(User userAccount) {
      xSql = "select * from `Product` p "
@@ -74,9 +72,6 @@ public class ProductDAO extends MyDAO {
         } catch (SQLException e) {
             System.out.println(e);
                     }
-    } catch (SQLException e) {
-        System.out.println(e);
-    }
     return list;
 }
 
@@ -119,9 +114,6 @@ public class ProductDAO extends MyDAO {
         } catch (SQLException e) {
             System.out.println(e);
                     }
-    } catch (SQLException e) {
-        System.out.println(e);
-    }
     return list;
 }
 
@@ -164,10 +156,7 @@ public ArrayList<Product> getAllProductByName(String productName, User userAccou
             }
         } catch (SQLException e) {
             System.out.println(e);
-                    }
-    } catch (SQLException e) {
-        System.out.println(e);
-    }
+                    }  
     return list;
 }
 
@@ -278,7 +267,7 @@ public ArrayList<Product> getAllProductByPriceFromTo(String priceFrom, String pr
 
     }
 
-
+        
 
 
 
@@ -303,6 +292,6 @@ public ArrayList<Product> getAllProductByPriceFromTo(String priceFrom, String pr
 //        Order newestOrder = orderdao.getLastestBuyOrder(user);
 //        System.out.println(newestOrder);
     }
-    }
-
+    
+}
 

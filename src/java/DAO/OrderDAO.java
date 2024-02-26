@@ -284,7 +284,7 @@ public class OrderDAO extends MyDAO {
         UserDAO userdao = new UserDAO();
         User user = userdao.getUserbyId(1);
         ProductDAO pddao = new ProductDAO();
-        Product pd = pddao.getProductInformation(10);
+//        Product pd = pddao.getProductInformation(10);
 //        Order newestOrder = dao.getLastestBuyOrder(pd);
 ////        ArrayList<Order> orderList = dao.getAllOrder();
 //        System.out.println("Đơn mới nhất: \n" + newestOrder);
