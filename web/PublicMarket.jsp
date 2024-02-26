@@ -44,19 +44,9 @@
             <div class="container mt-5">
                 <div class="container d-flex justify-content-around justify-content-center mt-4 mb-4">
                     <div class="row" style="gap: 1rem 1rem">
-                        <!------------------- Tìm kiếm sản phẩm theo tên ----------------------------->
-                        <form class="col" onsubmit="searchValidation1(); search(); return false">  
-                            <!--return false: ngăn chặn sự kiện submit mặc định. Chỉ khi "searchValidation1(); search();" thành công-->
+                        <form class="col" onsubmit=" search();  return false">
                             <div class="d-flex justify-content-center align-items-center gap-select-search" style="margin: auto">
                                 <input id="nameProduct" class="select-input form-control" name="nameProduct" placeholder="Tên sản phẩm" type="text">
-                                <button class="btn btn-outline-success">Tìm</button>
-                            </div>
-                        </form>
-
-                        <!------------------- Tìm kiếm sản phẩm theo thể loại ----------------------------->
-                        <form class="col" onsubmit="searchValidation2(); search(); return false">
-                            <!--return false: ngăn chặn sự kiện submit mặc định. Chỉ khi "searchValidation1(); search();" thành công-->
-                            <div class="d-flex justify-content-center align-items-center gap-select-search" style="margin: auto">
                                 <select id="optionProductType" name="optionProductType" class="select-input form-control">
                                     <option value="">-- Loại sản phẩm --</option>
                                     <option value="Tài khoản">Tài khoản</option>
@@ -64,18 +54,43 @@
                                     <option value="Phần mềm">Phần mềm</option>
                                     <option value="Khác">Khác</option>
                                 </select>
-                                <button class="btn btn-outline-success">Tìm</button>
-                            </div>
-                        </form>
-                        <!------------------- Tìm kiếm sản phẩm theo mức giá ----------------------------->
-                        <form class="col" onsubmit="searchValidation3(); search(); return false">
-                            <!--return false: ngăn chặn sự kiện submit mặc định. Chỉ khi "searchValidation1(); search();" thành công-->
-                            <div class="d-flex justify-content-center align-items-center gap-select-search" style="margin: auto">
                                 <input id="priceProductFrom" class="select-input form-control" style="width: 6.3rem;" placeholder="Giá SP từ" pattern="^[0-9]+(\.[0-9]+)?$" name="priceProductFrom">
                                 <input id="priceProductTo" class="select-input form-control" style="width: 6.3rem;" placeholder="Giá SP đến" pattern="^[0-9]+(\.[0-9]+)?$" name="priceProductTo">
                                 <button class="btn btn-outline-success">Tìm</button>
                             </div>
                         </form>
+                        <!------------------- Tìm kiếm sản phẩm theo tên ----------------------------->
+                        <!--                        <form class="col" onsubmit="searchValidation1(); search(); return false">  
+                                                    return false: ngăn chặn sự kiện submit mặc định. Chỉ khi "searchValidation1(); search();" thành công
+                                                    <div class="d-flex justify-content-center align-items-center gap-select-search" style="margin: auto">
+                                                        <input id="nameProduct" class="select-input form-control" name="nameProduct" placeholder="Tên sản phẩm" type="text">
+                                                        <button class="btn btn-outline-success">Tìm</button>
+                                                    </div>
+                                                </form>
+                        
+                                                ----------------- Tìm kiếm sản phẩm theo thể loại ---------------------------
+                                                <form class="col" onsubmit="searchValidation2(); search(); return false">
+                                                    return false: ngăn chặn sự kiện submit mặc định. Chỉ khi "searchValidation1(); search();" thành công
+                                                    <div class="d-flex justify-content-center align-items-center gap-select-search" style="margin: auto">
+                                                        <select id="optionProductType" name="optionProductType" class="select-input form-control">
+                                                            <option value="">-- Loại sản phẩm --</option>
+                                                            <option value="Tài khoản">Tài khoản</option>
+                                                            <option value="Tài liệu">Tài liệu</option>
+                                                            <option value="Phần mềm">Phần mềm</option>
+                                                            <option value="Khác">Khác</option>
+                                                        </select>
+                                                        <button class="btn btn-outline-success">Tìm</button>
+                                                    </div>
+                                                </form>
+                                                ----------------- Tìm kiếm sản phẩm theo mức giá ---------------------------
+                                                <form class="col" onsubmit="searchValidation3(); search(); return false">
+                                                    return false: ngăn chặn sự kiện submit mặc định. Chỉ khi "searchValidation1(); search();" thành công
+                                                    <div class="d-flex justify-content-center align-items-center gap-select-search" style="margin: auto">
+                                                        <input id="priceProductFrom" class="select-input form-control" style="width: 6.3rem;" placeholder="Giá SP từ" pattern="^[0-9]+(\.[0-9]+)?$" name="priceProductFrom">
+                                                        <input id="priceProductTo" class="select-input form-control" style="width: 6.3rem;" placeholder="Giá SP đến" pattern="^[0-9]+(\.[0-9]+)?$" name="priceProductTo">
+                                                        <button class="btn btn-outline-success">Tìm</button>
+                                                    </div>
+                                                </form>-->
                     </div>
                     <!--<div class="row" style="gap: 1rem 1rem">-->
 
@@ -147,36 +162,55 @@
                                     });
                                     search();
                                 });
-                                function searchValidation1() {
+                                function searchValidation() {
                                     let nameProduct = document.getElementById("nameProduct").value;
+                                    let optionProductType = document.getElementById("optionProductType").value;
+                                    let priceProductFrom = document.getElementById('priceProductFrom').value;
+                                    let priceProductTo = document.getElementById('priceProductTo').value;
                                     if (nameProduct === "") {
                                         alert('Vui lòng nhập tên sản phẩm.');
                                         return;
                                     }
-                                }
-
-                                function searchValidation2() {
-                                    let optionProductType = document.getElementById("optionProductType").value;
-                                    if (optionProductType === "") {
+                                    else if (optionProductType === "") {
                                         alert('Vui lòng chọn loại sản phẩm.');
                                         return;
                                     }
-                                }
-                                function searchValidation3() {
-                                    let priceProductFrom = document.getElementById('priceProductFrom').value;
-                                    let priceProductTo = document.getElementById('priceProductTo').value;
-                                    if (priceProductFrom === "" || priceProductTo === "") {
+                                    else if (priceProductFrom === "" || priceProductTo === "") {
                                         alert('Vui lòng nhập đầy đủ giá sản phẩm.');
                                         return;
                                     }
                                 }
-                                function searchValidation4() {
-                                    let productOwner = document.getElementById('productOwner').value;
-                                    if (productOwner === "") {
-                                        alert('Vui lòng chọn người sở hữu.');
-                                        return;
-                                    }
-                                }
+//                                function searchValidation1() {
+//                                    let nameProduct = document.getElementById("nameProduct").value;
+//                                    if (nameProduct === "") {
+//                                        alert('Vui lòng nhập tên sản phẩm.');
+//                                        return;
+//                                    }
+//                                }
+//
+//                                function searchValidation2() {
+//                                    let optionProductType = document.getElementById("optionProductType").value;
+//                                    if (optionProductType === "") {
+//                                        alert('Vui lòng chọn loại sản phẩm.');
+//                                        return;
+//                                    }
+//                                }
+//                                function searchValidation3() {
+//                                    let priceProductFrom = document.getElementById('priceProductFrom').value;
+//                                    let priceProductTo = document.getElementById('priceProductTo').value;
+//                                    if (priceProductFrom === "" || priceProductTo === "") {
+//                                        alert('Vui lòng nhập đầy đủ giá sản phẩm.');
+//                                        return;
+//                                    }
+//                                }
+//                                function searchValidation4() {
+//                                    let productOwner = document.getElementById('productOwner').value;
+//                                    if (productOwner === "") {
+//                                        alert('Vui lòng chọn người sở hữu.');
+//                                        return;
+//                                    }
+//                                }
+
 
                                 function getImageUrlByType(type) {
                                     switch (type) {
@@ -298,7 +332,7 @@
 
                                     // Đặt lại trang về trang đầu tiên
                                     searchAgain();
-                                    
+
                                 }
 
 
