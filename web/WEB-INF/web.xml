@@ -88,6 +88,10 @@
         <servlet-name>OrderCreatedController</servlet-name>
         <servlet-class>Controller.OrderCreatedController</servlet-class>
     </servlet>
+    <servlet>
+        <servlet-name>PublicMarketFilterController</servlet-name>
+        <servlet-class>Controller.PublicMarketFilterController</servlet-class>
+    </servlet>
     <servlet-mapping>
         <servlet-name>Captcha</servlet-name>
         <url-pattern>/captcha</url-pattern>
@@ -191,6 +195,10 @@
     <servlet-mapping>
         <servlet-name>OrderCreatedController</servlet-name>
         <url-pattern>/ordercreated</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>PublicMarketFilterController</servlet-name>
+        <url-pattern>/publicmarketfilter</url-pattern>
     </servlet-mapping>
     <session-config>
         <session-timeout>

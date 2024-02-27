@@ -62,30 +62,7 @@ public class PublicMarketController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        response.setContentType("text/html;charset=UTF-8");
-        PrintWriter out = response.getWriter();
-
-        ProductDAO productdao = new ProductDAO();
-        HttpSession session = request.getSession();
-        User userAccount = (User) session.getAttribute("account");
-
-        String productType = request.getParameter("productType");
-
-        StringBuilder htmlBuilder = new StringBuilder();
-        ArrayList<Product> pdList = null;
-
-        //kiểm tra xem việc người xem chợ công khai đã lọc là user hay guest
-        if (userAccount == null) {
-            pdList = productdao.getAllProductBySpecificType(productType);// nếu người dùng = null 
-        } else {
-            pdList = productdao.getAllProductBySpecificType(productType, userAccount); // nếu người dùng != null
-        }
-
-        String pdListJson = new Gson().toJson(pdList);
-
-        response.setContentType("application/json");
-        response.setCharacterEncoding("UTF-8");
-        response.getWriter().write(pdListJson);
+        request.getRequestDispatcher("PublicMarket.jsp").forward(request, response); 
 
     }
 
