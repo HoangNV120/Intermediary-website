@@ -32,9 +32,9 @@
         </div>
 
         <div class="d-flex justify-content-center">
-            <a class="btn btn-primary btn-sm" href="homepage">
+            <button class="btn btn-primary btn-sm" onclick="location.href='/swp391_g6_se1755_net/homepage'">
                 Quay về trang chủ 
-            </a>
+            </button>
         </div>
         <div class="footer container">
             <h6 class="text-center">Copyright <i class="fa-regular fa-copyright"></i> ITS 2024 | All Rights Reserved.</h6>
