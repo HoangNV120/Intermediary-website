@@ -4,7 +4,9 @@
  */
 package Controller;
 
+import DAO.CorrespondDAO;
 import DAO.OrderDAO;
+import DAO.PaymentDAO;
 import DAO.ProductDAO;
 import DAO.UserDAO;
 import Model.Order;
@@ -18,6 +20,9 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.Queue;
+import java.util.Stack;
 
 /**
  *
@@ -68,26 +73,60 @@ public class OrderCreatedController extends HttpServlet {
         PrintWriter out = response.getWriter();
         String productId = request.getParameter("productId");
         String benChiuPhi = request.getParameter("benChiuPhi");
-UserDAO userdao = new UserDAO();
+        UserDAO userdao = new UserDAO();
         OrderDAO orderDao = new OrderDAO();
 
         HttpSession session = request.getSession();
         User userAccount = (User) session.getAttribute("account");
-        //lấy dữ liệu wallet từ database
-        double accountBalance = userAccount.getWallet();
 
         //--------------tạo đơn mua của tôi-------------------------
         ProductDAO dao = new ProductDAO();
-//        ArrayList<Product> pdList = dao.getAllProduct("1", 100);
         Product product = dao.getProductInformation(Integer.valueOf(productId));
 
         //mặc định là ở trạng thái sẵn sàng giao dịch (1) (sau khi sản phẩm được đăng lên)
         //sau khi ấn "Mua" => Tạo bản ghi mới vào order, correspond
         int status = 2; //Đã thanh toán, "Chờ xác nhận" từ phía người mua
         orderDao.createNewBuyOrder(userAccount, product, benChiuPhi, status);//chèn bản ghi vào bảng order và correspond
+        //trừ tiền của người bán (nếu người bán chịu phí giao dịch)
 
         User user = userdao.getUserbyId(userAccount.getUserId());
         Order newestOrder = orderDao.getLastestBuyOrder(product);
+        //lấy thông tin người dùng vừa tạo đơn newest
+//        User userAlreadyCreateOrder = userdao.getUserbyId(newestOrder.getCreatedBy());
+
+        //lấy dữ liệu wallet từ database
+        double accountBalance = userAccount.getWallet();
+
+        Queue q = new LinkedList();
+        // thêm đơn vừa mới tạo (mới nhất) vào queue và kiểm tra số dư hiện tại của buyer có đủ để thanh toán đơn đó
+        q.add(newestOrder);
+
+        while (!q.isEmpty()) {
+
+            Order order = (Order) q.poll();//lấy order từ queue ra để xử lý lần lượt
+
+            if (accountBalance >= order.getTotalPrice()) { //số dư người mua đủ để thanh toán
+                //trừ tiền của accountBalance
+                double newBalance = accountBalance - order.getTotalPrice();
+                userdao.updateUserWalletById(userAccount, newBalance);
+                User newUserAccount = userdao.getUserbyId(userAccount.getUserId());//lấy dữ liệu user với accountBalance mới
+                session.setAttribute("account", newUserAccount);
+                //trừ tiền người bán ....
+            } else {//nếu số dư không đủ => xoá bản ghi mới thêm (ở các bảng order -> correspond -> payment)
+                //lấy các id của các bản ghi muốn xoá
+                //xoá bản ghi payment
+                PaymentDAO paymentdao = new PaymentDAO();
+                paymentdao.deleteNewestPayment();
+
+                String orderId = order.getId();
+                //xoá bản ghi order
+                orderDao.deleteAnRecordOfOrderByOrderId(orderId);
+                //xoá bản ghi correspond
+                CorrespondDAO crpDao = new CorrespondDAO();
+                crpDao.deleteAnRecordOfCorrespondByOrderId(orderId);
+                
+            }
+        }
 
         StringBuilder htmlBuilder = new StringBuilder();
         htmlBuilder.append("<tr>");
@@ -104,15 +143,15 @@ UserDAO userdao = new UserDAO();
         htmlBuilder.append("</tr>");
         htmlBuilder.append("<tr>");
         htmlBuilder.append("<td>Trạng thái</td>");
-        if(newestOrder.getStatus() == 1){
+        if (newestOrder.getStatus() == 1) {
             htmlBuilder.append("<td>Sẵn sàng giao dịch</td>");
-        }else if(newestOrder.getStatus() == 2){
+        } else if (newestOrder.getStatus() == 2) {
             htmlBuilder.append("<td>Chờ xác nhận từ người mua</td>");
         }
         htmlBuilder.append("</tr>");
         htmlBuilder.append("<tr>");
         htmlBuilder.append("<td>Người bán</td>");
-        
+
         User u = userdao.getUserbyId(newestOrder.getProductCreatedBy());
         htmlBuilder.append("<td>").append(u.getUserName()).append("</td>");
         htmlBuilder.append("</tr>");
@@ -122,9 +161,9 @@ UserDAO userdao = new UserDAO();
         htmlBuilder.append("</tr>");
         htmlBuilder.append("<tr>");
         htmlBuilder.append("<td>Công khai/Riêng tư</td>");
-        if(newestOrder.getIsPrivate() == 0){
+        if (newestOrder.getIsPrivate() == 0) {
             htmlBuilder.append("<td>Công khai</td>");
-        }else{
+        } else {
             htmlBuilder.append("<td>Riêng tư</td>");
         }
         htmlBuilder.append("</tr>");
@@ -134,10 +173,10 @@ UserDAO userdao = new UserDAO();
         htmlBuilder.append("</tr>");
         htmlBuilder.append("<tr>");
         htmlBuilder.append("<td>Bên chịu phí</td>");
-        if(newestOrder.isFeePayer() == false){
-           htmlBuilder.append("<td>Bên bán</td>"); 
-        }else{
-           htmlBuilder.append("<td>Bên mua</td>"); 
+        if (newestOrder.isFeePayer() == false) {
+            htmlBuilder.append("<td>Bên bán</td>");
+        } else {
+            htmlBuilder.append("<td>Bên mua</td>");
         }
         htmlBuilder.append("</tr>");
         htmlBuilder.append("<tr>");
@@ -162,23 +201,10 @@ UserDAO userdao = new UserDAO();
         htmlBuilder.append("</tr>");
         out.println(htmlBuilder.toString());
 
-        //hiển thị thông tin đơn trung gian trên trang mới
-//        request.setAttribute("newestOrder", newestOrder);
-//        request.getRequestDispatcher("IntermediateOrderInformation.jsp").forward(request, response);
-        //đánh dấu sản phẩm đó đã được mua, không hiển thị trên chợ nữa
-        //dựa vào truy vấn với id của sản phẩm nào (productId) đã tồn tại ở bảng order hoặc correspond thì ko hiển thị nữa (kiểm tra ở public market)
-        //=> chỉ hiển thị những bản ghi không nằm trong correspond
         //---------------tạo đơn bán của tôi--------------------------------
         //----------------thêm sản phẩm---------------------
 //        xử lý trường hợp người dùng đăng nhập phiên ở 2 tab/trình duyệt khác nhau, nhưng vẫn cùng 1 account
         //Kiểm tra số dư hiện tại: nếu số dư không đủ => thông báo, return
-//        if(){
-//            //Số dư không đủ, chuyển tới nạp tiền
-//            
-//        }else{
-//            //Số dư đủ => Cho phép thanh toán
-//            
-//        }
 //        
         //xử lý sau khi đã nhấn nút xác nhận mua hàng (trừ tiền trong ví của người mua)
         //gọi hàm tạo đơn hàng/ tạo bản ghi vào bảng order

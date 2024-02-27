@@ -31,6 +31,21 @@ public class PaymentDAO extends MyDAO {
         return list;
     }
 
+    public void deleteNewestPayment() {
+        xSql = "DELETE FROM Payment\n"
+                + "WHERE paymentId = (\n"
+                + "    SELECT * FROM (\n"
+                + "        SELECT MAX(paymentId) as maxPaymentId FROM Payment\n"
+                + "    ) as temp\n"
+                + ");";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println(e);
+        }
+    }
+
     //Tìm kiếm lịch sử giao dịch của 1 user bằng id
     public ArrayList<Payment> getUserTransactionHistoryById(int id, String page, int recordsPerPage) {
         int offset = (Integer.parseInt(page) - 1) * recordsPerPage;// xác định điểm bắt đầu của bản ghi tiếp theo
@@ -264,6 +279,5 @@ public class PaymentDAO extends MyDAO {
         for (Payment payment : transactionHistory) {
             System.out.println(payment);
         }
-
     }
 }

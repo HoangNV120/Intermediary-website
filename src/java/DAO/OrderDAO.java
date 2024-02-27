@@ -36,6 +36,17 @@ public class OrderDAO extends MyDAO {
         }
         return list;
     }
+    
+    public void deleteAnRecordOfOrderByOrderId(String orderId){
+        xSql = "DELETE FROM Order WHERE oId = ?";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setString(1, orderId);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println(e);
+        }
+    }
 
 //    //Tạo đơn mua mới
     public void createNewBuyOrder(User user, Product product, String benChiuPhi, int transactionStatus) {
