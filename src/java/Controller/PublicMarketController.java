@@ -62,25 +62,7 @@ public class PublicMarketController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        response.setContentType("text/html;charset=UTF-8");
-        PrintWriter out = response.getWriter();
-
-        ProductDAO productdao = new ProductDAO();
-        HttpSession session = request.getSession();
-        User userAccount = (User) session.getAttribute("account");
-
-        String productType = request.getParameter("productType");
-
-        StringBuilder htmlBuilder = new StringBuilder();
-        ArrayList<Product> pdList = null;
-        
-        pdList = productdao.getAllProductBySpecificType(productType, userAccount);
-
-        String pdListJson = new Gson().toJson(pdList);
-
-        response.setContentType("application/json");
-        response.setCharacterEncoding("UTF-8");
-        response.getWriter().write(pdListJson);
+        request.getRequestDispatcher("PublicMarket.jsp").forward(request, response); 
 
     }
 
@@ -111,29 +93,42 @@ public class PublicMarketController extends HttpServlet {
         //Tìm kiếm trong phạm vi trang public market
         if (nameProduct == "" && optionProductType == "" && priceProductFrom == "" && priceProductTo == "") {
             //Hiển thị all sản phẩm khi mới load page
-            pdList = productdao.getAllProduct(userAccount);
-            
+            if (userAccount == null) {
+                pdList = getProductsCreateByName(productdao.getAllProduct());
+            } else {
+                pdList = getProductsCreateByName(productdao.getAllProduct(userAccount));
+            }
+            // Tìm kiếm và lấy dữ liệu từ cơ sở dữ liệu dựa trên các trường được chọn
+        } else {
+            if (userAccount == null) {
+                pdList = getProductsCreateByName(productdao.getAllProductBySearching(nameProduct, priceProductFrom, priceProductTo, optionProductType));
+            } else {
+                pdList = getProductsCreateByName(productdao.getAllProductBySearching(nameProduct, priceProductFrom, priceProductTo, optionProductType, userAccount));
+            }
         }
-
-        // Tìm kiếm và lấy dữ liệu từ cơ sở dữ liệu dựa trên các trường được chọn
-        if (nameProduct != null && !nameProduct.isEmpty()) {
-            pdList = productdao.getAllProductByName(nameProduct, userAccount);
-            
-        }
-        if (priceProductFrom != null && priceProductTo != null && !priceProductFrom.isEmpty() && !priceProductTo.isEmpty()) {
-            pdList = productdao.getAllProductByPriceFromTo(priceProductFrom, priceProductTo, userAccount);
-            
-//          
-        }
-        if (optionProductType != null && !optionProductType.isEmpty()) {
-            pdList = productdao.getAllProductBySpecificType(optionProductType, userAccount);
-        }
-
+        
         String pdListJson = new Gson().toJson(pdList);
 
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
         response.getWriter().write(pdListJson);
+    }
+
+    private ArrayList<Product> getProductsCreateByName(ArrayList<Product> products) {
+
+
+        for (Product p : products) {
+
+            int userId = p.getCreatedBy();
+            UserDAO userDAO = new UserDAO();
+            User user = userDAO.getUserbyId(userId);
+
+            p.setUser(user);
+
+        }
+
+        return products;
+
     }
 
     /**
@@ -145,5 +140,4 @@ public class PublicMarketController extends HttpServlet {
     public String getServletInfo() {
         return "Short description";
     }// </editor-fold>
-
 }
