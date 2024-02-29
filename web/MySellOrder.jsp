@@ -19,20 +19,32 @@
         <!--<link rel="stylesheet" href="./style_CSS/publicMarket.css">-->
         <link rel="stylesheet" href="./style_CSS/homePage.css">
         <link rel="stylesheet" href="./style_CSS/mysellorder.css">
+        <script src="https://cdn.tiny.cloud/1/bx3vwiu5lz8ije9a243zzdi3n6s24zrhj5lz4omwryza2mai/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+        <style>
+            .position-relative{
+                margin-bottom: 20px
+            }
+        </style>
+
+        <script>
+            tinymce.init({
+                selector: 'textarea'
+            });
+        </script>
     </head>
     <body>
         <jsp:include page="header.jsp"></jsp:include>
         <!-- Header -->
         <div class="d-flex mt-5 mx-5 mb-4" style="margin: auto" >
             <h3>Đơn bán của tôi</h3>
-            <button id="add"type="button" class="btn btn-primary">Thêm mới</button>
+            <button id="add"type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addProductModal">Thêm mới</button>
         </div>
         <div class="container-fluid" >
             <table class="table table-responsive table-bordered table-hover">
                 <thead>
                     <tr>
-                        <th scope="col">Mã trung gian</th>
-                        <th scope="col">Chủ đề trung gian</th>
+                        <th scope="col">Mã trung gian</th>                  
+                        <!--<th scope="col">Chủ đề trung gian</th>-->
                         <th scope="col">Trạng thái</th>
                         <th scope="col">Người mua</th>
                         <th scope="col">Phương thức liên hệ</th>
@@ -42,7 +54,6 @@
                         <th scope="col">Phí giao dịch</th>
                         <th scope="col">Tổng phí thu</th>
                         <th scope="col">Tiền thực nhận</th>
-                        <th scope="col">Loại sản phẩm</th>                 
                         <th scope="col">Thời gian tạo</th>
                         <th scope="col">Cập nhật cuối</th>
                         <th scope="col">Hành động</th>          
@@ -68,17 +79,191 @@
                     </li>
                 </ul>
             </nav>
+
+            <div id="addProductModal" class="modal" tabindex="-1">
+                <div class="modal-dialog modal-dialog-scrollable modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-body" id="productDetail">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="card-group">
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <h3 class="mb-0">Thông tin mặt hàng trung gian</h3>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="position-relative row form-group">
+                                                    <div class="form-label-horizontal col-md-3">
+                                                        <label><b>Chủ đề trung gian</b></label>
+                                                    </div>
+                                                    <div class="col-md-9">
+                                                        <textarea  id="name" rows="2" class="form-control"></textarea>
+                                                    </div>
+                                                </div>
+                                                <div class="position-relative row form-group">
+                                                    <div class="form-label-horizontal col-md-3">
+                                                        <label><b>Giá tiền</b></label>
+                                                    </div>
+                                                    <div class="col-md-9">
+                                                        <input id="price" type="text" class="form-control"  value="">
+                                                    </div>
+                                                </div>
+                                                <div class="position-relative row form-group">
+                                                    <div class="form-label-horizontal col-md-3">
+                                                        <label><b>Bên chịu phí trung gian</b></label>
+                                                    </div>
+                                                    <div class="col-md-9">
+                                                        <button id="buttonBenBan" type="button" value="benban"  class="btn btn-secondary">BÊN BÁN</button>
+                                                        <button id="buttonBenMua" type="button" value="benmua"  class="btn btn-secondary">BÊN MUA</button>
+                                                    </div>
+                                                </div>
+                                                <div class="position-relative row form-group">
+                                                    <div class="form-label-horizontal col-md-3">
+                                                        <label><b>Loại sản phẩm</b></label>
+                                                    </div>
+                                                    <div class="col-md-9">
+                                                        <select class="form-select" id="type">
+                                                            <option selected>Chọn loại sản phẩm muốn đăng</option>
+                                                            <option value="tailieu">Tài liệu</option>
+                                                            <option value="taikhoan">Tài khoản</option>
+                                                            <option value="phanmem">Phần mềm</option>
+                                                            <option value="khac">Khác</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="position-relative row form-group">
+                                                    <div class="form-label-horizontal col-md-3">
+                                                        <label><b>Mô tả</b></label>
+                                                    </div>
+                                                    <div class="col-md-9">
+                                                        <textarea id="description" rows="2"  class="form-control"  ></textarea>
+                                                    </div>
+                                                </div>
+                                                <div class="position-relative row form-group">
+                                                    <div class="form-label-horizontal col-md-3">
+                                                        <label><b>Nội dung ẩn (chỉ hiển thị khi khi đã có người mua sản phẩm)</b></label>
+                                                    </div>
+                                                    <div class="col-md-9">
+                                                        <textarea id="hiddenField" rows="2"  class="form-control"  ></textarea>
+                                                    </div>
+                                                </div>
+                                                <div class="position-relative row form-group">
+                                                    <div class="form-label-horizontal col-md-3">
+                                                        <label><b>Phương thức liên hệ</b></label>
+                                                    </div>
+                                                    <div class="col-md-9">
+                                                        <input id="contact" type="text" class="form-control overflow-auto" placeholder="Số điện thoại/Zalo/Facebook/Telegram/Discord..." value="" >
+                                                    </div>
+                                                </div>
+                                                <div class="position-relative row form-group">
+                                                    <div class="form-label-horizontal col-md-3">
+                                                        <label><b>Hiện công khai</b></label>
+                                                    </div>
+                                                    <div class="col-md-9">
+                                                        <button id="privateButton" type="button" value="private"  class="btn btn-secondary">Chỉ ai có link mới xem được</button>
+                                                        <button id="publicButton" type="button" value="public"  class="btn btn-secondary">Công khai</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                                                <button type="button" class="btn btn-success" id="addNewProduct" onclick="">Thêm</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
         <script>
             document.addEventListener("DOMContentLoaded", function () {
                 search();
             });
 
+
+            var isBenBanSelected = false;
+            var isPublicSelected = false;
+
+// Lắng nghe sự kiện click trên nút "BÊN BÁN"
+            $('#buttonBenBan').click(function () {
+                isBenBanSelected = true;
+                updateButtonStates();
+            });
+
+// Lắng nghe sự kiện click trên nút "BÊN MUA"
+            $('#buttonBenMua').click(function () {
+                isBenBanSelected = false;
+                updateButtonStates();
+            });
+
+// Hàm cập nhật trạng thái của nút "BÊN BÁN" và "BÊN MUA"
+            function updateButtonStates() {
+                if (isBenBanSelected) {
+                    $('#buttonBenBan').removeClass('btn-secondary').addClass('btn-success');
+                    $('#buttonBenMua').removeClass('btn-success').addClass('btn-secondary');
+                } else {
+                    $('#buttonBenMua').removeClass('btn-secondary').addClass('btn-success');
+                    $('#buttonBenBan').removeClass('btn-success').addClass('btn-secondary');
+                }
+            }
+
+            $('#publicButton').click(function () {
+                isPublicSelected = true;
+                updateButtonStates1();
+            });
+
+            $('#privateButton').click(function () {
+                isPublicSelected = false;
+                updateButtonStates1();
+            });
+
+            function updateButtonStates1() {
+                if (isPublicSelected) {
+                    $('#publicButton').removeClass('btn-secondary').addClass('btn-success');
+                    $('#privateButton').removeClass('btn-success').addClass('btn-secondary');
+                } else {
+                    $('#privateButton').removeClass('btn-secondary').addClass('btn-success');
+                    $('#publicButton').removeClass('btn-success').addClass('btn-secondary');
+                }
+            }
+
+            $('#addNewProduct').click(function () {
+                var productName = tinymce.get('name').getContent({format: 'text'});
+                var productPrice = $('#price').val();
+                var productDescription = tinymce.get('description').getContent({format: 'text'});
+                var productHiddenField = tinymce.get('hiddenField').getContent({format: 'text'});
+                var contact = $('#contact').val();
+                var productType = $('#type').val();
+                $.ajax({
+                    url: 'newproduct',
+                    type: 'POST',
+                    data: {
+                        productName: productName,
+                        productPrice: productPrice,
+                        productDescription: productDescription,
+                        isBenBanSelected: isBenBanSelected,
+                        productHiddenField: productHiddenField,
+                        productContact: contact,
+                        isPublicSelected: isPublicSelected,
+                        productType: productType
+                    },
+                    success: function () {
+                        console.log('Gui data ve thanh cong');
+                        alert("Thêm đơn thành công");
+                        $('#addProductModal').modal('hide');
+                    },
+                    error: function (xhr) {
+                        console.log(xhr);
+                    }
+                });
+            });
+
+
             function search() {
-//                let nameProduct = document.getElementById("nameProduct").value;
-//                let optionProductType = document.getElementById("optionProductType").value;
-//                let priceProductFrom = document.getElementById('priceProductFrom').value;
-//                let priceProductTo = document.getElementById('priceProductTo').value;
+
                 let currentPage = document.getElementById('currentPage').innerHTML;
                 let notifications = document.getElementById('notification');
 
@@ -86,10 +271,6 @@
                     url: 'sell',
                     type: 'GET',
                     data: {
-//                        nameProduct: nameProduct,
-//                        optionProductType: optionProductType,
-//                        priceProductFrom: priceProductFrom,
-//                        priceProductTo: priceProductTo,
                         currentPage: currentPage
                     },
                     success: function (product) {
@@ -122,22 +303,22 @@
             }
 
             function updateDirection(direction) {
-                    let currentPageElement = document.getElementById('currentPage');
-                    let currentPage = parseInt(currentPageElement.innerHTML);
+                let currentPageElement = document.getElementById('currentPage');
+                let currentPage = parseInt(currentPageElement.innerHTML);
 
-                    if (direction === 'previous') {
-                        if (currentPage > 1) {
-                            currentPage--;
-                            document.getElementById("nextButton").style.display = 'block';
-                        }
-                    } else {
-                        currentPage++;
+                if (direction === 'previous') {
+                    if (currentPage > 1) {
+                        currentPage--;
+                        document.getElementById("nextButton").style.display = 'block';
                     }
-                    currentPageElement.innerHTML = currentPage.toString();
-
-                    // Gọi hàm search để thực hiện truy vấn với trang mới
-                    search();
+                } else {
+                    currentPage++;
                 }
+                currentPageElement.innerHTML = currentPage.toString();
+
+                // Gọi hàm search để thực hiện truy vấn với trang mới
+                search();
+            }
         </script> 
     </body>
 </html>

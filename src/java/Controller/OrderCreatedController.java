@@ -79,7 +79,7 @@ UserDAO userdao = new UserDAO();
         //--------------tạo đơn mua của tôi-------------------------
         ProductDAO dao = new ProductDAO();
 //        ArrayList<Product> pdList = dao.getAllProduct("1", 100);
-        Product product = dao.getProductInformation(Integer.valueOf(productId));
+        Product product = dao.getProductInformation(productId);
 
         //mặc định là ở trạng thái sẵn sàng giao dịch (1) (sau khi sản phẩm được đăng lên)
         //sau khi ấn "Mua" => Tạo bản ghi mới vào order, correspond

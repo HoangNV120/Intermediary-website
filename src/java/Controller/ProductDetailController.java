@@ -51,9 +51,7 @@ public class ProductDetailController extends HttpServlet {
 
         String pId = request.getParameter("pid");
 
-        int pid = Integer.parseInt(pId);
-
-        Product p = pDAO.getProductInforById(pid);
+        Product p = pDAO.getProductInformation(pId);
 
         String jsonResult = new Gson().toJson(p);
 
