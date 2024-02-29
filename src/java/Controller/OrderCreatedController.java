@@ -6,7 +6,7 @@ package Controller;
 
 import DAO.CorrespondDAO;
 import DAO.OrderDAO;
-import DAO.PaymentDAO;
+import DAO.TransactionDAO;
 import DAO.ProductDAO;
 import DAO.UserDAO;
 import Model.Order;
@@ -22,7 +22,6 @@ import jakarta.servlet.http.HttpSession;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.Queue;
-import java.util.Stack;
 
 /**
  *
@@ -192,8 +191,8 @@ public class OrderCreatedController extends HttpServlet {
                     } else {//nếu số dư không đủ => xoá bản ghi mới thêm (ở các bảng order -> correspond -> payment)
                         //lấy các id của các bản ghi muốn xoá
                         //xoá bản ghi payment
-                        PaymentDAO paymentdao = new PaymentDAO();
-                        paymentdao.deleteNewestPayment();
+                        TransactionDAO transactionDao = new TransactionDAO();
+                        transactionDao.deleteNewestTransaction();
 
                         String orderId = order.getId();
                         //xoá bản ghi order

@@ -5,7 +5,7 @@
 package DAO;
 
 import Model.Order;
-import Model.Payment;
+import Model.Transaction;
 import Model.Product;
 import Model.User;
 import java.sql.PreparedStatement;
@@ -66,7 +66,7 @@ public class OrderDAO extends MyDAO {
                 int oId = length + 1;
 
                 double price = product.getPrice();
-                double transactionFee = 0.05 * price; // 5% phí giao dịch
+//                double transactionFee = 0.05 * price; // 5% phí giao dịch
 
                 ps = con.prepareStatement(xSql);
                 ps.setInt(1, oId);
@@ -90,26 +90,14 @@ public class OrderDAO extends MyDAO {
                     ps.setInt(2, Integer.valueOf(product.getId()));
                     ps.executeUpdate();
 
-                    // Chèn vào Payment
-                    xSql = "INSERT INTO `Payment` (`transactionNo`, `amount`, `type`, `detail`, `status`, `createdBy`) VALUES (?, ?, ?, ?, ?, ?)";
+                    // Chèn vào Transaction
+                    xSql = "INSERT INTO `Transaction` (`amount`, `type`, `detail`, `status`, `createdBy`) VALUES (?, ?, ?, ?, ?)";
                     ps = con.prepareStatement(xSql);
-                    PaymentDAO paymentdao = new PaymentDAO();
-                    ArrayList<Payment> paymentList = paymentdao.getAllPayment();
-                    int size = paymentList.size();
-                    String transactionNo = "TXN" + String.valueOf((size + 1));
-//                    double paymentAmount = price + transactionFee;
-                    
-                    ps.setString(1, transactionNo);
-//                    if (benChiuPhi.contains("benban")) {
-                        ps.setDouble(2, totalPrice); //trừ số tiền này trong wallet của người mua
-//                    }
-//                    if (benChiuPhi.contains("benmua")) {
-//                        ps.setDouble(2, paymentAmount);
-//                    }
-                    ps.setBoolean(3, false);
-                    ps.setString(4, "Tạo giao dịch thành công");
-                    ps.setInt(5, 1);
-                    ps.setInt(6, user.getUserId());
+                    ps.setDouble(1, totalPrice); //trừ số tiền này trong wallet của người mua
+                    ps.setBoolean(2, false);
+                    ps.setString(3, "Tạo giao dịch thành công");
+                    ps.setInt(4, 1);
+                    ps.setInt(5, user.getUserId());
                     ps.executeUpdate();
                 }
 
