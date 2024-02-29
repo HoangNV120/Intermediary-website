@@ -73,136 +73,140 @@ public class OrderCreatedController extends HttpServlet {
         PrintWriter out = response.getWriter();
         String productId = request.getParameter("productId");
         String benChiuPhi = request.getParameter("benChiuPhi");
+        String totalPrice = request.getParameter("totalPrice");
+        double totalNeededPrice = Double.parseDouble(totalPrice);
         UserDAO userdao = new UserDAO();
-        OrderDAO orderDao = new OrderDAO();
+                OrderDAO orderDao = new OrderDAO();
 
-        HttpSession session = request.getSession();
-        User userAccount = (User) session.getAttribute("account");
+                HttpSession session = request.getSession();
+                User userAccount = (User) session.getAttribute("account");
 
-        //--------------tạo đơn mua của tôi-------------------------
-        ProductDAO dao = new ProductDAO();
-        Product product = dao.getProductInformation(Integer.valueOf(productId));
+                //--------------tạo đơn mua của tôi-------------------------
+                ProductDAO dao = new ProductDAO();
+                Product product = dao.getProductInformation(Integer.valueOf(productId));
 
-        //mặc định là ở trạng thái sẵn sàng giao dịch (1) (sau khi sản phẩm được đăng lên)
-        //sau khi ấn "Mua" => Tạo bản ghi mới vào order, correspond
-        int status = 2; //Đã thanh toán, "Chờ xác nhận" từ phía người mua
-        orderDao.createNewBuyOrder(userAccount, product, benChiuPhi, status);//chèn bản ghi vào bảng order và correspond
-        //trừ tiền của người bán (nếu người bán chịu phí giao dịch)
+                //mặc định là ở trạng thái sẵn sàng giao dịch (1) (sau khi sản phẩm được đăng lên)
+                //sau khi ấn "Mua" => Tạo bản ghi mới vào order, correspond
+                int status = 2; //Đã thanh toán, "Chờ xác nhận" từ phía người mua
+//                System.out.println(totalNeededPrice);
+//                session.setAttribute("totalNeededPrice", totalNeededPrice);
+                orderDao.createNewBuyOrder(userAccount, product, totalNeededPrice, benChiuPhi, status);//chèn bản ghi vào bảng order và correspond
+                //trừ tiền của người bán (nếu người bán chịu phí giao dịch)
 
-        User user = userdao.getUserbyId(userAccount.getUserId());
-        Order newestOrder = orderDao.getLastestBuyOrder(product);
-        //lấy thông tin người dùng vừa tạo đơn newest
+                User user = userdao.getUserbyId(userAccount.getUserId());
+                Order newestOrder = orderDao.getLastestBuyOrder(product, totalNeededPrice);
+                //lấy thông tin người dùng vừa tạo đơn newest
 //        User userAlreadyCreateOrder = userdao.getUserbyId(newestOrder.getCreatedBy());
 
-        //lấy dữ liệu wallet từ database
-        double accountBalance = userAccount.getWallet();
+                //lấy dữ liệu wallet từ database
+                double accountBalance = userAccount.getWallet();
 
-        Queue q = new LinkedList();
-        // thêm đơn vừa mới tạo (mới nhất) vào queue và kiểm tra số dư hiện tại của buyer có đủ để thanh toán đơn đó
-        q.add(newestOrder);
+                Queue q = new LinkedList();
+                // thêm đơn vừa mới tạo (mới nhất) vào queue và kiểm tra số dư hiện tại của buyer có đủ để thanh toán đơn đó
+                q.add(newestOrder);
 
-        while (!q.isEmpty()) {
+                while (!q.isEmpty()) {
 
-            Order order = (Order) q.poll();//lấy order từ queue ra để xử lý lần lượt
+                    Order order = (Order) q.poll();//lấy order từ queue ra để xử lý lần lượt
 
-            if (accountBalance >= order.getTotalPrice()) { //số dư người mua đủ để thanh toán
-                //trừ tiền của accountBalance
-                double newBalance = accountBalance - order.getTotalPrice();
-                userdao.updateUserWalletById(userAccount, newBalance);
-                User newUserAccount = userdao.getUserbyId(userAccount.getUserId());//lấy dữ liệu user với accountBalance mới
-                session.setAttribute("account", newUserAccount);
+                    if (accountBalance >= order.getTotalPrice()) { //số dư người mua đủ để thanh toán
+                        //trừ tiền của accountBalance
+                        double newBalance = accountBalance - order.getTotalPrice();
+                        userdao.updateUserWalletById(userAccount, newBalance);
+                        User newUserAccount = userdao.getUserbyId(userAccount.getUserId());//lấy dữ liệu user với accountBalance mới
+                        session.setAttribute("account", newUserAccount);
 
-                StringBuilder htmlBuilder = new StringBuilder();
-                htmlBuilder.append("<tr>");
-                htmlBuilder.append("<td>Mã trung gian</td>");
-                htmlBuilder.append("<td>").append(newestOrder.getId()).append("</td>");
-                htmlBuilder.append("</tr>");
-                htmlBuilder.append("<tr>");
-                htmlBuilder.append("<td>Chủ đề trung gian</td>");
-                htmlBuilder.append("<td>").append(newestOrder.getProductname()).append("</td>");
-                htmlBuilder.append("</tr>");
-                htmlBuilder.append("<tr>");
-                htmlBuilder.append("<td>Nội dung ẩn</td>");
-                htmlBuilder.append("<td>").append(newestOrder.getHiddenField()).append("</td>");
-                htmlBuilder.append("</tr>");
-                htmlBuilder.append("<tr>");
-                htmlBuilder.append("<td>Trạng thái</td>");
-                if (newestOrder.getStatus() == 1) {
-                    htmlBuilder.append("<td>Sẵn sàng giao dịch</td>");
-                } else if (newestOrder.getStatus() == 2) {
-                    htmlBuilder.append("<td>Chờ xác nhận từ người mua</td>");
+                        StringBuilder htmlBuilder = new StringBuilder();
+                        htmlBuilder.append("<tr>");
+                        htmlBuilder.append("<td>Mã trung gian</td>");
+                        htmlBuilder.append("<td>").append(newestOrder.getId()).append("</td>");
+                        htmlBuilder.append("</tr>");
+                        htmlBuilder.append("<tr>");
+                        htmlBuilder.append("<td>Chủ đề trung gian</td>");
+                        htmlBuilder.append("<td>").append(newestOrder.getProductname()).append("</td>");
+                        htmlBuilder.append("</tr>");
+                        htmlBuilder.append("<tr>");
+                        htmlBuilder.append("<td>Nội dung ẩn</td>");
+                        htmlBuilder.append("<td>").append(newestOrder.getHiddenField()).append("</td>");
+                        htmlBuilder.append("</tr>");
+                        htmlBuilder.append("<tr>");
+                        htmlBuilder.append("<td>Trạng thái</td>");
+                        if (newestOrder.getStatus() == 1) {
+                            htmlBuilder.append("<td>Sẵn sàng giao dịch</td>");
+                        } else if (newestOrder.getStatus() == 2) {
+                            htmlBuilder.append("<td>Chờ xác nhận từ người mua</td>");
+                        }
+                        htmlBuilder.append("</tr>");
+                        htmlBuilder.append("<tr>");
+                        htmlBuilder.append("<td>Người bán</td>");
+
+                        User u = userdao.getUserbyId(newestOrder.getProductCreatedBy());
+                        htmlBuilder.append("<td>").append(u.getUserName()).append("</td>");
+                        htmlBuilder.append("</tr>");
+                        htmlBuilder.append("<tr>");
+                        htmlBuilder.append("<td>Phương thức liên hệ</td>");
+                        htmlBuilder.append("<td>").append(newestOrder.getProductcontact()).append("</td>");
+                        htmlBuilder.append("</tr>");
+                        htmlBuilder.append("<tr>");
+                        htmlBuilder.append("<td>Công khai/Riêng tư</td>");
+                        if (newestOrder.getIsPrivate() == 0) {
+                            htmlBuilder.append("<td>Công khai</td>");
+                        } else {
+                            htmlBuilder.append("<td>Riêng tư</td>");
+                        }
+                        htmlBuilder.append("</tr>");
+                        htmlBuilder.append("<tr>");
+                        htmlBuilder.append("<td>Giá tiền</td>");
+                        htmlBuilder.append("<td>").append(newestOrder.getProductprice()).append("</td>");
+                        htmlBuilder.append("</tr>");
+                        htmlBuilder.append("<tr>");
+                        htmlBuilder.append("<td>Bên chịu phí</td>");
+                        if (newestOrder.isFeePayer() == false) {
+                            htmlBuilder.append("<td>Bên bán</td>");
+                        } else {
+                            htmlBuilder.append("<td>Bên mua</td>");
+                        }
+                        htmlBuilder.append("</tr>");
+                        htmlBuilder.append("<tr>");
+                        htmlBuilder.append("<td>Phí giao dịch</td>");
+                        htmlBuilder.append("<td>").append(newestOrder.getTransactionfee()).append("</td>");
+                        htmlBuilder.append("</tr>");
+                        htmlBuilder.append("<tr>");
+                        htmlBuilder.append("<td>Tổng phí đã thanh toán</td>");
+                        htmlBuilder.append("<td>").append(newestOrder.getTotalPrice()).append("</td>");
+                        htmlBuilder.append("</tr>");
+                        htmlBuilder.append("<tr>");
+                        htmlBuilder.append("<td>Loại sản phẩm</td>");
+                        htmlBuilder.append("<td>").append(newestOrder.getType()).append("</td>");
+                        htmlBuilder.append("</tr>");
+                        htmlBuilder.append("<tr>");
+                        htmlBuilder.append("<td>Thời gian tạo</td>");
+                        htmlBuilder.append("<td>").append(newestOrder.getCreatedAt()).append("</td>");
+                        htmlBuilder.append("</tr>");
+                        htmlBuilder.append("<tr>");
+                        htmlBuilder.append("<td>Cập nhật cuối</td>");
+                        htmlBuilder.append("<td>").append(newestOrder.getUpdatedAt()).append("</td>");
+                        htmlBuilder.append("</tr>");
+                        out.println(htmlBuilder.toString());
+                        //trừ tiền người bán ....
+                    } else {//nếu số dư không đủ => xoá bản ghi mới thêm (ở các bảng order -> correspond -> payment)
+                        //lấy các id của các bản ghi muốn xoá
+                        //xoá bản ghi payment
+                        PaymentDAO paymentdao = new PaymentDAO();
+                        paymentdao.deleteNewestPayment();
+
+                        String orderId = order.getId();
+                        //xoá bản ghi order
+                        orderDao.deleteAnRecordOfOrderByOrderId(orderId);
+                        //xoá bản ghi correspond
+                        CorrespondDAO crpDao = new CorrespondDAO();
+                        crpDao.deleteAnRecordOfCorrespondByOrderId(orderId);
+
+                        StringBuilder htmlBuilder = new StringBuilder();
+                        htmlBuilder.append("<h3 class='text-center'>Số dư không đủ để thực hiện giao dịch</h3>");
+                        out.println(htmlBuilder.toString());
+                    }
                 }
-                htmlBuilder.append("</tr>");
-                htmlBuilder.append("<tr>");
-                htmlBuilder.append("<td>Người bán</td>");
-
-                User u = userdao.getUserbyId(newestOrder.getProductCreatedBy());
-                htmlBuilder.append("<td>").append(u.getUserName()).append("</td>");
-                htmlBuilder.append("</tr>");
-                htmlBuilder.append("<tr>");
-                htmlBuilder.append("<td>Phương thức liên hệ</td>");
-                htmlBuilder.append("<td>").append(newestOrder.getProductcontact()).append("</td>");
-                htmlBuilder.append("</tr>");
-                htmlBuilder.append("<tr>");
-                htmlBuilder.append("<td>Công khai/Riêng tư</td>");
-                if (newestOrder.getIsPrivate() == 0) {
-                    htmlBuilder.append("<td>Công khai</td>");
-                } else {
-                    htmlBuilder.append("<td>Riêng tư</td>");
-                }
-                htmlBuilder.append("</tr>");
-                htmlBuilder.append("<tr>");
-                htmlBuilder.append("<td>Giá tiền</td>");
-                htmlBuilder.append("<td>").append(newestOrder.getProductprice()).append("</td>");
-                htmlBuilder.append("</tr>");
-                htmlBuilder.append("<tr>");
-                htmlBuilder.append("<td>Bên chịu phí</td>");
-                if (newestOrder.isFeePayer() == false) {
-                    htmlBuilder.append("<td>Bên bán</td>");
-                } else {
-                    htmlBuilder.append("<td>Bên mua</td>");
-                }
-                htmlBuilder.append("</tr>");
-                htmlBuilder.append("<tr>");
-                htmlBuilder.append("<td>Phí giao dịch</td>");
-                htmlBuilder.append("<td>").append(newestOrder.getTransactionfee()).append("</td>");
-                htmlBuilder.append("</tr>");
-                htmlBuilder.append("<tr>");
-                htmlBuilder.append("<td>Tổng phí đã thanh toán</td>");
-                htmlBuilder.append("<td>").append(newestOrder.getTotalPrice()).append("</td>");
-                htmlBuilder.append("</tr>");
-                htmlBuilder.append("<tr>");
-                htmlBuilder.append("<td>Loại sản phẩm</td>");
-                htmlBuilder.append("<td>").append(newestOrder.getType()).append("</td>");
-                htmlBuilder.append("</tr>");
-                htmlBuilder.append("<tr>");
-                htmlBuilder.append("<td>Thời gian tạo</td>");
-                htmlBuilder.append("<td>").append(newestOrder.getCreatedAt()).append("</td>");
-                htmlBuilder.append("</tr>");
-                htmlBuilder.append("<tr>");
-                htmlBuilder.append("<td>Cập nhật cuối</td>");
-                htmlBuilder.append("<td>").append(newestOrder.getUpdatedAt()).append("</td>");
-                htmlBuilder.append("</tr>");
-                out.println(htmlBuilder.toString());
-                //trừ tiền người bán ....
-            } else {//nếu số dư không đủ => xoá bản ghi mới thêm (ở các bảng order -> correspond -> payment)
-                //lấy các id của các bản ghi muốn xoá
-                //xoá bản ghi payment
-                PaymentDAO paymentdao = new PaymentDAO();
-                paymentdao.deleteNewestPayment();
-
-                String orderId = order.getId();
-                //xoá bản ghi order
-                orderDao.deleteAnRecordOfOrderByOrderId(orderId);
-                //xoá bản ghi correspond
-                CorrespondDAO crpDao = new CorrespondDAO();
-                crpDao.deleteAnRecordOfCorrespondByOrderId(orderId);
-                
-                StringBuilder htmlBuilder = new StringBuilder();
-                htmlBuilder.append("<h3 class='text-center'>Số dư không đủ để thực hiện giao dịch</h3>");
-                out.println(htmlBuilder.toString());
-            }
-        }
 
         //---------------tạo đơn bán của tôi--------------------------------
         //----------------thêm sản phẩm---------------------
