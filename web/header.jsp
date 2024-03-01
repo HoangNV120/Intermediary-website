@@ -61,7 +61,7 @@
                             <a class="nav-link" aria-current="page" href="homepage">Trang chủ</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" aria-current="page" href="publicmarket">Chợ công khai</a>
+                            <a class="nav-link" aria-current="page" href="PublicMarket.jsp">Chợ công khai</a>
                         </li>
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Giao Dịch</a>
@@ -109,7 +109,7 @@
                             <a class="nav-link" aria-current="page" href="homepage">Trang chủ</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" aria-current="page" href="publicmarket">Chợ công khai</a>
+                            <a class="nav-link" aria-current="page" href="PublicMarket.jsp">Chợ công khai</a>
                         </li>
                             <li class="nav-item dropdown">
                                 <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Giao Dịch</a>
@@ -157,7 +157,7 @@
                         <a class="nav-link" aria-current="page" href="homepage">Trang chủ</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" aria-current="page" href="publicmarket">Chợ công khai</a>
+                        <a class="nav-link" aria-current="page" href="PublicMarket.jsp">Chợ công khai</a>
                     </li>
                 </ul>
 

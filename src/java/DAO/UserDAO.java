@@ -31,9 +31,8 @@ public class UserDAO extends MyDAO {
     }
 
     public User login(String accountName, String password) {
-        xSql = "select * from User where username = ? and password = ?";
+        xSql = "SELECT * FROM User where User.username = ? and User.password = ?";
         try {
-            xSql = "SELECT * FROM User where User.username = ? and User.password = ?";
             ps = con.prepareStatement(xSql);
             ps.setString(1, accountName);
             ps.setString(2, password);
@@ -173,18 +172,6 @@ public class UserDAO extends MyDAO {
         }
         return null;
     }
-    
-    public void updateUserWalletById(User user, double balance) {
-        xSql = "update User Set wallet = ? where User.id = ?";
-        try {
-            ps = con.prepareStatement(xSql);
-            ps.setDouble(1, balance);
-            ps.setInt(2, user.getUserId());
-            ps.executeUpdate();
-        } catch (SQLException e) {
-            System.out.println(e);
-        }
-    }
 
     public void updateInformationbyId(String fullname, String phoneNumber, String description, String gmail, String id) {
         xSql = "Update User\n"
@@ -207,6 +194,7 @@ public class UserDAO extends MyDAO {
 
     }
 //    int indexPage, int recordsPerPage
+
     public ArrayList<User> getAllUserInformation() {
         ArrayList<User> list = new ArrayList<>();
         User u = null;
@@ -279,17 +267,15 @@ public class UserDAO extends MyDAO {
             System.out.println(e);
         }
     }
-    
+
     public static void main(String[] args) {
-        UserDAO dao = new UserDAO();
-        User user = dao.getUserbyId(1);
-        dao.updateUserWalletById(user, 1000000.0);
+//        UserDAO dao = new UserDAO();
 //        //test case for Encryption
 //        Encryption encrypt = new Encryption();
 //        String username = "admin";
 //        String password = "123";
-//////
-//////        //Mã hoá mật khẩu nhập vào
+//
+//        //Mã hoá mật khẩu nhập vào
 //        String encryptedPass = encrypt.toSHA1(password);
 ////        User user = new User();
 //            for (int i = 0; i < 20; i++) {

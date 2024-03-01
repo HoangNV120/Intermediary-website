@@ -19,6 +19,7 @@
         <link rel="stylesheet" href="./style_CSS/publicMarket.css">
         <link rel="stylesheet" href="./style_CSS/homePage.css">
         <link rel="stylesheet" href="Pagination.js/pagination.css">
+        <script src="https://cdn.tiny.cloud/1/bx3vwiu5lz8ije9a243zzdi3n6s24zrhj5lz4omwryza2mai/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
 
         <style>
             .select-input{
@@ -36,7 +37,13 @@
             .position-relative{
                 margin-bottom: 20px
             }
+
         </style>
+        <script>
+            tinymce.init({
+                selector: '#text'
+            });
+        </script>
     </head>
     <body>
         <jsp:include page="header.jsp"></jsp:include>
@@ -59,38 +66,8 @@
                                 <button class="btn btn-outline-success">Tìm</button>
                             </div>
                         </form>
-                        <!------------------- Tìm kiếm sản phẩm theo tên ----------------------------->
-                        <!--                        <form class="col" onsubmit="searchValidation1(); search(); return false">  
-                                                    return false: ngăn chặn sự kiện submit mặc định. Chỉ khi "searchValidation1(); search();" thành công
-                                                    <div class="d-flex justify-content-center align-items-center gap-select-search" style="margin: auto">
-                                                        <input id="nameProduct" class="select-input form-control" name="nameProduct" placeholder="Tên sản phẩm" type="text">
-                                                        <button class="btn btn-outline-success">Tìm</button>
-                                                    </div>
-                                                </form>
-                        
-                                                ----------------- Tìm kiếm sản phẩm theo thể loại ---------------------------
-                                                <form class="col" onsubmit="searchValidation2(); search(); return false">
-                                                    return false: ngăn chặn sự kiện submit mặc định. Chỉ khi "searchValidation1(); search();" thành công
-                                                    <div class="d-flex justify-content-center align-items-center gap-select-search" style="margin: auto">
-                                                        <select id="optionProductType" name="optionProductType" class="select-input form-control">
-                                                            <option value="">-- Loại sản phẩm --</option>
-                                                            <option value="Tài khoản">Tài khoản</option>
-                                                            <option value="Tài liệu">Tài liệu</option>
-                                                            <option value="Phần mềm">Phần mềm</option>
-                                                            <option value="Khác">Khác</option>
-                                                        </select>
-                                                        <button class="btn btn-outline-success">Tìm</button>
-                                                    </div>
-                                                </form>
-                                                ----------------- Tìm kiếm sản phẩm theo mức giá ---------------------------
-                                                <form class="col" onsubmit="searchValidation3(); search(); return false">
-                                                    return false: ngăn chặn sự kiện submit mặc định. Chỉ khi "searchValidation1(); search();" thành công
-                                                    <div class="d-flex justify-content-center align-items-center gap-select-search" style="margin: auto">
-                                                        <input id="priceProductFrom" class="select-input form-control" style="width: 6.3rem;" placeholder="Giá SP từ" pattern="^[0-9]+(\.[0-9]+)?$" name="priceProductFrom">
-                                                        <input id="priceProductTo" class="select-input form-control" style="width: 6.3rem;" placeholder="Giá SP đến" pattern="^[0-9]+(\.[0-9]+)?$" name="priceProductTo">
-                                                        <button class="btn btn-outline-success">Tìm</button>
-                                                    </div>
-                                                </form>-->
+
+
                     </div>
                     <div class="row">
                         <div class="col d-flex justify-content-center align-items-center gap-select-search" style="gap: 1rem 1rem">
@@ -106,20 +83,7 @@
                 </div>
                 <h5 id="notification" class="text-center mt-3 mb-3"></h5>
             </div>
-            <!--            <nav class="mt-4" id="nav-pagination" style="display: none">
-                            mặc định là để display none cho pagination vì lúc này chưa hiển thị bản ghi
-                            <ul class="pagination justify-content-center">
-                                 Nút "Previous" 
-                                <li class="page-item">
-                                    <a id="preButton" class="page-link button-fake" onclick="updateDirection('previous')">Previous</a>
-                                </li>
-                                <li class="page-item"><a id="currentPage" class="page-link button-fake">1</a></li>
-                                 Nút "Next" 
-                                <li class="page-item">
-                                    <a id="nextButton" class="page-link button-fake" onclick="updateDirection('next')">Next</a>
-                                </li>
-                            </ul>
-                        </nav>-->
+
 
             <div class="d-flex">
                 <div class="mt-3 mx-auto" id="pagination-container"></div>
@@ -129,10 +93,7 @@
                     <div class="modal-content">
 
                         <div class="modal-body" id="productDetail">
-                            <!--                        <div class="modal-footer">
-                                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
-                                                        <button type="button" class="btn btn-success" id="">Mua</button>
-                                                    </div>-->
+
                         </div>
                     </div>
                 </div>
@@ -140,6 +101,7 @@
             <script src="Pagination.js/pagination.js"></script>
 
             <script>
+
 
             <% String productType = request.getParameter("productType");%>
                                 let productType = '<%=productType%>';
@@ -172,36 +134,6 @@
                                         return;
                                     }
                                 }
-//                                function searchValidation1() {
-//                                    let nameProduct = document.getElementById("nameProduct").value;
-//                                    if (nameProduct === "") {
-//                                        alert('Vui lòng nhập tên sản phẩm.');
-//                                        return;
-//                                    }
-//                                }
-//
-//                                function searchValidation2() {
-//                                    let optionProductType = document.getElementById("optionProductType").value;
-//                                    if (optionProductType === "") {
-//                                        alert('Vui lòng chọn loại sản phẩm.');
-//                                        return;
-//                                    }
-//                                }
-//                                function searchValidation3() {
-//                                    let priceProductFrom = document.getElementById('priceProductFrom').value;
-//                                    let priceProductTo = document.getElementById('priceProductTo').value;
-//                                    if (priceProductFrom === "" || priceProductTo === "") {
-//                                        alert('Vui lòng nhập đầy đủ giá sản phẩm.');
-//                                        return;
-//                                    }
-//                                }
-//                                function searchValidation4() {
-//                                    let productOwner = document.getElementById('productOwner').value;
-//                                    if (productOwner === "") {
-//                                        alert('Vui lòng chọn người sở hữu.');
-//                                        return;
-//                                    }
-//                                }
 
 
                                 function getImageUrlByType(type) {
@@ -255,7 +187,6 @@
                                                 return;
                                             }
                                             $.each(data, function (index, product) {
-                                                let user = product.user;
                                                 let imageUrl = getImageUrlByType(product.type);
                                                 let tableHtml = '';
                                                 tableHtml += '<div class="col-md-3 mb-4">';
@@ -263,7 +194,7 @@
                                                 tableHtml += '<img style="height: 65%" src="' + imageUrl + '" class="card-img-left img-fluid" alt="...">';
                                                 tableHtml += '<div class="card-body">';
                                                 tableHtml += '<h5 class="card-title">Tên sản phẩm:' + product.name + ' </h5>';
-                                                tableHtml += '<p class="card-text">Người bán: ' + user.fullName + '</p>';
+                                                tableHtml += '<p class="card-text">Người bán: ' + product.createdBy + '</p>';
                                                 tableHtml += '<p class="card-text product-description" id="productDescription_' + product.id + '"> Mô tả:' + product.description + '</p>';
                                                 tableHtml += '<p class="card-text">Giá:' + product.price + ' </p>';
                                                 tableHtml += '<button type="button" value="' + product.id + '" class=\"btn btn-outline-success d-block text-center product-detail\" data-bs-toggle=\"modal\" data-bs-target=\"#openProductDetail\">Chi tiết</button>';
@@ -291,6 +222,7 @@
                                             priceProductTo: priceProductTo
                                         },
                                         success: function (product) {
+
                                             initializePagination(product);
                                         },
                                         error: function () {
@@ -325,7 +257,6 @@
                                             pid: pid
                                         },
                                         success: function (product) {
-                                            let user = product.user;
                                             let detail = document.getElementById('productDetail');
                                             let detailHtml = '';
                                             if (product !== null) {
@@ -353,7 +284,7 @@
                                                 detailHtml += '<label><b>Người bán</b></label>';
                                                 detailHtml += '</div>';
                                                 detailHtml += '<div class="col-md-9">';
-                                                detailHtml += '<input type="text" class="form-control" disabled value="' + user.fullName + '">';
+                                                detailHtml += '<input type="text" class="form-control" disabled value="' + product.createdBy + '">';
                                                 detailHtml += '</div>';
                                                 detailHtml += '</div>';
                                                 //
@@ -362,7 +293,7 @@
                                                 detailHtml += '<label><b>Chủ đề trung gian</b></label>';
                                                 detailHtml += '</div>';
                                                 detailHtml += '<div class="col-md-9">';
-                                                detailHtml += '<textarea rows="2" class="form-control" disabled >' + product.name + '</textarea>';
+                                                detailHtml += '<textarea id="text" rows="2" class="form-control" disabled >' + product.name + '</textarea>';
                                                 detailHtml += '</div>';
                                                 detailHtml += '</div>';
                                                 //
@@ -371,7 +302,7 @@
                                                 detailHtml += '<label><b>Giá tiền</b></label>';
                                                 detailHtml += '</div>';
                                                 detailHtml += '<div class="col-md-9">';
-                                                detailHtml += '<input id="productPrice" type="text" class="form-control" disabled value="' + product.price + '">';
+                                                detailHtml += '<input type="text" class="form-control" disabled value="' + product.price + '">';
                                                 detailHtml += '</div>';
                                                 detailHtml += '</div>';
                                                 //
@@ -380,8 +311,8 @@
                                                 detailHtml += '<label><b>Bên chịu phí trung gian</b></label>';
                                                 detailHtml += '</div>';
                                                 detailHtml += '<div class="col-md-9">';
-                                                detailHtml += '<button type="button" disabled id="buttonBenBanNo' + product.id + '"  class="' + (product.feePayer === false ? 'btn btn-success' : 'btn btn-secondary') + '">BÊN BÁN</button>';
-                                                detailHtml += '<button type="button" disabled id="buttonBenMuaNo' + product.id + '"  class="' + (product.feePayer !== false ? 'btn btn-success' : 'btn btn-secondary') + '">BÊN MUA</button>';
+                                                detailHtml += '<button type="button" id="buttonBenBanNo' + product.id + '" disabled class="' + (product.feePayer === false ? 'btn btn-success' : 'btn btn-secondary') + '">BÊN BÁN</button>';
+                                                detailHtml += '<button type="button" id="buttonBenMuaNo' + product.id + '" disabled class="' + (product.feePayer !== false ? 'btn btn-success' : 'btn btn-secondary') + '">BÊN MUA</button>';
                                                 detailHtml += '</div>';
                                                 detailHtml += '</div>';
                                                 //
@@ -399,8 +330,7 @@
                                                 detailHtml += '<label><b>Tổng tiền cần thanh toán</b></label>';
                                                 detailHtml += '</div>';
                                                 detailHtml += '<div class="col-md-9">';
-
-                                                detailHtml += '<input id="totalNeededAmount" type="text" class="form-control totalNeededAmount" disabled>';
+                                                detailHtml += '<input type="text" class="form-control" disabled value="' + ((product.price * 5 / 100) + product.price) + '">';
                                                 detailHtml += '</div>';
                                                 detailHtml += '</div>';
                                                 // 
@@ -409,7 +339,7 @@
                                                 detailHtml += '<label><b>Mô tả</b></label>';
                                                 detailHtml += '</div>';
                                                 detailHtml += '<div class="col-md-9">';
-                                                detailHtml += '<input type="text" class="form-control overflow-auto" value="' + product.description + '" disabled>';
+                                                detailHtml += '<textarea id="text" rows="2"  class="form-control" disabled >' + product.description + '</textarea>';
                                                 detailHtml += '</div>';
                                                 detailHtml += '</div>';
                                                 //
@@ -418,7 +348,7 @@
                                                 detailHtml += '<label><b>Phương thức liên hệ</b></label>';
                                                 detailHtml += '</div>';
                                                 detailHtml += '<div class="col-md-9">';
-                                                detailHtml += '<textarea rows="2" placeholder="Số điện thoại/Zalo/Facebook/Telegram/Discord..." class="form-control" disabled >' + product.contact + '</textarea>';
+                                                detailHtml += '<input type="text" class="form-control overflow-auto" placeholder="Số điện thoại/Zalo/Facebook/Telegram/Discord..." value="' + product.contact + '" disabled>';
                                                 detailHtml += '</div>';
                                                 detailHtml += '</div>';
                                                 //
@@ -461,65 +391,37 @@
                                                 detailHtml += '</div>'; // Kết thúc row
 
                                             }
-                                            console.log(product.name);
+                                            
                                             // Đặt nội dung HTML vào phần tử detail
                                             $('#productDetail').html(detailHtml);
-
-                                            // Delay the processing to allow the modal to render
-//                            setTimeout(async function () {
-                                            // Your asynchronous logic for "Tổng tiền cần thanh toán" here
-//                                await 
-                                            processTotalAmount(product);
-//                            }, 500); // Adjust the delay time as needed
+                                            
                                         },
                                         error: function () {
-                                            console.log("Error in Ajax");
+
                                         }
                                     });
                                 }
                                 );
-
-                                function processTotalAmount(product) {
-                                    // Your logic to calculate and update "Tổng tiền cần thanh toán"
-                                    let totalNeededPrice = product.price;
-                                    let buttonClassBenBan = $('#buttonBenBanNo' + product.id).attr('class');
-                                    let buttonClassBenMua = $('#buttonBenMuaNo' + product.id).attr('class');
-
-                                    console.log(buttonClassBenBan);
-                                    console.log(buttonClassBenMua);
-
-                                    if (buttonClassBenBan && buttonClassBenBan.includes('btn-success')) {
-                                        $('#productDetail #totalNeededAmount').val(totalNeededPrice);
-                                    }
-
-                                    if (buttonClassBenMua && buttonClassBenMua.includes('btn-success')) {
-                                        totalNeededPrice = product.price + (product.price * 5 / 100);
-                                        $('#productDetail #totalNeededAmount').val(totalNeededPrice);
-                                    }
-                                }
-
                                 function buyProduct(productId) {
                                     let benChiuPhi;
-
-                                    let totalNeededPrice = $('#productDetail #totalNeededAmount').val(); //xác định rõ số tiền cần thanh toán
 
                                     let buttonClassBenBan = document.getElementById('buttonBenBanNo' + productId).className;
                                     if (buttonClassBenBan.includes('btn-success')) {
                                         benChiuPhi = "benban" + productId;
                                         console.log(benChiuPhi);
-                                        console.log(totalNeededPrice);
                                     }
 
                                     let buttonClassBenMua = document.getElementById('buttonBenMuaNo' + productId).className;
                                     if (buttonClassBenMua.includes('btn-success')) {
                                         benChiuPhi = "benmua" + productId;
                                         console.log(benChiuPhi);
-                                        console.log(totalNeededPrice);
                                     }
+
 
                                     let confirmed = confirm('Xác nhận mua sản phẩm?');
                                     if (confirmed) {
-                                        window.location.href = "IntermediateOrderInformation.jsp?productId=" + productId + "&benChiuPhi=" + benChiuPhi + "&totalPrice=" + totalNeededPrice;
+                                        console.log("ordercreated?productId=" + productId + "&benChiuPhi=" + benChiuPhi);
+                                        window.location.href = "IntermediateOrderInformation.jsp?productId=" + productId + "&benChiuPhi=" + benChiuPhi;
                                     }
                                 }
         </script>
