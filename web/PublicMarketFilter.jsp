@@ -181,7 +181,7 @@
                                                 detailHtml += '<label><b>Người bán</b></label>';
                                                 detailHtml += '</div>';
                                                 detailHtml += '<div class="col-md-9">';
-                                                detailHtml += '<input type="text" class="form-control" disabled value="' + product.createdBy + '">';
+                                                detailHtml += '<input type="text" class="form-control" disabled value="' + user.fullName + '">';
                                                 detailHtml += '</div>';
                                                 detailHtml += '</div>';
                                                 //
@@ -275,7 +275,7 @@
                                                 detailHtml += '<input type="text" class="form-control" value=>';
                                                 detailHtml += '</div>';
                                                 detailHtml += '</div>';
-                                                detailHtml += '</div>'; // Kết thúc card-body
+
 
                                                 detailHtml += '<div class="modal-footer">';
                                                 detailHtml += '<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>';
