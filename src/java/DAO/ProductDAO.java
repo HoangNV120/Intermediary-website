@@ -211,6 +211,9 @@ public class ProductDAO extends MyDAO {
             xSql += " AND Product.name LIKE ?";
         }
 
+//        if (!priceFrom.isEmpty() && !priceTo.isEmpty()) {
+//            xSql += " AND Product.price BETWEEN ? AND ?";
+//        }
         if (!priceFrom.isEmpty()) {
             xSql += " AND Product.price >= ?";
         }
@@ -229,7 +232,12 @@ public class ProductDAO extends MyDAO {
                 ps.setString(paramIndex, '%' + productName + '%');
                 paramIndex++;
             }
-
+//            if (!priceFrom.isEmpty() && !priceTo.isEmpty()) {
+//                ps.setString(paramIndex, priceFrom);
+//                paramIndex++;
+//                ps.setString(paramIndex, priceTo);
+//                paramIndex++;
+//            }
             if (!priceFrom.isEmpty()) {
                 Double priceFromDouble = Double.parseDouble(priceFrom);
                 ps.setDouble(paramIndex, priceFromDouble);
@@ -255,65 +263,6 @@ public class ProductDAO extends MyDAO {
         return list;
 
     }
-    
-        public ArrayList<Product> getAllProductBySearching(String productName, String priceFrom, String priceTo, String type, User userAccount) {
-        int paramIndex = 1;
-        xSql = "SELECT * FROM `Product` p WHERE 1=1";
-
-        if (!productName.isEmpty()) {
-            xSql += " AND p.name LIKE ?";
-        }
-
-        if (!priceFrom.isEmpty()) {
-            xSql += " AND p.price >= ?";
-        }
-
-        if (!priceTo.isEmpty()) {
-            xSql += " AND p.price <= ?";
-        }
-
-        if (!type.isEmpty()) {
-            xSql += " AND p.type = ?";
-        }
-
-         xSql += " AND not exists (select 1 from Correspond c where c.pId = p.pId)";
-         xSql += " AND p.createdBy <> ?";
-        try {
-            ps = con.prepareStatement(xSql);
-            if (!productName.isEmpty()) {
-                ps.setString(paramIndex, '%' + productName + '%');
-                paramIndex++;
-            }
-
-            if (!priceFrom.isEmpty()) {
-                Double priceFromDouble = Double.parseDouble(priceFrom);
-                ps.setDouble(paramIndex, priceFromDouble);
-                paramIndex++;
-            }
-
-            if (!priceTo.isEmpty()) {
-                Double priceToDouble = Double.parseDouble(priceTo);
-                ps.setDouble(paramIndex, priceToDouble);
-                paramIndex++;
-            }
-            if (!type.isEmpty()) {
-                System.out.println(paramIndex);
-                ps.setString(paramIndex, type);
-                paramIndex++;
-            }
-            ps.setInt(paramIndex, userAccount.getUserId());
-            
-            rs = ps.executeQuery();
-            while (rs.next()) {
-                list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getString(8), rs.getString(9), rs.getBoolean(10), rs.getInt(11), rs.getTimestamp(12), rs.getTimestamp(13), rs.getTimestamp(14)));
-            }
-        } catch (SQLException e) {
-            System.out.println(e);
-        }
-        return list;
-
-    }
-    
 
     public void insertNewProduct(String name, String description, boolean feePayer,
            boolean isPrivate, String hiddenField, double price, String contact, String type, boolean isDeleted, int createdBy ) {

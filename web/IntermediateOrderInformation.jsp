@@ -32,21 +32,18 @@
         </div>
         <script>
             <% 
-                String productId = request.getParameter("productId");
+                 String productId = request.getParameter("productId");
                 String benChiuPhi = request.getParameter("benChiuPhi");
-                String totalPrice = request.getParameter("totalPrice");
             %>
             let productId = '<%=productId%>';
             let benChiuPhi = '<%=benChiuPhi%>';
-            let totalPrice = '<%=totalPrice%>';
             document.addEventListener("DOMContentLoaded", function () {
                 $.ajax({
                     url: 'ordercreated',
                     type: 'GET',
                     data: {
                         productId: productId,
-                        benChiuPhi: benChiuPhi,
-                        totalPrice: totalPrice
+                        benChiuPhi: benChiuPhi
                     },
                     success: function (response) {
                         console.log('Khong co loi gi');

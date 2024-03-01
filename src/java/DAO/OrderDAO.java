@@ -5,7 +5,7 @@
 package DAO;
 
 import Model.Order;
-import Model.Transaction;
+import Model.Payment;
 import Model.Product;
 import Model.User;
 import java.sql.PreparedStatement;
@@ -36,20 +36,9 @@ public class OrderDAO extends MyDAO {
         }
         return list;
     }
-    
-    public void deleteAnRecordOfOrderByOrderId(String orderId){
-        xSql = "DELETE FROM Order WHERE oId = ?";
-        try {
-            ps = con.prepareStatement(xSql);
-            ps.setString(1, orderId);
-            ps.executeUpdate();
-        } catch (SQLException e) {
-            System.out.println(e);
-        }
-    }
 
 //    //Tạo đơn mua mới
-    public void createNewBuyOrder(User user, Product product, double totalPrice, String benChiuPhi, int transactionStatus) {
+    public void createNewBuyOrder(User user, Product product, String benChiuPhi, int transactionStatus) {
         xSql = "INSERT INTO `Order` (`oId`, `createdBy`, `totalPrice`, `status`) VALUES (?, ?, ?, ?)";
 
         try {
@@ -66,12 +55,18 @@ public class OrderDAO extends MyDAO {
                 int oId = length + 1;
 
                 double price = product.getPrice();
-//                double transactionFee = 0.05 * price; // 5% phí giao dịch
+                double transactionFee = 0.05 * price; // 5% phí giao dịch
 
                 ps = con.prepareStatement(xSql);
                 ps.setInt(1, oId);
                 ps.setInt(2, user.getUserId());
-                ps.setDouble(3, totalPrice);
+
+                if (benChiuPhi.contains("benban")) {
+                    ps.setDouble(3, price);
+                }
+                if (benChiuPhi.contains("benmua")) {
+                    ps.setDouble(3, price + transactionFee);
+                }
                 ps.setInt(4, transactionStatus);
                 ps.executeUpdate();
 
@@ -79,7 +74,7 @@ public class OrderDAO extends MyDAO {
                 xSql = "SELECT * FROM `Correspond` WHERE `oId` = ? AND `pId` = ?";
                 ps = con.prepareStatement(xSql);
                 ps.setInt(1, oId);
-                ps.setString(2, product.getId());
+                ps.setInt(2, Integer.valueOf(product.getId()));
                 ResultSet correspondResult = ps.executeQuery();
 
                 if (!correspondResult.next()) { // Nếu không có bản ghi tương ứng tồn tại
@@ -87,17 +82,29 @@ public class OrderDAO extends MyDAO {
                     xSql = "INSERT INTO `Correspond` VALUES (?, ?)";
                     ps = con.prepareStatement(xSql);
                     ps.setInt(1, oId);
-                    ps.setString(2, product.getId());
+                    ps.setInt(2, Integer.valueOf(product.getId()));
                     ps.executeUpdate();
 
-                    // Chèn vào Transaction
-                    xSql = "INSERT INTO `Transaction` (`amount`, `type`, `detail`, `status`, `createdBy`) VALUES (?, ?, ?, ?, ?)";
+                    // Chèn vào Payment
+                    xSql = "INSERT INTO `Payment` (`transactionNo`, `amount`, `type`, `detail`, `status`, `createdBy`) VALUES (?, ?, ?, ?, ?, ?)";
                     ps = con.prepareStatement(xSql);
-                    ps.setDouble(1, totalPrice); //trừ số tiền này trong wallet của người mua
-                    ps.setBoolean(2, false);
-                    ps.setString(3, "Tạo giao dịch thành công");
-                    ps.setInt(4, 1);
-                    ps.setInt(5, user.getUserId());
+                    PaymentDAO paymentdao = new PaymentDAO();
+                    ArrayList<Payment> paymentList = paymentdao.getAllPayment();
+                    int size = paymentList.size();
+                    String transactionNo = "TXN" + String.valueOf((size + 1));
+                    double paymentAmount = price + transactionFee;
+
+                    ps.setString(1, transactionNo);
+                    if (benChiuPhi.contains("benban")) {
+                        ps.setDouble(2, transactionFee);
+                    }
+                    if (benChiuPhi.contains("benmua")) {
+                        ps.setDouble(2, paymentAmount);
+                    }
+                    ps.setBoolean(3, false);
+                    ps.setString(4, "Tạo giao dịch thành công");
+                    ps.setInt(5, 1);
+                    ps.setInt(6, user.getUserId());
                     ps.executeUpdate();
                 }
 
@@ -187,6 +194,7 @@ public class OrderDAO extends MyDAO {
     }
 
     //Hiển thị trên đơn mua của tôi
+
     public ArrayList<Order> getBuyOrder(User user, String page, int recordsPerPage) {
         int offset = (Integer.parseInt(page) - 1) * recordsPerPage;// xác định điểm bắt đầu của bản ghi tiếp theo
         //ví dụ: page hiện tại - page 1 => offset = 0 (bỏ qua 0 bản ghi đầu tiên) => hiển thị 10 bản ghi đầu ở page 1
@@ -204,8 +212,8 @@ public class OrderDAO extends MyDAO {
                 + "    product.feePayer,\n"
                 + "    product.price * 0.05 AS transactionFee,\n"
                 + "    CASE \n"
-                + "        WHEN product.feePayer = 0 THEN product.price\n" //bên bán chịu phí: tổng tiền cần thanh toán (người mua) = giá sản phẩm
-                + "        ELSE product.price + (product.price * 0.05) \n" // bên mua chịu phí: tổng tiền cần thanh toán (người mua) = giá sản phẩm + phí trung gian 
+                + "        WHEN product.feePayer = 0 THEN product.price + (product.price * 0.05) \n"
+                + "        ELSE product.price - (product.price * 0.05) \n"
                 + "    END AS totalPrice,\n"
                 + "    product.type,\n"
                 + "    product.createdAt,\n"
@@ -238,23 +246,23 @@ public class OrderDAO extends MyDAO {
     }
 
     //Lấy đơn mới nhất vừa được buyer tạo
-    public Order getLastestBuyOrder(Product product, double totalPrice) {
+    public Order getLastestBuyOrder(Product product) {
         // Assuming createNewBuyOrder function adds records to Order, Correspond, etc.
         // Retrieve information for the recently purchased product
-        xSql = "SELECT `order`.oId, product.name, product.hiddenField, `order`.status, \n" +
-"                  product.createdBy, product.contact, product.isPrivate, product.price, \n" +
-"                           product.feePayer, product.price * 0.05 AS transactionFee, \n" +
-"                          ? AS totalPrice, \n" +
-"                              product.type, product.createdAt, product.updatedAt \n" +
-"                         FROM Product \n" +
-"                             JOIN `Correspond` correspond ON product.pId = correspond.pid\n" +
-"JOIN `Order` ON correspond.oId = `order`.oId \n" +
-"                         WHERE `order`.oId = (SELECT MAX(oId) FROM `Order` WHERE `order`.oId = correspond.oId) AND product.pId = ?";
+        xSql = "SELECT `order`.oId, product.name, product.hiddenField, `order`.status, \n"
+                + "                product.createdBy, product.contact, product.isPrivate, product.price, \n"
+                + "                product.feePayer, product.price * 0.05 AS transactionFee, \n"
+                + "                CASE WHEN product.feePayer = 0 THEN product.price + (product.price * 0.05) \n"
+                + "                ELSE product.price - (product.price * 0.05) END AS totalPrice, \n"
+                + "                product.type, product.createdAt, product.updatedAt \n"
+                + "                FROM Product \n"
+                + "                JOIN `Correspond` correspond ON product.pId = correspond.pid\n"
+                + "                 JOIN `Order` ON correspond.oId = `order`.oId \n"
+                + "                WHERE `order`.oId = (SELECT MAX(oId) FROM `Order` WHERE `order`.oId = correspond.oId) AND product.pId = ?";
 
         try {
             ps = con.prepareStatement(xSql);
-            ps.setDouble(1, totalPrice);
-            ps.setString(2, product.getId());  // Use the correct method to set the product ID
+            ps.setString(1, product.getId());  // Use the correct method to set the product ID
             rs = ps.executeQuery();
             while (rs.next()) {
                 return new Order(

@@ -172,18 +172,6 @@ public class UserDAO extends MyDAO {
         }
         return null;
     }
-    
-    public void updateUserWalletById(User user, double balance) {
-        xSql = "update User Set wallet = ? where User.id = ?";
-        try {
-            ps = con.prepareStatement(xSql);
-            ps.setDouble(1, balance);
-            ps.setInt(2, user.getUserId());
-            ps.executeUpdate();
-        } catch (SQLException e) {
-            System.out.println(e);
-        }
-    }
 
     public void updateInformationbyId(String fullname, String phoneNumber, String description, String gmail, String id) {
         xSql = "Update User\n"
@@ -282,7 +270,6 @@ public class UserDAO extends MyDAO {
 
     public static void main(String[] args) {
 //        UserDAO dao = new UserDAO();
-
 //        //test case for Encryption
 //        Encryption encrypt = new Encryption();
 //        String username = "admin";
