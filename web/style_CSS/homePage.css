@@ -29,11 +29,6 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css
 .header-right div a {
     text-decoration: none;
 }
-.carousel-inner {
-    /* display: flex; */
-/*    justify-content: center;
-    gap: 20px;*/
-}
 
 .card-item {
     flex: 1;
@@ -53,13 +48,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css
 
 .header-bottom {
     background-color: rgb(126, 165, 238);
-    border-radius: 5px;
 }
-
-/*.dropdown {
-    position: relative;
-    display: inline-block;
-}*/
 
 .container.header-bottom {
     display: flex;

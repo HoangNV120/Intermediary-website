@@ -6,7 +6,7 @@ package DAO;
 
 import Model.User;
 import java.sql.SQLException;
-import java.util.ArrayList;
+import java.util.*;
 import utils.Encryption;
 
 /**
@@ -31,9 +31,8 @@ public class UserDAO extends MyDAO {
     }
 
     public User login(String accountName, String password) {
-        xSql = "select * from User where username = ? and password = ?";
+        xSql = "SELECT * FROM User where User.username = ? and User.password = ?";
         try {
-            xSql = "SELECT * FROM User where User.username = ? and User.password = ?";
             ps = con.prepareStatement(xSql);
             ps.setString(1, accountName);
             ps.setString(2, password);
@@ -100,9 +99,6 @@ public class UserDAO extends MyDAO {
         }
     }
 
-       
-
-
     public String getEmailByUsername(String username) {
         xSql = "select User.gmail from User where User.username = ?";
         try {
@@ -144,10 +140,10 @@ public class UserDAO extends MyDAO {
     }
 
     public User getUserbyId(int id) {
-        xSql = "select * from user where id =?";
+        xSql = "select * from user where id =?;";
         try {
             ps = con.prepareStatement(xSql);
-            ps.setInt(id, 1);
+            ps.setInt(1, id);
             rs = ps.executeQuery();
             while (rs.next()) {
                 return new User(rs.getInt(1), rs.getTimestamp(2), rs.getTimestamp(3), rs.getString(4), rs.getString(5),
@@ -159,7 +155,7 @@ public class UserDAO extends MyDAO {
         }
         return null;
     }
-    
+
     public User getUserByUsername(String username) {
         xSql = "select * from user where username =?";
         try {
@@ -195,19 +191,96 @@ public class UserDAO extends MyDAO {
             ps.close();
         } catch (SQLException e) {
         }
+
+    }
+//    int indexPage, int recordsPerPage
+
+    public ArrayList<User> getAllUserInformation() {
+        ArrayList<User> list = new ArrayList<>();
+        User u = null;
+        // tính offset để set tối đa bao nhiêu bản ghi có thể hiển thị trong 1 trang
+//        int offset = (indexPage - 1) * recordsPerPage;
+
+        xSql = "SELECT * \n"
+                + "FROM `user`\n"
+                + "where isDeleted = 0\n"
+                + "order by id \n";
+//                + "limit ? offset ?;";
+        try {
+            ps = con.prepareStatement(xSql);
+//            ps.setInt(1, recordsPerPage);
+//            ps.setInt(2, offset);
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                u = new User(rs.getInt(1), rs.getTimestamp(2), rs.getTimestamp(3), rs.getString(4), rs.getString(5),
+                        rs.getString(6), rs.getInt(7), rs.getString(8), rs.getString(9), rs.getDouble(10), rs.getString(11),
+                        rs.getString(12), rs.getTimestamp(13));
+                list.add(u);
+            }
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+        return list;
+    }
+
+    public int countAllUser() {
+        xSql = "select count(*) from user;";
+
+        try {
+            ps = con.prepareStatement(xSql);
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                return rs.getInt(1);
+            }
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+        return 0;
+    }
+
+    public void deleteAnUser(int id) {
+        xSql = "update user\n"
+                + "set `isDeleted` = 1\n"
+                + "where id = ?;";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setInt(1, id);
+            ps.executeUpdate();
+            ps.close();
+
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
+
+    public void updateUserWallet(String username, double newBalance) {
+        xSql = "UPDATE User\n"
+                + "SET wallet = ?\n"
+                + "WHERE username = ?";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setDouble(1, newBalance);
+            ps.setString(2, username);
+            ps.executeUpdate();
+            ps.close();
+        } catch (Exception e) {
+            System.out.println(e);
+        }
     }
 
     public static void main(String[] args) {
 //        UserDAO dao = new UserDAO();
 //        //test case for Encryption
 //        Encryption encrypt = new Encryption();
-//        String username = "vvv";
-//        String password = "1111";
-////
-////        //Mã hoá mật khẩu nhập vào
+//        String username = "admin";
+//        String password = "123";
+//
+//        //Mã hoá mật khẩu nhập vào
 //        String encryptedPass = encrypt.toSHA1(password);
 ////        User user = new User();
-////        
+//            for (int i = 0; i < 20; i++) {
+//            System.out.println(dao.getUserbyId(i));
+//        }
 ////        //kiểm tra pass được encrypt có khớp với pass trong database hay không?
 //        if (encryptedPass == dao.getHashedPassword(username, encryptedPass)) {
 //            System.out.println("true");
@@ -222,16 +295,14 @@ public class UserDAO extends MyDAO {
 //        for (User obj : userList) {
 //            System.out.println(obj);
 //        }
-
+//     dao.insertNewAccount(username, encryptedPass, "intermediarysystem1755@gmail.com");
 //        User anUser = dao.login("u", "123");
 //        System.out.println(anUser);
-
 //        User user = dao.login("peterparker", "234211");
 //        System.out.println(user);
-
 //      dao.updateInformationbyId("Tô Trọng Nghĩa", "0985783409", "fdfddf", "tonghia2003@gmail.com", "1");
-
 //        boolean checkUserNameExist = dao.checkUserNameExist("xx");
+//        dao.updateUserWallet("user1", 9029.0);
     }
 
 }

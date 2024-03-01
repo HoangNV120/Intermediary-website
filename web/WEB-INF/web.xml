@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <web-app version="3.1" xmlns="http://xmlns.jcp.org/xml/ns/javaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd">
+    <filter>
+        <filter-name>Authentication</filter-name>
+        <filter-class>filter.Authentication</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>Authentication</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
     <servlet>
         <servlet-name>Captcha</servlet-name>
         <servlet-class>Controller.Captcha</servlet-class>
@@ -39,6 +47,54 @@
     <servlet>
         <servlet-name>UpdatePasswordController</servlet-name>
         <servlet-class>Controller.UpdatePasswordController</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>PublicMarketController</servlet-name>
+        <servlet-class>Controller.PublicMarketController</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>TransactionManagementController</servlet-name>
+        <servlet-class>Controller.TransactionManagementController</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>UserInformationController</servlet-name>
+        <servlet-class>Controller.UserInformationController</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>MySellOrderController</servlet-name>
+        <servlet-class>Controller.MySellOrderController</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>DeleteUserController</servlet-name>
+        <servlet-class>Controller.DeleteUserController</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>ProductDetailController</servlet-name>
+        <servlet-class>Controller.ProductDetailController</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>MyPurchaseOrderController</servlet-name>
+        <servlet-class>Controller.MyPurchaseOrderController</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>Error401Controller</servlet-name>
+        <servlet-class>Controller.Error401Controller</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>Error404Controller</servlet-name>
+        <servlet-class>Controller.Error404Controller</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>OrderCreatedController</servlet-name>
+        <servlet-class>Controller.OrderCreatedController</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>NewProductController</servlet-name>
+        <servlet-class>Controller.NewProductController</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>PublicMarketFilterController</servlet-name>
+        <servlet-class>Controller.PublicMarketFilterController</servlet-class>
     </servlet>
     <servlet-mapping>
         <servlet-name>Captcha</servlet-name>
@@ -104,9 +160,61 @@
         <servlet-name>UpdatePasswordController</servlet-name>
         <url-pattern>/updatepassword</url-pattern>
     </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>PublicMarketController</servlet-name>
+        <url-pattern>/publicmarket</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>TransactionManagementController</servlet-name>
+        <url-pattern>/transactionmanagement</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>UserInformationController</servlet-name>
+        <url-pattern>/userinformation</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>MySellOrderController</servlet-name>
+        <url-pattern>/sell</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>DeleteUserController</servlet-name>
+        <url-pattern>/deleteuser</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>ProductDetailController</servlet-name>
+        <url-pattern>/productdetail</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>MyPurchaseOrderController</servlet-name>
+        <url-pattern>/purchase</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>Error401Controller</servlet-name>
+        <url-pattern>/401</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>Error404Controller</servlet-name>
+        <url-pattern>/404</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>OrderCreatedController</servlet-name>
+        <url-pattern>/ordercreated</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>NewProductController</servlet-name>
+        <url-pattern>/newproduct</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>PublicMarketFilterController</servlet-name>
+        <url-pattern>/publicmarketfilter</url-pattern>
+    </servlet-mapping>
     <session-config>
         <session-timeout>
             30
         </session-timeout>
     </session-config>
+    <error-page>
+        <error-code>404</error-code>
+        <location>/404.jsp</location>
+    </error-page>
 </web-app>

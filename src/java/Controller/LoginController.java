@@ -101,13 +101,6 @@ public class LoginController extends HttpServlet {
 
         //So sánh captcha người dùng nhập vào với captcha của session hiện tại
         if (captchaInput.equals(captchas)) {//nhập đúng captcha
-//            if (ss.getAttribute("captchas") == null) {//kiểm tra hiệu lực của captcha
-//                ss.removeAttribute("captchas");//nếu đã hết hiệu lực thì remove captcha đó
-//                request.setAttribute("message", "Mã captcha đã hết hiệu lực. Vui lòng nhập mã mới");
-//                request.getRequestDispatcher("LoginPage.jsp").forward(request, response);
-//                return;
-//            }
-            //
             //Đăng nhập tài khoản với mật khẩu là password đã được hash từ inputted password
 
             if (anAccount == null) {//Sai tài khoản hoặc mật khẩu
@@ -125,7 +118,8 @@ public class LoginController extends HttpServlet {
 //                    request.getRequestDispatcher("HomePage.jsp").forward(request, response);
                     session.removeAttribute("captchas");
                     response.sendRedirect(request.getContextPath() + "/homepage");//vẫn chuyển hướng tới homepage nhưng với context path là /homepage thay vì /login
-                } else {
+                } 
+                if(anAccount.getRole() == 0){
                     HttpSession session = request.getSession();
                     session.setAttribute("accountSession", "0");
                     session.setAttribute("account", anAccount);
