@@ -4,9 +4,9 @@
  */
 package Controller;
 
-import DAO.PaymentDAO;
+import DAO.TransactionDAO;
 import DAO.UserDAO;
-import Model.Payment;
+import Model.Transaction;
 import Model.User;
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -67,20 +67,20 @@ public class TransactionManagementController extends HttpServlet {
         HttpSession session = request.getSession();
         User accountAttribute = (User) session.getAttribute("account");
         System.out.println(accountAttribute.getFullName());//ok
-        PaymentDAO paymentDao = new PaymentDAO();
+        TransactionDAO paymentDao = new TransactionDAO();
         UserDAO userDao = new UserDAO();
 
         String currentPage = request.getParameter("currentPage");
         int recordsPerPage = 10;
 
         //Hiển thị tất cả bản ghi của người đăng nhập hiện tại
-        ArrayList<Payment> paymentList1 = paymentDao.getUserTransactionHistoryById(accountAttribute.getUserId(), currentPage, recordsPerPage);
+        ArrayList<Transaction> transactionList1 = paymentDao.getUserTransactionHistoryById(accountAttribute.getUserId(), currentPage, recordsPerPage);
         StringBuilder htmlBuilder = new StringBuilder();
 
-        for (Payment o : paymentList1) {
+        for (Transaction o : transactionList1) {
             User anUser = userDao.getUserbyId(o.getCreatedBy());
             htmlBuilder.append("<tr class=\"text-center\">\n")
-                    .append("    <td>").append(o.getTransactionNo()).append("</td>\n")
+                    .append("    <td>").append(o.getId()).append("</td>\n")
                     .append("    <td>").append(o.getAmount()).append("</td>\n");
 
             if (!o.isType()) {
@@ -100,18 +100,18 @@ public class TransactionManagementController extends HttpServlet {
                     .append("    <td>").append(o.getUpdatedAt()).append("</td>\n");
             //                        .append("    <td><a class=\"text-decoration-none\" href=\"#\">Chi tiết</a></td>\n")
 // Thay thế thẻ <a> Chi tiết bằng thẻ <button>
-                htmlBuilder.append("    <td><button type=\"button\" class=\"btn btn-outline-success\" data-bs-toggle=\"modal\" data-bs-target=\"#exampleModal").append(o.getTransactionNo()).append("\">Chi tiết</button></td>\n");
+                htmlBuilder.append("    <td><button type=\"button\" class=\"btn btn-outline-success\" data-bs-toggle=\"modal\" data-bs-target=\"#exampleModal").append(o.getId()).append("\">Chi tiết</button></td>\n");
 
 // Modal được thêm vào sau phần HTML để nằm bên ngoài vòng lặp, chỉ hiển thị nội dung Modal tương ứng với dòng được chọn
-                htmlBuilder.append("<div class=\"modal fade\" id=\"exampleModal").append(o.getTransactionNo()).append("\" tabindex=\"-1\" aria-labelledby=\"exampleModalLabel").append(o.getTransactionNo()).append("\" aria-hidden=\"true\">\n")
+                htmlBuilder.append("<div class=\"modal fade\" id=\"exampleModal").append(o.getId()).append("\" tabindex=\"-1\" aria-labelledby=\"exampleModalLabel").append(o.getId()).append("\" aria-hidden=\"true\">\n")
                         .append("    <div class=\"modal-dialog\">\n")
                         .append("        <div class=\"modal-content\">\n")
                         .append("            <div class=\"modal-header\">\n")
-                        .append("                <h1 class=\"modal-title fs-5\" id=\"exampleModalLabel").append(o.getTransactionNo()).append("\">Giao dịch số ").append(o.getId()).append("</h1>\n")
+                        .append("                <h1 class=\"modal-title fs-5\" id=\"exampleModalLabel").append(o.getId()).append("\">Giao dịch số ").append(o.getId()).append("</h1>\n")
                         .append("                <button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"modal\" aria-label=\"Close\"></button>\n")
                         .append("            </div>\n")
                         .append("            <div class=\"modal-body\">\n")
-                        .append("                <div>Mã giao dịch: ").append(o.getTransactionNo()).append("</div>\n"
+                        .append("                <div>Mã giao dịch: ").append(o.getId()).append("</div>\n"
                         + "                        <div>Số tiền: ").append(o.getAmount()).append("</div>\n");
                 if (!o.isType()) {
                     htmlBuilder.append("    <div>Loại giao dịch: Trừ tiền</div>\n");
@@ -155,7 +155,7 @@ public class TransactionManagementController extends HttpServlet {
         response.setContentType("text/html;charset=UTF-8");
         PrintWriter out = response.getWriter();
 
-        PaymentDAO paymentDao = new PaymentDAO();
+        TransactionDAO paymentDao = new TransactionDAO();
         UserDAO userDao = new UserDAO();
 
         String optionType = request.getParameter("optionType");
@@ -170,13 +170,13 @@ public class TransactionManagementController extends HttpServlet {
         
             // Tìm kiếm và lấy dữ liệu từ cơ sở dữ liệu dựa trên các trường được chọn
             if (optionType != null && !optionType.isEmpty()) {
-                ArrayList<Payment> paymentList1 = paymentDao.getUserTransactionHistoryByTypeOfProduct(optionType, currentPage, recordsPerPage, account);
+                ArrayList<Transaction> transactionList1 = paymentDao.getUserTransactionHistoryByTypeOfProduct(optionType, currentPage, recordsPerPage, account);
                 StringBuilder htmlBuilder = new StringBuilder();
 
-                for (Payment o : paymentList1) {
+                for (Transaction o : transactionList1) {
                     User anUser = userDao.getUserbyId(o.getCreatedBy());
                     htmlBuilder.append("<tr class=\"text-center\">\n")
-                            .append("    <td>").append(o.getTransactionNo()).append("</td>\n")
+                            .append("    <td>").append(o.getId()).append("</td>\n")
                             .append("    <td>").append(o.getAmount()).append("</td>\n");
 
                     if (!o.isType()) {
@@ -196,18 +196,18 @@ public class TransactionManagementController extends HttpServlet {
                             .append("    <td>").append(o.getUpdatedAt()).append("</td>\n");
                     //                        .append("    <td><a class=\"text-decoration-none\" href=\"#\">Chi tiết</a></td>\n")
 // Thay thế thẻ <a> Chi tiết bằng thẻ <button>
-                htmlBuilder.append("    <td><button type=\"button\" class=\"btn btn-outline-success\" data-bs-toggle=\"modal\" data-bs-target=\"#exampleModal").append(o.getTransactionNo()).append("\">Chi tiết</button></td>\n");
+                htmlBuilder.append("    <td><button type=\"button\" class=\"btn btn-outline-success\" data-bs-toggle=\"modal\" data-bs-target=\"#exampleModal").append(o.getId()).append("\">Chi tiết</button></td>\n");
 
 // Modal được thêm vào sau phần HTML để nằm bên ngoài vòng lặp, chỉ hiển thị nội dung Modal tương ứng với dòng được chọn
-                htmlBuilder.append("<div class=\"modal fade\" id=\"exampleModal").append(o.getTransactionNo()).append("\" tabindex=\"-1\" aria-labelledby=\"exampleModalLabel").append(o.getTransactionNo()).append("\" aria-hidden=\"true\">\n")
+                htmlBuilder.append("<div class=\"modal fade\" id=\"exampleModal").append(o.getId()).append("\" tabindex=\"-1\" aria-labelledby=\"exampleModalLabel").append(o.getId()).append("\" aria-hidden=\"true\">\n")
                         .append("    <div class=\"modal-dialog\">\n")
                         .append("        <div class=\"modal-content\">\n")
                         .append("            <div class=\"modal-header\">\n")
-                        .append("                <h1 class=\"modal-title fs-5\" id=\"exampleModalLabel").append(o.getTransactionNo()).append("\">Giao dịch số ").append(o.getId()).append("</h1>\n")
+                        .append("                <h1 class=\"modal-title fs-5\" id=\"exampleModalLabel").append(o.getId()).append("\">Giao dịch số ").append(o.getId()).append("</h1>\n")
                         .append("                <button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"modal\" aria-label=\"Close\"></button>\n")
                         .append("            </div>\n")
                         .append("            <div class=\"modal-body\">\n")
-                        .append("                <div>Mã giao dịch: ").append(o.getTransactionNo()).append("</div>\n"
+                        .append("                <div>Mã giao dịch: ").append(o.getId()).append("</div>\n"
                         + "                        <div>Số tiền: ").append(o.getAmount()).append("</div>\n");
                 if (!o.isType()) {
                     htmlBuilder.append("    <div>Loại giao dịch: Trừ tiền</div>\n");
@@ -237,14 +237,14 @@ public class TransactionManagementController extends HttpServlet {
                 out.println(htmlBuilder.toString());
 
             } else if (priceFrom != null && priceTo != null && !priceFrom.isEmpty() && !priceTo.isEmpty()) {
-                ArrayList<Payment> paymentList2 = paymentDao.getUserTransactionHistoryByPriceOfProduct(priceFrom, priceTo, currentPage, recordsPerPage, account);
+                ArrayList<Transaction> transactionList2 = paymentDao.getUserTransactionHistoryByPriceOfProduct(priceFrom, priceTo, currentPage, recordsPerPage, account);
                 // Kiểm tra xem có đủ bản ghi hay không
                 StringBuilder htmlBuilder = new StringBuilder();
 
-                for (Payment o : paymentList2) {
+                for (Transaction o : transactionList2) {
                     User anUser = userDao.getUserbyId(o.getCreatedBy());
                     htmlBuilder.append("<tr class=\"text-center\">\n")
-                            .append("    <td>").append(o.getTransactionNo()).append("</td>\n")
+                            .append("    <td>").append(o.getId()).append("</td>\n")
                             .append("    <td>").append(o.getAmount()).append("</td>\n");
 
                     if (!o.isType()) {
@@ -264,18 +264,18 @@ public class TransactionManagementController extends HttpServlet {
                             .append("    <td>").append(o.getUpdatedAt()).append("</td>\n");
                     //                        .append("    <td><a class=\"text-decoration-none\" href=\"#\">Chi tiết</a></td>\n")
 // Thay thế thẻ <a> Chi tiết bằng thẻ <button>
-                htmlBuilder.append("    <td><button type=\"button\" class=\"btn btn-outline-success\" data-bs-toggle=\"modal\" data-bs-target=\"#exampleModal").append(o.getTransactionNo()).append("\">Chi tiết</button></td>\n");
+                htmlBuilder.append("    <td><button type=\"button\" class=\"btn btn-outline-success\" data-bs-toggle=\"modal\" data-bs-target=\"#exampleModal").append(o.getId()).append("\">Chi tiết</button></td>\n");
 
 // Modal được thêm vào sau phần HTML để nằm bên ngoài vòng lặp, chỉ hiển thị nội dung Modal tương ứng với dòng được chọn
-                htmlBuilder.append("<div class=\"modal fade\" id=\"exampleModal").append(o.getTransactionNo()).append("\" tabindex=\"-1\" aria-labelledby=\"exampleModalLabel").append(o.getTransactionNo()).append("\" aria-hidden=\"true\">\n")
+                htmlBuilder.append("<div class=\"modal fade\" id=\"exampleModal").append(o.getId()).append("\" tabindex=\"-1\" aria-labelledby=\"exampleModalLabel").append(o.getId()).append("\" aria-hidden=\"true\">\n")
                         .append("    <div class=\"modal-dialog\">\n")
                         .append("        <div class=\"modal-content\">\n")
                         .append("            <div class=\"modal-header\">\n")
-                        .append("                <h1 class=\"modal-title fs-5\" id=\"exampleModalLabel").append(o.getTransactionNo()).append("\">Giao dịch số ").append(o.getId()).append("</h1>\n")
+                        .append("                <h1 class=\"modal-title fs-5\" id=\"exampleModalLabel").append(o.getId()).append("\">Giao dịch số ").append(o.getId()).append("</h1>\n")
                         .append("                <button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"modal\" aria-label=\"Close\"></button>\n")
                         .append("            </div>\n")
                         .append("            <div class=\"modal-body\">\n")
-                        .append("                <div>Mã giao dịch: ").append(o.getTransactionNo()).append("</div>\n"
+                        .append("                <div>Mã giao dịch: ").append(o.getId()).append("</div>\n"
                         + "                        <div>Số tiền: ").append(o.getAmount()).append("</div>\n");
                 if (!o.isType()) {
                     htmlBuilder.append("    <div>Loại giao dịch: Trừ tiền</div>\n");
@@ -303,13 +303,13 @@ public class TransactionManagementController extends HttpServlet {
                 }
                 out.println(htmlBuilder.toString());
             } else if (transactionType != null && !transactionType.isEmpty()) {
-                ArrayList<Payment> paymentList3 = paymentDao.getUserTransactionHistoryByTypeOfTransaction(transactionType, currentPage, recordsPerPage, account);
+                ArrayList<Transaction> transactionList3 = paymentDao.getUserTransactionHistoryByTypeOfTransaction(transactionType, currentPage, recordsPerPage, account);
                 StringBuilder htmlBuilder = new StringBuilder();
 
-                for (Payment o : paymentList3) {
+                for (Transaction o : transactionList3) {
                     User anUser = userDao.getUserbyId(o.getCreatedBy());
                     htmlBuilder.append("<tr class=\"text-center\">\n")
-                            .append("    <td>").append(o.getTransactionNo()).append("</td>\n")
+                            .append("    <td>").append(o.getId()).append("</td>\n")
                             .append("    <td>").append(o.getAmount()).append("</td>\n");
 
                     if (!o.isType()) {
@@ -329,18 +329,18 @@ public class TransactionManagementController extends HttpServlet {
                             .append("    <td>").append(o.getUpdatedAt()).append("</td>\n");
                     //                        .append("    <td><a class=\"text-decoration-none\" href=\"#\">Chi tiết</a></td>\n")
 // Thay thế thẻ <a> Chi tiết bằng thẻ <button>
-                htmlBuilder.append("    <td><button type=\"button\" class=\"btn btn-outline-success\" data-bs-toggle=\"modal\" data-bs-target=\"#exampleModal").append(o.getTransactionNo()).append("\">Chi tiết</button></td>\n");
+                htmlBuilder.append("    <td><button type=\"button\" class=\"btn btn-outline-success\" data-bs-toggle=\"modal\" data-bs-target=\"#exampleModal").append(o.getId()).append("\">Chi tiết</button></td>\n");
 
 // Modal được thêm vào sau phần HTML để nằm bên ngoài vòng lặp, chỉ hiển thị nội dung Modal tương ứng với dòng được chọn
-                htmlBuilder.append("<div class=\"modal fade\" id=\"exampleModal").append(o.getTransactionNo()).append("\" tabindex=\"-1\" aria-labelledby=\"exampleModalLabel").append(o.getTransactionNo()).append("\" aria-hidden=\"true\">\n")
+                htmlBuilder.append("<div class=\"modal fade\" id=\"exampleModal").append(o.getId()).append("\" tabindex=\"-1\" aria-labelledby=\"exampleModalLabel").append(o.getId()).append("\" aria-hidden=\"true\">\n")
                         .append("    <div class=\"modal-dialog\">\n")
                         .append("        <div class=\"modal-content\">\n")
                         .append("            <div class=\"modal-header\">\n")
-                        .append("                <h1 class=\"modal-title fs-5\" id=\"exampleModalLabel").append(o.getTransactionNo()).append("\">Giao dịch số ").append(o.getId()).append("</h1>\n")
+                        .append("                <h1 class=\"modal-title fs-5\" id=\"exampleModalLabel").append(o.getId()).append("\">Giao dịch số ").append(o.getId()).append("</h1>\n")
                         .append("                <button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"modal\" aria-label=\"Close\"></button>\n")
                         .append("            </div>\n")
                         .append("            <div class=\"modal-body\">\n")
-                        .append("                <div>Mã giao dịch: ").append(o.getTransactionNo()).append("</div>\n"
+                        .append("                <div>Mã giao dịch: ").append(o.getId()).append("</div>\n"
                         + "                        <div>Số tiền: ").append(o.getAmount()).append("</div>\n");
                 if (!o.isType()) {
                     htmlBuilder.append("    <div>Loại giao dịch: Trừ tiền</div>\n");
@@ -369,13 +369,13 @@ public class TransactionManagementController extends HttpServlet {
 
                 out.println(htmlBuilder.toString());
             } else if (productName != null && !productName.isEmpty()) {
-                ArrayList<Payment> paymentList4 = paymentDao.getUserTransactionHistoryByNameOfProduct(productName, currentPage, recordsPerPage, account);
+                ArrayList<Transaction> transactionList4 = paymentDao.getUserTransactionHistoryByNameOfProduct(productName, currentPage, recordsPerPage, account);
                 StringBuilder htmlBuilder = new StringBuilder();
 
-                for (Payment o : paymentList4) {
+                for (Transaction o : transactionList4) {
                     User anUser = userDao.getUserbyId(o.getCreatedBy());
                     htmlBuilder.append("<tr class=\"text-center\">\n")
-                            .append("    <td>").append(o.getTransactionNo()).append("</td>\n")
+                            .append("    <td>").append(o.getId()).append("</td>\n")
                             .append("    <td>").append(o.getAmount()).append("</td>\n");
 
                     if (!o.isType()) {
@@ -395,18 +395,18 @@ public class TransactionManagementController extends HttpServlet {
                             .append("    <td>").append(o.getUpdatedAt()).append("</td>\n");
                     //                        .append("    <td><a class=\"text-decoration-none\" href=\"#\">Chi tiết</a></td>\n")
 // Thay thế thẻ <a> Chi tiết bằng thẻ <button>
-                htmlBuilder.append("    <td><button type=\"button\" class=\"btn btn-outline-success\" data-bs-toggle=\"modal\" data-bs-target=\"#exampleModal").append(o.getTransactionNo()).append("\">Chi tiết</button></td>\n");
+                htmlBuilder.append("    <td><button type=\"button\" class=\"btn btn-outline-success\" data-bs-toggle=\"modal\" data-bs-target=\"#exampleModal").append(o.getId()).append("\">Chi tiết</button></td>\n");
 
 // Modal được thêm vào sau phần HTML để nằm bên ngoài vòng lặp, chỉ hiển thị nội dung Modal tương ứng với dòng được chọn
-                htmlBuilder.append("<div class=\"modal fade\" id=\"exampleModal").append(o.getTransactionNo()).append("\" tabindex=\"-1\" aria-labelledby=\"exampleModalLabel").append(o.getTransactionNo()).append("\" aria-hidden=\"true\">\n")
+                htmlBuilder.append("<div class=\"modal fade\" id=\"exampleModal").append(o.getId()).append("\" tabindex=\"-1\" aria-labelledby=\"exampleModalLabel").append(o.getId()).append("\" aria-hidden=\"true\">\n")
                         .append("    <div class=\"modal-dialog\">\n")
                         .append("        <div class=\"modal-content\">\n")
                         .append("            <div class=\"modal-header\">\n")
-                        .append("                <h1 class=\"modal-title fs-5\" id=\"exampleModalLabel").append(o.getTransactionNo()).append("\">Giao dịch số ").append(o.getId()).append("</h1>\n")
+                        .append("                <h1 class=\"modal-title fs-5\" id=\"exampleModalLabel").append(o.getId()).append("\">Giao dịch số ").append(o.getId()).append("</h1>\n")
                         .append("                <button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"modal\" aria-label=\"Close\"></button>\n")
                         .append("            </div>\n")
                         .append("            <div class=\"modal-body\">\n")
-                        .append("                <div>Mã giao dịch: ").append(o.getTransactionNo()).append("</div>\n"
+                        .append("                <div>Mã giao dịch: ").append(o.getId()).append("</div>\n"
                         + "                        <div>Số tiền: ").append(o.getAmount()).append("</div>\n");
                 if (!o.isType()) {
                     htmlBuilder.append("    <div>Loại giao dịch: Trừ tiền</div>\n");
