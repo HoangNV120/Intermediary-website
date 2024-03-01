@@ -53,7 +53,7 @@ public class ProductDetailController extends HttpServlet {
 
 
 
-        Product p = getProductCreateByName(pDAO.getProductInformation(pId));
+        Product p = getProductCreateByName(pDAO.getProductInformation(pid));
 
         String jsonResult = new Gson().toJson(p);
 
