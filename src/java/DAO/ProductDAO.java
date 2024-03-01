@@ -282,6 +282,7 @@ public ArrayList<Product> getAllProductByPriceFromTo(String priceFrom, String pr
          xSql += " AND not exists (select 1 from Correspond c where c.pId = p.pId)";
          xSql += " AND p.createdBy <> ?";
         try {
+
             ps = con.prepareStatement(xSql);
             if (!productName.isEmpty()) {
                 ps.setString(paramIndex, '%' + productName + '%');
@@ -314,6 +315,34 @@ public ArrayList<Product> getAllProductByPriceFromTo(String priceFrom, String pr
             System.out.println(e);
         }
         return list;
+
+    }
+    
+    public void insertNewProduct(String name, String description, boolean feePayer,
+           boolean isPrivate, String hiddenField, double price, String contact, String type, boolean isDeleted, int createdBy ) {
+        xSql = "INSERT INTO `Product` (`pId`, `name`, `description`, `feePayer`, `isPrivate`, `hiddenField`, `price`, `contact`, `type`, `isDeleted`, `createdBy`)\n"
+                + "values (?,  ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
+        try{
+            xSql = "INSERT INTO `Product` (`pId`, `name`, `description`, `feePayer`, `isPrivate`, `hiddenField`, `price`, `contact`, `type`, `isDeleted`, `createdBy`)\n"
+                + "values (?,  ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
+        try{
+            ps = con.prepareStatement(xSql);
+            ps.setString(1, uuidString.generateUUID());
+            ps.setString(2, name);
+            ps.setString(3, description);
+            ps.setBoolean(4, feePayer);
+            ps.setBoolean(5, isPrivate);
+            ps.setString(6, hiddenField);
+            ps.setDouble(7, price);
+            ps.setString(8, contact);
+            ps.setString(9, type);
+            ps.setBoolean(10, isDeleted);
+            ps.setInt(11, createdBy);
+            ps.executeUpdate();
+            ps.close();
+        }catch(Exception e){
+            System.out.println(e);
+        } 
 
     }
     

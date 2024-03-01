@@ -90,6 +90,14 @@ public class ProductDetailController extends HttpServlet {
      *
      * @return a String containing servlet description
      */
+        private Product getProductCreateByName(Product product) {
+        int userId = product.getCreatedBy();
+        UserDAO userDAO = new UserDAO();
+        User user = userDAO.getUserbyId(userId);
+        product.setUser(user);
+        return product;
+
+    }
     @Override
     public String getServletInfo() {
         return "Short description";
