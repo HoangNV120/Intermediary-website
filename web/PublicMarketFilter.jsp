@@ -85,7 +85,7 @@
             });
             function searchOnlyProductType() {
                 $.ajax({
-                    url: 'publicmarket',
+                    url: 'publicmarketfilter',
                     type: 'GET',
                     data: {
                         productType: productType
@@ -108,6 +108,7 @@
                     callback: function (data, pagination) {
                         $('#data-container').empty();
                         $.each(data, function (index, product) {
+                            let user = product.user;
                             let imageUrl = getImageUrlByType(product.type);
                             let tableHtml = '';
                             tableHtml += '<div class="col-md-3 mb-4">';
@@ -115,7 +116,7 @@
                             tableHtml += '<img style="height: 65%" src="' + imageUrl + '" class="card-img-left img-fluid" alt="...">';
                             tableHtml += '<div class="card-body">';
                             tableHtml += '<h5 class="card-title">Tên sản phẩm:' + product.name + ' </h5>';
-                            tableHtml += '<p class="card-text">Người bán: ' + product.createdBy + '</p>';
+                            tableHtml += '<p class="card-text">Người bán: ' + user.fullName + '</p>';
                             tableHtml += '<p class="card-text product-description" id="productDescription_' + product.id + '"> Mô tả:' + product.description + '</p>';
                             tableHtml += '<p class="card-text">Giá:' + product.price + ' </p>';
                             tableHtml += '<button type="button" value="' + product.id + '" class=\"btn btn-outline-success d-block text-center product-detail\" data-bs-toggle=\"modal\" data-bs-target=\"#openProductDetail\">Chi tiết</button>';
@@ -154,6 +155,7 @@
                         pid: pid
                     },
                     success: function (product) {
+                        let user = product.user;
                         let detail = document.getElementById('productDetail');
                         let detailHtml = '';
                         if (product !== null) {

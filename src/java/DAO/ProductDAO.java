@@ -329,9 +329,6 @@ public class ProductDAO extends MyDAO {
         xSql = "INSERT INTO `Product` (`pId`, `name`, `description`, `feePayer`, `isPrivate`, `hiddenField`, `price`, `contact`, `type`, `isDeleted`, `createdBy`)\n"
                 + "values (?,  ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
         try{
-            xSql = "INSERT INTO `Product` (`pId`, `name`, `description`, `feePayer`, `isPrivate`, `hiddenField`, `price`, `contact`, `type`, `isDeleted`, `createdBy`)\n"
-                + "values (?,  ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
-        try{
             ps = con.prepareStatement(xSql);
             ps.setString(1, uuidString.generateUUID());
             ps.setString(2, name);
