@@ -19,7 +19,6 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.Queue;
 
@@ -82,7 +81,7 @@ public class OrderCreatedController extends HttpServlet {
 
                 //--------------tạo đơn mua của tôi-------------------------
                 ProductDAO dao = new ProductDAO();
-                Product product = dao.getProductInformation(Integer.valueOf(productId));
+                Product product = dao.getProductInformation(productId);
 
                 //mặc định là ở trạng thái sẵn sàng giao dịch (1) (sau khi sản phẩm được đăng lên)
                 //sau khi ấn "Mua" => Tạo bản ghi mới vào order, correspond
