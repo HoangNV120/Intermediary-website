@@ -187,14 +187,14 @@ public ArrayList<Product> getAllProductByPriceFromTo(String priceFrom, String pr
 }
 
 
-    public Product getProductInformation(int pid) {
+    public Product getProductInformation(String pid) {
 
         xSql = "select * from product\n"
                 + "where pid = ?;";
 
         try {
             ps = con.prepareStatement(xSql);
-            ps.setInt(1, pid);
+            ps.setString(1, pid);
             rs = ps.executeQuery();
             while (rs.next()) {
                 return new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getString(8), rs.getString(9), rs.getBoolean(10), rs.getInt(11), rs.getTimestamp(12), rs.getTimestamp(13), rs.getTimestamp(14));
@@ -333,7 +333,7 @@ public ArrayList<Product> getAllProductByPriceFromTo(String priceFrom, String pr
         for (Product product : pdList) {
             System.out.println(product);
         }
-        Product pd = dao.getProductInformation(1);
+        Product pd = dao.getProductInformation("1");
         System.out.println(pd);
 
 //    OrderDAO orderdao = new OrderDAO();

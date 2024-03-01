@@ -51,9 +51,7 @@ public class ProductDetailController extends HttpServlet {
 
         String pId = request.getParameter("pid");
 
-        int pid = Integer.parseInt(pId);
-
-        Product p = pDAO.getProductInformation(pid);
+        Product p = getProductCreateByName(pDAO.getProductInformation(pId));
 
         String jsonResult = new Gson().toJson(p);
 
@@ -73,6 +71,15 @@ public class ProductDetailController extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+
+    }
+
+    private Product getProductCreateByName(Product product) {
+        int userId = product.getCreatedBy();
+        UserDAO userDAO = new UserDAO();
+        User user = userDAO.getUserbyId(userId);
+        product.setUser(user);
+        return product;
 
     }
 

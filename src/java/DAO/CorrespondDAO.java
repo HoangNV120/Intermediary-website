@@ -28,6 +28,16 @@ public class CorrespondDAO extends MyDAO{
         }
         return list;
     }
+    public void deleteAnRecordOfCorrespondByOrderId(String orderId){
+        xSql = "DELETE FROM Correspond WHERE oId = ?";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setString(1, orderId);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println(e);
+        }
+    }
     
     public static void main(String[] args) {
         CorrespondDAO dao = new CorrespondDAO();

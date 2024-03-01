@@ -58,11 +58,6 @@
                 <div class="modal-content">
 
                     <div class="modal-body" id="productDetail">
-
-                        <!--                    <div class="modal-footer">
-                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
-                                                <button type="button" class="btn btn-success" id="">Mua</button>
-                                            </div>-->
                     </div>
                 </div>
             </div>
@@ -85,7 +80,7 @@
             });
             function searchOnlyProductType() {
                 $.ajax({
-                    url: 'publicmarket',
+                    url: 'publicmarketfilter',
                     type: 'GET',
                     data: {
                         productType: productType
@@ -108,6 +103,7 @@
                     callback: function (data, pagination) {
                         $('#data-container').empty();
                         $.each(data, function (index, product) {
+                            let user = product.user;
                             let imageUrl = getImageUrlByType(product.type);
                             let tableHtml = '';
                             tableHtml += '<div class="col-md-3 mb-4">';
@@ -115,7 +111,7 @@
                             tableHtml += '<img style="height: 65%" src="' + imageUrl + '" class="card-img-left img-fluid" alt="...">';
                             tableHtml += '<div class="card-body">';
                             tableHtml += '<h5 class="card-title">Tên sản phẩm:' + product.name + ' </h5>';
-                            tableHtml += '<p class="card-text">Người bán: ' + product.createdBy + '</p>';
+                            tableHtml += '<p class="card-text">Người bán: ' + user.fullName + '</p>';
                             tableHtml += '<p class="card-text product-description" id="productDescription_' + product.id + '"> Mô tả:' + product.description + '</p>';
                             tableHtml += '<p class="card-text">Giá:' + product.price + ' </p>';
                             tableHtml += '<button type="button" value="' + product.id + '" class=\"btn btn-outline-success d-block text-center product-detail\" data-bs-toggle=\"modal\" data-bs-target=\"#openProductDetail\">Chi tiết</button>';
@@ -154,6 +150,7 @@
                         pid: pid
                     },
                     success: function (product) {
+                        let user = product.user;
                         let detail = document.getElementById('productDetail');
                         let detailHtml = '';
                         if (product !== null) {
@@ -181,7 +178,7 @@
                             detailHtml += '<label><b>Người bán</b></label>';
                             detailHtml += '</div>';
                             detailHtml += '<div class="col-md-9">';
-                            detailHtml += '<input type="text" class="form-control" disabled value="' + product.createdBy + '">';
+                            detailHtml += '<input type="text" class="form-control" disabled value="' + user.fullName + '">';
                             detailHtml += '</div>';
                             detailHtml += '</div>';
                             //
@@ -227,7 +224,7 @@
                             detailHtml += '<label><b>Tổng tiền cần thanh toán</b></label>';
                             detailHtml += '</div>';
                             detailHtml += '<div class="col-md-9">';
-                            detailHtml += '<input type="text" class="form-control" disabled value="' + ((product.price * 5 / 100) + product.price) + '">';
+                            detailHtml += '<input id="totalNeededAmount" type="text" class="form-control" disabled>';
                             detailHtml += '</div>';
                             detailHtml += '</div>';
                             // 
@@ -292,34 +289,64 @@
                         console.log(product.name);
                         // Đặt nội dung HTML vào phần tử detail
                         $('#productDetail').html(detailHtml);
+                        
+                            // Delay the processing to allow the modal to render
+//                            setTimeout(async function () {
+                                // Your asynchronous logic for "Tổng tiền cần thanh toán" here
+//                                await 
+                                processTotalAmount(product);
+//                            }, 500); // Adjust the delay time as needed
                     },
                     error: function () {
-
+                        console.log("Error in Ajax");
                     }
                 });
             }
             );
 
+             //xử lý bất đồng bộ để hiển thị số tiền totalPrice sau 1 khoảng thời gian tính toán
+               function processTotalAmount(product) {
+                // Your logic to calculate and update "Tổng tiền cần thanh toán"
+                let totalNeededPrice = product.price;
+                let buttonClassBenBan = $('#buttonBenBanNo' + product.id).attr('class');
+                let buttonClassBenMua = $('#buttonBenMuaNo' + product.id).attr('class');
+
+                console.log(buttonClassBenBan);
+                console.log(buttonClassBenMua);
+
+                if (buttonClassBenBan && buttonClassBenBan.includes('btn-success')) {
+                    $('#productDetail #totalNeededAmount').val(totalNeededPrice);
+                }
+
+                if (buttonClassBenMua && buttonClassBenMua.includes('btn-success')) {
+                    totalNeededPrice = product.price + (product.price * 5 / 100);
+                    $('#productDetail #totalNeededAmount').val(totalNeededPrice);
+                }
+            }
+            
             function buyProduct(productId) {
                 let benChiuPhi;
+                
+                let totalNeededPrice = $('#productDetail #totalNeededAmount').val(); //xác định rõ số tiền cần thanh toán
                 
                 let buttonClassBenBan = document.getElementById('buttonBenBanNo' + productId).className;
                 if (buttonClassBenBan.includes('btn-success')) {
                     benChiuPhi = "benban" + productId;
                     console.log(benChiuPhi);
+                    console.log(totalNeededPrice);
                 }
                 
                 let buttonClassBenMua = document.getElementById('buttonBenMuaNo' + productId).className;
                 if (buttonClassBenMua.includes('btn-success')) {
                     benChiuPhi = "benmua" + productId;
                     console.log(benChiuPhi);
+                    console.log(totalNeededPrice);
                 }
-                
+                //thêm phần gửi dữ liệu của giá tiền (đã tính toán dựa trên bên chịu phí: người bán or người mua)
                 
                 let confirmed = confirm('Xác nhận mua sản phẩm?');
                 if (confirmed) {
-                    console.log("ordercreated?productId=" + productId + "&benChiuPhi=" + benChiuPhi);
-                    window.location.href = "IntermediateOrderInformation.jsp?productId=" + productId + "&benChiuPhi=" + benChiuPhi;
+                    window.location.href = "IntermediateOrderInformation.jsp?productId=" + productId + "&benChiuPhi=" + benChiuPhi + "&totalPrice=" + totalNeededPrice;
                 }
             }
 
