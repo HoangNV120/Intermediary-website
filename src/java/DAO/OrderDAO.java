@@ -65,9 +65,6 @@ public class OrderDAO extends MyDAO {
                 int length = list.size();
                 int oId = length + 1;
 
-                double price = product.getPrice();
-//                double transactionFee = 0.05 * price; // 5% phí giao dịch
-
                 ps = con.prepareStatement(xSql);
                 ps.setInt(1, oId);
                 ps.setInt(2, user.getUserId());
@@ -119,7 +116,7 @@ public class OrderDAO extends MyDAO {
     }
 
 // Hàm kiểm tra xem sản phẩm đã được xử lý chưa
-    private boolean checkIfProductProcessed(String productId) throws SQLException {
+    public boolean checkIfProductProcessed(String productId) throws SQLException {
         String checkSql = "SELECT COUNT(*) AS count FROM `Correspond` WHERE `pId` = ?";
         PreparedStatement checkPs = con.prepareStatement(checkSql);
         checkPs.setString(1, productId);
@@ -238,7 +235,7 @@ public class OrderDAO extends MyDAO {
     }
 
     //Lấy đơn mới nhất vừa được buyer tạo
-    public Order getLastestBuyOrder(Product product, double totalPrice) {
+    public Order getRecentlyBuyOrder(Product product, double totalPrice) {
         // Assuming createNewBuyOrder function adds records to Order, Correspond, etc.
         // Retrieve information for the recently purchased product
         xSql = "SELECT `order`.oId, product.name, product.hiddenField, `order`.status, \n" +
@@ -249,7 +246,7 @@ public class OrderDAO extends MyDAO {
 "                         FROM Product \n" +
 "                             JOIN `Correspond` correspond ON product.pId = correspond.pid\n" +
 "JOIN `Order` ON correspond.oId = `order`.oId \n" +
-"                         WHERE `order`.oId = (SELECT MAX(oId) FROM `Order` WHERE `order`.oId = correspond.oId) AND product.pId = ?";
+"                         WHERE product.pId = ?";
 
         try {
             ps = con.prepareStatement(xSql);

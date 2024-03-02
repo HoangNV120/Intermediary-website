@@ -19,8 +19,11 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import java.sql.SQLException;
 import java.util.LinkedList;
 import java.util.Queue;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
  *
@@ -74,35 +77,34 @@ public class OrderCreatedController extends HttpServlet {
         String totalPrice = request.getParameter("totalPrice");
         double totalNeededPrice = Double.parseDouble(totalPrice);
         UserDAO userdao = new UserDAO();
-                OrderDAO orderDao = new OrderDAO();
+        OrderDAO orderDao = new OrderDAO();
 
-                HttpSession session = request.getSession();
-                User userAccount = (User) session.getAttribute("account");
+        HttpSession session = request.getSession();
+        User userAccount = (User) session.getAttribute("account");
 
-                //--------------tạo đơn mua của tôi-------------------------
-                ProductDAO dao = new ProductDAO();
-                Product product = dao.getProductInformation(productId);
+        //--------------tạo đơn mua của tôi-------------------------
+        ProductDAO dao = new ProductDAO();
+        Product product = dao.getProductInformation(productId);
+
+        //lấy dữ liệu wallet từ database
+        double accountBalance = userAccount.getWallet();
+
+        Queue q = new LinkedList();
+        try {
+            boolean isProductAlreadyProcessed = orderDao.checkIfProductProcessed(product.getId());
+            if (!isProductAlreadyProcessed) {//nếu productId trong đơn hàng chưa từng được xử lý (chưa từng được mua)
+                // thêm đơn vừa mới tạo (mới nhất) vào queue và kiểm tra số dư hiện tại của buyer có đủ để thanh toán đơn đó
 
                 //mặc định là ở trạng thái sẵn sàng giao dịch (1) (sau khi sản phẩm được đăng lên)
                 //sau khi ấn "Mua" => Tạo bản ghi mới vào order, correspond
                 int status = 2; //Đã thanh toán, "Chờ xác nhận" từ phía người mua
-//                System.out.println(totalNeededPrice);
-//                session.setAttribute("totalNeededPrice", totalNeededPrice);
                 orderDao.createNewBuyOrder(userAccount, product, totalNeededPrice, benChiuPhi, status);//chèn bản ghi vào bảng order và correspond
                 //trừ tiền của người bán (nếu người bán chịu phí giao dịch)
 
-                User user = userdao.getUserbyId(userAccount.getUserId());
-                Order newestOrder = orderDao.getLastestBuyOrder(product, totalNeededPrice);
+                Order recentlyOrder = orderDao.getRecentlyBuyOrder(product, totalNeededPrice);
                 //lấy thông tin người dùng vừa tạo đơn newest
 //        User userAlreadyCreateOrder = userdao.getUserbyId(newestOrder.getCreatedBy());
-
-                //lấy dữ liệu wallet từ database
-                double accountBalance = userAccount.getWallet();
-
-                Queue q = new LinkedList();
-                // thêm đơn vừa mới tạo (mới nhất) vào queue và kiểm tra số dư hiện tại của buyer có đủ để thanh toán đơn đó
-                q.add(newestOrder);
-
+                q.add(recentlyOrder);
                 while (!q.isEmpty()) {
 
                     Order order = (Order) q.poll();//lấy order từ queue ra để xử lý lần lượt
@@ -117,37 +119,37 @@ public class OrderCreatedController extends HttpServlet {
                         StringBuilder htmlBuilder = new StringBuilder();
                         htmlBuilder.append("<tr>");
                         htmlBuilder.append("<td>Mã trung gian</td>");
-                        htmlBuilder.append("<td>").append(newestOrder.getId()).append("</td>");
+                        htmlBuilder.append("<td>").append(recentlyOrder.getId()).append("</td>");
                         htmlBuilder.append("</tr>");
                         htmlBuilder.append("<tr>");
                         htmlBuilder.append("<td>Chủ đề trung gian</td>");
-                        htmlBuilder.append("<td>").append(newestOrder.getProductname()).append("</td>");
+                        htmlBuilder.append("<td>").append(recentlyOrder.getProductname()).append("</td>");
                         htmlBuilder.append("</tr>");
                         htmlBuilder.append("<tr>");
                         htmlBuilder.append("<td>Nội dung ẩn</td>");
-                        htmlBuilder.append("<td>").append(newestOrder.getHiddenField()).append("</td>");
+                        htmlBuilder.append("<td>").append(recentlyOrder.getHiddenField()).append("</td>");
                         htmlBuilder.append("</tr>");
                         htmlBuilder.append("<tr>");
                         htmlBuilder.append("<td>Trạng thái</td>");
-                        if (newestOrder.getStatus() == 1) {
+                        if (recentlyOrder.getStatus() == 1) {
                             htmlBuilder.append("<td>Sẵn sàng giao dịch</td>");
-                        } else if (newestOrder.getStatus() == 2) {
+                        } else if (recentlyOrder.getStatus() == 2) {
                             htmlBuilder.append("<td>Chờ xác nhận từ người mua</td>");
                         }
                         htmlBuilder.append("</tr>");
                         htmlBuilder.append("<tr>");
                         htmlBuilder.append("<td>Người bán</td>");
 
-                        User u = userdao.getUserbyId(newestOrder.getProductCreatedBy());
+                        User u = userdao.getUserbyId(recentlyOrder.getProductCreatedBy());
                         htmlBuilder.append("<td>").append(u.getUserName()).append("</td>");
                         htmlBuilder.append("</tr>");
                         htmlBuilder.append("<tr>");
                         htmlBuilder.append("<td>Phương thức liên hệ</td>");
-                        htmlBuilder.append("<td>").append(newestOrder.getProductcontact()).append("</td>");
+                        htmlBuilder.append("<td>").append(recentlyOrder.getProductcontact()).append("</td>");
                         htmlBuilder.append("</tr>");
                         htmlBuilder.append("<tr>");
                         htmlBuilder.append("<td>Công khai/Riêng tư</td>");
-                        if (newestOrder.getIsPrivate() == 0) {
+                        if (recentlyOrder.getIsPrivate() == 0) {
                             htmlBuilder.append("<td>Công khai</td>");
                         } else {
                             htmlBuilder.append("<td>Riêng tư</td>");
@@ -155,11 +157,11 @@ public class OrderCreatedController extends HttpServlet {
                         htmlBuilder.append("</tr>");
                         htmlBuilder.append("<tr>");
                         htmlBuilder.append("<td>Giá tiền</td>");
-                        htmlBuilder.append("<td>").append(newestOrder.getProductprice()).append("</td>");
+                        htmlBuilder.append("<td>").append(recentlyOrder.getProductprice()).append("</td>");
                         htmlBuilder.append("</tr>");
                         htmlBuilder.append("<tr>");
                         htmlBuilder.append("<td>Bên chịu phí</td>");
-                        if (newestOrder.isFeePayer() == false) {
+                        if (recentlyOrder.isFeePayer() == false) {
                             htmlBuilder.append("<td>Bên bán</td>");
                         } else {
                             htmlBuilder.append("<td>Bên mua</td>");
@@ -167,23 +169,23 @@ public class OrderCreatedController extends HttpServlet {
                         htmlBuilder.append("</tr>");
                         htmlBuilder.append("<tr>");
                         htmlBuilder.append("<td>Phí giao dịch</td>");
-                        htmlBuilder.append("<td>").append(newestOrder.getTransactionfee()).append("</td>");
+                        htmlBuilder.append("<td>").append(recentlyOrder.getTransactionfee()).append("</td>");
                         htmlBuilder.append("</tr>");
                         htmlBuilder.append("<tr>");
                         htmlBuilder.append("<td>Tổng phí đã thanh toán</td>");
-                        htmlBuilder.append("<td>").append(newestOrder.getTotalPrice()).append("</td>");
+                        htmlBuilder.append("<td>").append(recentlyOrder.getTotalPrice()).append("</td>");
                         htmlBuilder.append("</tr>");
                         htmlBuilder.append("<tr>");
                         htmlBuilder.append("<td>Loại sản phẩm</td>");
-                        htmlBuilder.append("<td>").append(newestOrder.getType()).append("</td>");
+                        htmlBuilder.append("<td>").append(recentlyOrder.getType()).append("</td>");
                         htmlBuilder.append("</tr>");
                         htmlBuilder.append("<tr>");
                         htmlBuilder.append("<td>Thời gian tạo</td>");
-                        htmlBuilder.append("<td>").append(newestOrder.getCreatedAt()).append("</td>");
+                        htmlBuilder.append("<td>").append(recentlyOrder.getCreatedAt()).append("</td>");
                         htmlBuilder.append("</tr>");
                         htmlBuilder.append("<tr>");
                         htmlBuilder.append("<td>Cập nhật cuối</td>");
-                        htmlBuilder.append("<td>").append(newestOrder.getUpdatedAt()).append("</td>");
+                        htmlBuilder.append("<td>").append(recentlyOrder.getUpdatedAt()).append("</td>");
                         htmlBuilder.append("</tr>");
                         out.println(htmlBuilder.toString());
                         //trừ tiền người bán ....
@@ -205,6 +207,16 @@ public class OrderCreatedController extends HttpServlet {
                         out.println(htmlBuilder.toString());
                     }
                 }
+            }
+            else{
+                System.out.println("Đơn hàng không tồn tại.");
+                StringBuilder htmlBuilder = new StringBuilder();
+                        htmlBuilder.append("<h3 class='text-center'>Đơn hàng không tồn tại.</h3>");
+                        out.println(htmlBuilder.toString());
+            }
+        } catch (SQLException ex) {
+            Logger.getLogger(OrderCreatedController.class.getName()).log(Level.SEVERE, null, ex);
+        }
 
         //---------------tạo đơn bán của tôi--------------------------------
         //----------------thêm sản phẩm---------------------

@@ -464,13 +464,7 @@
                                             console.log(product.name);
                                             // Đặt nội dung HTML vào phần tử detail
                                             $('#productDetail').html(detailHtml);
-
-                                            // Delay the processing to allow the modal to render
-//                            setTimeout(async function () {
-                                            // Your asynchronous logic for "Tổng tiền cần thanh toán" here
-//                                await 
                                             processTotalAmount(product);
-//                            }, 500); // Adjust the delay time as needed
                                         },
                                         error: function () {
                                             console.log("Error in Ajax");
