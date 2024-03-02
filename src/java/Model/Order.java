@@ -42,6 +42,7 @@ public class Order {
         this.updatedAt = updatedAt;
     }
 
+
     public Order(String id,String productname, String hiddenField,int status, int productCreatedBy, String productcontact, int isPrivate, double productprice,boolean feePayer, double transactionfee, double totalPrice,  String type,  Timestamp createdAt, Timestamp updatedAt    ) {
         this.id = id;
         this.totalPrice = totalPrice;
@@ -63,7 +64,6 @@ public class Order {
         this.id = id;
         this.hiddenField = hiddenField;
         this.createdBy = createdBy;
-        this.totalPrice = totalPrice;
         this.status = status;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
@@ -72,9 +72,16 @@ public class Order {
         this.isPrivate = isPrivate;
         this.productprice = productprice;
         this.feePayer = feePayer;
-        this.transactionfee = transactionfee;
-        this.truemoney = truemoney;
         this.type = type;
+        this.sellername = sellername;
+    }
+
+    public String getSellername() {
+        return sellername;
+    }
+
+    public void setSellername(String sellername) {
+        this.sellername = sellername;
     }
 
     
