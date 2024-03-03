@@ -73,19 +73,8 @@ public class Order {
         this.productprice = productprice;
         this.feePayer = feePayer;
         this.type = type;
-        this.sellername = sellername;
     }
 
-    public String getSellername() {
-        return sellername;
-    }
-
-    public void setSellername(String sellername) {
-        this.sellername = sellername;
-    }
-
-    
-    
     public String getId() {
         return id;
     }
