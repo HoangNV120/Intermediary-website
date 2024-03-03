@@ -6,6 +6,7 @@ package Controller;
 
 import DAO.ProductDAO;
 import Model.Product;
+import Model.User;
 import java.io.IOException;
 import java.io.PrintWriter;
 import jakarta.servlet.ServletException;
@@ -61,7 +62,9 @@ public class MySellOrderController extends HttpServlet {
             throws ServletException, IOException {
         ArrayList<Product> orderList;
         ProductDAO dao = new ProductDAO();
-        orderList = dao.getAllSell();
+        HttpSession session = request.getSession();
+        User user = (User) session.getAttribute("account");
+        orderList = dao.getAllSell(user.getUserId());
         request.setAttribute("order", orderList);
         request.getRequestDispatcher("MySellOrder.jsp").forward(request, response);
 

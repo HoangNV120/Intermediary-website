@@ -31,20 +31,23 @@ public class Product {
     private Timestamp updatedAt;
     private Timestamp deletedAt;
     private User user;
+    private int status;
     
     public Product() {
     }
 
-    public Product(String id, String name, boolean feePayer, int isPrivate, double price, String contact, String type, int createdBy) {
+    public Product(String id, String name, int isPrivate, double price, String contact, String type, int createdBy, int status) {
         this.id = id;
         this.name = name;
-        this.feePayer = feePayer;
         this.isPrivate = isPrivate;
         this.price = price;
         this.contact = contact;
         this.type = type;
         this.createdBy = createdBy;
+        this.status = status;
     }
+
+ 
 
     
     
@@ -93,6 +96,15 @@ public class Product {
         return feePayer;
     }
 
+    public int getStatus() {
+        return status;
+    }
+
+    public void setStatus(int status) {
+        this.status = status;
+    }
+
+    
     public void setFeePayer(boolean feePayer) {
         this.feePayer = feePayer;
     }
@@ -219,9 +231,10 @@ public class Product {
 
     @Override
     public String toString() {
-        return "Product{" + "id=" + id + ", name=" + name + ", description=" + description + ", feePayer=" + feePayer + ", isPrivate=" + isPrivate + ", hiddenField=" + hiddenField + ", price=" + price + ", feeOnSuccess=" + feeOnSuccess + ", contact=" + contact + ", isPurchased=" + isPurchased + ", type=" + type + ", updateable=" + updateable + ", shareLink=" + shareLink + ", isDeleted=" + isDeleted + ", createdBy=" + createdBy + ", createdAt=" + createdAt + ", updatedAt=" + updatedAt + ", deletedAt=" + deletedAt + ", user=" + user + '}';
+        return "Product{" + "id=" + id + ", name=" + name + ", description=" + description + ", feePayer=" + feePayer + ", isPrivate=" + isPrivate + ", hiddenField=" + hiddenField + ", price=" + price + ", feeOnSuccess=" + feeOnSuccess + ", contact=" + contact + ", isPurchased=" + isPurchased + ", type=" + type + ", updateable=" + updateable + ", shareLink=" + shareLink + ", isDeleted=" + isDeleted + ", createdBy=" + createdBy + ", createdAt=" + createdAt + ", updatedAt=" + updatedAt + ", deletedAt=" + deletedAt + ", user=" + user + ", status=" + status + '}';
     }
 
+    
       
     
 }

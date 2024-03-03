@@ -43,7 +43,7 @@
                     <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addProductModal" >Thêm mới</button>
                 </div>
             </div>
-            <div class="container-fluid" >
+            <div class="container-fluid" style="margin: auto">
                 <table class="table table-responsive table-bordered table-hover">
                     <thead class="text-center">
                         <tr>
@@ -74,7 +74,7 @@
                         <tr>
                             <td>${o.id}</td>
                             <td>${o.name}</td>
-                            <td></td>
+                            <td>${o.status}</td>
                             <td>${o.createdBy}</td>
                             <td>${o.contact}</td>
                             <td>${o.isPrivate}</td>

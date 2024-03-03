@@ -17,6 +17,7 @@ import utils.GenerateUUID;
  * @author User
  */
 public class ProductDAO extends MyDAO {
+
     static GenerateUUID uuidString = new GenerateUUID();
     ArrayList<Product> list = new ArrayList<>();
 
@@ -264,7 +265,7 @@ public class ProductDAO extends MyDAO {
 
     }
 
-     public ArrayList<Product> getAllProductBySearching(String productName, String priceFrom, String priceTo, String type, User userAccount) {
+    public ArrayList<Product> getAllProductBySearching(String productName, String priceFrom, String priceTo, String type, User userAccount) {
         int paramIndex = 1;
         xSql = "SELECT * FROM `Product` p WHERE 1=1";
 
@@ -284,8 +285,8 @@ public class ProductDAO extends MyDAO {
             xSql += " AND p.type = ?";
         }
 
-         xSql += " AND not exists (select 1 from Correspond c where c.pId = p.pId)";
-         xSql += " AND p.createdBy <> ?";
+        xSql += " AND not exists (select 1 from Correspond c where c.pId = p.pId)";
+        xSql += " AND p.createdBy <> ?";
         try {
 
             ps = con.prepareStatement(xSql);
@@ -311,7 +312,7 @@ public class ProductDAO extends MyDAO {
                 paramIndex++;
             }
             ps.setInt(paramIndex, userAccount.getUserId());
-            
+
             rs = ps.executeQuery();
             while (rs.next()) {
                 list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getString(8), rs.getString(9), rs.getBoolean(10), rs.getInt(11), rs.getTimestamp(12), rs.getTimestamp(13), rs.getTimestamp(14)));
@@ -323,12 +324,11 @@ public class ProductDAO extends MyDAO {
 
     }
 
-    
     public void insertNewProduct(String name, String description, boolean feePayer,
-           boolean isPrivate, String hiddenField, double price, String contact, String type, boolean isDeleted, int createdBy ) {
+            boolean isPrivate, String hiddenField, double price, String contact, String type, boolean isDeleted, int createdBy) {
         xSql = "INSERT INTO `Product` (`pId`, `name`, `description`, `feePayer`, `isPrivate`, `hiddenField`, `price`, `contact`, `type`, `isDeleted`, `createdBy`)\n"
                 + "values (?,  ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
-        try{
+        try {
             ps = con.prepareStatement(xSql);
             ps.setString(1, uuidString.generateUUID());
             ps.setString(2, name);
@@ -343,34 +343,37 @@ public class ProductDAO extends MyDAO {
             ps.setInt(11, createdBy);
             ps.executeUpdate();
             ps.close();
-        }catch(Exception e){
+        } catch (Exception e) {
             System.out.println(e);
-        } 
-       
+        }
+
     }
-    
-    public ArrayList<Product> getAllSell(){
-        xSql = "select * from Product";
-        
+
+    public ArrayList<Product> getAllSell(int id) {
+        xSql = "select p.id,p.name,o.status,p.createdBy,p.contact,p.isPrivate,p.price,p.type from Product p\n"
+                + "inner join correspond c on c.pId = p.id\n"
+                + "inner join `Order` o on o.id = c.oId\n"
+                + "where p.id = ?";
+
         try {
             ps = con.prepareStatement(xSql);
+            ps.setInt(1, id);
             rs = ps.executeQuery();
-            while(rs.next()){
-                list.add(new Product(rs.getString(1),rs.getString(2),rs.getBoolean(4), rs.getInt(5), rs.getDouble(7), rs.getString(9), rs.getString(11), rs.getInt(15)));
+            while (rs.next()) {
+                list.add(new Product(rs.getString(1), rs.getString(2), rs.getInt(6), rs.getDouble(7), rs.getString(5), rs.getString(8), rs.getInt(4), rs.getInt(3)));
             }
         } catch (Exception e) {
         }
         return list;
     }
-    
-    
+
     public static void main(String[] args) {
         ProductDAO dao = new ProductDAO();
-        ArrayList<Product> list = dao.getAllSell();
+        ArrayList<Product> list = dao.getAllSell(1);
         for (Product product : list) {
             System.out.println(product);
         }
-        
+
     }
 
 }
