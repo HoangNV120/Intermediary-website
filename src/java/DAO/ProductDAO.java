@@ -360,8 +360,8 @@ public class ProductDAO extends MyDAO {
 //        for (Product product : pdList) {
 //            System.out.println(product);
 //        }
-       
-            dao.insertNewProduct("duc", "demo ham", false, true,"dung loi nha",100 , "adu", "Tài liệu", false, 1);
+        System.out.println(dao.getAllProduct());
+//            dao.insertNewProduct("duc", "demo ham", false, true,"dung loi nha",100 , "adu", "Tài liệu", false, 1);
 //    OrderDAO orderdao = new OrderDAO();
 //    int status = 2; //Đã thanh toán, "Chờ xác nhận" từ phía người mua
 //        orderdao.createNewBuyOrder(user, pd, "benmua7", status);//chèn bản ghi vào bảng order và correspond
