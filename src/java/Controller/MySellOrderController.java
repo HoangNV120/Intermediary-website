@@ -4,10 +4,8 @@
  */
 package Controller;
 
-import DAO.OrderDAO;
-import DAO.UserDAO;
-import Model.Order;
-import Model.User;
+import DAO.ProductDAO;
+import Model.Product;
 import java.io.IOException;
 import java.io.PrintWriter;
 import jakarta.servlet.ServletException;
@@ -15,7 +13,6 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 
 /**
@@ -62,26 +59,11 @@ public class MySellOrderController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-//        ArrayList<Order> orderList;
-//        OrderDAO dao = new OrderDAO();
-//        orderList = dao.getTop10SellOrder("1");
-////        totalList = dao.getSellOrder();
-//        for (Order order : orderList) {
-//            order.setTransactionfee((order.getProductprice() * 5) / 100);;
-//            // Nếu trả về true thì mình chịu phí , người mua ko phải trả phí giao dịch
-//            if (order.isFeePayer()) {
-//                order.setTotalPrice(order.getProductprice());
-//                order.setTruemoney(order.getProductprice() - order.getTransactionfee());
-//            } else {
-//                order.setTotalPrice(order.getProductprice() + order.getTransactionfee());
-//                order.setTruemoney(order.getProductprice());
-//            }
-//        }
-//        request.setAttribute("order", orderList);
-//        request.getRequestDispatcher("MySellOrder.jsp").forward(request, response);
-//        double totalPage = dao.getTotalPage(dao.getSellOrder().size(), 10);
-//        HttpSession session = request.getSession();
-//        session.setAttribute("totalPage", totalPage);
+        ArrayList<Product> orderList;
+        ProductDAO dao = new ProductDAO();
+        orderList = dao.getAllSell();
+        request.setAttribute("order", orderList);
+        request.getRequestDispatcher("MySellOrder.jsp").forward(request, response);
 
     }
 

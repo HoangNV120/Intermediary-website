@@ -346,28 +346,31 @@ public class ProductDAO extends MyDAO {
         }catch(Exception e){
             System.out.println(e);
         } 
-
+       
     }
     
-
-
+    public ArrayList<Product> getAllSell(){
+        xSql = "select * from Product";
+        
+        try {
+            ps = con.prepareStatement(xSql);
+            rs = ps.executeQuery();
+            while(rs.next()){
+                list.add(new Product(rs.getString(1),rs.getString(2),rs.getBoolean(4), rs.getInt(5), rs.getDouble(7), rs.getString(9), rs.getString(11), rs.getInt(15)));
+            }
+        } catch (Exception e) {
+        }
+        return list;
+    }
+    
+    
     public static void main(String[] args) {
         ProductDAO dao = new ProductDAO();
-//        ArrayList<Product> pdList = dao.getAllProduct("1", 100);
-        UserDAO userdao = new UserDAO();
-//        User user = userdao.getUserbyId(1);
-//        ArrayList<Product> pdList = dao.getAllProductBySpecificType("Tài khoản", user);
-//        for (Product product : pdList) {
-//            System.out.println(product);
-//        }
-        System.out.println(dao.getAllProduct());
-//            dao.insertNewProduct("duc", "demo ham", false, true,"dung loi nha",100 , "adu", "Tài liệu", false, 1);
-//    OrderDAO orderdao = new OrderDAO();
-//    int status = 2; //Đã thanh toán, "Chờ xác nhận" từ phía người mua
-//        orderdao.createNewBuyOrder(user, pd, "benmua7", status);//chèn bản ghi vào bảng order và correspond
-//
-//        Order newestOrder = orderdao.getLastestBuyOrder(user);
-//        System.out.println(newestOrder);
+        ArrayList<Product> list = dao.getAllSell();
+        for (Product product : list) {
+            System.out.println(product);
+        }
+        
     }
 
 }

@@ -280,23 +280,5 @@ public class OrderDAO extends MyDAO {
 
     public static void main(String[] args) {
         OrderDAO dao = new OrderDAO();
-//        ArrayList<Order> orderList = dao.getSellOrder("user1", "1", 1);
-        UserDAO userdao = new UserDAO();
-        User user = userdao.getUserbyId(1);
-        ProductDAO pddao = new ProductDAO();
-//        Product pd = pddao.getProductInformation(10);
-//        Order newestOrder = dao.getLastestBuyOrder(pd);
-////        ArrayList<Order> orderList = dao.getAllOrder();
-//        System.out.println("Đơn mới nhất: \n" + newestOrder);
-        ArrayList<Order> orderList = dao.getSellOrder(user, "1", 1);
-        for (Order order : orderList) {
-            System.out.println(order);
-        }
-//        ProductDAO productdao = new ProductDAO();
-////        ArrayList<Product> pdList = dao.getAllProduct("1", 100);
-//        Product product = productdao.getProductInformation(38);
-//
-//        dao.createNewBuyOrder(user, product, "benmua40", 2);
-//        System.out.println(orderList.size());
     }
 }

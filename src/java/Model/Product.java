@@ -19,17 +19,35 @@ public class Product {
     private int isPrivate;
     private String hiddenField;
     private double price;
+    private double feeOnSuccess;
     private String contact;
+    private boolean isPurchased;
     private String type; //phân loại sản phẩm
+    private boolean updateable;
+    private String shareLink;
     private boolean isDeleted;
     private int createdBy; //userId of user table
     private Timestamp createdAt;
     private Timestamp updatedAt;
     private Timestamp deletedAt;
     private User user;
+    
     public Product() {
     }
 
+    public Product(String id, String name, boolean feePayer, int isPrivate, double price, String contact, String type, int createdBy) {
+        this.id = id;
+        this.name = name;
+        this.feePayer = feePayer;
+        this.isPrivate = isPrivate;
+        this.price = price;
+        this.contact = contact;
+        this.type = type;
+        this.createdBy = createdBy;
+    }
+
+    
+    
     public Product(String id, String name, String description, boolean feePayer, int isPrivate, String hiddenField, double price, String contact, String type, boolean isDeleted, int createdBy, Timestamp createdAt, Timestamp updatedAt, Timestamp deletedAt) {
         this.id = id;
         this.name = name;
@@ -45,14 +63,6 @@ public class Product {
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
         this.deletedAt = deletedAt;
-    }
-
-    public String getType() {
-        return type;
-    }
-
-    public void setType(String type) {
-        this.type = type;
     }
 
     public String getId() {
@@ -111,12 +121,52 @@ public class Product {
         this.price = price;
     }
 
+    public double getFeeOnSuccess() {
+        return feeOnSuccess;
+    }
+
+    public void setFeeOnSuccess(double feeOnSuccess) {
+        this.feeOnSuccess = feeOnSuccess;
+    }
+
     public String getContact() {
         return contact;
     }
 
     public void setContact(String contact) {
         this.contact = contact;
+    }
+
+    public boolean isIsPurchased() {
+        return isPurchased;
+    }
+
+    public void setIsPurchased(boolean isPurchased) {
+        this.isPurchased = isPurchased;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
+    }
+
+    public boolean isUpdateable() {
+        return updateable;
+    }
+
+    public void setUpdateable(boolean updateable) {
+        this.updateable = updateable;
+    }
+
+    public String getShareLink() {
+        return shareLink;
+    }
+
+    public void setShareLink(String shareLink) {
+        this.shareLink = shareLink;
     }
 
     public boolean isIsDeleted() {
@@ -158,8 +208,7 @@ public class Product {
     public void setDeletedAt(Timestamp deletedAt) {
         this.deletedAt = deletedAt;
     }
-    
-    
+
     public User getUser() {
         return user;
     }
@@ -168,10 +217,12 @@ public class Product {
         this.user = user;
     }
 
-
     @Override
     public String toString() {
-        return "Product{" + "id=" + id + ", name=" + name + ", description=" + description + ", feePayer=" + feePayer + ", isPrivate=" + isPrivate + ", hiddenField=" + hiddenField + ", price=" + price + ", contact=" + contact + ", type=" + type + ", isDeleted=" + isDeleted + ", createdBy=" + createdBy + ", createdAt=" + createdAt + ", updatedAt=" + updatedAt + ", deletedAt=" + deletedAt + '}';
+        return "Product{" + "id=" + id + ", name=" + name + ", description=" + description + ", feePayer=" + feePayer + ", isPrivate=" + isPrivate + ", hiddenField=" + hiddenField + ", price=" + price + ", feeOnSuccess=" + feeOnSuccess + ", contact=" + contact + ", isPurchased=" + isPurchased + ", type=" + type + ", updateable=" + updateable + ", shareLink=" + shareLink + ", isDeleted=" + isDeleted + ", createdBy=" + createdBy + ", createdAt=" + createdAt + ", updatedAt=" + updatedAt + ", deletedAt=" + deletedAt + ", user=" + user + '}';
     }
+
+      
+    
 }
 

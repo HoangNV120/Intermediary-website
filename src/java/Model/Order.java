@@ -18,7 +18,6 @@ public class Order {
     private int status;
     private Timestamp createdAt;
     private Timestamp updatedAt;
-
     private String productname;
     private String productcontact;
     private int isPrivate;
