@@ -4,7 +4,7 @@
  */
 package DAO;
 
-import Model.Payment;
+import Model.Transaction;
 import Model.User;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -13,17 +13,17 @@ import java.util.ArrayList;
  *
  * @author User
  */
-public class PaymentDAO extends MyDAO {
+public class TransactionDAO extends MyDAO {
 
-    ArrayList<Payment> list = new ArrayList<>();
+    ArrayList<Transaction> list = new ArrayList<>();
 
-    public ArrayList<Payment> getAllPayment() {
+    public ArrayList<Transaction> getAllPayment() {
         xSql = "select * from `Payment`";
         try {
             ps = con.prepareStatement(xSql);
             rs = ps.executeQuery();
             while (rs.next()) {
-                list.add(new Payment(rs.getInt(1), rs.getString(2), rs.getDouble(3), rs.getBoolean(4), rs.getString(5), rs.getBoolean(6), rs.getTimestamp(7), rs.getTimestamp(8), rs.getInt(9)));
+                list.add(new Transaction(rs.getInt(1), rs.getString(2), rs.getDouble(3), rs.getBoolean(4), rs.getString(5), rs.getBoolean(6), rs.getTimestamp(7), rs.getTimestamp(8), rs.getInt(9)));
             }
         } catch (SQLException e) {
             System.out.println(e);
@@ -32,7 +32,7 @@ public class PaymentDAO extends MyDAO {
     }
 
     //Tìm kiếm lịch sử giao dịch của 1 user bằng id
-    public ArrayList<Payment> getUserTransactionHistoryById(int id, String page, int recordsPerPage) {
+    public ArrayList<Transaction> getUserTransactionHistoryById(int id, String page, int recordsPerPage) {
         int offset = (Integer.parseInt(page) - 1) * recordsPerPage;// xác định điểm bắt đầu của bản ghi tiếp theo
         //ví dụ: page hiện tại - page 1 => offset = 0 (bỏ qua 0 bản ghi đầu tiên) => hiển thị 10 bản ghi đầu ở page 1
         //       page hiện tại - page 2 => offset = 10 (bỏ qua 10 bản ghi đầu tiên) => hiển thị 10 bản ghi tiếp theo ở page 2 (tính từ bản ghi thứ 11)
@@ -47,7 +47,7 @@ public class PaymentDAO extends MyDAO {
             ps.setInt(3, offset);
             rs = ps.executeQuery();
             while (rs.next()) {
-                list.add(new Payment(rs.getInt(1), rs.getString(2), rs.getDouble(3), rs.getBoolean(4), rs.getString(5), rs.getBoolean(6), rs.getTimestamp(7), rs.getTimestamp(8), rs.getInt(9)));
+                list.add(new Transaction(rs.getInt(1), rs.getString(2), rs.getDouble(3), rs.getBoolean(4), rs.getString(5), rs.getBoolean(6), rs.getTimestamp(7), rs.getTimestamp(8), rs.getInt(9)));
             }
         } catch (SQLException e) {
             System.out.println(e);
@@ -56,7 +56,7 @@ public class PaymentDAO extends MyDAO {
     }
 
     //Tìm kiếm lịch sử giao dịch của 1 user bằng loại sản phẩm (type of product)
-    public ArrayList<Payment> getUserTransactionHistoryByTypeOfProduct(String productType, String page, int recordsPerPage, User account) {
+    public ArrayList<Transaction> getUserTransactionHistoryByTypeOfProduct(String productType, String page, int recordsPerPage, User account) {
         int offset = (Integer.parseInt(page) - 1) * recordsPerPage;// xác định điểm bắt đầu của bản ghi tiếp theo
         //ví dụ: page hiện tại - page 1 => offset = 0 (bỏ qua 0 bản ghi đầu tiên) => hiển thị 10 bản ghi đầu ở page 1
         //       page hiện tại - page 2 => offset = 10 (bỏ qua 10 bản ghi đầu tiên) => hiển thị 10 bản ghi tiếp theo ở page 2 (tính từ bản ghi thứ 11)
@@ -74,7 +74,7 @@ public class PaymentDAO extends MyDAO {
                 ps.setInt(3, offset);
                 rs = ps.executeQuery();
                 while (rs.next()) {
-                    list.add(new Payment(rs.getInt(1), rs.getString(2), rs.getDouble(3), rs.getBoolean(4), rs.getString(5), rs.getBoolean(6), rs.getTimestamp(7), rs.getTimestamp(8), rs.getInt(9)));
+                    list.add(new Transaction(rs.getInt(1), rs.getString(2), rs.getDouble(3), rs.getBoolean(4), rs.getString(5), rs.getBoolean(6), rs.getTimestamp(7), rs.getTimestamp(8), rs.getInt(9)));
                 }
             } catch (SQLException e) {
                 System.out.println(e);
@@ -94,7 +94,7 @@ public class PaymentDAO extends MyDAO {
                 ps.setInt(4, offset);
                 rs = ps.executeQuery();
                 while (rs.next()) {
-                    list.add(new Payment(rs.getInt(1), rs.getString(2), rs.getDouble(3), rs.getBoolean(4), rs.getString(5), rs.getBoolean(6), rs.getTimestamp(7), rs.getTimestamp(8), rs.getInt(9)));
+                    list.add(new Transaction(rs.getInt(1), rs.getString(2), rs.getDouble(3), rs.getBoolean(4), rs.getString(5), rs.getBoolean(6), rs.getTimestamp(7), rs.getTimestamp(8), rs.getInt(9)));
                 }
             } catch (SQLException e) {
                 System.out.println(e);
@@ -104,7 +104,7 @@ public class PaymentDAO extends MyDAO {
     }
 
     //Tìm kiếm lịch sử giao dịch của 1 user bằng tên sản phẩm (name of product)
-    public ArrayList<Payment> getUserTransactionHistoryByNameOfProduct(String productName, String page, int recordsPerPage, User account) {
+    public ArrayList<Transaction> getUserTransactionHistoryByNameOfProduct(String productName, String page, int recordsPerPage, User account) {
         int offset = (Integer.parseInt(page) - 1) * recordsPerPage;// xác định điểm bắt đầu của bản ghi tiếp theo
         //ví dụ: page hiện tại - page 1 => offset = 0 (bỏ qua 0 bản ghi đầu tiên) => hiển thị 10 bản ghi đầu ở page 1
         //       page hiện tại - page 2 => offset = 10 (bỏ qua 10 bản ghi đầu tiên) => hiển thị 10 bản ghi tiếp theo ở page 2 (tính từ bản ghi thứ 11)
@@ -122,7 +122,7 @@ public class PaymentDAO extends MyDAO {
                 ps.setInt(3, offset);
                 rs = ps.executeQuery();
                 while (rs.next()) {
-                    list.add(new Payment(rs.getInt(1), rs.getString(2), rs.getDouble(3), rs.getBoolean(4), rs.getString(5), rs.getBoolean(6), rs.getTimestamp(7), rs.getTimestamp(8), rs.getInt(9)));
+                    list.add(new Transaction(rs.getInt(1), rs.getString(2), rs.getDouble(3), rs.getBoolean(4), rs.getString(5), rs.getBoolean(6), rs.getTimestamp(7), rs.getTimestamp(8), rs.getInt(9)));
                 }
             } catch (SQLException e) {
                 System.out.println(e);
@@ -142,7 +142,7 @@ public class PaymentDAO extends MyDAO {
                 ps.setInt(4, offset);
                 rs = ps.executeQuery();
                 while (rs.next()) {
-                    list.add(new Payment(rs.getInt(1), rs.getString(2), rs.getDouble(3), rs.getBoolean(4), rs.getString(5), rs.getBoolean(6), rs.getTimestamp(7), rs.getTimestamp(8), rs.getInt(9)));
+                    list.add(new Transaction(rs.getInt(1), rs.getString(2), rs.getDouble(3), rs.getBoolean(4), rs.getString(5), rs.getBoolean(6), rs.getTimestamp(7), rs.getTimestamp(8), rs.getInt(9)));
                 }
             } catch (SQLException e) {
                 System.out.println(e);
@@ -153,7 +153,7 @@ public class PaymentDAO extends MyDAO {
     }
 
     //Tìm kiếm lịch sử giao dịch của 1 user bằng giá sản phẩm (price of product)
-    public ArrayList<Payment> getUserTransactionHistoryByPriceOfProduct(String priceFrom, String priceTo, String page, int recordsPerPage, User account) {
+    public ArrayList<Transaction> getUserTransactionHistoryByPriceOfProduct(String priceFrom, String priceTo, String page, int recordsPerPage, User account) {
         int offset = (Integer.parseInt(page) - 1) * recordsPerPage;// xác định điểm bắt đầu của bản ghi tiếp theo
         //ví dụ: page hiện tại - page 1 => offset = 0 (bỏ qua 0 bản ghi đầu tiên) => hiển thị 10 bản ghi đầu ở page 1
         //       page hiện tại - page 2 => offset = 10 (bỏ qua 10 bản ghi đầu tiên) => hiển thị 10 bản ghi tiếp theo ở page 2 (tính từ bản ghi thứ 11)
@@ -172,7 +172,7 @@ public class PaymentDAO extends MyDAO {
                 ps.setInt(4, offset);
                 rs = ps.executeQuery();
                 while (rs.next()) {
-                    list.add(new Payment(rs.getInt(1), rs.getString(2), rs.getDouble(3), rs.getBoolean(4), rs.getString(5), rs.getBoolean(6), rs.getTimestamp(7), rs.getTimestamp(8), rs.getInt(9)));
+                    list.add(new Transaction(rs.getInt(1), rs.getString(2), rs.getDouble(3), rs.getBoolean(4), rs.getString(5), rs.getBoolean(6), rs.getTimestamp(7), rs.getTimestamp(8), rs.getInt(9)));
                 }
             } catch (SQLException e) {
                 System.out.println(e);
@@ -193,7 +193,7 @@ public class PaymentDAO extends MyDAO {
                 ps.setInt(5, offset);
                 rs = ps.executeQuery();
                 while (rs.next()) {
-                    list.add(new Payment(rs.getInt(1), rs.getString(2), rs.getDouble(3), rs.getBoolean(4), rs.getString(5), rs.getBoolean(6), rs.getTimestamp(7), rs.getTimestamp(8), rs.getInt(9)));
+                    list.add(new Transaction(rs.getInt(1), rs.getString(2), rs.getDouble(3), rs.getBoolean(4), rs.getString(5), rs.getBoolean(6), rs.getTimestamp(7), rs.getTimestamp(8), rs.getInt(9)));
                 }
             } catch (SQLException e) {
                 System.out.println(e);
@@ -203,7 +203,7 @@ public class PaymentDAO extends MyDAO {
     }
 
     //Tìm kiếm lịch sử giao dịch của 1 user bằng loại giao dịch (type of transaction), default false (-), true (+)
-    public ArrayList<Payment> getUserTransactionHistoryByTypeOfTransaction(String transactionType, String page, int recordsPerPage, User account) {
+    public ArrayList<Transaction> getUserTransactionHistoryByTypeOfTransaction(String transactionType, String page, int recordsPerPage, User account) {
         int offset = (Integer.parseInt(page) - 1) * recordsPerPage;// xác định điểm bắt đầu của bản ghi tiếp theo
         //ví dụ: page hiện tại - page 1 => offset = 0 (bỏ qua 0 bản ghi đầu tiên) => hiển thị 10 bản ghi đầu ở page 1
         //       page hiện tại - page 2 => offset = 10 (bỏ qua 10 bản ghi đầu tiên) => hiển thị 10 bản ghi tiếp theo ở page 2 (tính từ bản ghi thứ 11)
@@ -221,7 +221,7 @@ public class PaymentDAO extends MyDAO {
                 ps.setInt(3, offset);
                 rs = ps.executeQuery();
                 while (rs.next()) {
-                    list.add(new Payment(rs.getInt(1), rs.getString(2), rs.getDouble(3), rs.getBoolean(4), rs.getString(5), rs.getBoolean(6), rs.getTimestamp(7), rs.getTimestamp(8), rs.getInt(9)));
+                    list.add(new Transaction(rs.getInt(1), rs.getString(2), rs.getDouble(3), rs.getBoolean(4), rs.getString(5), rs.getBoolean(6), rs.getTimestamp(7), rs.getTimestamp(8), rs.getInt(9)));
                 }
             } catch (SQLException e) {
                 System.out.println(e);
@@ -241,7 +241,7 @@ public class PaymentDAO extends MyDAO {
                 ps.setInt(4, offset);
                 rs = ps.executeQuery();
                 while (rs.next()) {
-                    list.add(new Payment(rs.getInt(1), rs.getString(2), rs.getDouble(3), rs.getBoolean(4), rs.getString(5), rs.getBoolean(6), rs.getTimestamp(7), rs.getTimestamp(8), rs.getInt(9)));
+                    list.add(new Transaction(rs.getInt(1), rs.getString(2), rs.getDouble(3), rs.getBoolean(4), rs.getString(5), rs.getBoolean(6), rs.getTimestamp(7), rs.getTimestamp(8), rs.getInt(9)));
                 }
             } catch (SQLException e) {
                 System.out.println(e);
@@ -251,17 +251,17 @@ public class PaymentDAO extends MyDAO {
     }
 
     public static void main(String[] args) {
-        PaymentDAO dao = new PaymentDAO();
+        TransactionDAO dao = new TransactionDAO();
 //        ArrayList<Payment> paymentList = dao.getAllPayment();
-//        for (Payment payment : paymentList) {
+//        for (Transaction payment : paymentList) {
 //            System.out.println(payment);
 //        }
         UserDAO userdao = new UserDAO();
         User account = userdao.login("user2", "0f73528d68d75f9ba15719a25e19b3881718e6a1");
         System.out.println(account);
-        ArrayList<Payment> transactionHistory = dao.getUserTransactionHistoryByTypeOfTransaction("true", "1", 4, account);
+        ArrayList<Transaction> transactionHistory = dao.getUserTransactionHistoryByTypeOfTransaction("true", "1", 4, account);
         System.out.println(transactionHistory.isEmpty());
-        for (Payment payment : transactionHistory) {
+        for (Transaction payment : transactionHistory) {
             System.out.println(payment);
         }
 

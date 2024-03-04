@@ -5,7 +5,7 @@
 package DAO;
 
 import Model.Order;
-import Model.Payment;
+import Model.Transaction;
 import Model.Product;
 import Model.User;
 import java.sql.PreparedStatement;
@@ -85,11 +85,11 @@ public class OrderDAO extends MyDAO {
                     ps.setInt(2, Integer.valueOf(product.getId()));
                     ps.executeUpdate();
 
-                    // Chèn vào Payment
+                    // Chèn vào Transaction
                     xSql = "INSERT INTO `Payment` (`transactionNo`, `amount`, `type`, `detail`, `status`, `createdBy`) VALUES (?, ?, ?, ?, ?, ?)";
                     ps = con.prepareStatement(xSql);
-                    PaymentDAO paymentdao = new PaymentDAO();
-                    ArrayList<Payment> paymentList = paymentdao.getAllPayment();
+                    TransactionDAO paymentdao = new TransactionDAO();
+                    ArrayList<Transaction> paymentList = paymentdao.getAllPayment();
                     int size = paymentList.size();
                     String transactionNo = "TXN" + String.valueOf((size + 1));
                     double paymentAmount = price + transactionFee;
