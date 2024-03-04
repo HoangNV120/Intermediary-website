@@ -6,6 +6,18 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
 
+<%@page import = "DAO.OrderDAO" %>
+<%@page import = "DAO.CorrespondDAO" %>
+<%@page import = "DAO.TransactionDAO" %>
+<%@page import = "DAO.ProductDAO" %>
+<%@page import = "DAO.UserDAO" %>
+<%@page import = "Model.Order" %>
+<%@page import = "Model.Product" %>
+<%@page import = "Model.User" %>
+<%@page import = "java.util.List" %>
+<%@page import = "java.util.ArrayList" %>
+<%@page import = "java.sql.SQLException" %>
+
 <!DOCTYPE html>
 <html>
     <head>
@@ -99,6 +111,46 @@
 
                     </div>
                 </div>
+                
+                <!--modal hiển thị khi kiểm tra sản phẩm đã được mua hoặc không đủ số dư để mua sản phẩm-->
+                <!-- Modal không đủ số dư -->
+                <div class="modal fade" id="notEnoughBalanceModal" tabindex="-1" aria-labelledby="notEnoughBalanceModalLabel" aria-hidden="true">
+                  <div class="modal-dialog">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <h5 class="modal-title" id="notEnoughBalanceModalLabel">Thông báo</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                      </div>
+                      <div class="modal-body">
+                        <p>Không đủ số dư để mua sản phẩm.</p>
+                        <p>Vui lòng nạp tiền vào tài khoản của bạn.</p>
+                      </div>
+                      <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                        <button type="button" class="btn btn-primary">Nạp tiền</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Modal sản phẩm đã được mua -->
+                <div class="modal fade" id="productAlreadyProcessedModal" tabindex="-1" aria-labelledby="productAlreadyProcessedModalLabel" aria-hidden="true">
+                  <div class="modal-dialog">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <h5 class="modal-title" id="productAlreadyProcessedModalLabel">Thông báo</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                      </div>
+                      <div class="modal-body">
+                        <p>Sản phẩm đã được mua và không còn tồn tại.</p>
+                      </div>
+                        <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
 
                 <div class="row" id="data-container"> 
                     <!--hiển thị phần dữ liệu (product) được phản hồi từ servlet sau khi gửi yêu cầu ajax thành công tới servlet từ jsp-->
@@ -138,8 +190,42 @@
                 </div>
             </div>
             <script src="Pagination.js/pagination.js"></script>
-
             <script>
+            <% 
+            String productNotEnoughId = request.getParameter("productNotEnoughId");//product mua nhưng không đủ số dư
+            String productProcessedId = request.getParameter("productProcessedId");//product đã được mua
+            OrderDAO orderDao = new OrderDAO();
+            %>
+                     
+                 try {
+                     let productNotEnoughId = '<%=productNotEnoughId%>';
+                     let productProcessedId = '<%=productProcessedId%>';
+                    let currentURL = window.location.href;
+
+                    // kiểm tra có phải đường dẫn publicmarket không
+                    if (currentURL.indexOf("publicmarket") === -1) {//ko phải /publicmarket
+                        
+                        //ko đủ tiền
+                        if(productNotEnoughId === "true"){
+                            console.log("So du khong du de thuc hien giao dich - public market");
+                            var j = jQuery.noConflict();
+                            j(document).ready(function($) {
+                                $('#notEnoughBalanceModal').modal('show');
+                            });
+                        }
+                        // đơn hàng đã được xử lý // ko được phép mua lại
+                        else if (productProcessedId === "true") {
+                            console.log("San pham nay da duoc mua va khong con ton tai - public market");
+                            var j = jQuery.noConflict();
+                            j(document).ready(function($) {
+                                $('#productAlreadyProcessedModal').modal('show');
+                            });
+                        }
+                    }
+                } catch (ex) {
+                    console.log(ex);
+                }
+                
 
             <% String productType = request.getParameter("productType");%>
                                 let productType = '<%=productType%>';
@@ -224,14 +310,14 @@
                                     let optionProductType = document.getElementById("optionProductType").value;
                                     let priceProductFrom = document.getElementById('priceProductFrom').value;
                                     let priceProductTo = document.getElementById('priceProductTo').value;
-                                    $.ajax({
+                                    jQuery.ajax({
                                         url: 'publicmarket',
                                         type: 'POST',
                                         data: {
                                             nameProduct: nameProduct,
                                             optionProductType: optionProductType,
                                             priceProductFrom: priceProductFrom,
-                                            priceProductTo: priceProductTo,
+                                            priceProductTo: priceProductTo
                                         },
                                         success: function (listProduct) {
                                             console.log('Khong co loi gi');
@@ -245,16 +331,16 @@
                                 }
 
                                 function initializePagination(data) {
-                                    $('#pagination-container').pagination({
+                                    jQuery('#pagination-container').pagination({
                                         dataSource: data,
                                         pageSize: 8,
                                         callback: function (data, pagination) {
-                                            $('#data-container').empty();
+                                            jQuery('#data-container').empty();
                                             if (data.length === 0) {
-                                                $('#data-container').html('<div class="text-center" role="alert">--- Không còn bản ghi phù hợp ---</div>');
+                                                jQuery('#data-container').html('<div class="text-center" role="alert">--- Không còn bản ghi phù hợp ---</div>');
                                                 return;
                                             }
-                                            $.each(data, function (index, product) {
+                                            jQuery.each(data, function (index, product) {
                                                 let user = product.user;
                                                 let imageUrl = getImageUrlByType(product.type);
                                                 let tableHtml = '';
@@ -270,7 +356,7 @@
                                                 tableHtml += '</div>';
                                                 tableHtml += '</div>';
                                                 tableHtml += '</div>';
-                                                $('#data-container').append(tableHtml);
+                                                jQuery('#data-container').append(tableHtml);
                                             });
                                         }
                                     });
@@ -281,7 +367,7 @@
                                     let optionProductType = document.getElementById("optionProductType").value;
                                     let priceProductFrom = document.getElementById('priceProductFrom').value;
                                     let priceProductTo = document.getElementById('priceProductTo').value;
-                                    $.ajax({
+                                    jQuery.ajax({
                                         url: 'publicmarket',
                                         type: 'POST',
                                         data: {
@@ -316,9 +402,9 @@
                                 }
 
                                 // lấy id của sản phẩm và show ra thông tin của sản phẩm đó
-                                $(document).on('click', '.product-detail', function () {
-                                    let pid = $(this).val();
-                                    $.ajax({
+                                jQuery(document).on('click', '.product-detail', function () {
+                                    let pid = jQuery(this).val();
+                                    jQuery.ajax({
                                         url: 'productdetail',
                                         type: 'GET',
                                         data: {
@@ -463,7 +549,7 @@
                                             }
                                             console.log(product.name);
                                             // Đặt nội dung HTML vào phần tử detail
-                                            $('#productDetail').html(detailHtml);
+                                            jQuery('#productDetail').html(detailHtml);
                                             processTotalAmount(product);
                                         },
                                         error: function () {
@@ -476,26 +562,26 @@
                                 function processTotalAmount(product) {
                                     // Your logic to calculate and update "Tổng tiền cần thanh toán"
                                     let totalNeededPrice = product.price;
-                                    let buttonClassBenBan = $('#buttonBenBanNo' + product.id).attr('class');
-                                    let buttonClassBenMua = $('#buttonBenMuaNo' + product.id).attr('class');
+                                    let buttonClassBenBan = jQuery('#buttonBenBanNo' + product.id).attr('class');
+                                    let buttonClassBenMua = jQuery('#buttonBenMuaNo' + product.id).attr('class');
 
                                     console.log(buttonClassBenBan);
                                     console.log(buttonClassBenMua);
 
                                     if (buttonClassBenBan && buttonClassBenBan.includes('btn-success')) {
-                                        $('#productDetail #totalNeededAmount').val(totalNeededPrice);
+                                        jQuery('#productDetail #totalNeededAmount').val(totalNeededPrice);
                                     }
 
                                     if (buttonClassBenMua && buttonClassBenMua.includes('btn-success')) {
                                         totalNeededPrice = product.price + (product.price * 5 / 100);
-                                        $('#productDetail #totalNeededAmount').val(totalNeededPrice);
+                                        jQuery('#productDetail #totalNeededAmount').val(totalNeededPrice);
                                     }
                                 }
 
                                 function buyProduct(productId) {
                                     let benChiuPhi;
 
-                                    let totalNeededPrice = $('#productDetail #totalNeededAmount').val(); //xác định rõ số tiền cần thanh toán
+                                    let totalNeededPrice = jQuery('#productDetail #totalNeededAmount').val(); //xác định rõ số tiền cần thanh toán
 
                                     let buttonClassBenBan = document.getElementById('buttonBenBanNo' + productId).className;
                                     if (buttonClassBenBan.includes('btn-success')) {

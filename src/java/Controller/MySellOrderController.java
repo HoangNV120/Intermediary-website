@@ -108,7 +108,7 @@ public class MySellOrderController extends HttpServlet {
 
             htmlBuilder.append("<td>").append(order.getTransactionfee()).append("</td>");
             htmlBuilder.append("<td>").append(order.getTotalPrice()).append("</td>");
-            htmlBuilder.append("<td>").append(order.getTruemoney()).append("</td>");
+            htmlBuilder.append("<td>").append(order.getSellerReceivedTrueMoney()).append("</td>");
             htmlBuilder.append("<td>").append(order.getType()).append("</td>");
             htmlBuilder.append("<td>").append(new SimpleDateFormat("dd/MM/yyyy HH:mm:ss").format(order.getCreatedAt())).append("</td>");
             htmlBuilder.append("<td>").append(new SimpleDateFormat("dd/MM/yyyy HH:mm:ss").format(order.getUpdatedAt())).append("</td>");

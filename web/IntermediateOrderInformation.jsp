@@ -21,7 +21,7 @@
     </head>
     <body>
         <jsp:include page="header.jsp"></jsp:include>
-            <div class="d-flex mt-5 mx-5 mb-4 justify-content-center" style="margin: auto" >
+        <div id="title-page" class="d-flex mt-5 mx-5 mb-4 justify-content-center" style="margin: auto" >
                 <h1>Thông tin đơn trung gian</h1>
             </div>
             <div class="container-fluid" >
@@ -36,24 +36,26 @@
                 String benChiuPhi = request.getParameter("benChiuPhi");
                 String totalPrice = request.getParameter("totalPrice");
             %>
-            let productId = '<%=productId%>';
-            let benChiuPhi = '<%=benChiuPhi%>';
-            let totalPrice = '<%=totalPrice%>';
             document.addEventListener("DOMContentLoaded", function () {
                 $.ajax({
                     url: 'ordercreated',
                     type: 'GET',
                     data: {
-                        productId: productId,
-                        benChiuPhi: benChiuPhi,
-                        totalPrice: totalPrice
+                        productId: '<%=productId%>',
+                        benChiuPhi: '<%=benChiuPhi%>',
+                        totalPrice: '<%=totalPrice%>'
                     },
                     success: function (response) {
-                        console.log('Khong co loi gi');
-                        let row = document.getElementById("tableBody");
+                        if(response.includes("productNotEnoughId") || response.includes("productProcessedId")){
+                            $('#title-page').hide();
+                            window.location.href = response;
+                        }else{
+                            console.log('Khong co loi gi');
+                            let row = document.getElementById("tableBody");
                             // Thêm dữ liệu mới vào bảng
                             row.innerHTML = response;
                             console.log('respone not null');
+                        }
                     },
                     error: function () {
                         console.log("Error in Ajax request");

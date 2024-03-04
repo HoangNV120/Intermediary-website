@@ -11,7 +11,7 @@ import java.sql.Timestamp;
  *
  * @author User
  */
-public class Product {
+public class Product{
     private String id;
     private String name;
     private String description;
@@ -19,8 +19,12 @@ public class Product {
     private int isPrivate;
     private String hiddenField;
     private double price;
+    private double feeOnSuccess; //added: 3/3/2024 -- phí trung gian 😃
     private String contact;
+    private boolean isPurchased; //added: 3/3/2024 -- kiểm tra xem đơn hàng đã được mua hay chưa
     private String type; //phân loại sản phẩm
+    private boolean updateable; // -- cho phép update hay không, nếu đã được đặt thì không thể update
+    private String shareLink; // -- trường này lưu đường dẫn đến sản phẩm
     private boolean isDeleted;
     private int createdBy; //userId of user table
     private Timestamp createdAt;
@@ -31,7 +35,24 @@ public class Product {
     public Product() {
     }
 
-    public Product(String id, String name, String description, boolean feePayer, int isPrivate, String hiddenField, double price, String contact, String type, boolean isDeleted, int createdBy, Timestamp createdAt, Timestamp updatedAt, Timestamp deletedAt) {
+//    public Product(String id, String name, String description, boolean feePayer, int isPrivate, String hiddenField, double price, String contact, String type, boolean isDeleted, int createdBy, Timestamp createdAt, Timestamp updatedAt, Timestamp deletedAt) {
+//        this.id = id;
+//        this.name = name;
+//        this.description = description;
+//        this.feePayer = feePayer;
+//        this.isPrivate = isPrivate;
+//        this.hiddenField = hiddenField;
+//        this.price = price;
+//        this.contact = contact;
+//        this.type = type;
+//        this.isDeleted = isDeleted;
+//        this.createdBy = createdBy;
+//        this.createdAt = createdAt;
+//        this.updatedAt = updatedAt;
+//        this.deletedAt = deletedAt;
+//    }
+
+    public Product(String id, String name, String description, boolean feePayer, int isPrivate, String hiddenField, double price, double feeOnSuccess, String contact, boolean isPurchased, String type, boolean updateable, String shareLink, boolean isDeleted, int createdBy, Timestamp createdAt, Timestamp updatedAt, Timestamp deletedAt) {
         this.id = id;
         this.name = name;
         this.description = description;
@@ -39,8 +60,12 @@ public class Product {
         this.isPrivate = isPrivate;
         this.hiddenField = hiddenField;
         this.price = price;
+        this.feeOnSuccess = feeOnSuccess;
         this.contact = contact;
+        this.isPurchased = isPurchased;
         this.type = type;
+        this.updateable = updateable;
+        this.shareLink = shareLink;
         this.isDeleted = isDeleted;
         this.createdBy = createdBy;
         this.createdAt = createdAt;
@@ -48,6 +73,40 @@ public class Product {
         this.deletedAt = deletedAt;
     }
 
+    
+    
+    public double getFeeOnSuccess() {
+        return feeOnSuccess;
+    }
+
+    public void setFeeOnSuccess(double feeOnSuccess) {
+        this.feeOnSuccess = feeOnSuccess;
+    }
+
+    public boolean isIsPurchased() {
+        return isPurchased;
+    }
+
+    public void setIsPurchased(boolean isPurchased) {
+        this.isPurchased = isPurchased;
+    }
+
+    public boolean isUpdateable() {
+        return updateable;
+    }
+
+    public void setUpdateable(boolean updateable) {
+        this.updateable = updateable;
+    }
+
+    public String getShareLink() {
+        return shareLink;
+    }
+
+    public void setShareLink(String shareLink) {
+        this.shareLink = shareLink;
+    }
+    
     public String getType() {
         return type;
     }
@@ -160,9 +219,14 @@ public class Product {
         this.deletedAt = deletedAt;
     }
 
+//    @Override
+//    public String toString() {
+//        return "Product{" + "id=" + id + ", name=" + name + ", description=" + description + ", feePayer=" + feePayer + ", isPrivate=" + isPrivate + ", hiddenField=" + hiddenField + ", price=" + price + ", contact=" + contact + ", type=" + type + ", isDeleted=" + isDeleted + ", createdBy=" + createdBy + ", createdAt=" + createdAt + ", updatedAt=" + updatedAt + ", deletedAt=" + deletedAt + '}';
+//    }
+
     @Override
     public String toString() {
-        return "Product{" + "id=" + id + ", name=" + name + ", description=" + description + ", feePayer=" + feePayer + ", isPrivate=" + isPrivate + ", hiddenField=" + hiddenField + ", price=" + price + ", contact=" + contact + ", type=" + type + ", isDeleted=" + isDeleted + ", createdBy=" + createdBy + ", createdAt=" + createdAt + ", updatedAt=" + updatedAt + ", deletedAt=" + deletedAt + '}';
+        return "Product{" + "id=" + id + ", name=" + name + ", description=" + description + ", feePayer=" + feePayer + ", isPrivate=" + isPrivate + ", hiddenField=" + hiddenField + ", price=" + price + ", feeOnSuccess=" + feeOnSuccess + ", contact=" + contact + ", isPurchased=" + isPurchased + ", type=" + type + ", updateable=" + updateable + ", shareLink=" + shareLink + ", isDeleted=" + isDeleted + ", createdBy=" + createdBy + ", createdAt=" + createdAt + ", updatedAt=" + updatedAt + ", deletedAt=" + deletedAt + ", user=" + user + '}';
     }
 
     public User getUser() {

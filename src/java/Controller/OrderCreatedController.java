@@ -19,11 +19,9 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-import java.sql.SQLException;
 import java.util.LinkedList;
 import java.util.Queue;
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.sql.SQLException;
 
 /**
  *
@@ -93,20 +91,14 @@ public class OrderCreatedController extends HttpServlet {
         try {
             boolean isProductAlreadyProcessed = orderDao.checkIfProductProcessed(product.getId());
             if (!isProductAlreadyProcessed) {//nếu productId trong đơn hàng chưa từng được xử lý (chưa từng được mua)
-                // thêm đơn vừa mới tạo (mới nhất) vào queue và kiểm tra số dư hiện tại của buyer có đủ để thanh toán đơn đó
-
                 //mặc định là ở trạng thái sẵn sàng giao dịch (1) (sau khi sản phẩm được đăng lên)
-                //sau khi ấn "Mua" => Tạo bản ghi mới vào order, correspond
                 int status = 2; //Đã thanh toán, "Chờ xác nhận" từ phía người mua
-                orderDao.createNewBuyOrder(userAccount, product, totalNeededPrice, benChiuPhi, status);//chèn bản ghi vào bảng order và correspond
+                orderDao.createNewBuyOrder(userAccount, product, totalNeededPrice, benChiuPhi, status);//sau khi ấn "Mua" => Tạo bản ghi mới vào order, correspond, transaction
                 //trừ tiền của người bán (nếu người bán chịu phí giao dịch)
 
                 Order recentlyOrder = orderDao.getRecentlyBuyOrder(product, totalNeededPrice);
-                //lấy thông tin người dùng vừa tạo đơn newest
-//        User userAlreadyCreateOrder = userdao.getUserbyId(newestOrder.getCreatedBy());
                 q.add(recentlyOrder);
                 while (!q.isEmpty()) {
-
                     Order order = (Order) q.poll();//lấy order từ queue ra để xử lý lần lượt
 
                     if (accountBalance >= order.getTotalPrice()) { //số dư người mua đủ để thanh toán
@@ -115,7 +107,7 @@ public class OrderCreatedController extends HttpServlet {
                         userdao.updateUserWalletById(userAccount, newBalance);
                         User newUserAccount = userdao.getUserbyId(userAccount.getUserId());//lấy dữ liệu user với accountBalance mới
                         session.setAttribute("account", newUserAccount);
-
+                        System.out.println("Số dư khả dụng");
                         StringBuilder htmlBuilder = new StringBuilder();
                         htmlBuilder.append("<tr>");
                         htmlBuilder.append("<td>Mã trung gian</td>");
@@ -189,9 +181,10 @@ public class OrderCreatedController extends HttpServlet {
                         htmlBuilder.append("</tr>");
                         out.println(htmlBuilder.toString());
                         //trừ tiền người bán ....
-                    } else {//nếu số dư không đủ => xoá bản ghi mới thêm (ở các bảng order -> correspond -> payment)
-                        //lấy các id của các bản ghi muốn xoá
-                        //xoá bản ghi payment
+                    } else {//nếu số dư không đủ => xoá bản ghi mới thêm (ở các bảng order -> correspond -> transaction)
+                        User newUserAccount = userdao.getUserbyId(userAccount.getUserId());//lấy dữ liệu user với accountBalance mới
+                        session.setAttribute("account", newUserAccount);
+                        //xoá bản ghi transaction
                         TransactionDAO transactionDao = new TransactionDAO();
                         transactionDao.deleteNewestTransaction();
 
@@ -203,19 +196,31 @@ public class OrderCreatedController extends HttpServlet {
                         crpDao.deleteAnRecordOfCorrespondByOrderId(orderId);
 
                         StringBuilder htmlBuilder = new StringBuilder();
-                        htmlBuilder.append("<h3 class='text-center'>Số dư không đủ để thực hiện giao dịch</h3>");
+                        //trả về trang public market khi số dư không đủ (hiển thị modal và option chuyển hướng tới nạp tiền)
+                        System.out.println("Số dư không đủ để thực hiện giao dịch");
+//                        if (productFilter == "true") {
+//                            htmlBuilder.append("PublicMarketFilter.jsp?notenoughpid=").append(product.getId());
+//                        } else {
+                            htmlBuilder.append("PublicMarket.jsp?productNotEnoughId=true&pId=").append(product.getId());
+//                        }
                         out.println(htmlBuilder.toString());
                     }
                 }
-            }
-            else{
+            } else {
                 System.out.println("Đơn hàng không tồn tại.");
+                User newUserAccount = userdao.getUserbyId(userAccount.getUserId());//lấy dữ liệu user với accountBalance mới
+                        session.setAttribute("account", newUserAccount);
+                //trả về trang public market khi đơn hàng selected đã được mua và không còn (hiển thị modal)
                 StringBuilder htmlBuilder = new StringBuilder();
-                        htmlBuilder.append("<h3 class='text-center'>Đơn hàng không tồn tại.</h3>");
-                        out.println(htmlBuilder.toString());
+//                if (productFilter == "true") {
+//                    htmlBuilder.append("PublicMarketFilter.jsp?productProcessedId=").append(product.getId());
+//                } else {
+                    htmlBuilder.append("PublicMarket.jsp?productProcessedId=true&pId=").append(product.getId());
+//                }
+                out.println(htmlBuilder.toString());
             }
         } catch (SQLException ex) {
-            Logger.getLogger(OrderCreatedController.class.getName()).log(Level.SEVERE, null, ex);
+            System.out.println(ex);
         }
 
         //---------------tạo đơn bán của tôi--------------------------------

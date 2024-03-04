@@ -79,7 +79,7 @@
                 searchOnlyProductType();
             });
             function searchOnlyProductType() {
-                $.ajax({
+                jQuery.ajax({
                     url: 'publicmarketfilter',
                     type: 'GET',
                     data: {
@@ -97,12 +97,12 @@
             }
 
             function initializePagination(data) {
-                $('#pagination-container').pagination({
+                jQuery('#pagination-container').pagination({
                     dataSource: data,
                     pageSize: 8,
                     callback: function (data, pagination) {
-                        $('#data-container').empty();
-                        $.each(data, function (index, product) {
+                        jQuery('#data-container').empty();
+                        jQuery.each(data, function (index, product) {
                             let user = product.user;
                             let imageUrl = getImageUrlByType(product.type);
                             let tableHtml = '';
@@ -118,7 +118,7 @@
                             tableHtml += '</div>';
                             tableHtml += '</div>';
                             tableHtml += '</div>';
-                            $('#data-container').append(tableHtml);
+                            jQuery('#data-container').append(tableHtml);
                         });
                     }
                 });
@@ -140,10 +140,10 @@
                                 }
 
            // đoạn này để lấy pid từ 1 sản phẩm cụ thể
-            $(document).on('click', '.product-detail', function () {
+            jQuery(document).on('click', '.product-detail', function () {
                 let pid = $(this).val();
                 console.log(pid);
-                $.ajax({
+                jQuery.ajax({
                     url: 'productdetail',
                     type: 'GET',
                     data: {
@@ -288,7 +288,7 @@
 
                         console.log(product.name);
                         // Đặt nội dung HTML vào phần tử detail
-                        $('#productDetail').html(detailHtml);
+                        jQuery('#productDetail').html(detailHtml);
                                 processTotalAmount(product);
                     },
                     error: function () {
@@ -301,26 +301,26 @@
                function processTotalAmount(product) {
                 // Your logic to calculate and update "Tổng tiền cần thanh toán"
                 let totalNeededPrice = product.price;
-                let buttonClassBenBan = $('#buttonBenBanNo' + product.id).attr('class');
-                let buttonClassBenMua = $('#buttonBenMuaNo' + product.id).attr('class');
+                let buttonClassBenBan = jQuery('#buttonBenBanNo' + product.id).attr('class');
+                let buttonClassBenMua = jQuery('#buttonBenMuaNo' + product.id).attr('class');
 
                 console.log(buttonClassBenBan);
                 console.log(buttonClassBenMua);
 
                 if (buttonClassBenBan && buttonClassBenBan.includes('btn-success')) {
-                    $('#productDetail #totalNeededAmount').val(totalNeededPrice);
+                    jQuery('#productDetail #totalNeededAmount').val(totalNeededPrice);
                 }
 
                 if (buttonClassBenMua && buttonClassBenMua.includes('btn-success')) {
                     totalNeededPrice = product.price + (product.price * 5 / 100);
-                    $('#productDetail #totalNeededAmount').val(totalNeededPrice);
+                    jQuery('#productDetail #totalNeededAmount').val(totalNeededPrice);
                 }
             }
             
             function buyProduct(productId) {
                 let benChiuPhi;
                 
-                let totalNeededPrice = $('#productDetail #totalNeededAmount').val(); //xác định rõ số tiền cần thanh toán
+                let totalNeededPrice = jQuery('#productDetail #totalNeededAmount').val(); //xác định rõ số tiền cần thanh toán
                 
                 let buttonClassBenBan = document.getElementById('buttonBenBanNo' + productId).className;
                 if (buttonClassBenBan.includes('btn-success')) {

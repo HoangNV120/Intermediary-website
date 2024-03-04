@@ -80,6 +80,8 @@ public class MyPurchaseOrderController extends HttpServlet {
             htmlBuilder.append("<tr>");
             htmlBuilder.append("<td>").append(order.getId()).append("</td>");
             htmlBuilder.append("<td>").append(order.getProductname()).append("</td>");
+            htmlBuilder.append("<td>").append(order.getHiddenField()).append("</td>");
+//            htmlBuilder.append("<td>").append(order.getType()).append("</td>");
             if (order.getStatus() == 1) {
                 htmlBuilder.append("<td>Sẵn sàng giao dịch</td>");
             }
@@ -92,12 +94,12 @@ public class MyPurchaseOrderController extends HttpServlet {
             UserDAO userdao = new UserDAO();
             User u = userdao.getUserbyId(order.getCreatedBy());
             htmlBuilder.append("<td>").append(u.getUserName()).append("</td>");
-            htmlBuilder.append("<td>").append(order.getProductcontact()).append("</td>");
-            if(order.getIsPrivate() == 0){
-                htmlBuilder.append("<td>Công khai</td>");
-            }else{
-                htmlBuilder.append("<td>Riêng tư</td>");
-            }
+//            htmlBuilder.append("<td>").append(order.getProductcontact()).append("</td>");
+//            if(order.getIsPrivate() == 0){
+//                htmlBuilder.append("<td>Công khai</td>");
+//            }else{
+//                htmlBuilder.append("<td>Riêng tư</td>");
+//            }
             htmlBuilder.append("<td>").append(order.getProductprice()).append("</td>");
 
             if (order.isFeePayer() == false) {
@@ -106,13 +108,72 @@ public class MyPurchaseOrderController extends HttpServlet {
                 htmlBuilder.append("<td>Bên mua</td>");
             }
 
-            htmlBuilder.append("<td>").append(order.getTransactionfee()).append("</td>");
+//            htmlBuilder.append("<td>").append(order.getTransactionfee()).append("</td>");
             htmlBuilder.append("<td>").append(order.getTotalPrice()).append("</td>");
 //            htmlBuilder.append("<td>").append(order.getTruemoney()).append("</td>");
-            htmlBuilder.append("<td>").append(order.getType()).append("</td>");
-            htmlBuilder.append("<td>").append(new SimpleDateFormat("dd/MM/yyyy HH:mm:ss").format(order.getCreatedAt())).append("</td>");
-            htmlBuilder.append("<td>").append(new SimpleDateFormat("dd/MM/yyyy HH:mm:ss").format(order.getUpdatedAt())).append("</td>");
-            htmlBuilder.append("<td></td>");
+            
+//            htmlBuilder.append("<td>").append(new SimpleDateFormat("dd/MM/yyyy HH:mm:ss").format(order.getCreatedAt())).append("</td>");
+//            htmlBuilder.append("<td>").append(new SimpleDateFormat("dd/MM/yyyy HH:mm:ss").format(order.getUpdatedAt())).append("</td>");
+            
+            //Modal "Chi tiết"
+            htmlBuilder.append("<td><button type=\"button\" class=\"btn btn-outline-success\" data-bs-toggle=\"modal\" data-bs-target=\"#exampleModal").append(order.getId()).append("\">Chi tiết</button>");
+                htmlBuilder.append("<div class=\"modal fade\" id=\"exampleModal").append(order.getId()).append("\" tabindex=\"-1\" aria-labelledby=\"exampleModalLabel").append(order.getId()).append("\" aria-hidden=\"true\">\n")
+                        .append("    <div class=\"modal-dialog\">\n")
+                        .append("        <div class=\"modal-content\">\n")
+                        .append("            <div class=\"modal-header\">\n")
+                        .append("                <h1 class=\"modal-title fs-5\" id=\"exampleModalLabel").append(order.getId()).append("\">Giao dịch trung gian số ").append(order.getId()).append("</h1>\n")
+                        .append("                <button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"modal\" aria-label=\"Close\"></button>\n")
+                        .append("            </div>\n")
+                        .append("            <div class=\"modal-body\">\n")
+                        .append("                <div>Mã trung gian: ").append(order.getId()).append("</div>\n")
+                        .append("                        <div>Chủ đề trung gian: ").append(order.getProductname()).append("</div>\n")
+                        .append("                        <div>Nội dung ẩn: ").append(order.getHiddenField()).append("</div>\n");
+                htmlBuilder.append("<div>Loại sản phẩm: ").append(order.getType()).append("</div>");
+                        if (order.getStatus() == 1) {
+                            htmlBuilder.append("<div>Trạng thái: Sẵn sàng giao dịch</div>");
+                        }
+                        if (order.getStatus() == 2) {
+                            htmlBuilder.append("<div>Trạng thái: Đang chờ người mua xác nhận</div>");
+                        }
+                        if (order.getStatus() == 3) {
+                            htmlBuilder.append("<div>Trạng thái: Hoàn tất</div>");
+                        }
+                
+                        htmlBuilder.append("<div>Người tạo giao dịch: ").append(u.getUserName()).append("</div>");
+                        htmlBuilder.append("<div>Phương thức liên hệ: ").append(order.getProductcontact()).append("</div>");
+            
+            
+                if(order.getIsPrivate() == 0){
+                htmlBuilder.append("<div>Phạm vi: Công khai</div>");
+            }else{
+                htmlBuilder.append("<div>Phạm vi: Riêng tư</div>");
+            }
+            htmlBuilder.append("<div>Giá tiền: ").append(order.getProductprice());
+
+            if (order.isFeePayer() == false) {
+                htmlBuilder.append("<div>Bên chịu phí trung gian: Bên bán</div>");
+            } else {
+                htmlBuilder.append("<div>Bên chịu phí trung gian: Bên mua</div>");
+            }
+
+            htmlBuilder.append("<div>Phí trung gian: ").append(order.getTransactionfee()).append("</div>");
+            htmlBuilder.append("<div>Tổng tiền bên mua cần thanh toán: ").append(order.getTotalPrice()).append("</div>");
+//            htmlBuilder.append("<div>Tiền bên bán thực nhận: ").append(order.getTruemoney()).append("</div>");  //--------tiền bên bán thực nhận---------
+            
+            htmlBuilder.append("<div>Thời gian tạo: ").append(new SimpleDateFormat("dd/MM/yyyy HH:mm:ss").format(order.getCreatedAt())).append("</div>");
+            htmlBuilder.append("<div>Cập nhật cuối: ").append(new SimpleDateFormat("dd/MM/yyyy HH:mm:ss").format(order.getUpdatedAt())).append("</div>");
+            
+            
+
+                        htmlBuilder.append("            </div>\n")
+                        .append("            <div class=\"modal-footer\">\n")
+                        .append("                <button type=\"button\" class=\"btn btn-secondary\" data-bs-dismiss=\"modal\">Đóng</button>\n")
+                        .append("            </div>\n")
+                        .append("        </div>\n")
+                        .append("    </div>\n")
+                        .append("</div>\n");
+            htmlBuilder.append("</td>");
+            
             htmlBuilder.append("</tr>");
         }
 
