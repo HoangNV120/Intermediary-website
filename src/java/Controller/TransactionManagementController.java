@@ -162,7 +162,7 @@ public class TransactionManagementController extends HttpServlet {
         String priceFrom = request.getParameter("priceFrom");
         String priceTo = request.getParameter("priceTo");
         String transactionType = request.getParameter("optionTransactionType");
-        String productName = request.getParameter("productName");
+        String transactionStatus = request.getParameter("transactionStatus");
         String currentPage = request.getParameter("currentPage");
         int recordsPerPage = 10;
         HttpSession session = request.getSession();
@@ -237,7 +237,7 @@ public class TransactionManagementController extends HttpServlet {
                 out.println(htmlBuilder.toString());
 
             } else if (priceFrom != null && priceTo != null && !priceFrom.isEmpty() && !priceTo.isEmpty()) {
-                ArrayList<Transaction> paymentList2 = paymentDao.getUserTransactionHistoryByPriceOfProduct(priceFrom, priceTo, currentPage, recordsPerPage, account);
+                ArrayList<Transaction> transactionList2 = paymentDao.getUserTransactionHistoryByAmount(priceFrom, priceTo, currentPage, recordsPerPage, account);
                 // Kiểm tra xem có đủ bản ghi hay không
                 StringBuilder htmlBuilder = new StringBuilder();
 
@@ -368,8 +368,8 @@ public class TransactionManagementController extends HttpServlet {
                 }
 
                 out.println(htmlBuilder.toString());
-            } else if (productName != null && !productName.isEmpty()) {
-                ArrayList<Transaction> paymentList4 = paymentDao.getUserTransactionHistoryByNameOfProduct(productName, currentPage, recordsPerPage, account);
+            } else if (transactionStatus != null && !transactionStatus.isEmpty()) {
+                ArrayList<Transaction> transactionList4 = paymentDao.getUserTransactionHistoryByStatus(transactionStatus, currentPage, recordsPerPage, account);
                 StringBuilder htmlBuilder = new StringBuilder();
 
                 for (Transaction o : paymentList4) {

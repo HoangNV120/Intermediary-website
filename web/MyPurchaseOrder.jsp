@@ -31,17 +31,18 @@
                         <tr>
                             <th scope="col">Mã trung gian</th>
                             <th scope="col">Chủ đề trung gian</th>
+                            <th scope="col">Nội dung ẩn</th>
+                            <!--<th scope="col">Loại sản phẩm</th>--> <!-- xem "Chi tiết" để biết thêm thông tin --> 
                             <th scope="col">Trạng thái</th>
                             <th scope="col">Người bán</th>
-                            <th scope="col">Phương thức liên hệ</th>
-                            <th scope="col">Công khai/Riêng tư</th>
+                            <!--<th scope="col">Phương thức liên hệ</th>--> <!-- xem "Chi tiết" để biết thêm thông tin --> 
+                            <!--<th scope="col">Công khai/Riêng tư</th>--> <!-- xem "Chi tiết" để biết thêm thông tin --> 
                             <th scope="col">Giá tiền</th>
                             <th scope="col">Bên chịu phí</th>
-                            <th scope="col">Phí giao dịch</th>
+                            <!--<th scope="col">Phí giao dịch</th>-->  <!-- xem "Chi tiết" để biết thêm thông tin --> 
                             <th scope="col">Tổng phí đã thanh toán</th>
-                            <th scope="col">Loại sản phẩm</th>                 
-                            <th scope="col">Thời gian tạo</th>
-                            <th scope="col">Cập nhật cuối</th>
+                            <!--<th scope="col">Thời gian tạo</th>--> <!-- xem "Chi tiết" để biết thêm thông tin --> 
+                            <!--<th scope="col">Cập nhật cuối</th>--> <!-- xem "Chi tiết" để biết thêm thông tin --> 
                             <th scope="col">Hành động</th>          
                         </tr>
                     </thead>
