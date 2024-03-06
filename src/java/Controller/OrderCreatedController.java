@@ -21,7 +21,6 @@ import java.util.LinkedList;
 import java.util.Queue;
 import java.util.ArrayList;
 
-
 /**
  *
  * @author User
@@ -71,7 +70,7 @@ public class OrderCreatedController extends HttpServlet {
         PrintWriter out = response.getWriter();
         String productId = request.getParameter("productId");
         String benChiuPhi = request.getParameter("benChiuPhi");
-UserDAO userdao = new UserDAO();
+        UserDAO userdao = new UserDAO();
         OrderDAO orderDao = new OrderDAO();
 
         HttpSession session = request.getSession();
@@ -83,7 +82,7 @@ UserDAO userdao = new UserDAO();
         ProductDAO dao = new ProductDAO();
 //        ArrayList<Product> pdList = dao.getAllProduct("1", 100);
         Product product = dao.getProductInformation(productId);
-
+        
         //mặc định là ở trạng thái sẵn sàng giao dịch (1) (sau khi sản phẩm được đăng lên)
         //sau khi ấn "Mua" => Tạo bản ghi mới vào order, correspond
         int status = 2; //Đã thanh toán, "Chờ xác nhận" từ phía người mua
@@ -107,15 +106,15 @@ UserDAO userdao = new UserDAO();
         htmlBuilder.append("</tr>");
         htmlBuilder.append("<tr>");
         htmlBuilder.append("<td>Trạng thái</td>");
-        if(newestOrder.getStatus() == 1){
+        if (newestOrder.getStatus() == 1) {
             htmlBuilder.append("<td>Sẵn sàng giao dịch</td>");
-        }else if(newestOrder.getStatus() == 2){
+        } else if (newestOrder.getStatus() == 2) {
             htmlBuilder.append("<td>Chờ xác nhận từ người mua</td>");
         }
         htmlBuilder.append("</tr>");
         htmlBuilder.append("<tr>");
         htmlBuilder.append("<td>Người bán</td>");
-        
+
         User u = userdao.getUserbyId(newestOrder.getProductCreatedBy());
         htmlBuilder.append("<td>").append(u.getUserName()).append("</td>");
         htmlBuilder.append("</tr>");
@@ -125,9 +124,9 @@ UserDAO userdao = new UserDAO();
         htmlBuilder.append("</tr>");
         htmlBuilder.append("<tr>");
         htmlBuilder.append("<td>Công khai/Riêng tư</td>");
-        if(newestOrder.getIsPrivate() == 0){
+        if (newestOrder.getIsPrivate() == 0) {
             htmlBuilder.append("<td>Công khai</td>");
-        }else{
+        } else {
             htmlBuilder.append("<td>Riêng tư</td>");
         }
         htmlBuilder.append("</tr>");
@@ -137,10 +136,10 @@ UserDAO userdao = new UserDAO();
         htmlBuilder.append("</tr>");
         htmlBuilder.append("<tr>");
         htmlBuilder.append("<td>Bên chịu phí</td>");
-        if(newestOrder.isFeePayer() == false){
-           htmlBuilder.append("<td>Bên bán</td>"); 
-        }else{
-           htmlBuilder.append("<td>Bên mua</td>"); 
+        if (newestOrder.isFeePayer() == false) {
+            htmlBuilder.append("<td>Bên bán</td>");
+        } else {
+            htmlBuilder.append("<td>Bên mua</td>");
         }
         htmlBuilder.append("</tr>");
         htmlBuilder.append("<tr>");
