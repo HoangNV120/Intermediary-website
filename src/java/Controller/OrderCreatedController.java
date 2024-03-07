@@ -70,22 +70,33 @@ public class OrderCreatedController extends HttpServlet {
 //        processRequest(request, response);
         response.setContentType("text/html;charset=UTF-8");
         PrintWriter out = response.getWriter();
+        HttpSession session = request.getSession();
         String productId = request.getParameter("productId");
         String benChiuPhi = request.getParameter("benChiuPhi");
-        String totalPrice = request.getParameter("totalPrice");
-        double totalNeededPrice = Double.parseDouble(totalPrice);
+        String totalPriceBuyer = request.getParameter("totalPriceBuyer");
+        String sellerReceivedTrueMoney = request.getParameter("sellerReceivedTrueMoney");
+        double totalNeededPriceBuyer = Double.parseDouble(totalPriceBuyer);
+        double sellerTrueMoney = Double.parseDouble(sellerReceivedTrueMoney);
+        
+        System.out.println("Tiền người bán thực nhận:" + sellerTrueMoney);
         UserDAO userdao = new UserDAO();
         OrderDAO orderDao = new OrderDAO();
 
-        HttpSession session = request.getSession();
-        User userAccount = (User) session.getAttribute("account");
-
+        userdao.updateUserWallet(totalPriceBuyer, totalNeededPriceBuyer);
+        
+        User userAccountBuyer = (User) session.getAttribute("account");
+//        User userAccountSeller = (User) session.getAttribute("account");
         //--------------tạo đơn mua của tôi-------------------------
-        ProductDAO dao = new ProductDAO();
-        Product product = dao.getProductInformation(productId);
+        ProductDAO pddao = new ProductDAO();
+        Product product = pddao.getProductInformation(productId);//lấy thông tin sản phẩm
+
+        Product p = getProductCreateByName(product);//dựa vào thông tin sản phẩm đã có, lấy thông tin user dựa trên trường product.createdBy
+        String sellerUserName = p.getUser().getUserName();//lấy tên người bán
+
+        User sellerInfor = userdao.getUserByUsername(sellerUserName);//lấy thông tin người bán dựa vào tên
 
         //lấy dữ liệu wallet từ database
-        double accountBalance = userAccount.getWallet();
+        double accountBalanceBuyer = userAccountBuyer.getWallet();
 
         Queue q = new LinkedList();
         try {
@@ -93,20 +104,27 @@ public class OrderCreatedController extends HttpServlet {
             if (!isProductAlreadyProcessed) {//nếu productId trong đơn hàng chưa từng được xử lý (chưa từng được mua)
                 //mặc định là ở trạng thái sẵn sàng giao dịch (1) (sau khi sản phẩm được đăng lên)
                 int status = 2; //Đã thanh toán, "Chờ xác nhận" từ phía người mua
-                orderDao.createNewBuyOrder(userAccount, product, totalNeededPrice, benChiuPhi, status);//sau khi ấn "Mua" => Tạo bản ghi mới vào order, correspond, transaction
-                //trừ tiền của người bán (nếu người bán chịu phí giao dịch)
+                orderDao.createNewBuyOrder(userAccountBuyer, product, totalNeededPriceBuyer, sellerTrueMoney, benChiuPhi, status);//sau khi ấn "Mua" => Tạo bản ghi mới vào order, correspond, transaction
 
-                Order recentlyOrder = orderDao.getRecentlyBuyOrder(product, totalNeededPrice);
+                Order recentlyOrder = orderDao.getRecentlyBuyOrder(product, totalNeededPriceBuyer);
                 q.add(recentlyOrder);
                 while (!q.isEmpty()) {
                     Order order = (Order) q.poll();//lấy order từ queue ra để xử lý lần lượt
 
-                    if (accountBalance >= order.getTotalPrice()) { //số dư người mua đủ để thanh toán
-                        //trừ tiền của accountBalance
-                        double newBalance = accountBalance - order.getTotalPrice();
-                        userdao.updateUserWalletById(userAccount, newBalance);
-                        User newUserAccount = userdao.getUserbyId(userAccount.getUserId());//lấy dữ liệu user với accountBalance mới
-                        session.setAttribute("account", newUserAccount);
+                    if (accountBalanceBuyer >= order.getTotalPrice()) { //số dư người mua đủ để thanh toán
+                        session.setAttribute("orderStatus", "2");
+                        //trừ tiền của accountBalance của người mua
+                        double newBalance = accountBalanceBuyer - order.getTotalPrice();
+                        userdao.updateUserWalletById(userAccountBuyer, newBalance);
+                        User newUserAccount = userdao.getUserbyId(userAccountBuyer.getUserId());//lấy dữ liệu user với accountBalance mới
+                        session.setAttribute("account", newUserAccount);//cập nhật lại user với thông tin mới nhất trên session (bao gồm cả accountbalance)
+
+                         //--thực hiện phần cộng tiền cho người bán chỉ sau khi người mua xác nhận đơn hàng thành công - status: 3 --
+                        //cộng tiền cho người bán (sellerReceivedTrueMoney - đã bao gồm trừ tiền phí trung gian của người bán (nếu người bán chịu phí))
+//                        double trueMoneySellerGot = recentlyOrder.getSellerReceivedTrueMoney();
+//                        double accountBalanceSeller = sellerInfor.getWallet();
+//                        userdao.updateUserWallet(sellerUserName, (accountBalanceSeller + trueMoneySellerGot));
+                        
                         System.out.println("Số dư khả dụng");
                         StringBuilder htmlBuilder = new StringBuilder();
                         htmlBuilder.append("<tr>");
@@ -180,9 +198,8 @@ public class OrderCreatedController extends HttpServlet {
                         htmlBuilder.append("<td>").append(recentlyOrder.getUpdatedAt()).append("</td>");
                         htmlBuilder.append("</tr>");
                         out.println(htmlBuilder.toString());
-                        //trừ tiền người bán ....
                     } else {//nếu số dư không đủ => xoá bản ghi mới thêm (ở các bảng order -> correspond -> transaction)
-                        User newUserAccount = userdao.getUserbyId(userAccount.getUserId());//lấy dữ liệu user với accountBalance mới
+                        User newUserAccount = userdao.getUserbyId(userAccountBuyer.getUserId());//lấy dữ liệu user với accountBalance mới
                         session.setAttribute("account", newUserAccount);
                         //xoá bản ghi transaction
                         TransactionDAO transactionDao = new TransactionDAO();
@@ -201,21 +218,21 @@ public class OrderCreatedController extends HttpServlet {
 //                        if (productFilter == "true") {
 //                            htmlBuilder.append("PublicMarketFilter.jsp?notenoughpid=").append(product.getId());
 //                        } else {
-                            htmlBuilder.append("PublicMarket.jsp?productNotEnoughId=true&pId=").append(product.getId());
+                        htmlBuilder.append("PublicMarket.jsp?productNotEnoughId=true&pId=").append(product.getId());
 //                        }
                         out.println(htmlBuilder.toString());
                     }
                 }
             } else {
                 System.out.println("Đơn hàng không tồn tại.");
-                User newUserAccount = userdao.getUserbyId(userAccount.getUserId());//lấy dữ liệu user với accountBalance mới
-                        session.setAttribute("account", newUserAccount);
+                User newUserAccount = userdao.getUserbyId(userAccountBuyer.getUserId());//lấy dữ liệu user với accountBalance mới
+                session.setAttribute("account", newUserAccount);
                 //trả về trang public market khi đơn hàng selected đã được mua và không còn (hiển thị modal)
                 StringBuilder htmlBuilder = new StringBuilder();
 //                if (productFilter == "true") {
 //                    htmlBuilder.append("PublicMarketFilter.jsp?productProcessedId=").append(product.getId());
 //                } else {
-                    htmlBuilder.append("PublicMarket.jsp?productProcessedId=true&pId=").append(product.getId());
+                htmlBuilder.append("PublicMarket.jsp?productProcessedId=true&pId=").append(product.getId());
 //                }
                 out.println(htmlBuilder.toString());
             }
@@ -247,6 +264,14 @@ public class OrderCreatedController extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         processRequest(request, response);
+    }
+
+    private Product getProductCreateByName(Product product) {
+        int userId = product.getCreatedBy();
+        UserDAO userDAO = new UserDAO();
+        User user = userDAO.getUserbyId(userId);
+        product.setUser(user);
+        return product;
     }
 
     /**

@@ -111,44 +111,44 @@
 
                     </div>
                 </div>
-                
+
                 <!--modal hiển thị khi kiểm tra sản phẩm đã được mua hoặc không đủ số dư để mua sản phẩm-->
                 <!-- Modal không đủ số dư -->
                 <div class="modal fade" id="notEnoughBalanceModal" tabindex="-1" aria-labelledby="notEnoughBalanceModalLabel" aria-hidden="true">
-                  <div class="modal-dialog">
-                    <div class="modal-content">
-                      <div class="modal-header">
-                        <h5 class="modal-title" id="notEnoughBalanceModalLabel">Thông báo</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                      </div>
-                      <div class="modal-body">
-                        <p>Không đủ số dư để mua sản phẩm.</p>
-                        <p>Vui lòng nạp tiền vào tài khoản của bạn.</p>
-                      </div>
-                      <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-                        <button type="button" class="btn btn-primary">Nạp tiền</button>
-                      </div>
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="notEnoughBalanceModalLabel">Thông báo</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <p>Không đủ số dư để mua sản phẩm.</p>
+                                <p>Vui lòng nạp tiền vào tài khoản của bạn.</p>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                                <button type="button" class="btn btn-primary">Nạp tiền</button>
+                            </div>
+                        </div>
                     </div>
-                  </div>
                 </div>
 
                 <!-- Modal sản phẩm đã được mua -->
                 <div class="modal fade" id="productAlreadyProcessedModal" tabindex="-1" aria-labelledby="productAlreadyProcessedModalLabel" aria-hidden="true">
-                  <div class="modal-dialog">
-                    <div class="modal-content">
-                      <div class="modal-header">
-                        <h5 class="modal-title" id="productAlreadyProcessedModalLabel">Thông báo</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                      </div>
-                      <div class="modal-body">
-                        <p>Sản phẩm đã được mua và không còn tồn tại.</p>
-                      </div>
-                        <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-                      </div>
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="productAlreadyProcessedModalLabel">Thông báo</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <p>Sản phẩm đã được mua và không còn tồn tại.</p>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                            </div>
+                        </div>
                     </div>
-                  </div>
                 </div>
 
 
@@ -196,36 +196,36 @@
             String productProcessedId = request.getParameter("productProcessedId");//product đã được mua
             OrderDAO orderDao = new OrderDAO();
             %>
-                     
-                 try {
-                     let productNotEnoughId = '<%=productNotEnoughId%>';
-                     let productProcessedId = '<%=productProcessedId%>';
-                    let currentURL = window.location.href;
 
-                    // kiểm tra có phải đường dẫn publicmarket không
-                    if (currentURL.indexOf("publicmarket") === -1) {//ko phải /publicmarket
-                        
-                        //ko đủ tiền
-                        if(productNotEnoughId === "true"){
-                            console.log("So du khong du de thuc hien giao dich - public market");
-                            var j = jQuery.noConflict();
-                            j(document).ready(function($) {
-                                $('#notEnoughBalanceModal').modal('show');
-                            });
-                        }
-                        // đơn hàng đã được xử lý // ko được phép mua lại
-                        else if (productProcessedId === "true") {
-                            console.log("San pham nay da duoc mua va khong con ton tai - public market");
-                            var j = jQuery.noConflict();
-                            j(document).ready(function($) {
-                                $('#productAlreadyProcessedModal').modal('show');
-                            });
-                        }
-                    }
-                } catch (ex) {
-                    console.log(ex);
-                }
-                
+                                try {
+                                    let productNotEnoughId = '<%=productNotEnoughId%>';
+                                    let productProcessedId = '<%=productProcessedId%>';
+                                    let currentURL = window.location.href;
+
+                                    // kiểm tra có phải đường dẫn publicmarket không
+                                    if (currentURL.indexOf("publicmarket") === -1) {//ko phải /publicmarket
+
+                                        //ko đủ tiền
+                                        if (productNotEnoughId === "true") {
+                                            console.log("So du khong du de thuc hien giao dich - public market");
+                                            var j = jQuery.noConflict();
+                                            j(document).ready(function ($) {
+                                                $('#notEnoughBalanceModal').modal('show');
+                                            });
+                                        }
+                                        // đơn hàng đã được xử lý // ko được phép mua lại
+                                        else if (productProcessedId === "true") {
+                                            console.log("San pham nay da duoc mua va khong con ton tai - public market");
+                                            var j = jQuery.noConflict();
+                                            j(document).ready(function ($) {
+                                                $('#productAlreadyProcessedModal').modal('show');
+                                            });
+                                        }
+                                    }
+                                } catch (ex) {
+                                    console.log(ex);
+                                }
+
 
             <% String productType = request.getParameter("productType");%>
                                 let productType = '<%=productType%>';
@@ -352,7 +352,7 @@
                                                 tableHtml += '<p class="card-text">Người bán: ' + user.fullName + '</p>';
                                                 tableHtml += '<p class="card-text product-description" id="productDescription_' + product.id + '"> Mô tả:' + product.description + '</p>';
                                                 tableHtml += '<p class="card-text">Giá:' + product.price + ' </p>';
-                                                tableHtml += '<button type="button" value="' + product.id + '" class=\"btn btn-outline-success d-block text-center product-detail\" data-bs-toggle=\"modal\" data-bs-target=\"#openProductDetail\">Chi tiết</button>';
+                                                tableHtml += '<button type="button" value="' + product.id + '" class="btn btn-outline-success d-block text-center product-detail" data-bs-toggle="modal" data-bs-target="#openProductDetail">Chi tiết</button>';
                                                 tableHtml += '</div>';
                                                 tableHtml += '</div>';
                                                 tableHtml += '</div>';
@@ -401,6 +401,8 @@
 
                                 }
 
+                                let productPrice;
+
                                 // lấy id của sản phẩm và show ra thông tin của sản phẩm đó
                                 jQuery(document).on('click', '.product-detail', function () {
                                     let pid = jQuery(this).val();
@@ -415,7 +417,7 @@
                                             let detail = document.getElementById('productDetail');
                                             let detailHtml = '';
                                             if (product !== null) {
-
+                                                productPrice = product.price;
                                                 detailHtml += '<div class="row">';
                                                 detailHtml += '<div class="col-md-12">';
                                                 detailHtml += '<div class="card-group">';
@@ -537,9 +539,28 @@
                                                 detailHtml += '</div>'; // Kết thúc card-body
 
                                                 detailHtml += '<div class="modal-footer">';
-                                                detailHtml += '<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>';
-                                                detailHtml += '<button type="button" class="btn btn-success" id="productNo' + product.id + '" onclick="buyProduct(' + product.id + ')">Mua</button>';
+                                                detailHtml += '<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>';
+                                                detailHtml += '<button type="button" class="btn btn-success" onclick="buyProduct(' + product.id + ')" >Mua</button>';
                                                 detailHtml += '</div>';
+
+                                                detailHtml += '<div class="modal fade" id="confirmModal' + product.id + '" tabindex="-1" aria-labelledby="confirmModalLabel' + product.id + '" aria-hidden="true">'
+                                                        + '   <div class="modal-dialog">'
+                                                        + '        <div class="modal-content">'
+                                                        + '            <div class="modal-header">'
+                                                        + '                <h1 class="modal-title fs-5" id="confirmModalLabel' + product.id + '">Xác nhận mua sản phẩm</h1>'
+                                                        + '                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>'
+                                                        + '            </div>'
+                                                        + '            <div class="modal-body">'
+                                                        + '                <div>Bạn có chắc chắn muốn mua sản phẩm này?</div>'
+                                                        + '            </div>'
+                                                        + '            <div class="modal-footer">'
+                                                        + '                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>'
+                                                        + '<button type="button" id="confirm-information-ok' + product.id + '" class="btn btn-success">Xác nhận</button>'
+                                                        + '            </div>'
+                                                        + '        </div>'
+                                                        + '    </div>'
+                                                        + '</div>';
+
 
                                                 detailHtml += '</div>'; // Kết thúc card
                                                 detailHtml += '</div>'; // Kết thúc card-group
@@ -579,13 +600,17 @@
                                 }
 
                                 function buyProduct(productId) {
-                                    let benChiuPhi;
+                                    jQuery('#confirmModal' + productId).modal('show');
 
+                                    let benChiuPhi;
+                                    let totalPriceSeller;
+                                    const originalPrice = productPrice;
                                     let totalNeededPrice = jQuery('#productDetail #totalNeededAmount').val(); //xác định rõ số tiền cần thanh toán
 
                                     let buttonClassBenBan = document.getElementById('buttonBenBanNo' + productId).className;
                                     if (buttonClassBenBan.includes('btn-success')) {
                                         benChiuPhi = "benban" + productId;
+                                        totalPriceSeller = originalPrice - (originalPrice * 0.05);
                                         console.log(benChiuPhi);
                                         console.log(totalNeededPrice);
                                     }
@@ -593,14 +618,14 @@
                                     let buttonClassBenMua = document.getElementById('buttonBenMuaNo' + productId).className;
                                     if (buttonClassBenMua.includes('btn-success')) {
                                         benChiuPhi = "benmua" + productId;
+                                        totalPriceSeller = originalPrice;
                                         console.log(benChiuPhi);
                                         console.log(totalNeededPrice);
                                     }
 
-                                    let confirmed = confirm('Xác nhận mua sản phẩm?');
-                                    if (confirmed) {
-                                        window.location.href = "IntermediateOrderInformation.jsp?productId=" + productId + "&benChiuPhi=" + benChiuPhi + "&totalPrice=" + totalNeededPrice;
-                                    }
+                                    jQuery(document).on('click', '#confirm-information-ok' + productId, function () {
+                                        window.location.href = "IntermediateOrderInformation.jsp?productId=" + productId + "&benChiuPhi=" + benChiuPhi + "&totalPriceBuyer=" + totalNeededPrice + "&sellerReceivedTrueMoney=" + totalPriceSeller;
+                                    });
                                 }
         </script>
     </body>

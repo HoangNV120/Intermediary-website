@@ -18,6 +18,24 @@ public class ProductDAO extends MyDAO {
 
     ArrayList<Product> list = new ArrayList<>();
 
+    public String getProductIdbyOrderId(String oId) {
+        xSql = "		SELECT product.id\n"
+                + "FROM `order`\n"
+                + "JOIN correspond ON `order`.id = correspond.oId\n"
+                + "JOIN product ON correspond.pId = product.id\n"
+                + "where `order`.id = ?";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setString(1, oId);
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                return rs.getString(1);
+            }
+        } catch (SQLException e) {
+            System.out.println(e);
+        }
+        return null;
+    }
 
     public ArrayList<Product> getAllProduct() {
         xSql = "select * from `Product`";
@@ -29,28 +47,27 @@ public class ProductDAO extends MyDAO {
             }
         } catch (SQLException e) {
             System.out.println(e);
-                  }
-    
-    return list;
+        }
+
+        return list;
     }
 
     public ArrayList<Product> getAllProduct(User userAccount) {
-     xSql = "select * from `Product` p "
-         + "where p.id not in (select pid from Correspond) "
-         + "and p.createdBy <> ?";
-    try {
-        ps = con.prepareStatement(xSql);
-        ps.setInt(1, userAccount.getUserId());
-        rs = ps.executeQuery();
-        while (rs.next()) {
-            list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getDouble(8), rs.getString(9), rs.getBoolean(10), rs.getString(11), rs.getBoolean(12), rs.getString(13), rs.getBoolean(14), rs.getInt(15), rs.getTimestamp(16), rs.getTimestamp(17), rs.getTimestamp(18)));
+        xSql = "select * from `Product` p "
+                + "where p.id not in (select pid from Correspond) "
+                + "and p.createdBy <> ?";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setInt(1, userAccount.getUserId());
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getDouble(8), rs.getString(9), rs.getBoolean(10), rs.getString(11), rs.getBoolean(12), rs.getString(13), rs.getBoolean(14), rs.getInt(15), rs.getTimestamp(16), rs.getTimestamp(17), rs.getTimestamp(18)));
+            }
+        } catch (SQLException e) {
+            System.out.println(e);
         }
-    } catch (SQLException e) {
-        System.out.println(e);
+        return list;
     }
-    return list;
-}
-
 
     //Tìm kiếm sản phẩm theo type
     public ArrayList<Product> getAllProductBySpecificType(String type) {
@@ -61,32 +78,31 @@ public class ProductDAO extends MyDAO {
             rs = ps.executeQuery();
             while (rs.next()) {
                 list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getDouble(8), rs.getString(9), rs.getBoolean(10), rs.getString(11), rs.getBoolean(12), rs.getString(13), rs.getBoolean(14), rs.getInt(15), rs.getTimestamp(16), rs.getTimestamp(17), rs.getTimestamp(18)));
-                        }
+            }
         } catch (SQLException e) {
             System.out.println(e);
-                    }
-    return list;
-}
+        }
+        return list;
+    }
 
     public ArrayList<Product> getAllProductBySpecificType(String type, User userAccount) {
-    xSql = "select * from `Product` p "
-         + "where p.type = ? "
-         + "and not exists (select 1 from Correspond c where c.pId = p.id) "
-         + "and p.createdBy <> ?";
-    try {
-        ps = con.prepareStatement(xSql);
-        ps.setString(1, type);
-        ps.setInt(2, userAccount.getUserId());
-        rs = ps.executeQuery();
-        while (rs.next()) {
-            list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getDouble(8), rs.getString(9), rs.getBoolean(10), rs.getString(11), rs.getBoolean(12), rs.getString(13), rs.getBoolean(14), rs.getInt(15), rs.getTimestamp(16), rs.getTimestamp(17), rs.getTimestamp(18)));
+        xSql = "select * from `Product` p "
+                + "where p.type = ? "
+                + "and not exists (select 1 from Correspond c where c.pId = p.id) "
+                + "and p.createdBy <> ?";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setString(1, type);
+            ps.setInt(2, userAccount.getUserId());
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getDouble(8), rs.getString(9), rs.getBoolean(10), rs.getString(11), rs.getBoolean(12), rs.getString(13), rs.getBoolean(14), rs.getInt(15), rs.getTimestamp(16), rs.getTimestamp(17), rs.getTimestamp(18)));
+            }
+        } catch (SQLException e) {
+            System.out.println(e);
         }
-    } catch (SQLException e) {
-        System.out.println(e);
+        return list;
     }
-    return list;
-}
-
 
     //Tìm kiếm sản phẩm theo tên
     public ArrayList<Product> getAllProductByName(String productName) {
@@ -97,32 +113,31 @@ public class ProductDAO extends MyDAO {
             rs = ps.executeQuery();
             while (rs.next()) {
                 list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getDouble(8), rs.getString(9), rs.getBoolean(10), rs.getString(11), rs.getBoolean(12), rs.getString(13), rs.getBoolean(14), rs.getInt(15), rs.getTimestamp(16), rs.getTimestamp(17), rs.getTimestamp(18)));
-                        }
+            }
         } catch (SQLException e) {
             System.out.println(e);
-                    }
-    return list;
-}
-
-public ArrayList<Product> getAllProductByName(String productName, User userAccount) {
-    xSql = "select * from `Product` p "
-         + "where p.name like ? "
-         + "and not exists (select 1 from Correspond c where c.pId = p.id) "
-         + "and p.createdBy <> ?";
-    try {
-        ps = con.prepareStatement(xSql);
-        ps.setString(1, '%' + productName + '%');
-        ps.setInt(2, userAccount.getUserId());
-        rs = ps.executeQuery();
-        while (rs.next()) {
-            list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getDouble(8), rs.getString(9), rs.getBoolean(10), rs.getString(11), rs.getBoolean(12), rs.getString(13), rs.getBoolean(14), rs.getInt(15), rs.getTimestamp(16), rs.getTimestamp(17), rs.getTimestamp(18)));
         }
-    } catch (SQLException e) {
-        System.out.println(e);
+        return list;
     }
-    return list;
-}
 
+    public ArrayList<Product> getAllProductByName(String productName, User userAccount) {
+        xSql = "select * from `Product` p "
+                + "where p.name like ? "
+                + "and not exists (select 1 from Correspond c where c.pId = p.id) "
+                + "and p.createdBy <> ?";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setString(1, '%' + productName + '%');
+            ps.setInt(2, userAccount.getUserId());
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getDouble(8), rs.getString(9), rs.getBoolean(10), rs.getString(11), rs.getBoolean(12), rs.getString(13), rs.getBoolean(14), rs.getInt(15), rs.getTimestamp(16), rs.getTimestamp(17), rs.getTimestamp(18)));
+            }
+        } catch (SQLException e) {
+            System.out.println(e);
+        }
+        return list;
+    }
 
     //Tìm kiếm sản phẩm theo giá from - to
     public ArrayList<Product> getAllProductByPriceFromTo(String priceFrom, String priceTo) {
@@ -137,30 +152,29 @@ public ArrayList<Product> getAllProductByName(String productName, User userAccou
             }
         } catch (SQLException e) {
             System.out.println(e);
-                    }  
-    return list;
-}
-
-public ArrayList<Product> getAllProductByPriceFromTo(String priceFrom, String priceTo, User userAccount) {
-    xSql = "select * from `Product` p "
-         + "where p.price between ? and ? "
-         + "and not exists (select 1 from Correspond c where c.pId = p.id) "
-         + "and p.createdBy <> ?";
-    try {
-        ps = con.prepareStatement(xSql);
-        ps.setString(1, priceFrom);
-        ps.setString(2, priceTo);
-        ps.setInt(3, userAccount.getUserId());
-        rs = ps.executeQuery();
-        while (rs.next()) {
-            list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getDouble(8), rs.getString(9), rs.getBoolean(10), rs.getString(11), rs.getBoolean(12), rs.getString(13), rs.getBoolean(14), rs.getInt(15), rs.getTimestamp(16), rs.getTimestamp(17), rs.getTimestamp(18)));
         }
-    } catch (SQLException e) {
-        System.out.println(e);
+        return list;
     }
-    return list;
-}
 
+    public ArrayList<Product> getAllProductByPriceFromTo(String priceFrom, String priceTo, User userAccount) {
+        xSql = "select * from `Product` p "
+                + "where p.price between ? and ? "
+                + "and not exists (select 1 from Correspond c where c.pId = p.id) "
+                + "and p.createdBy <> ?";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setString(1, priceFrom);
+            ps.setString(2, priceTo);
+            ps.setInt(3, userAccount.getUserId());
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getDouble(8), rs.getString(9), rs.getBoolean(10), rs.getString(11), rs.getBoolean(12), rs.getString(13), rs.getBoolean(14), rs.getInt(15), rs.getTimestamp(16), rs.getTimestamp(17), rs.getTimestamp(18)));
+            }
+        } catch (SQLException e) {
+            System.out.println(e);
+        }
+        return list;
+    }
 
     public Product getProductInformation(String pid) {
 
@@ -233,8 +247,8 @@ public ArrayList<Product> getAllProductByPriceFromTo(String priceFrom, String pr
         return list;
 
     }
-    
-        public ArrayList<Product> getAllProductBySearching(String productName, String priceFrom, String priceTo, String type, User userAccount) {
+
+    public ArrayList<Product> getAllProductBySearching(String productName, String priceFrom, String priceTo, String type, User userAccount) {
         int paramIndex = 1;
         xSql = "SELECT * FROM `Product` p WHERE 1=1";
 
@@ -254,8 +268,8 @@ public ArrayList<Product> getAllProductByPriceFromTo(String priceFrom, String pr
             xSql += " AND p.type = ?";
         }
 
-         xSql += " AND not exists (select 1 from Correspond c where c.pId = p.id)";
-         xSql += " AND p.createdBy <> ?";
+        xSql += " AND not exists (select 1 from Correspond c where c.pId = p.id)";
+        xSql += " AND p.createdBy <> ?";
         try {
             ps = con.prepareStatement(xSql);
             if (!productName.isEmpty()) {
@@ -280,7 +294,7 @@ public ArrayList<Product> getAllProductByPriceFromTo(String priceFrom, String pr
                 paramIndex++;
             }
             ps.setInt(paramIndex, userAccount.getUserId());
-            
+
             rs = ps.executeQuery();
             while (rs.next()) {
                 list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getDouble(8), rs.getString(9), rs.getBoolean(10), rs.getString(11), rs.getBoolean(12), rs.getString(13), rs.getBoolean(14), rs.getInt(15), rs.getTimestamp(16), rs.getTimestamp(17), rs.getTimestamp(18)));
@@ -295,7 +309,7 @@ public ArrayList<Product> getAllProductByPriceFromTo(String priceFrom, String pr
     public static void main(String[] args) {
         ProductDAO dao = new ProductDAO();
 //        ArrayList<Product> pdList = dao.getAllProduct("1", 100);
-            UserDAO userdao = new UserDAO();
+        UserDAO userdao = new UserDAO();
         User user = userdao.getUserbyId(1);
         ArrayList<Product> pdList = dao.getAllProductBySpecificType("Tài khoản", user);
 //        ArrayList<Product> pdList = dao.getAllProduct();
@@ -312,6 +326,5 @@ public ArrayList<Product> getAllProductByPriceFromTo(String priceFrom, String pr
 //        Order newestOrder = orderdao.getLastestBuyOrder(user);
 //        System.out.println(newestOrder);
     }
-    
-}
 
+}

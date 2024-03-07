@@ -21,7 +21,7 @@ public class Product{
     private double price;
     private double feeOnSuccess; //added: 3/3/2024 -- phí trung gian 😃
     private String contact;
-    private boolean isPurchased; //added: 3/3/2024 -- kiểm tra xem đơn hàng đã được mua hay chưa
+    private boolean isPurchased; //added: 3/3/2024 -- kiểm tra xem đơn hàng đã được mua hay chưa  :1 - rồi, 0 - chưa
     private String type; //phân loại sản phẩm
     private boolean updateable; // -- cho phép update hay không, nếu đã được đặt thì không thể update
     private String shareLink; // -- trường này lưu đường dẫn đến sản phẩm

@@ -18,7 +18,7 @@ public class Order{
     private double sellerReceivedTrueMoney; //added in database: 3/3/2024
     private int status; // heck (status >= 0 and status <=7), -- trạng thái của đơn hàng, sẽ tăng thêm giá trị về sau nếu
 //    status = 0: trạng thái mới khởi tạo, status = 1: trạng thái mua đơn thành công, status=2: đang chờ người mua xác nhận    
-    private int customerId;
+    private int customerId; //added in database: 3/3/2024
     private Timestamp createdAt;
     private Timestamp updatedAt;
     
@@ -66,10 +66,10 @@ public class Order{
     }
 
     //15 param
-    public Order(String id, String productname, int status, int createdBy, String productcontact, int isPrivate, String hiddenField, double productprice, boolean feePayer, double transactionfee, double totalPrice, double sellerReceivedTrueMoney, String type, Timestamp createdAt, Timestamp updatedAt) {
+    public Order(String id, String productname, String hiddenField, double sellerReceivedTrueMoney,int status, int productCreatedBy, String productcontact, int isPrivate, double productprice,boolean feePayer, double transactionfee, double totalPrice,  String type,  Timestamp createdAt, Timestamp updatedAt) {
         this.id = id;
         this.hiddenField = hiddenField;
-        this.createdBy = createdBy;
+        this.productCreatedBy = productCreatedBy;
         this.totalPrice = totalPrice;
         this.status = status;
         this.createdAt = createdAt;

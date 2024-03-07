@@ -3,9 +3,18 @@
     Created on : Feb 23, 2024, 11:40:53 PM
     Author     : User
 --%>
-
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
+
+<%@page import = "DAO.OrderDAO" %>
+<%@page import = "DAO.CorrespondDAO" %>
+<%@page import = "DAO.TransactionDAO" %>
+<%@page import = "DAO.ProductDAO" %>
+<%@page import = "DAO.UserDAO" %>
+<%@page import = "Model.Order" %>
+<%@page import = "Model.Product" %>
+<%@page import = "Model.User" %>
+
 <!DOCTYPE html>
 <html>
     <head>
@@ -21,49 +30,143 @@
     </head>
     <body>
         <jsp:include page="header.jsp"></jsp:include>
-        <div id="title-page" class="d-flex mt-5 mx-5 mb-4 justify-content-center" style="margin: auto" >
+            <div id="title-page" class="d-flex mt-5 mx-5 mb-4 justify-content-center" style="margin: auto" >
                 <h1>Thông tin đơn trung gian</h1>
             </div>
-            <div class="container-fluid" >
-                <table class="table table-responsive table-bordered table-hover" id="tableBody">
-                
-            </table>
+            <div class="container-fluid">
+                <table class="table table-responsive table-bordered table-hover text-center" style="width: 70%; margin: auto" id="tableBody">
 
-        </div>
-        <script>
-            <% 
+                </table>
+            </div>
+            <!--hiển thị nút "Xác nhận đơn hàng" - confirm bạn có chắc chắn thông tin người bán cung cấp là hợp lệ?-->
+            <div class="row justify-content-center mb-3 mt-3">
+                <div id="button-return" class="col col-md-3 col-4 d-flex justify-content-center">
+                    <button id="back-to-publicmarket" class="btn btn-secondary">Quay về Chợ công khai</button>
+                </div>
+                <div id="button-confirm" class="col col-md-3 col-4 d-flex justify-content-center">
+                    <button id="confirm-information-ok" class="btn btn-success" >Xác nhận thông tin đơn hàng</button>
+                </div>
+                
+                
+            </div>
+            
+            <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1 class="modal-title fs-5" id="exampleModalLabel">Xác nhận thông tin đơn hàng</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div>Bạn xác nhận rằng thông tin bên bán cung cấp là đúng mô tả?</div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                            <button type="button" class="btn btn-success" id="confirmButton">Xác nhận</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal "Hoàn tất giao dịch" -->
+            <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1 class="modal-title fs-5" id="successLabel">Hoàn tất giao dịch</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div>Giao dịch của bạn đã được hoàn tất. Cảm ơn bạn đã sử dụng dịch vụ của chúng tôi!</div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <script>
+            <%
                 String productId = request.getParameter("productId");
                 String benChiuPhi = request.getParameter("benChiuPhi");
-                String totalPrice = request.getParameter("totalPrice");
+                String totalPriceBuyer = request.getParameter("totalPriceBuyer");
+                String sellerReceivedTrueMoney = request.getParameter("sellerReceivedTrueMoney");
+                
+                session.setAttribute("sellerTrueMoney", sellerReceivedTrueMoney);
+                session.setAttribute("productId", productId);
             %>
-            document.addEventListener("DOMContentLoaded", function () {
-                $.ajax({
-                    url: 'ordercreated',
-                    type: 'GET',
-                    data: {
-                        productId: '<%=productId%>',
-                        benChiuPhi: '<%=benChiuPhi%>',
-                        totalPrice: '<%=totalPrice%>'
-                    },
-                    success: function (response) {
-                        if(response.includes("productNotEnoughId") || response.includes("productProcessedId")){
-                            $('#title-page').hide();
-                            window.location.href = response;
-                        }else{
-                            console.log('Khong co loi gi');
-                            let row = document.getElementById("tableBody");
-                            // Thêm dữ liệu mới vào bảng
-                            row.innerHTML = response;
-                            console.log('respone not null');
-                        }
-                    },
-                    error: function () {
-                        console.log("Error in Ajax request");
-                    }
+
+                document.addEventListener("DOMContentLoaded", function () {
+                    sendAjaxRequest();
                 });
-            });
+                
+                function sendAjaxRequest(){
+                    $.ajax({
+                        url: 'ordercreated',
+                        type: 'GET',
+                        data: {
+                            productId: '<%=productId%>',
+                            benChiuPhi: '<%=benChiuPhi%>',
+                            totalPriceBuyer: '<%=totalPriceBuyer%>',
+                            sellerReceivedTrueMoney: '<%=sellerReceivedTrueMoney%>'
+                        },
+                        success: function (response) {
+                            if (response.includes("productNotEnoughId") || response.includes("productProcessedId")) {
+                                console.log("AJAX request successful:", response);
+                                $('#title-page').remove();
+                                $('#back-to-publicmarket').remove();
+                                $('#confirm-information-ok').remove();
+                                window.location.href = response;
+                            } else {
+                                console.log('Khong co loi gi');
+                                let row = document.getElementById("tableBody");
+                                // Thêm dữ liệu mới vào bảng
+                                row.innerHTML = response;
+                                console.log('respone not null');
+                                // Kiểm tra nếu phản hồi khác null, hiển thị div confirm-information-ok
+                            }
+                        },
+                        error: function () {
+                            console.log("Error in Ajax request");
+                        }
+                    });
+                }
 
+                $(document).on("click", "#confirm-information-ok", function () {
+                    confirmOrder();
+                });
+                
+                $(document).on("click", "#back-to-publicmarket", function () {
+                    window.location.href = "publicmarket";
+                });
 
+                function confirmOrder() {
+                    $('#exampleModal').modal('show');
+
+                    $(document).on("click", "#confirmButton", function () {
+                        // Đóng modal xác nhận
+                        $('#exampleModal').modal('hide');
+
+                        $.ajax({
+                            url: 'updateorderstatusnsellerwallet',
+                            type: 'GET',
+                            data: {
+                                productId: '<%=productId%>',
+                                sellerReceivedTrueMoney: <%=sellerReceivedTrueMoney%>
+                            },
+                            success: function (response) {
+                                console.log("Ajax successfully!");
+                            },
+                            error: function () {
+                                console.log("Error in updating order status");
+                            }
+                        });
+
+                        // Hiển thị modal "Hoàn tất giao dịch"
+                        $('#successModal').modal('show');
+                        $('#button-confirm').remove();
+                    });
+                }
         </script>
     </body>
 </html>
