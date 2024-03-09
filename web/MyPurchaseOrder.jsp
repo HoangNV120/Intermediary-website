@@ -51,7 +51,7 @@
                             <th scope="col">Giá tiền</th>
                             <th scope="col">Bên chịu phí</th>
                             <!--<th scope="col">Phí giao dịch</th>-->  <!-- xem "Chi tiết" để biết thêm thông tin --> 
-                            <th scope="col">Tổng phí đã thanh toán</th>
+                            <th scope="col">Tổng tiền bên mua đã thanh toán</th>
                             <th scope="col">Tổng tiền bên bán thực nhận</th>
                             <!--<th scope="col">Thời gian tạo</th>--> <!-- xem "Chi tiết" để biết thêm thông tin --> 
                             <!--<th scope="col">Cập nhật cuối</th>--> <!-- xem "Chi tiết" để biết thêm thông tin --> 

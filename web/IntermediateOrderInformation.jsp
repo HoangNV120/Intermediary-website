@@ -33,23 +33,25 @@
             <div id="title-page" class="d-flex mt-5 mx-5 mb-4 justify-content-center" style="margin: auto" >
                 <h1>Thông tin đơn trung gian</h1>
             </div>
-            <div class="container-fluid">
-                <table class="table table-responsive table-bordered table-hover text-center" style="width: 70%; margin: auto" id="tableBody">
+            <div class="container">
+                <table class="table table-responsive table-bordered table-hover text-center" style="margin: auto" id="tableBody">
 
                 </table>
-            </div>
-            <!--hiển thị nút "Xác nhận đơn hàng" - confirm bạn có chắc chắn thông tin người bán cung cấp là hợp lệ?-->
-            <div class="row justify-content-center mb-3 mt-3">
-                <div id="button-return" class="col col-md-3 col-4 d-flex justify-content-center">
-                    <button id="back-to-publicmarket" class="btn btn-secondary">Quay về Chợ công khai</button>
+
+                <!--hiển thị nút "Xác nhận đơn hàng" - confirm bạn có chắc chắn thông tin người bán cung cấp là hợp lệ?-->
+                <div class="row justify-content-center mb-3 mt-3">
+                    <div id="button-return" class="col  col-2 d-flex justify-content-center">
+                        <button id="back-to-publicmarket" class="btn btn-secondary">Quay lại</button>
+                    </div>
+                    <div id="button-report" class="col col-2 d-flex justify-content-center">
+                        <button id="report-order" class="btn" style="background-color: #ff3333; color: white">Khiếu nại</button>
+                    </div>
+                    <div id="button-confirm" class="col col-2 d-flex justify-content-center">
+                        <button id="confirm-information-ok" class="btn btn-success" >Xác nhận</button>
+                    </div>
                 </div>
-                <div id="button-confirm" class="col col-md-3 col-4 d-flex justify-content-center">
-                    <button id="confirm-information-ok" class="btn btn-success" >Xác nhận thông tin đơn hàng</button>
-                </div>
-                
-                
             </div>
-            
+
             <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
                 <div class="modal-dialog">
                     <div class="modal-content">
@@ -99,8 +101,8 @@
                 document.addEventListener("DOMContentLoaded", function () {
                     sendAjaxRequest();
                 });
-                
-                function sendAjaxRequest(){
+
+                function sendAjaxRequest() {
                     $.ajax({
                         url: 'ordercreated',
                         type: 'GET',
@@ -115,6 +117,7 @@
                                 console.log("AJAX request successful:", response);
                                 $('#title-page').remove();
                                 $('#back-to-publicmarket').remove();
+                                $('#report-order').remove();
                                 $('#confirm-information-ok').remove();
                                 window.location.href = response;
                             } else {
@@ -135,7 +138,7 @@
                 $(document).on("click", "#confirm-information-ok", function () {
                     confirmOrder();
                 });
-                
+
                 $(document).on("click", "#back-to-publicmarket", function () {
                     window.location.href = "publicmarket";
                 });
@@ -165,6 +168,7 @@
                         // Hiển thị modal "Hoàn tất giao dịch"
                         $('#successModal').modal('show');
                         $('#button-confirm').remove();
+                        $('#button-report').remove();
                     });
                 }
         </script>

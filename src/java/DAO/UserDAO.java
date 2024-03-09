@@ -280,6 +280,22 @@ public class UserDAO extends MyDAO {
         }
     }
     
+    public double getUserWalletByUsername(String username) {
+        xSql = "select wallet from User where User.username = ?";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setString(1, username);
+            rs = ps.executeQuery();
+            while(rs.next()){
+                return rs.getDouble(1);
+            }
+            ps.close();
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+        return 0;
+    }
+    
     public static void main(String[] args) {
         UserDAO dao = new UserDAO();
         User user = dao.getUserbyId(1);

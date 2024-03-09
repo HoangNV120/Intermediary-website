@@ -56,6 +56,20 @@ public class OrderDAO extends MyDAO {
         }
     }
 
+    public void updateOrderStatusWithoutConfirm(String oId) {
+        xSql = "UPDATE `Order`\n"
+                + "SET status = 3\n"
+                + "WHERE (status = 2 OR status = 5) AND id = ?\n"
+                + "LIMIT 1";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setString(1, oId);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println(e);
+        }
+    }
+
     public Order getOrderByProductId(String productId) {
         xSql = "SELECT o.*\n"
                 + "FROM `Order` o\n"
@@ -308,20 +322,22 @@ public class OrderDAO extends MyDAO {
         OrderDAO dao = new OrderDAO();
 //        ArrayList<Order> orderList = dao.getSellOrder("user1", "1", 1);
         UserDAO userdao = new UserDAO();
-        User user = userdao.getUserbyId(1);
+        User user = userdao.getUserbyId(2);
         ProductDAO pddao = new ProductDAO();
 //        Product pd = pddao.getProductInformation(10);
 //        Order newestOrder = dao.getLastestBuyOrder(pd);
 ////        ArrayList<Order> orderList = dao.getAllOrder();
 //        System.out.println("Đơn mới nhất: \n" + newestOrder);
 //        ArrayList<Order> orderList = dao.getSellOrder(user, "1", 1);
-//        ArrayList<Order> orderList = dao.getBuyOrder(user, "1", 100);
+        ArrayList<Order> orderList = dao.getBuyOrder(user, "1", 100);
 //        for (Order order : orderList) {
 //            System.out.println(order);
 //        }
 //        System.out.println(orderList.size());
-        Order o = dao.getOrderByProductId("1");
-        System.out.println(o);
+//        Order o = dao.getBuyOrder("1");
+        for (Order order : orderList) {
+            System.out.println(order);
+        }
 //        ProductDAO productdao = new ProductDAO();
 ////        ArrayList<Product> pdList = dao.getAllProduct("1", 100);
 //        Product product = productdao.getProductInformation(38);

@@ -152,7 +152,7 @@ public class MyPurchaseOrderController extends HttpServlet {
             }
             htmlBuilder.append("</td></tr>");
 
-            htmlBuilder.append("<tr><td>Người tạo giao dịch</td><td>").append(u.getUserName()).append("</td></tr>")
+            htmlBuilder.append("<tr><td>Người bán</td><td>").append(u.getUserName()).append("</td></tr>")
                     .append("<tr><td>Phương thức liên hệ</td><td>").append(order.getProductcontact()).append("</td></tr>");
 
 // Phạm vi
@@ -167,15 +167,15 @@ public class MyPurchaseOrderController extends HttpServlet {
             htmlBuilder.append("<tr><td>Giá tiền</td><td>").append(order.getProductprice()).append("</td></tr>");
 
 // Bên chịu phí trung gian
-            htmlBuilder.append("<tr><td>Bên chịu phí trung gian</td><td>");
+            htmlBuilder.append("<tr><td>Phí trung gian</td><td>").append(order.getTransactionfee()).append("</td></tr>")
+            .append("<tr><td>Bên chịu phí trung gian</td><td>");
             if (!order.isFeePayer()) {
                 htmlBuilder.append("Bên bán");
             } else {
                 htmlBuilder.append("Bên mua");
             }
             htmlBuilder.append("</td></tr>")
-                    .append("<tr><td>Phí trung gian</td><td>").append(order.getTransactionfee()).append("</td></tr>")
-                    .append("<tr><td>Tổng tiền bên mua cần thanh toán</td><td>").append(order.getTotalPrice()).append("</td></tr>")
+                    .append("<tr><td>Tổng tiền bên mua đã thanh toán</td><td>").append(order.getTotalPrice()).append("</td></tr>")
                     .append("<tr><td>Tổng tiền bên bán thực nhận</td><td id=\"truemoneysellergot").append(order.getId()).append("\">").append(order.getSellerReceivedTrueMoney()).append("</td></tr>")
                     .append("<tr><td>Thời gian tạo</td><td>").append(new SimpleDateFormat("dd/MM/yyyy HH:mm:ss").format(order.getCreatedAt())).append("</td></tr>")
                     .append("<tr><td>Cập nhật cuối</td><td>").append(new SimpleDateFormat("dd/MM/yyyy HH:mm:ss").format(order.getUpdatedAt())).append("</td></tr>");
@@ -183,7 +183,14 @@ public class MyPurchaseOrderController extends HttpServlet {
                     .append("</table>")
                     .append("<!-- First Nested Modal - Xác nhận thông tin đơn hàng -->");
             if (order.getStatus() == 2) {//đơn hàng đang chờ xác nhận từ người mua
-                htmlBuilder.append("<button type=\"button\" class=\"btn btn-success d-block mx-auto\" data-bs-toggle=\"modal\" data-bs-target=\"#confirmModal").append(order.getId()).append("\">Xác nhận thông tin đơn hàng</button>");
+                htmlBuilder.append("<div class=\"row justify-content-center mb-3 mt-3\">");
+                htmlBuilder.append("<div id=\"button-report\" class=\"col col-3 d-flex justify-content-center\">");
+                htmlBuilder.append("<button type=\"button\" class=\"btn d-block mx-auto\" style=\"background-color: #ff3333; color: white\">Khiếu nại</button>");
+                htmlBuilder.append("</div>");
+                htmlBuilder.append("<div id=\"button-confirm-info\" class=\"col col-3 d-flex justify-content-center\">");
+                htmlBuilder.append("<button type=\"button\" class=\"btn btn-success\" data-bs-toggle=\"modal\" data-bs-target=\"#confirmModal").append(order.getId()).append("\">Xác nhận</button>");
+                htmlBuilder.append("</div>");
+                htmlBuilder.append("</div>");
             }
             htmlBuilder.append("</div>\n")
                     .append("</div>\n")
@@ -202,8 +209,8 @@ public class MyPurchaseOrderController extends HttpServlet {
                     .append("                <div>Bạn xác nhận rằng thông tin bên bán cung cấp là đúng mô tả?</div>")
                     .append("            </div>")
                     .append("            <div class=\"modal-footer\">")
-                    .append("                <button type=\"button\" class=\"btn btn-secondary\" data-bs-dismiss=\"modal\">Đóng</button>")
-//                    .append("                <button type=\"button\" class=\"btn btn-success\" id=\"confirmButton").append(order.getId()).append("\">Xác nhận</button>")
+                    .append("                <button type=\"button\" class=\"btn btn-secondary\" data-bs-dismiss=\"modal\">Huỷ</button>")
+                    //                    .append("                <button type=\"button\" class=\"btn btn-success\" id=\"confirmButton").append(order.getId()).append("\">Xác nhận</button>")
                     .append("<button id=\"confirm-information-ok").append(order.getId()).append("\" type=\"button\" class=\"btn btn-success\" data-bs-toggle=\"modal\" data-bs-target=\"#successModal").append(order.getId()).append("\">Xác nhận</button>\n")
                     .append("            </div>")
                     .append("        </div>")
@@ -229,7 +236,6 @@ public class MyPurchaseOrderController extends HttpServlet {
                     .append("</div>")
                     .append("</div>");
 
-                
             htmlBuilder.append("</div>\n")
                     .append("</div>\n")
                     .append("</div>\n")
