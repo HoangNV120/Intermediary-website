@@ -4,6 +4,8 @@
  */
 package Controller;
 
+import Model.*;
+import DAO.*;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import java.io.IOException;
@@ -12,6 +14,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
@@ -23,6 +26,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.TimeZone;
+import java.util.Date;
 import vnpay.Config;
 
 /**
@@ -58,7 +62,7 @@ public class VnPayController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-
+        response.sendRedirect("HomePage.jsp");
     }
 
     /**
@@ -72,18 +76,34 @@ public class VnPayController extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
-
+        VNPayTransactionDAO vnpdao = new VNPayTransactionDAO();
+        HttpSession session = req.getSession();
+        User u = (User) session.getAttribute("account");
+        int userid = u.getUserId();
         String vnp_Version = "2.1.0";
         String vnp_Command = "pay";
         String orderType = "deposit";
         long amount = Integer.parseInt(req.getParameter("amount")) * 100;
         String description = req.getParameter("description");
         String bankCode = req.getParameter("bankCode");
-
-        String vnp_TxnRef = Config.getRandomNumber(8);
+        Date date = new Date();
+        String request_id = "ITS_Deposit_" + Config.getRandomNumber(8)+ "_";
+        String currentTime = String.valueOf(date.getTime());
+        String concat = request_id.concat(currentTime);
+        
+        String vnp_TxnRef = concat;
         String vnp_IpAddr = Config.getIpAddress(req);
 
         String vnp_TmnCode = Config.vnp_TmnCode;
+
+        VNPayTransaction vnptran = new VNPayTransaction();
+        // set các trường cần thiết cho bảng VNPayTransaction
+        vnptran.setAmount((amount/100));
+        vnptran.setCreatedBy(userid);
+        vnptran.setStatus("Pending");
+        vnptran.setId(vnp_TxnRef);
+        // insert 1 giao dịch mới khởi tạo ở trong bảng VNPayTransaction
+        vnpdao.insertNewVnPayTrans(vnptran);
 
         Map<String, String> vnp_Params = new HashMap<>();
         vnp_Params.put("vnp_Version", vnp_Version);
@@ -145,12 +165,15 @@ public class VnPayController extends HttpServlet {
         String vnp_SecureHash = Config.hmacSHA512(Config.secretKey, hashData.toString());
         queryUrl += "&vnp_SecureHash=" + vnp_SecureHash;
         String paymentUrl = Config.vnp_PayUrl + "?" + queryUrl;
+
 //        com.google.gson.JsonObject job = new JsonObject();
 //        job.addProperty("code", "00");
 //        job.addProperty("message", "success");
 //        job.addProperty("data", paymentUrl);
 //        Gson gson = new Gson();
 //        resp.getWriter().write(gson.toJson(job));
+
+
 // chuyển đến trang thanh toán của vnpay cùng với các thông tin của giao dịch
         resp.sendRedirect(paymentUrl);
     }

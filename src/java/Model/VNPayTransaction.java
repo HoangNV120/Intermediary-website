@@ -11,12 +11,14 @@ import java.sql.Timestamp;
  * @author ADMIN
  */
 public class VNPayTransaction {
-    private int id, createdBy;
+
+    private String id;
+    private int createdBy;
     private double amount;
     private Timestamp createdAt, updatedAt;
     private String status;
 
-    public VNPayTransaction(int id, int createdBy, double amount, Timestamp createdAt, Timestamp updatedAt, String status) {
+    public VNPayTransaction(String id, String status, double amount, int createdBy, Timestamp createdAt, Timestamp updatedAt) {
         this.id = id;
         this.createdBy = createdBy;
         this.amount = amount;
@@ -25,11 +27,14 @@ public class VNPayTransaction {
         this.status = status;
     }
 
-    public int getId() {
+    public VNPayTransaction() {
+    }
+
+    public String getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(String id) {
         this.id = id;
     }
 
@@ -72,6 +77,5 @@ public class VNPayTransaction {
     public void setStatus(String status) {
         this.status = status;
     }
-    
-    
+
 }
