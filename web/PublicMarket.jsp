@@ -150,6 +150,24 @@
                         </div>
                     </div>
                 </div>
+                
+                <!-- Modal sản phẩm của bạn - không thể mua -->
+                <div class="modal fade" id="myProductCantBuydModal" tabindex="-1" aria-labelledby="myProductCantBuydModalLabel" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="myProductCantBuydModalLabel">Thông báo</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <p>Không thể mua sản phẩm của chính mình.</p>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
 
                 <div class="row" id="data-container"> 
@@ -194,12 +212,15 @@
             <% 
             String productNotEnoughId = request.getParameter("productNotEnoughId");//product mua nhưng không đủ số dư
             String productProcessedId = request.getParameter("productProcessedId");//product đã được mua
+            String myProduct = request.getParameter("myProduct");//sản phẩm của chính người bán // ko được mua
+            
             OrderDAO orderDao = new OrderDAO();
             %>
 
                                 try {
                                     let productNotEnoughId = '<%=productNotEnoughId%>';
                                     let productProcessedId = '<%=productProcessedId%>';
+                                    let myProduct = '<%=myProduct%>';
                                     let currentURL = window.location.href;
 
                                     // kiểm tra có phải đường dẫn publicmarket không
@@ -220,7 +241,14 @@
                                             j(document).ready(function ($) {
                                                 $('#productAlreadyProcessedModal').modal('show');
                                             });
-                                        }
+                                        //sản phẩm của chính mình // ko được mua
+                                        }else if(myProduct === "true"){
+                                            console.log("khong the mua san pham cua chinh minh - public market");
+                                            var j = jQuery.noConflict();
+                                            j(document).ready(function ($) {
+                                                $('#myProductCantBuydModal').modal('show');
+                                            });
+                                            }
                                     }
                                 } catch (ex) {
                                     console.log(ex);

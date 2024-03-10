@@ -78,18 +78,20 @@ public class UpdateOrderStatusNSellerWalletController extends HttpServlet {
         String sellerUserName = product.getUser().getUserName();
 
         HttpSession session = request.getSession();
-        session.setAttribute("orderStatus", "3");
-        orderDao.updateOrderStatusByID(o.getId(), newStatus, productId);
+        String oldStatus = (String) session.getAttribute("orderStatus");
+        if (oldStatus == "2" || oldStatus == "5") {
+            session.setAttribute("orderStatus", "3");
+            orderDao.updateOrderStatusByID(o.getId(), newStatus, productId);
 
-        //--thực hiện phần cộng tiền cho người bán chỉ sau khi người mua xác nhận đơn hàng thành công - status: 3 --
-        //cộng tiền cho người bán (sellerReceivedTrueMoney - đã bao gồm trừ tiền phí trung gian của người bán (nếu người bán chịu phí))
-        User sellerInfor = userdao.getUserByUsername(sellerUserName);
-        double accountBalanceSeller = sellerInfor.getWallet();
-        userdao.updateUserWallet(sellerUserName, (accountBalanceSeller + sellerTrueMoneyDouble));
-
-        //Update trạng thái order và tiền cho người bán thành công
-        session.removeAttribute("productId");
-        session.removeAttribute("sellerTrueMoney");
+            //--thực hiện phần cộng tiền cho người bán chỉ sau khi người mua xác nhận đơn hàng thành công - status: 3 --
+            //cộng tiền cho người bán (sellerReceivedTrueMoney - đã bao gồm trừ tiền phí trung gian của người bán (nếu người bán chịu phí))
+            User sellerInfor = userdao.getUserByUsername(sellerUserName);
+            double accountBalanceSeller = sellerInfor.getWallet();
+            userdao.updateUserWallet(sellerUserName, (accountBalanceSeller + sellerTrueMoneyDouble));
+            //Update trạng thái order và tiền cho người bán thành công
+            session.removeAttribute("productId");
+            session.removeAttribute("sellerTrueMoney");
+        }
     }
 
     /**
@@ -108,7 +110,7 @@ public class UpdateOrderStatusNSellerWalletController extends HttpServlet {
         String orderId = request.getParameter("orderId");
         ProductDAO pddao = new ProductDAO();
         String pId = pddao.getProductIdbyOrderId(orderId);
-        
+
         String pIdJSON = new Gson().toJson(pId);
 
         response.setContentType("application/json");
@@ -116,13 +118,14 @@ public class UpdateOrderStatusNSellerWalletController extends HttpServlet {
         response.getWriter().write(pIdJSON);
     }
 
-   private Product getProductCreateByName(Product product) {
+    private Product getProductCreateByName(Product product) {
         int userId = product.getCreatedBy();
         UserDAO userDAO = new UserDAO();
         User user = userDAO.getUserbyId(userId);
         product.setUser(user);
         return product;
     }
+
     /**
      * Returns a short description of the servlet.
      *

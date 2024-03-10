@@ -37,6 +37,24 @@ public class ProductDAO extends MyDAO {
         return null;
     }
 
+    public ArrayList<Product> getAllProductByUserName(String username) {
+        xSql = "SELECT * \n"
+                + "FROM `Product` \n"
+                + "WHERE `createdBy` = (SELECT `id` FROM `User` WHERE `username` = ?)";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setString(1, username);
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getDouble(8), rs.getString(9), rs.getBoolean(10), rs.getString(11), rs.getBoolean(12), rs.getString(13), rs.getBoolean(14), rs.getInt(15), rs.getTimestamp(16), rs.getTimestamp(17), rs.getTimestamp(18)));
+            }
+        } catch (SQLException e) {
+            System.out.println(e);
+        }
+
+        return list;
+    }
+
     public ArrayList<Product> getAllProduct() {
         xSql = "select * from `Product`";
         try {

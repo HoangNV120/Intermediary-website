@@ -113,7 +113,7 @@
                             sellerReceivedTrueMoney: '<%=sellerReceivedTrueMoney%>'
                         },
                         success: function (response) {
-                            if (response.includes("productNotEnoughId") || response.includes("productProcessedId")) {
+                            if (response.includes("productNotEnoughId") || response.includes("productProcessedId") || response.includes("myProduct")) {
                                 console.log("AJAX request successful:", response);
                                 $('#title-page').remove();
                                 $('#back-to-publicmarket').remove();
