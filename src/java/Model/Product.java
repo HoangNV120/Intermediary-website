@@ -235,11 +235,5 @@ public class Product{
     public void setUser(User user) {
         this.user = user;
     }
-
-
-    @Override
-    public String toString() {
-        return "Product{" + "id=" + id + ", name=" + name + ", description=" + description + ", feePayer=" + feePayer + ", isPrivate=" + isPrivate + ", hiddenField=" + hiddenField + ", price=" + price + ", contact=" + contact + ", type=" + type + ", isDeleted=" + isDeleted + ", createdBy=" + createdBy + ", createdAt=" + createdAt + ", updatedAt=" + updatedAt + ", deletedAt=" + deletedAt + '}';
-    }
 }
 

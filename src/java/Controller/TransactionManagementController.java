@@ -241,7 +241,7 @@ public class TransactionManagementController extends HttpServlet {
                 // Kiểm tra xem có đủ bản ghi hay không
                 StringBuilder htmlBuilder = new StringBuilder();
 
-                for (Transaction o : paymentList2) {
+                for (Transaction o : transactionList2) {
                     User anUser = userDao.getUserbyId(o.getCreatedBy());
                     htmlBuilder.append("<tr class=\"text-center\">\n")
                             .append("    <td>").append(o.getTransactionNo()).append("</td>\n")
@@ -372,7 +372,7 @@ public class TransactionManagementController extends HttpServlet {
                 ArrayList<Transaction> transactionList4 = paymentDao.getUserTransactionHistoryByStatus(transactionStatus, currentPage, recordsPerPage, account);
                 StringBuilder htmlBuilder = new StringBuilder();
 
-                for (Transaction o : paymentList4) {
+                for (Transaction o : transactionList4) {
                     User anUser = userDao.getUserbyId(o.getCreatedBy());
                     htmlBuilder.append("<tr class=\"text-center\">\n")
                             .append("    <td>").append(o.getTransactionNo()).append("</td>\n")

@@ -94,18 +94,17 @@ public class VNPayAfterController extends HttpServlet {
                     // cập nhật trạng thái của đơn trong bảng vnpay_transaction
                     vnpdao.updateVNPTransactionStatus("Success", vnptran);
                     // cập nhật ví tiền cho nguoi dung dang nhap
-                    synchronized(this) {
+                    synchronized (this) {
                         // Get the current balance
                         double currentBalance = userTemp.getWallet();
-                
+
                         // Add the deposit amount to the current balance
                         double newBalance = currentBalance + amount;
-                
+
                         // Update the balance
                         udao.updateUserWalletById(userTemp, newBalance);
                     }
-                
-                    
+
                     trans.setAmount(amount);
                     trans.setCreatedBy(userTemp.getUserId());
                     trans.setDetail("Xử lý thành công giao dịch: " + transactionNo + " ");
@@ -134,7 +133,6 @@ public class VNPayAfterController extends HttpServlet {
                     transdao.insertNewTransaction(trans);
 
                     // trả về trang return
-
                     request.getRequestDispatcher("DepositResult.jsp").forward(request, response);
                 }
             } else {

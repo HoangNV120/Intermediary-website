@@ -6,6 +6,7 @@ package DAO;
 
 import Model.Transaction;
 import Model.User;
+import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
 
@@ -174,11 +175,11 @@ public class TransactionDAO extends MyDAO {
         //       page hiện tại - page 2 => offset = 10 (bỏ qua 10 bản ghi đầu tiên) => hiển thị 10 bản ghi tiếp theo ở page 2 (tính từ bản ghi thứ 11)
 
         if (account.getRole() == 1) {
-            xSql = "SELECT Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy FROM \n" +
-"                  `Transaction` JOIN `User` ON User.id = Transaction.createdBy \n" +
-"                  WHERE Transaction.amount BETWEEN ? AND ? \n" +
-"                   Group by Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy \n" +
-"                   LIMIT ? OFFSET ?";
+            xSql = "SELECT Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy FROM \n"
+                    + "                  `Transaction` JOIN `User` ON User.id = Transaction.createdBy \n"
+                    + "                  WHERE Transaction.amount BETWEEN ? AND ? \n"
+                    + "                   Group by Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy \n"
+                    + "                   LIMIT ? OFFSET ?";
             try {
                 ps = con.prepareStatement(xSql);
                 ps.setString(1, priceFrom);
@@ -194,11 +195,11 @@ public class TransactionDAO extends MyDAO {
             }
         }
         if (account.getRole() == 0) {
-            xSql = "SELECT Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy FROM \n" +
-"                  `Transaction` JOIN `User` ON User.id = Transaction.createdBy \n" +
-"                  WHERE Transaction.amount BETWEEN ? AND ? AND User.id = ? \n" +
-"                   Group by Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy \n" +
-"                   LIMIT ? OFFSET ?";
+            xSql = "SELECT Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy FROM \n"
+                    + "                  `Transaction` JOIN `User` ON User.id = Transaction.createdBy \n"
+                    + "                  WHERE Transaction.amount BETWEEN ? AND ? AND User.id = ? \n"
+                    + "                   Group by Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy \n"
+                    + "                   LIMIT ? OFFSET ?";
             try {
                 ps = con.prepareStatement(xSql);
                 ps.setString(1, priceFrom);
@@ -263,6 +264,23 @@ public class TransactionDAO extends MyDAO {
             }
         }
         return list;
+    }
+
+    public void insertNewTransaction(Transaction x) {
+        xSql = "insert into `transaction`(`amount`, `type`, `detail`, `status`, `createdBy`)\n"
+                + "values (?,?,?,?,?);";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setDouble(1, x.getAmount());
+            ps.setBoolean(2, x.isType());
+            ps.setString(3, x.getDetail());
+            ps.setBoolean(4, x.isStatus());
+            ps.setInt(5, x.getCreatedBy());
+            ps.executeUpdate();
+            ps.close();
+        } catch (Exception e) {
+            System.out.println(e);
+        }
     }
 
     public static void main(String[] args) {
