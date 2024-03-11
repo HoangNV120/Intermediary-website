@@ -31,7 +31,6 @@ public class UserDAO extends MyDAO {
     }
 
     public User login(String accountName, String password) {
-        xSql = "select * from User where username = ? and password = ?";
         try {
             xSql = "SELECT * FROM User where User.username = ? and User.password = ?";
             ps = con.prepareStatement(xSql);
@@ -65,14 +64,17 @@ public class UserDAO extends MyDAO {
         return null;
     }
 
-    public void insertNewAccount(String username, String password, String gmail) {
-        xSql = "insert into user(`username`, `password`, `gmail`)\n"
-                + "values (?,?,?);";
+    public void insertNewAccount(String username, String password, String gmail, String fullname, String phone, String description) {
+        xSql = "insert into user(`username`, `password`, `gmail`, `fullname`, `phoneNumber`, `wallet`, `description`)\n"
+                + "values (?,?,?,?,?,0,?);";
         try {
             ps = con.prepareStatement(xSql);
             ps.setString(1, username);
             ps.setString(2, password);
             ps.setString(3, gmail);
+            ps.setString(4, fullname);
+            ps.setString(5, phone);
+            ps.setString(6, description);
             ps.executeUpdate();
             ps.close();
         } catch (SQLException e) {

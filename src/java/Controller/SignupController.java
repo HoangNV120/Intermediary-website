@@ -42,7 +42,7 @@ public class SignupController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        
+
     }
 
     /**
@@ -61,14 +61,14 @@ public class SignupController extends HttpServlet {
         HttpSession session = request.getSession();
         UserDAO u = new UserDAO();
         // lấy thông tin như username, password và mail từ form đăng ký về đây
-        String usernameSignup = request.getParameter("username");
+        String username = request.getParameter("username");
 
-        String passwordSignup = request.getParameter("password");
+        String password = Encryption.toSHA1(request.getParameter("password")) ;
 
-        String emailSignup = request.getParameter("email");
+        String email = request.getParameter("email");
 
         // lấy captcha từ form đăng ký về đây
-        String captchaSignup = request.getParameter("captcha");
+        String captcha = request.getParameter("captcha");
 
         String captchas = "";
 
@@ -80,31 +80,35 @@ public class SignupController extends HttpServlet {
 
         }
         // so sánh xem captcha lấy từ form đăng ký với captcha lấy từ session
-        if (captchas.equals(captchaSignup)) {
+        if (captchas.equals(captcha)) {
             // nếu đúng captcha và thỏa mãn các điều kiện trên frontend thì gán
             // username, password và gmail lên session để dùng sau khi nhập OTP
-            if(u.checkUsernameExist(usernameSignup)){
+            if (u.checkUsernameExist(username)) {
                 request.setAttribute("message", "Tên đăng nhập này đã tồn tại trong hệ thống! Vui lòng thử lại!");
                 request.getRequestDispatcher("SignUpPage.jsp").forward(request, response);
             }
-            session.setAttribute("usernameSignup", usernameSignup);
-            session.setAttribute("passwordSignup", passwordSignup);
-            session.setAttribute("emailSignup", emailSignup);
-            request.setAttribute("emailValue", emailSignup);
+            session.setAttribute("username", username);
+            session.setAttribute("password", password);
+            session.setAttribute("email", email);
             // sinh OTP ngẫu nhiên và lưu vào session
-            String otpSignup = Encryption.generateOTP();
-            session.setAttribute("otpSignup", otpSignup);
+            String otp = Encryption.generateOTP();
+            session.setAttribute("otp", otp);
+            long otpExpireTime = System.currentTimeMillis() + 5 * 60 * 1000;
+            int otpResendCount = 0;
+            int otpSubmitCount = 0;
+            session.setAttribute("otpExpiredTime", otpExpireTime);
+            session.setAttribute("action", "signup");
+            session.setAttribute("otpResendCount", otpResendCount);
+            session.setAttribute("otpSubmitCount", otpSubmitCount);
             // gửi OTP đó về mail cho người dùng
-            SendEmail.threadSendEmail(emailSignup,"Xác thực tài khoản tại hệ thống giao dịch trung gian GD77_G6", otpSignup);
-            
-            session.setMaxInactiveInterval(3 * 60); // 3 phút
+            SendEmail.threadSendEmail(email,"Xác thực tài khoản", otp);
             // chuyển hướng về trang nhập OTP
-            request.getRequestDispatcher("ConfirmSignupOTP.jsp").forward(request, response);
+            response.sendRedirect("/swp391_g6_se1755_net/verify-email");
         } else {
             // nếu sai catpcha thì lưu lại thông tin người dùng đã nhập
             // đẩy ngược lại lên SignupPage.jsp
-            request.setAttribute("usernameValue", usernameSignup);
-            request.setAttribute("emailValue", emailSignup);
+            request.setAttribute("username", username);
+            request.setAttribute("email", email);
             request.setAttribute("message", "Mã captcha không đúng! Vui lòng thử lại");
             request.getRequestDispatcher("SignUpPage.jsp").forward(request, response);
         }
