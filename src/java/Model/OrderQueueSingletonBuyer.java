@@ -17,7 +17,7 @@ public class OrderQueueSingletonBuyer {
     private final Queue<Order> orderQueue;
     private static double totalPriceWhenUserBuyManyOrderAtOneTimeInstance;
 
-    public OrderQueueSingletonBuyer() {
+    private OrderQueueSingletonBuyer() {
         // Khởi tạo queue khi lớp được tạo
         orderQueue = new LinkedList<>();
     }
