@@ -96,6 +96,7 @@ public class LoginController extends HttpServlet {
         String encryptedPass = Encryption.toSHA1(pass);
 
         User anAccount = dao.login(accountName, encryptedPass);
+        System.out.println(anAccount);
         String captchas;
         HttpSession ss = request.getSession();
 

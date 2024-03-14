@@ -200,14 +200,14 @@ public class ProductDAO extends MyDAO {
     public Product getProductInformation(String pid) {
 
         xSql = "select * from product\n"
-                + "where pid = ?;";
+                + "where id = ?;";
 
         try {
             ps = con.prepareStatement(xSql);
             ps.setString(1, pid);
             rs = ps.executeQuery();
             while (rs.next()) {
-                return new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getString(8), rs.getString(9), rs.getBoolean(10), rs.getInt(11), rs.getTimestamp(12), rs.getTimestamp(13), rs.getTimestamp(14));
+return new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getDouble(8), rs.getString(9), rs.getBoolean(10), rs.getString(11), rs.getBoolean(12), rs.getString(13), rs.getBoolean(14), rs.getInt(15), rs.getTimestamp(16), rs.getTimestamp(17), rs.getTimestamp(18));
             }
 
         } catch (Exception e) {
@@ -411,11 +411,13 @@ public class ProductDAO extends MyDAO {
 //        ArrayList<Product> pdList = dao.getAllProduct("1", 100);
         UserDAO userdao = new UserDAO();
         User user = userdao.getUserbyId(1);
-        ArrayList<Product> pdList = dao.getAllProductBySpecificType("Tài khoản", user);
+//        ArrayList<Product> pdList = dao.getAllProductBySpecificType("Tài khoản", user);
+       Product pdList = dao.getProductInformation("11");
 //        ArrayList<Product> pdList = dao.getAllProduct();
-        for (Product product : pdList) {
-            System.out.println(product);
-        }
+//        for (Product product : pdList) {
+//            System.out.println(product);
+//        }
+            System.out.println(pdList);
 //        Product pd = dao.getProductInformation("1");
 //        System.out.println(pd);
 

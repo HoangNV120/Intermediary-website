@@ -113,6 +113,7 @@
                             sellerReceivedTrueMoney: '<%=sellerReceivedTrueMoney%>'
                         },
                         success: function (response) {
+                            console.log("ôk");
                             if (response.includes("productNotEnoughId") || response.includes("productProcessedId") || response.includes("myProduct")) {
                                 console.log("AJAX request successful:", response);
                                 $('#title-page').remove();

@@ -26,7 +26,7 @@ public class OrderDAO extends MyDAO {
             ps = con.prepareStatement(xSql);
             rs = ps.executeQuery();
             while (rs.next()) {
-                list.add(new Order(rs.getString(1), rs.getInt(2), rs.getDouble(3), rs.getInt(4), rs.getTimestamp(5), rs.getTimestamp(6)));
+                list.add(new Order(rs.getString(1), rs.getInt(2), rs.getDouble(3), rs.getDouble(4), rs.getInt(5), rs.getInt(6), rs.getTimestamp(7), rs.getTimestamp(8)));
             }
         } catch (SQLException e) {
             System.out.println(e);
@@ -101,6 +101,76 @@ public class OrderDAO extends MyDAO {
     }
 
 //    //Tạo đơn mua mới -- cần sửa (có sự thay đổi trong database)
+//    public void createNewBuyOrder(User user, Product product, double totalPriceBuyer, double sellerReceivedTrueMoney, String benChiuPhi, int transactionStatus) {
+//        xSql = "INSERT INTO `Order` (`id`, `createdBy`, `totalPrice`, `sellerReceivedTrueMoney`, `status`) VALUES (?, ?, ?, ?, ?)";
+//
+//        try {
+//            con.setAutoCommit(false); // Bắt đầu một giao dịch
+//
+//            // Kiểm tra trạng thái của sản phẩm
+//            boolean isProductAlreadyProcessed = checkIfProductProcessed(product.getId());
+//
+//            if (!isProductAlreadyProcessed) {
+//                // Nếu sản phẩm chưa được xử lý, tiếp tục thêm bản ghi
+//                OrderDAO dao = new OrderDAO();
+//                list = dao.getAllOrder();
+//                int length = list.size();
+//                int oId = length + 1;
+//                System.out.println("length trong orderDAO: " + length);
+//                System.out.println("oId trong orderDAO: " + oId);
+//                ps = con.prepareStatement(xSql);
+//                ps.setInt(1, oId);
+//                ps.setInt(2, user.getUserId());
+//                ps.setDouble(3, totalPriceBuyer);
+////                ps.setDouble(4, totalPrice - product.getFeeOnSuccess());
+//                ps.setDouble(4, sellerReceivedTrueMoney);
+//                ps.setInt(5, transactionStatus);
+//                ps.executeUpdate();
+//
+//                // Kiểm tra xem Bản ghi Tương ứng đã Tồn tại chưa
+//                xSql = "SELECT * FROM `Correspond` WHERE `oId` = ? AND `pId` = ?";
+//                ps = con.prepareStatement(xSql);
+//                ps.setInt(1, oId);
+//                ps.setInt(2, Integer.valueOf(product.getId()));
+//                ResultSet correspondResult = ps.executeQuery();
+//
+//                if (!correspondResult.next()) { // Nếu không có bản ghi tương ứng tồn tại
+//                    // Chèn vào Correspond
+//                    xSql = "INSERT INTO `Correspond` VALUES (?, ?)";
+//                    ps = con.prepareStatement(xSql);
+//                    ps.setInt(1, oId);
+//                    ps.setInt(2, Integer.valueOf(product.getId()));
+//                    ps.executeUpdate();
+//
+//                    // Chèn vào Payment
+//                    xSql = "INSERT INTO `Payment` (`transactionNo`, `amount`, `type`, `detail`, `status`, `createdBy`) VALUES (?, ?, ?, ?, ?, ?)";
+//                    ps = con.prepareStatement(xSql);
+//                    ps.setDouble(1, totalPriceBuyer); //trừ số tiền này trong wallet của người mua
+//                    ps.setBoolean(2, false);
+//                    ps.setString(3, "Thu phí tạo yêu cầu đơn trung gian số " + oId);
+//                    ps.setInt(4, 1);
+//                    ps.setInt(5, user.getUserId());
+//                    ps.executeUpdate();
+//                }
+//
+//                con.commit(); // Hoàn thành giao dịch
+//            } else {
+//                System.out.println("Sản phẩm đã được xử lý trước đó. Không thể thêm bản ghi mới.");
+//            }
+//
+//            con.setAutoCommit(true); // Thiết lập lại chế độ tự động commit
+//        } catch (SQLException e) {
+//            try {
+//                con.rollback(); // Quay lại trạng thái trước đó nếu có lỗi
+//                con.setAutoCommit(true); // Thiết lập lại chế độ tự động commit
+//            } catch (SQLException rollbackException) {
+//                System.out.println("Lỗi transaction rollback:" + rollbackException);
+//            }
+//            System.out.println(e);
+//        }
+//    }
+    
+    //    //Tạo đơn mua mới -- cần sửa (có sự thay đổi trong database)
     public void createNewBuyOrder(User user, Product product, double totalPriceBuyer, double sellerReceivedTrueMoney, String benChiuPhi, int transactionStatus) {
         xSql = "INSERT INTO `Order` (`id`, `createdBy`, `totalPrice`, `sellerReceivedTrueMoney`, `status`) VALUES (?, ?, ?, ?, ?)";
 
@@ -119,7 +189,7 @@ public class OrderDAO extends MyDAO {
                 System.out.println("length: " + length);
                 System.out.println("oId: " + oId);
                 ps = con.prepareStatement(xSql);
-                ps.setInt(1, oId);
+                ps.setString(1, String.valueOf(oId));
                 ps.setInt(2, user.getUserId());
                 ps.setDouble(3, totalPriceBuyer);
 //                ps.setDouble(4, totalPrice - product.getFeeOnSuccess());
@@ -142,8 +212,8 @@ public class OrderDAO extends MyDAO {
                     ps.setInt(2, Integer.valueOf(product.getId()));
                     ps.executeUpdate();
 
-                    // Chèn vào Payment
-                    xSql = "INSERT INTO `Payment` (`transactionNo`, `amount`, `type`, `detail`, `status`, `createdBy`) VALUES (?, ?, ?, ?, ?, ?)";
+                    // Chèn vào Transaction
+                    xSql = "INSERT INTO `Transaction` (`amount`, `type`, `detail`, `status`, `createdBy`) VALUES (?, ?, ?, ?, ?)";
                     ps = con.prepareStatement(xSql);
                     ps.setDouble(1, totalPriceBuyer); //trừ số tiền này trong wallet của người mua
                     ps.setBoolean(2, false);
@@ -169,6 +239,7 @@ public class OrderDAO extends MyDAO {
             System.out.println(e);
         }
     }
+    
 
 // Hàm kiểm tra xem sản phẩm đã được xử lý chưa
     public boolean checkIfProductProcessed(String productId) throws SQLException {
@@ -386,7 +457,8 @@ public class OrderDAO extends MyDAO {
 ////        ArrayList<Order> orderList = dao.getAllOrder();
 //        System.out.println("Đơn mới nhất: \n" + newestOrder);
 //        ArrayList<Order> orderList = dao.getSellOrder(user, "1", 1);
-        ArrayList<Order> orderList = dao.getBuyOrder(user, "1", 100);
+//        ArrayList<Order> orderList = dao.getBuyOrder(user, "1", 100);
+        ArrayList<Order> orderList = dao.getAllOrder();
 //        for (Order order : orderList) {
 //            System.out.println(order);
 //        }
