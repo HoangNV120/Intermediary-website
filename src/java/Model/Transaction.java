@@ -10,7 +10,7 @@ import java.sql.Timestamp;
  *
  * @author User
  */
-public class Payment {
+public class Transaction {
     private int id;
     private String transactionNo;
     private double amount;
@@ -21,10 +21,10 @@ public class Payment {
     private Timestamp updatedAt;
     private int createdBy;//userId of user table
 
-    public Payment() {
+    public Transaction() {
     }
 
-    public Payment(int id, String transactionNo, double amount, boolean type, String detail, boolean status, Timestamp createdAt, Timestamp updatedAt, int createdBy) {
+    public Transaction(int id, String transactionNo, double amount, boolean type, String detail, boolean status, Timestamp createdAt, Timestamp updatedAt, int createdBy) {
         this.id = id;
         this.transactionNo = transactionNo;
         this.amount = amount;

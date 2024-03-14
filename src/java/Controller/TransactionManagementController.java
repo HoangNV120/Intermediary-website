@@ -4,9 +4,9 @@
  */
 package Controller;
 
-import DAO.PaymentDAO;
+import DAO.TransactionDAO;
 import DAO.UserDAO;
-import Model.Payment;
+import Model.Transaction;
 import Model.User;
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -67,17 +67,17 @@ public class TransactionManagementController extends HttpServlet {
         HttpSession session = request.getSession();
         User accountAttribute = (User) session.getAttribute("account");
         System.out.println(accountAttribute.getFullName());//ok
-        PaymentDAO paymentDao = new PaymentDAO();
+        TransactionDAO paymentDao = new TransactionDAO();
         UserDAO userDao = new UserDAO();
 
         String currentPage = request.getParameter("currentPage");
         int recordsPerPage = 10;
 
         //Hiển thị tất cả bản ghi của người đăng nhập hiện tại
-        ArrayList<Payment> paymentList1 = paymentDao.getUserTransactionHistoryById(accountAttribute.getUserId(), currentPage, recordsPerPage);
+        ArrayList<Transaction> paymentList1 = paymentDao.getUserTransactionHistoryById(accountAttribute.getUserId(), currentPage, recordsPerPage);
         StringBuilder htmlBuilder = new StringBuilder();
 
-        for (Payment o : paymentList1) {
+        for (Transaction o : paymentList1) {
             User anUser = userDao.getUserbyId(o.getCreatedBy());
             htmlBuilder.append("<tr class=\"text-center\">\n")
                     .append("    <td>").append(o.getTransactionNo()).append("</td>\n")
@@ -155,14 +155,14 @@ public class TransactionManagementController extends HttpServlet {
         response.setContentType("text/html;charset=UTF-8");
         PrintWriter out = response.getWriter();
 
-        PaymentDAO paymentDao = new PaymentDAO();
+        TransactionDAO paymentDao = new TransactionDAO();
         UserDAO userDao = new UserDAO();
 
         String optionType = request.getParameter("optionType");
         String priceFrom = request.getParameter("priceFrom");
         String priceTo = request.getParameter("priceTo");
         String transactionType = request.getParameter("optionTransactionType");
-        String productName = request.getParameter("productName");
+        String transactionStatus = request.getParameter("transactionStatus");
         String currentPage = request.getParameter("currentPage");
         int recordsPerPage = 10;
         HttpSession session = request.getSession();
@@ -170,10 +170,10 @@ public class TransactionManagementController extends HttpServlet {
         
             // Tìm kiếm và lấy dữ liệu từ cơ sở dữ liệu dựa trên các trường được chọn
             if (optionType != null && !optionType.isEmpty()) {
-                ArrayList<Payment> paymentList1 = paymentDao.getUserTransactionHistoryByTypeOfProduct(optionType, currentPage, recordsPerPage, account);
+                ArrayList<Transaction> paymentList1 = paymentDao.getUserTransactionHistoryByTypeOfProduct(optionType, currentPage, recordsPerPage, account);
                 StringBuilder htmlBuilder = new StringBuilder();
 
-                for (Payment o : paymentList1) {
+                for (Transaction o : paymentList1) {
                     User anUser = userDao.getUserbyId(o.getCreatedBy());
                     htmlBuilder.append("<tr class=\"text-center\">\n")
                             .append("    <td>").append(o.getTransactionNo()).append("</td>\n")
@@ -237,11 +237,11 @@ public class TransactionManagementController extends HttpServlet {
                 out.println(htmlBuilder.toString());
 
             } else if (priceFrom != null && priceTo != null && !priceFrom.isEmpty() && !priceTo.isEmpty()) {
-                ArrayList<Payment> paymentList2 = paymentDao.getUserTransactionHistoryByPriceOfProduct(priceFrom, priceTo, currentPage, recordsPerPage, account);
+                ArrayList<Transaction> transactionList2 = paymentDao.getUserTransactionHistoryByAmount(priceFrom, priceTo, currentPage, recordsPerPage, account);
                 // Kiểm tra xem có đủ bản ghi hay không
                 StringBuilder htmlBuilder = new StringBuilder();
 
-                for (Payment o : paymentList2) {
+                for (Transaction o : transactionList2) {
                     User anUser = userDao.getUserbyId(o.getCreatedBy());
                     htmlBuilder.append("<tr class=\"text-center\">\n")
                             .append("    <td>").append(o.getTransactionNo()).append("</td>\n")
@@ -303,10 +303,10 @@ public class TransactionManagementController extends HttpServlet {
                 }
                 out.println(htmlBuilder.toString());
             } else if (transactionType != null && !transactionType.isEmpty()) {
-                ArrayList<Payment> paymentList3 = paymentDao.getUserTransactionHistoryByTypeOfTransaction(transactionType, currentPage, recordsPerPage, account);
+                ArrayList<Transaction> paymentList3 = paymentDao.getUserTransactionHistoryByTypeOfTransaction(transactionType, currentPage, recordsPerPage, account);
                 StringBuilder htmlBuilder = new StringBuilder();
 
-                for (Payment o : paymentList3) {
+                for (Transaction o : paymentList3) {
                     User anUser = userDao.getUserbyId(o.getCreatedBy());
                     htmlBuilder.append("<tr class=\"text-center\">\n")
                             .append("    <td>").append(o.getTransactionNo()).append("</td>\n")
@@ -368,11 +368,11 @@ public class TransactionManagementController extends HttpServlet {
                 }
 
                 out.println(htmlBuilder.toString());
-            } else if (productName != null && !productName.isEmpty()) {
-                ArrayList<Payment> paymentList4 = paymentDao.getUserTransactionHistoryByNameOfProduct(productName, currentPage, recordsPerPage, account);
+            } else if (transactionStatus != null && !transactionStatus.isEmpty()) {
+                ArrayList<Transaction> transactionList4 = paymentDao.getUserTransactionHistoryByStatus(transactionStatus, currentPage, recordsPerPage, account);
                 StringBuilder htmlBuilder = new StringBuilder();
 
-                for (Payment o : paymentList4) {
+                for (Transaction o : transactionList4) {
                     User anUser = userDao.getUserbyId(o.getCreatedBy());
                     htmlBuilder.append("<tr class=\"text-center\">\n")
                             .append("    <td>").append(o.getTransactionNo()).append("</td>\n")

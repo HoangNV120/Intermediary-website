@@ -59,8 +59,12 @@ public class Product {
         this.isPrivate = isPrivate;
         this.hiddenField = hiddenField;
         this.price = price;
+        this.feeOnSuccess = feeOnSuccess;
         this.contact = contact;
+        this.isPurchased = isPurchased;
         this.type = type;
+        this.updateable = updateable;
+        this.shareLink = shareLink;
         this.isDeleted = isDeleted;
         this.createdBy = createdBy;
         this.createdAt = createdAt;
