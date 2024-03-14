@@ -96,6 +96,16 @@
         <servlet-name>PublicMarketFilterController</servlet-name>
         <servlet-class>Controller.PublicMarketFilterController</servlet-class>
     </servlet>
+    <servlet>
+        <servlet-name>UpdateOrderStatusNSellerWalletController</servlet-name>
+        <servlet-class>Controller.UpdateOrderStatusNSellerWalletController</servlet-class>
+        <servlet-name>VnPayController</servlet-name>
+        <servlet-class>Controller.VnPayController</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>VNPayAfterController</servlet-name>
+        <servlet-class>Controller.VNPayAfterController</servlet-class>
+    </servlet>
     <servlet-mapping>
         <servlet-name>Captcha</servlet-name>
         <url-pattern>/captcha</url-pattern>
@@ -207,6 +217,16 @@
     <servlet-mapping>
         <servlet-name>PublicMarketFilterController</servlet-name>
         <url-pattern>/publicmarketfilter</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>UpdateOrderStatusNSellerWalletController</servlet-name>
+        <url-pattern>/updateorderstatusnsellerwallet</url-pattern>
+        <servlet-name>VnPayController</servlet-name>
+        <url-pattern>/vnpay</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>VNPayAfterController</servlet-name>
+        <url-pattern>/vnpayafter</url-pattern>
     </servlet-mapping>
     <session-config>
         <session-timeout>

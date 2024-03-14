@@ -31,8 +31,7 @@ public class NewProductController extends HttpServlet {
      */
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
     throws ServletException, IOException {
-        response.setContentType("text/html;charset=UTF-8");
-        
+        response.setContentType("text/html;charset=UTF-8");       
     } 
 
     // <editor-fold defaultstate="collapsed" desc="HttpServlet methods. Click on the + sign on the left to edit the code.">
@@ -66,33 +65,38 @@ public class NewProductController extends HttpServlet {
         
         User userAccount = (User) session.getAttribute("account");
         //
-        String name = request.getParameter("productName");
-        String stringPrice = request.getParameter("productPrice");
-        String description = request.getParameter("productDescription");
-        String isBenBanSelected = request.getParameter("isBenBanSelected");
-        String contact = request.getParameter("productContact");
-        String isPublicSelected = request.getParameter("isPublicSelected");
-        String hiddenField = request.getParameter("productHiddenField");
-        String type = request.getParameter("productType");
-        //
-        String insertType = null;
-        if(type.equals("tailieu")){
-            insertType = "Tài liệu";
-        }else if(type.equals("taikhoan")){
-            insertType = "Tài khoản";
-        }else if(type.equals("phanmem")){
-            insertType = "Phần mềm";
-        }else{
-            insertType = "Khác";
+        String name = request.getParameter("name");
+        String price = request.getParameter("price");
+        String benChiuPhi = request.getParameter("benChiuPhi");
+        String intype = request.getParameter("type");
+        String description = request.getParameter("description");
+        String hiddenField = request.getParameter("hiddenField");
+        String contact = request.getParameter("contact");
+        String isPublic = request.getParameter("isPublic");
+        int createdby = userAccount.getUserId();
+        
+        Double pricecount = Double.parseDouble(price);
+        Double fee = pricecount*5/100;
+        String type;
+        switch (intype) {
+            case "tailieu":
+                type = "Tài liệu";
+                break;
+            case "taikhoan":
+                type = "Tài khoản";
+                break;
+            case "phanmem":
+                type = "Phần mềm";
+                break;    
+            case "khac":
+                type = "Khác";
+                break;    
+            default:
+                throw new AssertionError();
         }
-        //
-        double price = Double.parseDouble(stringPrice);
-        boolean chiuPhi = !Boolean.parseBoolean(isBenBanSelected);
         
-        boolean congKhai = Boolean.parseBoolean(isPublicSelected);
+        productdao.insertNewProduct2(name, price, benChiuPhi, type, description, hiddenField, contact, isPublic, createdby, fee);
         
-        //
-        productdao.insertNewProduct(name, description, chiuPhi, congKhai ,hiddenField ,price , contact, insertType, false, userAccount.getUserId());
     }
 
     /** 

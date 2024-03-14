@@ -193,23 +193,19 @@ public class UserDAO extends MyDAO {
         }
 
     }
-//    int indexPage, int recordsPerPage
+
 
     public ArrayList<User> getAllUserInformation() {
         ArrayList<User> list = new ArrayList<>();
         User u = null;
-        // tính offset để set tối đa bao nhiêu bản ghi có thể hiển thị trong 1 trang
-//        int offset = (indexPage - 1) * recordsPerPage;
+
 
         xSql = "SELECT * \n"
                 + "FROM `user`\n"
                 + "where isDeleted = 0\n"
                 + "order by id \n";
-//                + "limit ? offset ?;";
         try {
             ps = con.prepareStatement(xSql);
-//            ps.setInt(1, recordsPerPage);
-//            ps.setInt(2, offset);
             rs = ps.executeQuery();
             while (rs.next()) {
                 u = new User(rs.getInt(1), rs.getTimestamp(2), rs.getTimestamp(3), rs.getString(4), rs.getString(5),
@@ -264,6 +260,34 @@ public class UserDAO extends MyDAO {
             ps.executeUpdate();
             ps.close();
         } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
+    
+    public double getUserWalletByUsername(String username) {
+        xSql = "select wallet from User where User.username = ?";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setString(1, username);
+            rs = ps.executeQuery();
+            while(rs.next()){
+                return rs.getDouble(1);
+            }
+            ps.close();
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+        return 0;
+    }
+    
+    public void updateUserWalletById(User user, double balance) {
+        xSql = "update User Set wallet = ? where User.id = ?";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setDouble(1, balance);
+            ps.setInt(2, user.getUserId());
+            ps.executeUpdate();
+        } catch (SQLException e) {
             System.out.println(e);
         }
     }

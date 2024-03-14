@@ -42,8 +42,8 @@
                     <!------------------- Tìm lịch sử giao dịch theo giá sản phẩm from - to ----------------------------->
                     <form class="col" onsubmit="searchValidation2(); search(); return false">
                         <div class="d-flex justify-content-center align-items-center gap-select-search" style="margin: auto">
-                            <input id="input-valid-price-from" class="select-input form-control" style="width: 6.3rem;" placeholder="Giá SP từ" pattern="^[0-9]+(\.[0-9]+)?$" name="priceFrom">
-                            <input id="input-valid-price-to" class="select-input form-control" style="width: 6.3rem;" placeholder="Giá SP đến" pattern="^[0-9]+(\.[0-9]+)?$" name="priceTo">
+                            <input id="input-valid-price-from" class="select-input form-control" style="width: 6.3rem;" placeholder="Từ" pattern="^[0-9]+(\.[0-9]+)?$" name="priceFrom">
+                            <input id="input-valid-price-to" class="select-input form-control" style="width: 6.3rem;" placeholder="Đến" pattern="^[0-9]+(\.[0-9]+)?$" name="priceTo">
                             <button class="btn btn-outline-success">Tìm</button>
                         </div>
                     </form>
@@ -60,10 +60,14 @@
                             <button class="btn btn-outline-success">Tìm</button>
                         </div>
                     </form> 
-                    <!------------------- Tìm lịch sử giao dịch theo tên sản phẩm ----------------------------->
+                    <!------------------- Tìm lịch sử giao dịch theo trạng thái ----------------------------->
                     <form class="col" onsubmit="searchValidation4(); search(); return false">
                         <div class="d-flex justify-content-center align-items-center gap-select-search" style="margin: auto">
-                            <input id="productName" class="select-input form-control" name="productName" placeholder="Tên sản phẩm" type="text">
+                            <select id="transactionStatus" name="optionStatus" class="select-input form-control">
+                                <option value="">-- Trạng thái --</option>
+                                <option value="1">Đã xử lý</option>
+                                <option value="0">Chưa xử lý</option>
+                            </select>
                             <button class="btn btn-outline-success">Tìm</button>
                         </div>
                     </form>
@@ -128,9 +132,9 @@
                 }
             }
             function searchValidation4() {
-                let productName = document.getElementById('productName').value;
-                if (productName === "") {
-                    alert('Vui lòng nhập tên sản phẩm.');
+                let transactionStatus = document.getElementById('transactionStatus').value;
+                if (transactionStatus === "") {
+                    alert('Vui lòng chọn trạng thái giao dịch.');
                     return;
                 }
             }
@@ -179,7 +183,7 @@
                 let priceFrom = document.getElementById('input-valid-price-from').value;
                 let priceTo = document.getElementById('input-valid-price-to').value;
                 let transactionType = document.getElementById('transactionType').value;
-                let productName = document.getElementById('productName').value;
+                let transactionStatus = document.getElementById('transactionStatus').value;
                 let currentPage = document.getElementById('currentPage').innerHTML;
                 let notifications = document.getElementById('notification');
 
@@ -191,7 +195,7 @@
                         priceFrom: priceFrom,
                         priceTo: priceTo,
                         optionTransactionType: transactionType,
-                        productName: productName,
+                        transactionStatus: transactionStatus,
                         currentPage: currentPage
                     },
                     success: function (response) {
@@ -269,8 +273,8 @@
                 let priceFrom = document.getElementById('input-valid-price-from').value;
                 let priceTo = document.getElementById('input-valid-price-to').value;
                 let transactionType = document.getElementById('transactionType').value;
-                let productName = document.getElementById('productName').value;
-                if (!optionType.trim() && !priceFrom.trim() && !priceTo.trim() && !transactionType.trim() && !productName.trim()) {
+                let transactionStatus = document.getElementById('transactionStatus').value;
+                if (!optionType.trim() && !priceFrom.trim() && !priceTo.trim() && !transactionType.trim() && !transactionStatus.trim()) {
                     loadContent();
                 } else {
                     search();
