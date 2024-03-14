@@ -5,14 +5,11 @@
 package DAO;
 
 import Model.Order;
-import Model.Payment;
 import Model.Product;
 import Model.User;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
-import java.sql.Timestamp;
 import java.util.ArrayList;
 
 /**
@@ -174,7 +171,7 @@ public class OrderDAO extends MyDAO {
     }
 
 // Hàm kiểm tra xem sản phẩm đã được xử lý chưa
-    private boolean checkIfProductProcessed(String productId) throws SQLException {
+    public boolean checkIfProductProcessed(String productId) throws SQLException {
         String checkSql = "SELECT COUNT(*) AS count FROM `Correspond` WHERE `pId` = ?";
         PreparedStatement checkPs = con.prepareStatement(checkSql);
         checkPs.setString(1, productId);
@@ -285,8 +282,10 @@ public class OrderDAO extends MyDAO {
             ps.setInt(3, offset);
             rs = ps.executeQuery();
             while (rs.next()) {
-                list.add(new Order(rs.getString(1), rs.getString(2), rs.getInt(3), rs.getInt(4), rs.getString(5), rs.getInt(6), rs.getString(7), rs.getDouble(8), rs.getBoolean(9),
-                        rs.getDouble(10), rs.getDouble(11), rs.getDouble(12), rs.getString(13), rs.getTimestamp(14), rs.getTimestamp(15)));
+//                list.add(new Order(rs.getString(1), rs.getString(2), rs.getInt(3), rs.getInt(4), rs.getString(5), rs.getInt(6), rs.getString(7), rs.getDouble(8), rs.getBoolean(9),
+//                        rs.getDouble(10), rs.getDouble(11), rs.getDouble(12), rs.getString(13), rs.getTimestamp(14), rs.getTimestamp(15)));
+                                list.add(new Order(rs.getString(1), rs.getString(2), rs.getString(3), rs.getDouble(4), rs.getInt(5), rs.getInt(6), rs.getString(7), rs.getInt(8), rs.getDouble(9), rs.getBoolean(10), rs.getDouble(11), rs.getDouble(12), rs.getString(13), rs.getTimestamp(14), rs.getTimestamp(15)));
+
             }
         } catch (SQLException e) {
             System.out.println(e);
@@ -349,7 +348,7 @@ public class OrderDAO extends MyDAO {
     }
 
     //Lấy đơn mới nhất vừa được buyer tạo
-    public Order getLastestBuyOrder(Product product) {
+    public Order getRecentlyBuyOrder(Product product, double totalPrice) {
         // Assuming createNewBuyOrder function adds records to Order, Correspond, etc.
         // Retrieve information for the recently purchased product
         xSql = "SELECT `order`.id, product.name, product.hiddenField, `order`.sellerReceivedTrueMoney,`order`.status,\n"
@@ -364,7 +363,8 @@ public class OrderDAO extends MyDAO {
 
         try {
             ps = con.prepareStatement(xSql);
-            ps.setString(1, product.getId());  // Use the correct method to set the product ID
+            ps.setDouble(1, totalPrice);
+            ps.setString(2, product.getId());  // Use the correct method to set the product ID
             rs = ps.executeQuery();
             while (rs.next()) {
                 return new Order(rs.getString(1), rs.getString(2), rs.getString(3), rs.getDouble(4), rs.getInt(5), rs.getInt(6), rs.getString(7), rs.getInt(8), rs.getDouble(9), rs.getBoolean(10), rs.getDouble(11), rs.getDouble(12), rs.getString(13), rs.getTimestamp(14), rs.getTimestamp(15));

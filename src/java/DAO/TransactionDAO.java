@@ -6,7 +6,6 @@ package DAO;
 
 import Model.Transaction;
 import Model.User;
-import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
 
@@ -18,13 +17,13 @@ public class TransactionDAO extends MyDAO {
 
     ArrayList<Transaction> list = new ArrayList<>();
 
-    public ArrayList<Transaction> getAllPayment() {
-        xSql = "select * from `Payment`";
+    public ArrayList<Transaction> getAllTransaction() {
+        xSql = "select * from `Transaction`";
         try {
             ps = con.prepareStatement(xSql);
             rs = ps.executeQuery();
             while (rs.next()) {
-                list.add(new Transaction(rs.getInt(1), rs.getString(2), rs.getDouble(3), rs.getBoolean(4), rs.getString(5), rs.getBoolean(6), rs.getTimestamp(7), rs.getTimestamp(8), rs.getInt(9)));
+                list.add(new Transaction(rs.getInt(1), rs.getDouble(2), rs.getBoolean(3), rs.getString(4), rs.getBoolean(5), rs.getTimestamp(6), rs.getTimestamp(7), rs.getInt(8)));
             }
         } catch (SQLException e) {
             System.out.println(e);
@@ -63,7 +62,7 @@ public class TransactionDAO extends MyDAO {
             ps.setInt(3, offset);
             rs = ps.executeQuery();
             while (rs.next()) {
-                list.add(new Transaction(rs.getInt(1), rs.getString(2), rs.getDouble(3), rs.getBoolean(4), rs.getString(5), rs.getBoolean(6), rs.getTimestamp(7), rs.getTimestamp(8), rs.getInt(9)));
+                list.add(new Transaction(rs.getInt(1), rs.getDouble(2), rs.getBoolean(3), rs.getString(4), rs.getBoolean(5), rs.getTimestamp(6), rs.getTimestamp(7), rs.getInt(8)));
             }
         } catch (SQLException e) {
             System.out.println(e);
@@ -90,7 +89,7 @@ public class TransactionDAO extends MyDAO {
                 ps.setInt(3, offset);
                 rs = ps.executeQuery();
                 while (rs.next()) {
-                    list.add(new Transaction(rs.getInt(1), rs.getString(2), rs.getDouble(3), rs.getBoolean(4), rs.getString(5), rs.getBoolean(6), rs.getTimestamp(7), rs.getTimestamp(8), rs.getInt(9)));
+                    list.add(new Transaction(rs.getInt(1), rs.getDouble(2), rs.getBoolean(3), rs.getString(4), rs.getBoolean(5), rs.getTimestamp(6), rs.getTimestamp(7), rs.getInt(8)));
                 }
             } catch (SQLException e) {
                 System.out.println(e);
@@ -110,7 +109,7 @@ public class TransactionDAO extends MyDAO {
                 ps.setInt(4, offset);
                 rs = ps.executeQuery();
                 while (rs.next()) {
-                    list.add(new Transaction(rs.getInt(1), rs.getString(2), rs.getDouble(3), rs.getBoolean(4), rs.getString(5), rs.getBoolean(6), rs.getTimestamp(7), rs.getTimestamp(8), rs.getInt(9)));
+                    list.add(new Transaction(rs.getInt(1), rs.getDouble(2), rs.getBoolean(3), rs.getString(4), rs.getBoolean(5), rs.getTimestamp(6), rs.getTimestamp(7), rs.getInt(8)));
                 }
             } catch (SQLException e) {
                 System.out.println(e);
@@ -138,7 +137,7 @@ public class TransactionDAO extends MyDAO {
                 ps.setInt(3, offset);
                 rs = ps.executeQuery();
                 while (rs.next()) {
-                    list.add(new Transaction(rs.getInt(1), rs.getString(2), rs.getDouble(3), rs.getBoolean(4), rs.getString(5), rs.getBoolean(6), rs.getTimestamp(7), rs.getTimestamp(8), rs.getInt(9)));
+                    list.add(new Transaction(rs.getInt(1), rs.getDouble(2), rs.getBoolean(3), rs.getString(4), rs.getBoolean(5), rs.getTimestamp(6), rs.getTimestamp(7), rs.getInt(8)));
                 }
             } catch (SQLException e) {
                 System.out.println(e);
@@ -158,7 +157,7 @@ public class TransactionDAO extends MyDAO {
                 ps.setInt(4, offset);
                 rs = ps.executeQuery();
                 while (rs.next()) {
-                    list.add(new Transaction(rs.getInt(1), rs.getString(2), rs.getDouble(3), rs.getBoolean(4), rs.getString(5), rs.getBoolean(6), rs.getTimestamp(7), rs.getTimestamp(8), rs.getInt(9)));
+                    list.add(new Transaction(rs.getInt(1), rs.getDouble(2), rs.getBoolean(3), rs.getString(4), rs.getBoolean(5), rs.getTimestamp(6), rs.getTimestamp(7), rs.getInt(8)));
                 }
             } catch (SQLException e) {
                 System.out.println(e);
@@ -175,11 +174,11 @@ public class TransactionDAO extends MyDAO {
         //       page hiện tại - page 2 => offset = 10 (bỏ qua 10 bản ghi đầu tiên) => hiển thị 10 bản ghi tiếp theo ở page 2 (tính từ bản ghi thứ 11)
 
         if (account.getRole() == 1) {
-            xSql = "SELECT Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy FROM \n"
-                    + "                  `Transaction` JOIN `User` ON User.id = Transaction.createdBy \n"
-                    + "                  WHERE Transaction.amount BETWEEN ? AND ? \n"
-                    + "                   Group by Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy \n"
-                    + "                   LIMIT ? OFFSET ?";
+            xSql = "SELECT Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy FROM \n" +
+"                  `Transaction` JOIN `User` ON User.id = Transaction.createdBy \n" +
+"                  WHERE Transaction.amount BETWEEN ? AND ? \n" +
+"                   Group by Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy \n" +
+"                   LIMIT ? OFFSET ?";
             try {
                 ps = con.prepareStatement(xSql);
                 ps.setString(1, priceFrom);
@@ -188,18 +187,18 @@ public class TransactionDAO extends MyDAO {
                 ps.setInt(4, offset);
                 rs = ps.executeQuery();
                 while (rs.next()) {
-                    list.add(new Transaction(rs.getInt(1), rs.getString(2), rs.getDouble(3), rs.getBoolean(4), rs.getString(5), rs.getBoolean(6), rs.getTimestamp(7), rs.getTimestamp(8), rs.getInt(9)));
+                    list.add(new Transaction(rs.getInt(1), rs.getDouble(2), rs.getBoolean(3), rs.getString(4), rs.getBoolean(5), rs.getTimestamp(6), rs.getTimestamp(7), rs.getInt(8)));
                 }
             } catch (SQLException e) {
                 System.out.println(e);
             }
         }
         if (account.getRole() == 0) {
-            xSql = "SELECT Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy FROM \n"
-                    + "                  `Transaction` JOIN `User` ON User.id = Transaction.createdBy \n"
-                    + "                  WHERE Transaction.amount BETWEEN ? AND ? AND User.id = ? \n"
-                    + "                   Group by Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy \n"
-                    + "                   LIMIT ? OFFSET ?";
+            xSql = "SELECT Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy FROM \n" +
+"                  `Transaction` JOIN `User` ON User.id = Transaction.createdBy \n" +
+"                  WHERE Transaction.amount BETWEEN ? AND ? AND User.id = ? \n" +
+"                   Group by Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy \n" +
+"                   LIMIT ? OFFSET ?";
             try {
                 ps = con.prepareStatement(xSql);
                 ps.setString(1, priceFrom);
@@ -209,7 +208,7 @@ public class TransactionDAO extends MyDAO {
                 ps.setInt(5, offset);
                 rs = ps.executeQuery();
                 while (rs.next()) {
-                    list.add(new Transaction(rs.getInt(1), rs.getString(2), rs.getDouble(3), rs.getBoolean(4), rs.getString(5), rs.getBoolean(6), rs.getTimestamp(7), rs.getTimestamp(8), rs.getInt(9)));
+                    list.add(new Transaction(rs.getInt(1), rs.getDouble(2), rs.getBoolean(3), rs.getString(4), rs.getBoolean(5), rs.getTimestamp(6), rs.getTimestamp(7), rs.getInt(8)));
                 }
             } catch (SQLException e) {
                 System.out.println(e);
@@ -237,7 +236,7 @@ public class TransactionDAO extends MyDAO {
                 ps.setInt(3, offset);
                 rs = ps.executeQuery();
                 while (rs.next()) {
-                    list.add(new Transaction(rs.getInt(1), rs.getString(2), rs.getDouble(3), rs.getBoolean(4), rs.getString(5), rs.getBoolean(6), rs.getTimestamp(7), rs.getTimestamp(8), rs.getInt(9)));
+                    list.add(new Transaction(rs.getInt(1), rs.getDouble(2), rs.getBoolean(3), rs.getString(4), rs.getBoolean(5), rs.getTimestamp(6), rs.getTimestamp(7), rs.getInt(8)));
                 }
             } catch (SQLException e) {
                 System.out.println(e);
@@ -257,7 +256,7 @@ public class TransactionDAO extends MyDAO {
                 ps.setInt(4, offset);
                 rs = ps.executeQuery();
                 while (rs.next()) {
-                    list.add(new Transaction(rs.getInt(1), rs.getString(2), rs.getDouble(3), rs.getBoolean(4), rs.getString(5), rs.getBoolean(6), rs.getTimestamp(7), rs.getTimestamp(8), rs.getInt(9)));
+                    list.add(new Transaction(rs.getInt(1), rs.getDouble(2), rs.getBoolean(3), rs.getString(4), rs.getBoolean(5), rs.getTimestamp(6), rs.getTimestamp(7), rs.getInt(8)));
                 }
             } catch (SQLException e) {
                 System.out.println(e);
@@ -265,8 +264,8 @@ public class TransactionDAO extends MyDAO {
         }
         return list;
     }
-
-    public void insertNewTransaction(Transaction x) {
+    
+     public void insertNewTransaction(Transaction x) {
         xSql = "insert into `transaction`(`amount`, `type`, `detail`, `status`, `createdBy`)\n"
                 + "values (?,?,?,?,?);";
         try {
@@ -285,7 +284,7 @@ public class TransactionDAO extends MyDAO {
 
     public static void main(String[] args) {
         TransactionDAO dao = new TransactionDAO();
-//        ArrayList<Payment> paymentList = dao.getAllPayment();
+//        ArrayList<Transaction> paymentList = dao.getAllTransaction();
 //        for (Transaction payment : paymentList) {
 //            System.out.println(payment);
 //        }
@@ -297,6 +296,5 @@ public class TransactionDAO extends MyDAO {
         for (Transaction payment : transactionHistory) {
             System.out.println(payment);
         }
-
     }
 }

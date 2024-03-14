@@ -48,7 +48,26 @@ public class Product {
     }
 
  
-
+public Product(String id, String name, String description, boolean feePayer, int isPrivate, String hiddenField, double price, double feeOnSuccess, String contact, boolean isPurchased,String type, boolean updateable,String shareLink, boolean isDeleted, int createdBy, Timestamp createdAt, Timestamp updatedAt, Timestamp deletedAt) {
+        this.id = id;
+        this.name = name;
+        this.description = description;
+        this.feePayer = feePayer;
+        this.isPrivate = isPrivate;
+        this.hiddenField = hiddenField;
+        this.price = price;
+        this.feeOnSuccess = feeOnSuccess;
+        this.contact = contact;
+        this.isPurchased = isPurchased;
+        this.type = type;
+        this.updateable = updateable;
+        this.shareLink = shareLink;
+        this.isDeleted = isDeleted;
+        this.createdBy = createdBy;
+        this.createdAt = createdAt;
+        this.updatedAt = updatedAt;
+        this.deletedAt = deletedAt;
+    }
     
     
     public Product(String id, String name, String description, boolean feePayer, int isPrivate, String hiddenField, double price, String contact, String type, boolean isDeleted, int createdBy, Timestamp createdAt, Timestamp updatedAt, Timestamp deletedAt) {

@@ -10,7 +10,7 @@ import java.sql.Timestamp;
  *
  * @author User
  */
-public class Order {
+public class Order{
 
     private String id;
     private int createdBy; //userId of user table
@@ -21,20 +21,21 @@ public class Order {
     private int customerId; //added in database: 3/3/2024
     private Timestamp createdAt;
     private Timestamp updatedAt;
+    
     private String productname;
     private String productcontact;
     private int isPrivate;
     private double productprice;
     private boolean feePayer;
     private double transactionfee;
-    private double truemoney;
+    
     private String type;
     private String hiddenField;
     private int productCreatedBy;
 
     public Order() {
     }
-
+    
     public Order(String id, int createdBy, double totalPrice, int status, Timestamp createdAt, Timestamp updatedAt) {
         this.id = id;
         this.createdBy = createdBy;
@@ -44,7 +45,18 @@ public class Order {
         this.updatedAt = updatedAt;
     }
 
+    public Order(String id, int createdBy, double totalPrice, double sellerReceivedTrueMoney, int status, int customerId, Timestamp createdAt, Timestamp updatedAt) {
+        this.id = id;
+        this.createdBy = createdBy;
+        this.totalPrice = totalPrice;
+        this.status = status;
+        this.customerId = customerId;
+        this.createdAt = createdAt;
+        this.updatedAt = updatedAt;
+        this.sellerReceivedTrueMoney = sellerReceivedTrueMoney;
+    }
 
+    //14 param
     public Order(String id,String productname, String hiddenField,int status, int productCreatedBy, String productcontact, int isPrivate, double productprice,boolean feePayer, double transactionfee, double totalPrice,  String type,  Timestamp createdAt, Timestamp updatedAt    ) {
         this.id = id;
         this.totalPrice = totalPrice;
@@ -76,9 +88,11 @@ public class Order {
         this.isPrivate = isPrivate;
         this.productprice = productprice;
         this.feePayer = feePayer;
+        this.transactionfee = transactionfee;
+        this.sellerReceivedTrueMoney = sellerReceivedTrueMoney;
         this.type = type;
     }
-
+    
     public String getId() {
         return id;
     }
@@ -176,12 +190,12 @@ public class Order {
         this.transactionfee = transactionfee;
     }
 
-    public double getTruemoney() {
-        return truemoney;
+    public double getSellerReceivedTrueMoney() {
+        return sellerReceivedTrueMoney;
     }
 
-    public void setTruemoney(double truemoney) {
-        this.truemoney = truemoney;
+    public void setSellerReceivedTrueMoney(double sellerReceivedTrueMoney) {
+        this.sellerReceivedTrueMoney = sellerReceivedTrueMoney;
     }
 
     public String getType() {
@@ -208,12 +222,17 @@ public class Order {
         this.productCreatedBy = productCreatedBy;
     }
 
-    @Override
-    public String toString() {
-        return "Order{" + "id=" + id + ", createdBy=" + createdBy + ", totalPrice=" + totalPrice + ", status=" + status + ", createdAt=" + createdAt + ", updatedAt=" + updatedAt + ", productname=" + productname + ", productcontact=" + productcontact + ", isPrivate=" + isPrivate + ", productprice=" + productprice + ", feePayer=" + feePayer + ", transactionfee=" + transactionfee + ", truemoney=" + truemoney + ", type=" + type + ", hiddenField=" + hiddenField + ", productCreatedBy=" + productCreatedBy + '}';
+    public int getCustomerId() {
+        return customerId;
     }
 
-   
+    public void setCustomerId(int customerId) {
+        this.customerId = customerId;
+    }
 
+    @Override
+    public String toString() {
+        return "Order{" + "id=" + id + ", createdBy=" + createdBy + ", totalPrice=" + totalPrice + ", sellerReceivedTrueMoney=" + sellerReceivedTrueMoney + ", status=" + status + ", customerId=" + customerId + ", createdAt=" + createdAt + ", updatedAt=" + updatedAt + ", productname=" + productname + ", productcontact=" + productcontact + ", isPrivate=" + isPrivate + ", productprice=" + productprice + ", feePayer=" + feePayer + ", transactionfee=" + transactionfee + ", type=" + type + ", hiddenField=" + hiddenField + ", productCreatedBy=" + productCreatedBy + '}';
+    }
 
 }
