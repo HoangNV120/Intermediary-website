@@ -96,7 +96,7 @@ public class OrderCreatedController extends HttpServlet {
         //--------------tạo đơn mua của tôi-------------------------
         ProductDAO pddao = new ProductDAO();
         Product product = pddao.getProductInformation(productId);//lấy thông tin sản phẩm
-        
+
         //duyệt qua danh sách sản phẩm của user (nếu đơn mua hiện tại có trùng với product của họ thì không cho phép)
         ArrayList<Product> pdListByUsername = pddao.getAllProductByUserName(userAccountBuyer.getUserName());
         for (Product pd : pdListByUsername) {
@@ -170,40 +170,65 @@ public class OrderCreatedController extends HttpServlet {
                         long initialDelay = Duration.between(nowFromCreatedOrder, activationTime).toMillis();
 
                         // Tạo và kích hoạt công việc sau khoảng thời gian cố định
-                        schedulerForBuyProduct.schedule(() -> {
-                            try {
-                                // Lấy danh sách các đơn hàng từ queue
-                                Queue<Order> orderQueueBuyer = orderQueueSingletonBuyer.getOrderQueue();
+//                        schedulerForBuyProduct.schedule(() -> {
+//                            try {
+                        // Lấy danh sách các đơn hàng từ queue
+                        Queue<Order> orderQueueBuyer = orderQueueSingletonBuyer.getOrderQueue();
 
-                                //cần check xem đơn cộng dồn có totalprice chênh lệch với accountBalanceBuyer như nào
-                                //accountBalance - getTotalPriceWhenUserBuyManyOrderAtOneTime >= 0 : Valid
-                                //accountBalance - getTotalPriceWhenUserBuyManyOrderAtOneTime <0 : Invalid => Không cho phép thêm đơn mua
-                                double finalResultWalletBuyer = 0;
-                                if (finalResultWalletBuyer >= 0) {
-                                    orderQueueBuyer.add(order);
-                                    while (!orderQueueBuyer.isEmpty()) {//duyệt qua queue của các order chưa được xác nhận
-                                        Order orderBuyerCreated = orderQueueBuyer.poll();
-                                        double totalBuyerPaid = orderBuyerCreated.getTotalPrice();//lấy ra tổng tiền cần thanh toán của từng đơn
-                                        //cộng dồn số tiền 
-                                        orderQueueSingletonBuyer.setTotalPriceWhenUserBuyManyOrderAtOneTime(totalBuyerPaid); //ban đầu là 0 => cập nhật và cộng dồn vào khi buyer mua nhiều sản phẩm
-                                    }
-                                    finalResultWalletBuyer = accountBalanceBuyer - orderQueueSingletonBuyer.getTotalPriceWhenUserBuyManyOrderAtOneTime();
-                                }
-                                //Trừ tiền người mua: balance - tổng tiền đã cộng dồn từ nhiều lần tạo đơn mua hàng (nếu có)
+                        //cần check xem đơn cộng dồn có totalprice chênh lệch với accountBalanceBuyer như nào
+                        //accountBalance - getTotalPriceWhenUserBuyManyOrderAtOneTime >= 0 : Valid
+                        //accountBalance - getTotalPriceWhenUserBuyManyOrderAtOneTime <0 : Invalid => Không cho phép thêm đơn mua
+                        double finalResultWalletBuyer = 0;
+                        if (finalResultWalletBuyer >= 0 && accountBalanceBuyer >= 0) {
+                            orderQueueBuyer.add(order);
+                            while (!orderQueueBuyer.isEmpty()) {//duyệt qua queue của các order chưa được xác nhận
+                                Order orderBuyerCreated = orderQueueBuyer.poll();
+                                double totalBuyerPaid = orderBuyerCreated.getTotalPrice();//lấy ra tổng tiền cần thanh toán của từng đơn
+                                //cộng dồn số tiền 
+                                orderQueueSingletonBuyer.setTotalPriceWhenUserBuyManyOrderAtOneTime(totalBuyerPaid); //ban đầu là 0 => cập nhật và cộng dồn vào khi buyer mua nhiều sản phẩm
+                            }
+                            finalResultWalletBuyer = accountBalanceBuyer - orderQueueSingletonBuyer.getTotalPriceWhenUserBuyManyOrderAtOneTime();
+                            userdao.updateUserWalletById(userAccountBuyer, finalResultWalletBuyer);
+                        } else {
+                            //nếu số dư không đủ => xoá bản ghi mới thêm (ở các bảng order -> correspond -> transaction)
+//                        User newUserAccount = userdao.getUserbyId(userAccountBuyer.getUserId());//lấy dữ liệu user với accountBalance mới
+//                        session.setAttribute("account", newUserAccount);
+                            //xoá bản ghi transaction
+                            TransactionDAO transactionDao = new TransactionDAO();
+                            transactionDao.deleteNewestTransaction();
+
+                            String orderId = order.getId();
+                            //xoá bản ghi order
+                            orderDao.deleteAnRecordOfOrderByOrderId(orderId);
+                            //xoá bản ghi correspond
+                            CorrespondDAO crpDao = new CorrespondDAO();
+                            crpDao.deleteAnRecordOfCorrespondByOrderId(orderId);
+
+                            StringBuilder htmlBuilder = new StringBuilder();
+                            //trả về trang public market khi số dư không đủ (hiển thị modal và option chuyển hướng tới nạp tiền)
+                            System.out.println("Số dư không đủ để thực hiện giao dịch");
+//                        if (productFilter == "true") {
+//                            htmlBuilder.append("PublicMarketFilter.jsp?notenoughpid=").append(product.getId());
+//                        } else {
+                            htmlBuilder.append("PublicMarket.jsp?productNotEnoughId=true&pId=").append(product.getId());
+//                        }
+                            out.println(htmlBuilder.toString());
+                        }
+                        //Trừ tiền người mua: balance - tổng tiền đã cộng dồn từ nhiều lần tạo đơn mua hàng (nếu có)
 //                                if(finalResultWalletBuyer >= 0){
-                                userdao.updateUserWalletById(userAccountBuyer, finalResultWalletBuyer);
+
 //                                }else{
 //                                    //hiển thị thông báo số dư không đủ để mua
 //                                }
 //                                    
 //                                }
-                                // Đóng scheduler sau khi công việc được thực hiện
-                                schedulerForBuyProduct.shutdown();
-                                System.out.println("cong viec da duoc thuc hien (1 seconds later)");
-                            } catch (Exception e) {
-                                System.out.println(e);
-                            }
-                        }, initialDelay, TimeUnit.MILLISECONDS);
+                        // Đóng scheduler sau khi công việc được thực hiện
+//                                schedulerForBuyProduct.shutdown();
+//                                System.out.println("cong viec da duoc thuc hien (1 seconds later)");
+//                            } catch (Exception e) {
+//                                System.out.println(e);
+//                            }
+//                        }, initialDelay, TimeUnit.MILLISECONDS);
                         //cập nhật lại total - biến "getTotalPriceWhenUserConfirmedForBuyer" về 0
                         orderQueueSingletonBuyer.resetTotalPriceWhenUserBuyManyOrderAtOneTime();
 
