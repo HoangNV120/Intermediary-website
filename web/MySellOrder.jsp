@@ -40,7 +40,7 @@
                     <h3>Đơn bán của tôi</h3>
                 </div>
                 <div class="col-md-3 text-center">
-                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addProductModal" >Thêm mới</button>
+                    <button type="button" class="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#addProductModal" >Thêm mới</button>
                 </div>
             </div>
             <div class="container-fluid" style="margin: auto">
@@ -151,8 +151,8 @@
                                                     <label><b>Bên chịu phí trung gian</b></label>
                                                 </div>
                                                 <div class="col-md-9">
-                                                    <button id="buttonBenBan" type="button" value="benban"  class="btn btn-secondary">BÊN BÁN</button>
-                                                    <button id="buttonBenMua" type="button" value="benmua"  class="btn btn-secondary">BÊN MUA</button>
+                                                    <button id="buttonBenBan" type="button" value="0"  class="btn btn-secondary">BÊN BÁN</button>
+                                                    <button id="buttonBenMua" type="button" value="1"  class="btn btn-secondary">BÊN MUA</button>
                                                 </div>
                                             </div>
                                             <div class="position-relative row form-group">
@@ -198,8 +198,8 @@
                                                     <label><b>Hiện công khai</b></label>
                                                 </div>
                                                 <div class="col-md-9">
-                                                    <button id="privateButton" type="button" value="private"  class="btn btn-secondary">Chỉ ai có link mới xem được</button>
-                                                    <button id="publicButton" type="button" value="public"  class="btn btn-secondary">Công khai</button>
+                                                    <button id="privateButton" type="button" value="1"  class="btn btn-secondary">Chỉ ai có link mới xem được</button>
+                                                    <button id="publicButton" type="button" value="0"  class="btn btn-secondary">Công khai</button>
                                                 </div>
                                             </div>
                                         </div>
@@ -216,7 +216,6 @@
             </div>
         </div>
         <script>
-            let totalPage = <%= session.getAttribute("totalPage") %>;
             let currentPage = document.getElementById('currentPage').innerHTML;
 
             var isBenBanSelected = false;
@@ -266,37 +265,51 @@
             }
 
             $('#addNewProduct').click(function () {
-                var productName = tinymce.get('name').getContent({format: 'text'});
-                var productPrice = $('#price').val();
-                var productDescription = tinymce.get('description').getContent({format: 'text'});
-                var productHiddenField = tinymce.get('hiddenField').getContent({format: 'text'});
+                var name = $('#name').val();
+                console.log('Name:', $('#name').val());
+                var price = $('#price').val();
+                var benChiuPhi;
+                if($('#buttonBenBan').hasClass('btn-success')){
+                    benChiuPhi = $('#buttonBenBan').val();
+                }else{
+                    if($('#buttonBenMua').hasClass('btn-success'))
+                    benChiuPhi = $('#buttonBenMua').val();
+                }
+                var type = $('#type').val();
+                var description = $('#description').val();
+                var hiddenField = $('#hiddenField').val();
                 var contact = $('#contact').val();
-                var productType = $('#type').val();
+                var isPublic;
+                if($('#publicButton').hasClass('btn-success')){
+                    isPublic = $('#publicButton').val();
+                }else{
+                    if($('#privateButton').hasClass('btn-success'))
+                    isPublic = $('#privateButton').val();
+                }              
                 $.ajax({
-                    url: 'newproduct',
                     type: 'POST',
+                    url: 'newproduct', // Thay đổi bằng URL của servlet
                     data: {
-                        productName: productName,
-                        productPrice: productPrice,
-                        productDescription: productDescription,
-                        isBenBanSelected: isBenBanSelected,
-                        productHiddenField: productHiddenField,
-                        productContact: contact,
-                        isPublicSelected: isPublicSelected,
-                        productType: productType
+                        name: name,
+                        price: price,
+                        benChiuPhi: benChiuPhi,
+                        type: type,
+                        description: description,
+                        hiddenField: hiddenField,
+                        contact: contact,
+                        isPublic: isPublic
                     },
-                    success: function () {
-                        console.log('Gui data ve thanh cong');
-                        alert("Thêm đơn thành công");
+                    success: function (response) {
+                        // Xử lý kết quả trả về từ servlet
+                        console.log("ko co loi");
                         $('#addProductModal').modal('hide');
                     },
-                    error: function (xhr) {
-                        console.log(xhr);
+                    error: function (xhr, status, error) {
+                        // Xử lý lỗi nếu có
+                        console.log(error);
                     }
                 });
             });
-
-
 
             function Load() {
                 let currentPage = document.getElementById('currentPage').innerHTML;

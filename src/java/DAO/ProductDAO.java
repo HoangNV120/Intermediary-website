@@ -349,6 +349,33 @@ public class ProductDAO extends MyDAO {
 
     }
 
+    public void insertNewProduct2(String name, String price, String benChiuPhi, String type, String description, String hiddenField, String contact, String isPublic, int createdby, double fee) {
+        xSql = "insert into product (id, name, price, feePayer, type, description, hiddenField, contact, isPrivate, createdBy,feeOnSuccess,isPurchased,updateable,isDeleted)\n"
+                + "Value (\n"
+                + "	?,?,?,?,?,?,?,?,?,?,?,?,?,?\n"
+                + ")";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setString(1, uuidString.generateUUID());
+            ps.setString(2, name);
+            ps.setString(3, price);
+            ps.setString(4, benChiuPhi);
+            ps.setString(5, type);
+            ps.setString(6, description);
+            ps.setString(7, hiddenField);
+            ps.setString(8, contact);
+            ps.setString(9, isPublic);
+            ps.setInt(10, createdby);
+            ps.setDouble(11, fee);
+            ps.setString(12, "0");
+            ps.setString(13, "0");
+            ps.setString(14, "0");
+            ps.executeUpdate();
+            ps.close();
+        } catch (SQLException e) {
+        }
+    }
+
     public ArrayList<Product> getAllSell(int id) {
         xSql = "select p.id,p.name,o.status,p.createdBy,p.contact,p.isPrivate,p.price,p.type from Product p\n"
                 + "inner join correspond c on c.pId = p.id\n"
@@ -369,10 +396,8 @@ public class ProductDAO extends MyDAO {
 
     public static void main(String[] args) {
         ProductDAO dao = new ProductDAO();
-        ArrayList<Product> list = dao.getAllSell(1);
-        for (Product product : list) {
-            System.out.println(product);
-        }
+//        ArrayList<Product> list = dao.getAllSell(1);
+        dao.insertNewProduct2("nghia", "5004444444", "0", "Tài Khoản", "cc", "fddf", "fddfd", "0", 3, 50);
 
     }
 
