@@ -5,11 +5,14 @@
 package DAO;
 
 import Model.Order;
+import Model.Payment;
 import Model.Product;
 import Model.User;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
+import java.sql.Timestamp;
 import java.util.ArrayList;
 
 /**
@@ -26,7 +29,7 @@ public class OrderDAO extends MyDAO {
             ps = con.prepareStatement(xSql);
             rs = ps.executeQuery();
             while (rs.next()) {
-                list.add(new Order(rs.getString(1), rs.getInt(2), rs.getDouble(3), rs.getDouble(4), rs.getInt(5), rs.getInt(6), rs.getTimestamp(7), rs.getTimestamp(8)));
+                list.add(new Order(rs.getString(1), rs.getInt(2), rs.getDouble(3), rs.getInt(4), rs.getTimestamp(5), rs.getTimestamp(6)));
             }
         } catch (SQLException e) {
             System.out.println(e);
@@ -119,7 +122,7 @@ public class OrderDAO extends MyDAO {
                 System.out.println("length: " + length);
                 System.out.println("oId: " + oId);
                 ps = con.prepareStatement(xSql);
-                ps.setString(1, String.valueOf(oId));
+                ps.setInt(1, oId);
                 ps.setInt(2, user.getUserId());
                 ps.setDouble(3, totalPriceBuyer);
 //                ps.setDouble(4, totalPrice - product.getFeeOnSuccess());
@@ -142,8 +145,8 @@ public class OrderDAO extends MyDAO {
                     ps.setInt(2, Integer.valueOf(product.getId()));
                     ps.executeUpdate();
 
-                    // Chèn vào Transaction
-                    xSql = "INSERT INTO `Transaction` (`amount`, `type`, `detail`, `status`, `createdBy`) VALUES (?, ?, ?, ?, ?)";
+                    // Chèn vào Payment
+                    xSql = "INSERT INTO `Payment` (`transactionNo`, `amount`, `type`, `detail`, `status`, `createdBy`) VALUES (?, ?, ?, ?, ?, ?)";
                     ps = con.prepareStatement(xSql);
                     ps.setDouble(1, totalPriceBuyer); //trừ số tiền này trong wallet của người mua
                     ps.setBoolean(2, false);
@@ -171,7 +174,7 @@ public class OrderDAO extends MyDAO {
     }
 
 // Hàm kiểm tra xem sản phẩm đã được xử lý chưa
-    public boolean checkIfProductProcessed(String productId) throws SQLException {
+    private boolean checkIfProductProcessed(String productId) throws SQLException {
         String checkSql = "SELECT COUNT(*) AS count FROM `Correspond` WHERE `pId` = ?";
         PreparedStatement checkPs = con.prepareStatement(checkSql);
         checkPs.setString(1, productId);
@@ -237,7 +240,62 @@ public class OrderDAO extends MyDAO {
 //        }
 //        return list;
 //    }
+
+    //Hiển thị trên đơn bán của tôi
+    public ArrayList<Order> getSellOrder(User user, String page, int recordsPerPage) {
+        int offset = (Integer.parseInt(page) - 1) * recordsPerPage;// xác định điểm bắt đầu của bản ghi tiếp theo
+        //ví dụ: page hiện tại - page 1 => offset = 0 (bỏ qua 0 bản ghi đầu tiên) => hiển thị 10 bản ghi đầu ở page 1
+        //       page hiện tại - page 2 => offset = 10 (bỏ qua 10 bản ghi đầu tiên) => hiển thị 10 bản ghi tiếp theo ở page 2 (tính từ bản ghi thứ 11)
+
+        xSql = "SELECT \n"
+                + "                   `order`.oId, -- mã trung gian \n"
+                + "                   product.name, -- chủ đề trung gian\n"
+                + "                   `order`.status, -- trạng thái đơn hàng: 1 - sẵn sàng giao dịch, 2 - đang chờ xác nhận từ người mua, 3 - hoàn tất\n"
+                + "				`order`.createdBy, -- người mua - tạo đơn mua hàng\n"
+                + "                   product.contact, -- phương thức liên hệ\n"
+                + "				product.isPrivate, -- công khai riêgn tư\n"
+                + "                   product.hiddenField, -- nội dung ẩn \n"
+                + "                   product.price, -- giá sản phẩm\n"
+                + "                    product.feePayer, -- bên chịu phí: do người bán lựa chọn khi tạo sản phẩm\n"
+                + "                    product.price * 0.05 AS transactionFee, -- phí giao dịch: 5% tiền của sản phẩm\n"
+                + "                  CASE \n"
+                + "                       WHEN product.feePayer = 0 THEN product.price + (product.price * 0.05) \n"
+                + "                        ELSE product.price - (product.price * 0.05) \n"
+                + "                   END AS totalPrice,  -- tổng phí thu người mua\n"
+                + "                   CASE \n"
+                + "                        WHEN product.feePayer = 0 THEN product.price \n"
+                + "                        ELSE product.price - (product.price * 0.05) \n"
+                + "                    END AS trueReceivedMoney, -- tiền thực nhận\n"
+                + "                product.type, -- loại sản phẩm\n"
+                + "                product.createdAt, -- tạo lúc\n"
+                + "                product.updatedAt  -- cập nhật cuối lúc\n"
+                + "               FROM \n"
+                + "					Product product\n"
+                + "				JOIN \n"
+                + "					`Order` ON product.pId = `order`.oId\n"
+                + "				JOIN \n"
+                + "					`User` u ON product.createdBy = u.id\n"
+                + "				WHERE \n"
+                + "					u.id = ?\n"
+                + "LIMIT ? OFFSET ?";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setInt(1, user.getUserId());
+            ps.setInt(2, recordsPerPage);
+            ps.setInt(3, offset);
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                list.add(new Order(rs.getString(1), rs.getString(2), rs.getInt(3), rs.getInt(4), rs.getString(5), rs.getInt(6), rs.getString(7), rs.getDouble(8), rs.getBoolean(9),
+                        rs.getDouble(10), rs.getDouble(11), rs.getDouble(12), rs.getString(13), rs.getTimestamp(14), rs.getTimestamp(15)));
+            }
+        } catch (SQLException e) {
+            System.out.println(e);
+        }
+        return list;
+    }
+
     //Hiển thị trên đơn mua của tôi
+
     public ArrayList<Order> getBuyOrder(User user, String page, int recordsPerPage) {
         int offset = (Integer.parseInt(page) - 1) * recordsPerPage;// xác định điểm bắt đầu của bản ghi tiếp theo
         //ví dụ: page hiện tại - page 1 => offset = 0 (bỏ qua 0 bản ghi đầu tiên) => hiển thị 10 bản ghi đầu ở page 1
@@ -291,7 +349,7 @@ public class OrderDAO extends MyDAO {
     }
 
     //Lấy đơn mới nhất vừa được buyer tạo
-    public Order getRecentlyBuyOrder(Product product, double totalPrice) {
+    public Order getLastestBuyOrder(Product product) {
         // Assuming createNewBuyOrder function adds records to Order, Correspond, etc.
         // Retrieve information for the recently purchased product
         xSql = "SELECT `order`.id, product.name, product.hiddenField, `order`.sellerReceivedTrueMoney,`order`.status,\n"
@@ -306,8 +364,7 @@ public class OrderDAO extends MyDAO {
 
         try {
             ps = con.prepareStatement(xSql);
-            ps.setDouble(1, totalPrice);
-            ps.setString(2, product.getId());  // Use the correct method to set the product ID
+            ps.setString(1, product.getId());  // Use the correct method to set the product ID
             rs = ps.executeQuery();
             while (rs.next()) {
                 return new Order(rs.getString(1), rs.getString(2), rs.getString(3), rs.getDouble(4), rs.getInt(5), rs.getInt(6), rs.getString(7), rs.getInt(8), rs.getDouble(9), rs.getBoolean(10), rs.getDouble(11), rs.getDouble(12), rs.getString(13), rs.getTimestamp(14), rs.getTimestamp(15));

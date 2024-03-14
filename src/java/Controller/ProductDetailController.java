@@ -53,6 +53,7 @@ public class ProductDetailController extends HttpServlet {
 
         Product p = getProductCreateByName(pDAO.getProductInformation(pId));
 
+
         String jsonResult = new Gson().toJson(p);
 
         response.setContentType("application/json");
@@ -74,7 +75,12 @@ public class ProductDetailController extends HttpServlet {
 
     }
 
-    private Product getProductCreateByName(Product product) {
+    /**
+     * Returns a short description of the servlet.
+     *
+     * @return a String containing servlet description
+     */
+        private Product getProductCreateByName(Product product) {
         int userId = product.getCreatedBy();
         UserDAO userDAO = new UserDAO();
         User user = userDAO.getUserbyId(userId);
@@ -82,12 +88,6 @@ public class ProductDetailController extends HttpServlet {
         return product;
 
     }
-
-    /**
-     * Returns a short description of the servlet.
-     *
-     * @return a String containing servlet description
-     */
     @Override
     public String getServletInfo() {
         return "Short description";

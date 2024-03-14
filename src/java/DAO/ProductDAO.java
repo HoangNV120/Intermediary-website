@@ -7,8 +7,10 @@ package DAO;
 import Model.Order;
 import Model.Product;
 import Model.User;
+import com.sun.org.apache.bcel.internal.generic.AALOAD;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import utils.GenerateUUID;
 
 /**
  *
@@ -16,6 +18,7 @@ import java.util.ArrayList;
  */
 public class ProductDAO extends MyDAO {
 
+    static GenerateUUID uuidString = new GenerateUUID();
     ArrayList<Product> list = new ArrayList<>();
 
     public String getProductIdbyOrderId(String oId) {
@@ -61,7 +64,7 @@ public class ProductDAO extends MyDAO {
             ps = con.prepareStatement(xSql);
             rs = ps.executeQuery();
             while (rs.next()) {
-                list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getDouble(8), rs.getString(9), rs.getBoolean(10), rs.getString(11), rs.getBoolean(12), rs.getString(13), rs.getBoolean(14), rs.getInt(15), rs.getTimestamp(16), rs.getTimestamp(17), rs.getTimestamp(18)));
+                list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getString(8), rs.getString(9), rs.getBoolean(10), rs.getInt(11), rs.getTimestamp(12), rs.getTimestamp(13), rs.getTimestamp(14)));
             }
         } catch (SQLException e) {
             System.out.println(e);
@@ -166,7 +169,7 @@ public class ProductDAO extends MyDAO {
             ps.setString(2, priceTo);
             rs = ps.executeQuery();
             while (rs.next()) {
-                list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getDouble(8), rs.getString(9), rs.getBoolean(10), rs.getString(11), rs.getBoolean(12), rs.getString(13), rs.getBoolean(14), rs.getInt(15), rs.getTimestamp(16), rs.getTimestamp(17), rs.getTimestamp(18)));
+                list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getString(8), rs.getString(9), rs.getBoolean(10), rs.getInt(11), rs.getTimestamp(12), rs.getTimestamp(13), rs.getTimestamp(14)));
             }
         } catch (SQLException e) {
             System.out.println(e);
@@ -197,14 +200,14 @@ public class ProductDAO extends MyDAO {
     public Product getProductInformation(String pid) {
 
         xSql = "select * from product\n"
-                + "where id = ?;";
+                + "where pid = ?;";
 
         try {
             ps = con.prepareStatement(xSql);
             ps.setString(1, pid);
             rs = ps.executeQuery();
             while (rs.next()) {
-                return new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getDouble(8), rs.getString(9), rs.getBoolean(10), rs.getString(11), rs.getBoolean(12), rs.getString(13), rs.getBoolean(14), rs.getInt(15), rs.getTimestamp(16), rs.getTimestamp(17), rs.getTimestamp(18));
+                return new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getString(8), rs.getString(9), rs.getBoolean(10), rs.getInt(11), rs.getTimestamp(12), rs.getTimestamp(13), rs.getTimestamp(14));
             }
 
         } catch (Exception e) {
@@ -221,6 +224,9 @@ public class ProductDAO extends MyDAO {
             xSql += " AND Product.name LIKE ?";
         }
 
+//        if (!priceFrom.isEmpty() && !priceTo.isEmpty()) {
+//            xSql += " AND Product.price BETWEEN ? AND ?";
+//        }
         if (!priceFrom.isEmpty()) {
             xSql += " AND Product.price >= ?";
         }
@@ -239,7 +245,12 @@ public class ProductDAO extends MyDAO {
                 ps.setString(paramIndex, '%' + productName + '%');
                 paramIndex++;
             }
-
+//            if (!priceFrom.isEmpty() && !priceTo.isEmpty()) {
+//                ps.setString(paramIndex, priceFrom);
+//                paramIndex++;
+//                ps.setString(paramIndex, priceTo);
+//                paramIndex++;
+//            }
             if (!priceFrom.isEmpty()) {
                 Double priceFromDouble = Double.parseDouble(priceFrom);
                 ps.setDouble(paramIndex, priceFromDouble);
@@ -257,7 +268,7 @@ public class ProductDAO extends MyDAO {
             }
             rs = ps.executeQuery();
             while (rs.next()) {
-                list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getDouble(8), rs.getString(9), rs.getBoolean(10), rs.getString(11), rs.getBoolean(12), rs.getString(13), rs.getBoolean(14), rs.getInt(15), rs.getTimestamp(16), rs.getTimestamp(17), rs.getTimestamp(18)));
+                list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getString(8), rs.getString(9), rs.getBoolean(10), rs.getInt(11), rs.getTimestamp(12), rs.getTimestamp(13), rs.getTimestamp(14)));
             }
         } catch (SQLException e) {
             System.out.println(e);
@@ -289,6 +300,7 @@ public class ProductDAO extends MyDAO {
         xSql += " AND not exists (select 1 from Correspond c where c.pId = p.id)";
         xSql += " AND p.createdBy <> ?";
         try {
+
             ps = con.prepareStatement(xSql);
             if (!productName.isEmpty()) {
                 ps.setString(paramIndex, '%' + productName + '%');
@@ -315,13 +327,83 @@ public class ProductDAO extends MyDAO {
 
             rs = ps.executeQuery();
             while (rs.next()) {
-                list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getDouble(8), rs.getString(9), rs.getBoolean(10), rs.getString(11), rs.getBoolean(12), rs.getString(13), rs.getBoolean(14), rs.getInt(15), rs.getTimestamp(16), rs.getTimestamp(17), rs.getTimestamp(18)));
+                list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getString(8), rs.getString(9), rs.getBoolean(10), rs.getInt(11), rs.getTimestamp(12), rs.getTimestamp(13), rs.getTimestamp(14)));
             }
         } catch (SQLException e) {
             System.out.println(e);
         }
         return list;
 
+    }
+
+    public void insertNewProduct(String name, String description, boolean feePayer,
+            boolean isPrivate, String hiddenField, double price, String contact, String type, boolean isDeleted, int createdBy) {
+        xSql = "INSERT INTO `Product` (`pId`, `name`, `description`, `feePayer`, `isPrivate`, `hiddenField`, `price`, `contact`, `type`, `isDeleted`, `createdBy`)\n"
+                + "values (?,  ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setString(1, uuidString.generateUUID());
+            ps.setString(2, name);
+            ps.setString(3, description);
+            ps.setBoolean(4, feePayer);
+            ps.setBoolean(5, isPrivate);
+            ps.setString(6, hiddenField);
+            ps.setDouble(7, price);
+            ps.setString(8, contact);
+            ps.setString(9, type);
+            ps.setBoolean(10, isDeleted);
+            ps.setInt(11, createdBy);
+            ps.executeUpdate();
+            ps.close();
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+
+    }
+
+    public void insertNewProduct2(String name, String price, String benChiuPhi, String type, String description, String hiddenField, String contact, String isPublic, int createdby, double fee) {
+        xSql = "insert into product (id, name, price, feePayer, type, description, hiddenField, contact, isPrivate, createdBy,feeOnSuccess,isPurchased,updateable,isDeleted)\n"
+                + "Value (\n"
+                + "	?,?,?,?,?,?,?,?,?,?,?,?,?,?\n"
+                + ")";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setString(1, uuidString.generateUUID());
+            ps.setString(2, name);
+            ps.setString(3, price);
+            ps.setString(4, benChiuPhi);
+            ps.setString(5, type);
+            ps.setString(6, description);
+            ps.setString(7, hiddenField);
+            ps.setString(8, contact);
+            ps.setString(9, isPublic);
+            ps.setInt(10, createdby);
+            ps.setDouble(11, fee);
+            ps.setString(12, "0");
+            ps.setString(13, "0");
+            ps.setString(14, "0");
+            ps.executeUpdate();
+            ps.close();
+        } catch (SQLException e) {
+        }
+    }
+
+    public ArrayList<Product> getAllSell(int id) {
+        xSql = "select p.id,p.name,o.status,p.createdBy,p.contact,p.isPrivate,p.price,p.type from Product p\n"
+                + "inner join correspond c on c.pId = p.id\n"
+                + "inner join `Order` o on o.id = c.oId\n"
+                + "where p.id = ?";
+
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setInt(1, id);
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                list.add(new Product(rs.getString(1), rs.getString(2), rs.getInt(6), rs.getDouble(7), rs.getString(5), rs.getString(8), rs.getInt(4), rs.getInt(3)));
+            }
+        } catch (Exception e) {
+        }
+        return list;
     }
 
     public static void main(String[] args) {
@@ -342,7 +424,7 @@ public class ProductDAO extends MyDAO {
 //        orderdao.createNewBuyOrder(user, pd, "benmua7", status);//chèn bản ghi vào bảng order và correspond
 //
 //        Order newestOrder = orderdao.getLastestBuyOrder(user);
-//        System.out.println(newestOrder);
+
     }
 
 }

@@ -7,6 +7,15 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css
     Author     : HP
 */
 
-#add{
-    margin-left: 1100px;
+.btn-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 30%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.point{
+    cursor: pointer;
 }

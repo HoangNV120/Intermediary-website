@@ -1,0 +1,111 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Servlet.java to edit this template
+ */
+
+package Controller;
+
+import DAO.ProductDAO;
+import java.io.IOException;
+import java.io.PrintWriter;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+import Model.*;
+
+
+/**
+ *
+ * @author ADMIN
+ */
+public class NewProductController extends HttpServlet {
+   
+    /** 
+     * Processes requests for both HTTP <code>GET</code> and <code>POST</code> methods.
+     * @param request servlet request
+     * @param response servlet response
+     * @throws ServletException if a servlet-specific error occurs
+     * @throws IOException if an I/O error occurs
+     */
+    protected void processRequest(HttpServletRequest request, HttpServletResponse response)
+    throws ServletException, IOException {
+        response.setContentType("text/html;charset=UTF-8");       
+    } 
+
+    // <editor-fold defaultstate="collapsed" desc="HttpServlet methods. Click on the + sign on the left to edit the code.">
+    /** 
+     * Handles the HTTP <code>GET</code> method.
+     * @param request servlet request
+     * @param response servlet response
+     * @throws ServletException if a servlet-specific error occurs
+     * @throws IOException if an I/O error occurs
+     */
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+    throws ServletException, IOException {
+       
+    } 
+
+    /** 
+     * Handles the HTTP <code>POST</code> method.
+     * @param request servlet request
+     * @param response servlet response
+     * @throws ServletException if a servlet-specific error occurs
+     * @throws IOException if an I/O error occurs
+     */
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+    throws ServletException, IOException {
+        response.setContentType("text/html;charset=UTF-8");
+        PrintWriter out = response.getWriter();
+        ProductDAO productdao = new ProductDAO();
+        HttpSession session = request.getSession();
+        
+        User userAccount = (User) session.getAttribute("account");
+        //
+        String name = request.getParameter("name");
+        String price = request.getParameter("price");
+        String benChiuPhi = request.getParameter("benChiuPhi");
+        String intype = request.getParameter("type");
+        String description = request.getParameter("description");
+        String hiddenField = request.getParameter("hiddenField");
+        String contact = request.getParameter("contact");
+        String isPublic = request.getParameter("isPublic");
+        int createdby = userAccount.getUserId();
+        
+        Double pricecount = Double.parseDouble(price);
+        Double fee = pricecount*5/100;
+        String type;
+        switch (intype) {
+            case "tailieu":
+                type = "Tài liệu";
+                break;
+            case "taikhoan":
+                type = "Tài khoản";
+                break;
+            case "phanmem":
+                type = "Phần mềm";
+                break;    
+            case "khac":
+                type = "Khác";
+                break;    
+            default:
+                throw new AssertionError();
+        }
+        
+        productdao.insertNewProduct2(name, price, benChiuPhi, type, description, hiddenField, contact, isPublic, createdby, fee);
+        
+    }
+
+    /** 
+     * Returns a short description of the servlet.
+     * @return a String containing servlet description
+     */
+    @Override
+    public String getServletInfo() {
+        return "Short description";
+    }// </editor-fold>
+
+}
