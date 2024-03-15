@@ -279,12 +279,12 @@
                 var description = $('#description').val();
                 var hiddenField = $('#hiddenField').val();
                 var contact = $('#contact').val();
-                var isPublic;
+                var isPrivate;
                 if($('#publicButton').hasClass('btn-success')){
-                    isPublic = $('#publicButton').val();
+                    isPrivate = $('#publicButton').val();
                 }else{
                     if($('#privateButton').hasClass('btn-success'))
-                    isPublic = $('#privateButton').val();
+                    isPrivate = $('#privateButton').val();
                 }              
                 $.ajax({
                     type: 'POST',
@@ -297,7 +297,7 @@
                         description: description,
                         hiddenField: hiddenField,
                         contact: contact,
-                        isPublic: isPublic
+                        isPrivate: isPrivate
                     },
                     success: function (response) {
                         // Xử lý kết quả trả về từ servlet

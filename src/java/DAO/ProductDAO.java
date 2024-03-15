@@ -336,32 +336,32 @@ return new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBool
 
     }
 
-    public void insertNewProduct(String name, String description, boolean feePayer,
-            boolean isPrivate, String hiddenField, double price, String contact, String type, boolean isDeleted, int createdBy) {
-        xSql = "INSERT INTO `Product` (`pId`, `name`, `description`, `feePayer`, `isPrivate`, `hiddenField`, `price`, `contact`, `type`, `isDeleted`, `createdBy`)\n"
-                + "values (?,  ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
-        try {
-            ps = con.prepareStatement(xSql);
-            ps.setString(1, uuidString.generateUUID());
-            ps.setString(2, name);
-            ps.setString(3, description);
-            ps.setBoolean(4, feePayer);
-            ps.setBoolean(5, isPrivate);
-            ps.setString(6, hiddenField);
-            ps.setDouble(7, price);
-            ps.setString(8, contact);
-            ps.setString(9, type);
-            ps.setBoolean(10, isDeleted);
-            ps.setInt(11, createdBy);
-            ps.executeUpdate();
-            ps.close();
-        } catch (Exception e) {
-            System.out.println(e);
-        }
+//    public void insertNewProduct(String name, String description, boolean feePayer,
+//            boolean isPrivate, String hiddenField, double price, String contact, String type, boolean isDeleted, int createdBy) {
+//        xSql = "INSERT INTO `Product` (`pId`, `name`, `description`, `feePayer`, `isPrivate`, `hiddenField`, `price`, `contact`, `type`, `isDeleted`, `createdBy`)\n"
+//                + "values (?,  ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
+//        try {
+//            ps = con.prepareStatement(xSql);
+//            ps.setString(1, uuidString.generateUUID());
+//            ps.setString(2, name);
+//            ps.setString(3, description);
+//            ps.setBoolean(4, feePayer);
+//            ps.setBoolean(5, isPrivate);
+//            ps.setString(6, hiddenField);
+//            ps.setDouble(7, price);
+//            ps.setString(8, contact);
+//            ps.setString(9, type);
+//            ps.setBoolean(10, isDeleted);
+//            ps.setInt(11, createdBy);
+//            ps.executeUpdate();
+//            ps.close();
+//        } catch (Exception e) {
+//            System.out.println(e);
+//        }
+//
+//    }
 
-    }
-
-    public void insertNewProduct2(String name, String price, String benChiuPhi, String type, String description, String hiddenField, String contact, String isPublic, int createdby, double fee) {
+    public void insertNewProduct(String name, double price, boolean benChiuPhi, String type, String description, String hiddenField, String contact, boolean isPrivate, int createdby, double fee) {
         xSql = "insert into product (id, name, price, feePayer, type, description, hiddenField, contact, isPrivate, createdBy,feeOnSuccess,isPurchased,updateable,isDeleted)\n"
                 + "Value (\n"
                 + "	?,?,?,?,?,?,?,?,?,?,?,?,?,?\n"
@@ -370,17 +370,17 @@ return new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBool
             ps = con.prepareStatement(xSql);
             ps.setString(1, uuidString.generateUUID());
             ps.setString(2, name);
-            ps.setString(3, price);
-            ps.setString(4, benChiuPhi);
+            ps.setDouble(3, price);
+            ps.setBoolean(4, benChiuPhi);
             ps.setString(5, type);
             ps.setString(6, description);
             ps.setString(7, hiddenField);
             ps.setString(8, contact);
-            ps.setString(9, isPublic);
+            ps.setBoolean(9, isPrivate);
             ps.setInt(10, createdby);
             ps.setDouble(11, fee);
             ps.setString(12, "0");
-            ps.setString(13, "0");
+            ps.setString(13, "1");
             ps.setString(14, "0");
             ps.executeUpdate();
             ps.close();

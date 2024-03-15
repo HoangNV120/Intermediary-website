@@ -72,8 +72,12 @@ public class NewProductController extends HttpServlet {
         String description = request.getParameter("description");
         String hiddenField = request.getParameter("hiddenField");
         String contact = request.getParameter("contact");
-        String isPublic = request.getParameter("isPublic");
+        String privateString = request.getParameter("isPrivate");
         int createdby = userAccount.getUserId();
+        
+        boolean isPrivate = Boolean.parseBoolean(privateString);
+        
+        boolean feePayer = Boolean.parseBoolean(benChiuPhi);
         
         Double pricecount = Double.parseDouble(price);
         Double fee = pricecount*5/100;
@@ -93,10 +97,8 @@ public class NewProductController extends HttpServlet {
                 break;    
             default:
                 throw new AssertionError();
-        }
-        
-        productdao.insertNewProduct2(name, price, benChiuPhi, type, description, hiddenField, contact, isPublic, createdby, fee);
-        
+        }    
+        productdao.insertNewProduct(name, pricecount, feePayer, type, description, hiddenField, contact, isPrivate, createdby, fee);
     }
 
     /** 
