@@ -152,42 +152,52 @@ public class OrderCreatedController extends HttpServlet {
                     if (accountBalanceBuyer >= order.getTotalPrice()) { //số dư người mua đủ để thanh toán
 
                         session.setAttribute("orderStatus", "2");
+                        //cập nhật trạng thái của sản phẩm: isPurchased - true (đã được mua và không hiển thị ở publicmarket), updateable - false (người bán không thể cập nhật sản phẩm)
+                        pddao.updateProductAfterBought(productId);
+
                         //trừ tiền của accountBalance của người mua
                         //buộc phải dùng queue duy nhất để trừ dồn các phần tiền từ nhiều đơn mua của buyer khi họ mua 1 lúc nhiều đơn
                         //logic xử lý tương tự như cộng tiền cho seller
                         OrderQueueSingletonBuyer orderQueueSingletonBuyer = OrderQueueSingletonBuyer.getInstance();
-                        System.out.println("Kich hoat xu ly cong viec duoc schedule sau 1 giay");
-
-                        ScheduledExecutorService schedulerForBuyProduct = Executors.newScheduledThreadPool(1);
-
-                        // Lấy thời điểm hiện tại
-                        Instant nowFromCreatedOrder = Instant.now();
-
-                        // Tính thời điểm kích hoạt công việc sau 1 giây
-                        Instant activationTime = nowFromCreatedOrder.plus(1, ChronoUnit.SECONDS);
-
-                        // Tính khoảng thời gian giữa hiện tại và thời điểm kích hoạt
-                        long initialDelay = Duration.between(nowFromCreatedOrder, activationTime).toMillis();
+//                        System.out.println("Kich hoat xu ly cong viec duoc schedule sau 1 giay");
+//
+//                        ScheduledExecutorService schedulerForBuyProduct = Executors.newScheduledThreadPool(1);
+//
+//                        // Lấy thời điểm hiện tại
+//                        Instant nowFromCreatedOrder = Instant.now();
+//
+//                        // Tính thời điểm kích hoạt công việc sau 1 giây
+//                        Instant activationTime = nowFromCreatedOrder.plus(1, ChronoUnit.SECONDS);
+//
+//                        // Tính khoảng thời gian giữa hiện tại và thời điểm kích hoạt
+//                        long initialDelay = Duration.between(nowFromCreatedOrder, activationTime).toMillis();
 
                         // Tạo và kích hoạt công việc sau khoảng thời gian cố định
 //                        schedulerForBuyProduct.schedule(() -> {
 //                            try {
                         // Lấy danh sách các đơn hàng từ queue
-                        Queue<Order> orderQueueBuyer = orderQueueSingletonBuyer.getOrderQueue();
+                        // Trừ tiền của accountBalance của người mua
+                        double totalPriceForBuyer = order.getTotalPrice();
+                        orderQueueSingletonBuyer.addOrder(userAccountBuyer.getUserName(), order);
+
+                        double finalResultWalletBuyer = accountBalanceBuyer - totalPriceForBuyer;
+                        
+
+//                        Queue<Order> orderQueueBuyer = orderQueueSingletonBuyer.getOrderQueue();
 
                         //cần check xem đơn cộng dồn có totalprice chênh lệch với accountBalanceBuyer như nào
                         //accountBalance - getTotalPriceWhenUserBuyManyOrderAtOneTime >= 0 : Valid
                         //accountBalance - getTotalPriceWhenUserBuyManyOrderAtOneTime <0 : Invalid => Không cho phép thêm đơn mua
-                        double finalResultWalletBuyer = 0;
+//                        double finalResultWalletBuyer = 0;
                         if (finalResultWalletBuyer >= 0 && accountBalanceBuyer >= 0) {
-                            orderQueueBuyer.add(order);
-                            while (!orderQueueBuyer.isEmpty()) {//duyệt qua queue của các order chưa được xác nhận
-                                Order orderBuyerCreated = orderQueueBuyer.poll();
-                                double totalBuyerPaid = orderBuyerCreated.getTotalPrice();//lấy ra tổng tiền cần thanh toán của từng đơn
-                                //cộng dồn số tiền 
-                                orderQueueSingletonBuyer.setTotalPriceWhenUserBuyManyOrderAtOneTime(totalBuyerPaid); //ban đầu là 0 => cập nhật và cộng dồn vào khi buyer mua nhiều sản phẩm
-                            }
-                            finalResultWalletBuyer = accountBalanceBuyer - orderQueueSingletonBuyer.getTotalPriceWhenUserBuyManyOrderAtOneTime();
+//                            orderQueueBuyer.add(order);
+//                            while (!orderQueueBuyer.isEmpty()) {//duyệt qua queue của các order chưa được xác nhận
+//                                Order orderBuyerCreated = orderQueueBuyer.poll();
+//                                double totalBuyerPaid = orderBuyerCreated.getTotalPrice();//lấy ra tổng tiền cần thanh toán của từng đơn
+//                                //cộng dồn số tiền 
+//                                orderQueueSingletonBuyer.setTotalPriceWhenUserBuyManyOrderAtOneTime(totalBuyerPaid); //ban đầu là 0 => cập nhật và cộng dồn vào khi buyer mua nhiều sản phẩm
+//                            }
+//                            finalResultWalletBuyer = accountBalanceBuyer - orderQueueSingletonBuyer.getTotalPriceWhenUserBuyManyOrderAtOneTime();
                             userdao.updateUserWalletById(userAccountBuyer, finalResultWalletBuyer);
                         } else {
                             //nếu số dư không đủ => xoá bản ghi mới thêm (ở các bảng order -> correspond -> transaction)
@@ -230,7 +240,7 @@ public class OrderCreatedController extends HttpServlet {
 //                            }
 //                        }, initialDelay, TimeUnit.MILLISECONDS);
                         //cập nhật lại total - biến "getTotalPriceWhenUserConfirmedForBuyer" về 0
-                        orderQueueSingletonBuyer.resetTotalPriceWhenUserBuyManyOrderAtOneTime();
+                        orderQueueSingletonBuyer.resetTotalPriceForBuyer(userAccountBuyer.getUserName());
 
                         //Đặt thời gian exprise là 3 ngày sau khi tạo đơn
                         //Nếu user không xác nhận đơn thành công (status của đơn mua vẫn là trạng thái 2: bên mua kiểm tra đơn hàng

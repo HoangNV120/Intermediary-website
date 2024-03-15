@@ -81,7 +81,7 @@ public class UpdateOrderStatusNSellerWalletController extends HttpServlet {
         String oldStatus = (String) session.getAttribute("orderStatus");
         if (oldStatus == "2" || oldStatus == "5") {
             session.setAttribute("orderStatus", "3");
-            orderDao.updateOrderStatusByID(o.getId(), newStatus, productId);
+            orderDao.updateOrderStatusByID(o.getId(), newStatus);
 
             //--thực hiện phần cộng tiền cho người bán chỉ sau khi người mua xác nhận đơn hàng thành công - status: 3 --
             //cộng tiền cho người bán (sellerReceivedTrueMoney - đã bao gồm trừ tiền phí trung gian của người bán (nếu người bán chịu phí))

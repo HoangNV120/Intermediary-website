@@ -34,7 +34,7 @@ public class OrderDAO extends MyDAO {
         return list;
     }
 
-    public void updateOrderStatusByID(String oId, int newStatus, String productId) {
+    public void updateOrderStatusByID(String oId, int newStatus) {
         xSql = "update `Order` set `Order`.status = ? where `Order`.id = ? LIMIT 1";
         try {
             ps = con.prepareStatement(xSql);
@@ -43,16 +43,6 @@ public class OrderDAO extends MyDAO {
             ps.executeUpdate();
         } catch (SQLException e) {
             System.out.println(e);
-        }
-        if (newStatus == 3) {//Trạng thái đơn hàng hoàn tất => Cập nhật isPurchased của product từ 0(false - chưa ai mua) => 1(true - đã có người mua) 
-            xSql = "update `Product` set `Product`.isPurchased = true where `Product`.id = ? LIMIT 1";
-            try {
-                ps = con.prepareStatement(xSql);
-                ps.setString(1, productId);
-                ps.executeUpdate();
-            } catch (SQLException e) {
-                System.out.println(e);
-            }
         }
     }
 

@@ -59,39 +59,39 @@
                         </tr>
                     </thead>
                     <tbody id="tablebody">
-                        <tr>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>                
-                        </tr>                    
-                    <c:forEach items="${order}" var="o">
-                        <tr>
-                            <td>${o.id}</td>
-                            <td>${o.name}</td>
-                            <td>${o.status}</td>
-                            <td>${o.createdBy}</td>
-                            <td>${o.contact}</td>
-                            <td>${o.isPrivate}</td>
-                            <td>${o.price}</td>
-                            <td>${o.type}</td>
-                            <td>
-                                <div class="d-flex justify-content-center">
-                                    <button class="btn btn-success btn-circle mx-2 " data-bs-toggle="modal" data-bs-target="#detailModal">
-                                        <i class="fas fa-eye"></i>
-                                    </button>
-                                    <button class="btn btn-dark btn-circle mx-2 " data-bs-toggle="modal" data-bs-target="#historyModal">
-                                        <i class="fas fa-history"></i>
-                                    </button>
-                                </div>
-                            </td>
-                        </tr>
-                    </c:forEach>
+                        <!--                        <tr>
+                                                    <td></td>
+                                                    <td></td>
+                                                    <td></td>
+                                                    <td></td>
+                                                    <td></td>
+                                                    <td></td>
+                                                    <td></td>
+                                                    <td></td>
+                                                    <td></td>                
+                                                </tr>                    -->
+                    <%--<c:forEach items="${order}" var="o">--%>
+                    <!--                        <tr>
+                                                <td>${o.id}</td>
+                                                <td>${o.name}</td>
+                                                <td>${o.status}</td>
+                                                <td>${o.createdBy}</td>
+                                                <td>${o.contact}</td>
+                                                <td>${o.isPrivate}</td>
+                                                <td>${o.price}</td>
+                                                <td>${o.type}</td>
+                                                <td>
+                                                    <div class="d-flex justify-content-center">
+                                                        <button class="btn btn-success btn-circle mx-2 " data-bs-toggle="modal" data-bs-target="#detailModal">
+                                                            <i class="fas fa-eye"></i>
+                                                        </button>
+                                                        <button class="btn btn-dark btn-circle mx-2 " data-bs-toggle="modal" data-bs-target="#historyModal">
+                                                            <i class="fas fa-history"></i>
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                            </tr>-->
+                    <%--</c:forEach>--%>
                 </tbody>
             </table>
         </div>
@@ -216,24 +216,31 @@
             </div>
         </div>
         <script>
-            let currentPage = document.getElementById('currentPage').innerHTML;
-
+            
             var isBenBanSelected = false;
             var isPublicSelected = false;
+//            console.log('currentPage: ' + currentPage);
 
-// Lắng nghe sự kiện click trên nút "BÊN BÁN"
+            document.addEventListener("DOMContentLoaded", function () {
+                let currentPage = document.getElementById('currentPage').innerHTML;
+                console.log(currentPage);
+                search();
+                console.log("loaded data");
+            });
+
+            // Lắng nghe sự kiện click trên nút "BÊN BÁN"
             $('#buttonBenBan').click(function () {
                 isBenBanSelected = true;
                 updateButtonStates();
             });
 
-// Lắng nghe sự kiện click trên nút "BÊN MUA"
+            // Lắng nghe sự kiện click trên nút "BÊN MUA"
             $('#buttonBenMua').click(function () {
                 isBenBanSelected = false;
                 updateButtonStates();
             });
 
-// Hàm cập nhật trạng thái của nút "BÊN BÁN" và "BÊN MUA"
+            // Hàm cập nhật trạng thái của nút "BÊN BÁN" và "BÊN MUA"
             function updateButtonStates() {
                 if (isBenBanSelected) {
                     $('#buttonBenBan').removeClass('btn-secondary').addClass('btn-success');
@@ -269,23 +276,23 @@
                 console.log('Name:', $('#name').val());
                 var price = $('#price').val();
                 var benChiuPhi;
-                if($('#buttonBenBan').hasClass('btn-success')){
+                if ($('#buttonBenBan').hasClass('btn-success')) {
                     benChiuPhi = $('#buttonBenBan').val();
-                }else{
-                    if($('#buttonBenMua').hasClass('btn-success'))
-                    benChiuPhi = $('#buttonBenMua').val();
+                } else {
+                    if ($('#buttonBenMua').hasClass('btn-success'))
+                        benChiuPhi = $('#buttonBenMua').val();
                 }
                 var type = $('#type').val();
                 var description = $('#description').val();
                 var hiddenField = $('#hiddenField').val();
                 var contact = $('#contact').val();
                 var isPublic;
-                if($('#publicButton').hasClass('btn-success')){
+                if ($('#publicButton').hasClass('btn-success')) {
                     isPublic = $('#publicButton').val();
-                }else{
-                    if($('#privateButton').hasClass('btn-success'))
-                    isPublic = $('#privateButton').val();
-                }              
+                } else {
+                    if ($('#privateButton').hasClass('btn-success'))
+                        isPublic = $('#privateButton').val();
+                }
                 $.ajax({
                     type: 'POST',
                     url: 'newproduct', // Thay đổi bằng URL của servlet
@@ -311,27 +318,33 @@
                 });
             });
 
-            function Load() {
+            function search() {
                 let currentPage = document.getElementById('currentPage').innerHTML;
+                console.log('currentPage: ' + currentPage);
                 $.ajax({
                     url: 'sell',
-                    type: 'POST',
+                    type: 'GET',
                     data: {
                         currentPage: currentPage
                     },
                     success: function (data) {
                         console.log('Khong co loi gi');
                         let tablebody = document.getElementById("tablebody");
-                        tablebody.innerHTML = data;
-                        if (currentPage.toString() === "1") {
+                        if (data !== null && data.trim() !== "") {//nếu có dữ liệu phản hồi từ servlet 
+                            // Thêm dữ liệu mới vào bảng
+                            tablebody.innerHTML = data;
+                            document.getElementById("nav-pagination").style.display = 'block';
+//                            notifications.innerHTML = "";
+                            console.log('respone not null');
+                        } else {//hết dữ liệu để hiển thị
+//                            notifications.innerHTML = "--- Không còn bản ghi phù hợp ---";
+                            document.getElementById("nextButton").style.display = 'none';
+                            console.log('respone null');
+                        }
+                        if (currentPage === "1") {
                             preButton.style.display = 'none';
                         } else {
                             preButton.style.display = 'block';
-                        }
-                        if (currentPage === totalPage.toString().trim()) {
-                            nextButton.style.display = 'none';
-                        } else {
-                            nextButton.style.display = 'block';
                         }
                     },
                     error: function () {
@@ -358,7 +371,7 @@
                 currentPageElement.innerHTML = currentPage.toString();
 
                 // Gọi hàm search để thực hiện truy vấn với trang mới
-                Load();
+                search();
             }
         </script> 
     </body>

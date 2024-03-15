@@ -40,6 +40,21 @@ public class ProductDAO extends MyDAO {
         return null;
     }
 
+    public void updateProductAfterBought(String productId) {
+        //Trạng thái đơn hàng hoàn tất 
+        //=> Cập nhật isPurchased của product từ 0(false - chưa ai mua) => 1(true - đã có người mua) 
+        //=> Cập nhật updateable: true -> có thể update, false -> ko thể update
+        xSql = "update `Product` set `Product`.isPurchased = true,\n"
+                + "`Product`.updateable = false where `Product`.id = ? LIMIT 1";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setString(1, productId);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println(e);
+        }
+    }
+
     public ArrayList<Product> getAllProductByUserName(String username) {
         xSql = "SELECT * \n"
                 + "FROM `Product` \n"
@@ -207,7 +222,7 @@ public class ProductDAO extends MyDAO {
             ps.setString(1, pid);
             rs = ps.executeQuery();
             while (rs.next()) {
-return new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getDouble(8), rs.getString(9), rs.getBoolean(10), rs.getString(11), rs.getBoolean(12), rs.getString(13), rs.getBoolean(14), rs.getInt(15), rs.getTimestamp(16), rs.getTimestamp(17), rs.getTimestamp(18));
+                return new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getDouble(8), rs.getString(9), rs.getBoolean(10), rs.getString(11), rs.getBoolean(12), rs.getString(13), rs.getBoolean(14), rs.getInt(15), rs.getTimestamp(16), rs.getTimestamp(17), rs.getTimestamp(18));
             }
 
         } catch (Exception e) {
@@ -388,21 +403,33 @@ return new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBool
         }
     }
 
-    public ArrayList<Product> getAllSell(int id) {
-        xSql = "select p.id,p.name,o.status,p.createdBy,p.contact,p.isPrivate,p.price,p.type from Product p\n"
-                + "inner join correspond c on c.pId = p.id\n"
-                + "inner join `Order` o on o.id = c.oId\n"
-                + "where p.id = ?";
+    //lấy tất cả các đơn mà người bán đã đăng (chưa có người mua) và đã bán (có người mua)
+    public ArrayList<Product> getAllSell(int userId, String page, int recordsPerPage) {
+        int offset = (Integer.parseInt(page) - 1) * recordsPerPage;// xác định điểm bắt đầu của bản ghi tiếp theo
+        //ví dụ: page hiện tại - page 1 => offset = 0 (bỏ qua 0 bản ghi đầu tiên) => hiển thị 10 bản ghi đầu ở page 1
+        //       page hiện tại - page 2 => offset = 10 (bỏ qua 10 bản ghi đầu tiên) => hiển thị 10 bản ghi tiếp theo ở page 2 (tính từ bản ghi thứ 11)
+        
+        xSql = "SELECT p.id, p.name, \n"
+                + "       CASE WHEN o.status IS NOT NULL THEN o.status ELSE NULL END AS orderStatus, \n"
+                + "       CASE WHEN o.createdBy IS NOT NULL THEN o.createdBy ELSE NULL END AS orderCreatedBy, \n"
+                + "       p.contact, p.isPrivate, p.price, p.type\n"
+                + "FROM Product p\n"
+                + "LEFT JOIN `User` u ON u.id = p.createdBy\n"
+                + "LEFT JOIN `Order` o ON u.id = o.createdBy\n"
+                + "WHERE p.createdBy = ?\n"
+                + "LIMIT ? OFFSET ?";
 
         try {
             ps = con.prepareStatement(xSql);
-            ps.setInt(1, id);
+            ps.setInt(1, userId);
+            ps.setInt(2, recordsPerPage);
+            ps.setInt(3, offset);
             rs = ps.executeQuery();
             while (rs.next()) {
-                list.add(new Product(rs.getString(1), rs.getString(2), rs.getInt(6), rs.getDouble(7), rs.getString(5), rs.getString(8), rs.getInt(4), rs.getInt(3)));
+                list.add(new Product(rs.getString(1), rs.getString(2), rs.getInt(3), rs.getInt(4), rs.getString(5), rs.getInt(6), rs.getDouble(7), rs.getString(8)));
             }
         } catch (Exception e) {
-            System.out.println("error when query sell order: "+ e);
+            System.out.println("error when query sell order: " + e);
         }
         return list;
     }
@@ -413,10 +440,10 @@ return new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBool
         UserDAO userdao = new UserDAO();
         User user = userdao.getUserbyId(1);
 //        ArrayList<Product> pdList = dao.getAllProductBySpecificType("Tài khoản", user);
-       Product pdList = dao.getProductInformation("11");
-                   System.out.println(pdList);
+        Product pdList = dao.getProductInformation("11");
+//        System.out.println(pdList);
 
-        ArrayList<Product> l = dao.getAllSell(1);
+        ArrayList<Product> l = dao.getAllSell(3, "1", 10);
         for (Product product : l) {
             System.out.println(product);
         }
@@ -432,7 +459,6 @@ return new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBool
 //        orderdao.createNewBuyOrder(user, pd, "benmua7", status);//chèn bản ghi vào bảng order và correspond
 //
 //        Order newestOrder = orderdao.getLastestBuyOrder(user);
-
     }
 
 }

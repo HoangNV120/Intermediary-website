@@ -36,7 +36,7 @@ public class Product {
     public Product() {
     }
 
-    public Product(String id, String name, int isPrivate, double price, String contact, String type, int createdBy, int status) {
+    public Product(String id, String name,int status, int createdBy, String contact, int isPrivate, double price, String type ) {
         this.id = id;
         this.name = name;
         this.isPrivate = isPrivate;
