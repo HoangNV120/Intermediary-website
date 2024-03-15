@@ -61,60 +61,59 @@
 //    @Override
 //    protected void doGet(HttpServletRequest request, HttpServletResponse response)
 //            throws ServletException, IOException {
-//        ArrayList<Product> orderList;
+//        ArrayList<Product> pdList;
 //        ProductDAO dao = new ProductDAO();
 //        HttpSession session = request.getSession();
 //        User user = (User) session.getAttribute("account");
-//        orderList = dao.getAllSell(user.getUserId());
-//        request.setAttribute("order", orderList);
-//        request.getRequestDispatcher("MySellOrder.jsp").forward(request, response);
+//        pdList = dao.getAllSell(user.getUserId());
+////        request.setAttribute("order", pdList);
+////        request.getRequestDispatcher("MySellOrder.jsp").forward(request, response);
 //
-//        HttpSession session = request.getSession();
-//        User userAccount = (User) session.getAttribute("account");
-//
-//        int recordsPerPage = 8;
-//        String currentPage = request.getParameter("currentPage");
-//        orderList = dao.getSellOrder(userAccount, currentPage, recordsPerPage);
+////        User userAccount = (User) session.getAttribute("account");
+////
+////        int recordsPerPage = 8;
+////        String currentPage = request.getParameter("currentPage");
+////        orderList = dao.getSellOrder(userAccount, currentPage, recordsPerPage);
 //
 //        StringBuilder htmlBuilder = new StringBuilder();
 //
-//        for (Order order : orderList) {
+//        for (Product p : pdList) {
 //            htmlBuilder.append("<tr>");
-//            htmlBuilder.append("<td>").append(order.getId()).append("</td>");
-//            htmlBuilder.append("<td>").append(order.getProductname()).append("</td>");
-//            if (order.getStatus() == 1) {
+//            htmlBuilder.append("<td>").append(p.getId()).append("</td>");
+//            htmlBuilder.append("<td>").append(p.getName()).append("</td>");
+//            if (p.getStatus() == 1) {
 //                htmlBuilder.append("<td>Sẵn sàng giao dịch</td>");
 //            }
-//            if (order.getStatus() == 2) {
+//            if (p.getStatus() == 2) {
 //                htmlBuilder.append("<td>Đang chờ người mua xác nhận</td>");
 //            }
-//            if (order.getStatus() == 3) {
+//            if (p.getStatus() == 3) {
 //                htmlBuilder.append("<td>Hoàn tất</td>");
 //            }
 //            UserDAO userdao = new UserDAO();
-//            User u = userdao.getUserbyId(order.getCreatedBy());
+//            User u = userdao.getUserbyId(p.getCreatedBy());
 //            htmlBuilder.append("<td>").append(u.getUserName()).append("</td>");
-//            htmlBuilder.append("<td>").append(order.getProductcontact()).append("</td>");
-//            if(order.getIsPrivate() == 0){
+//            htmlBuilder.append("<td>").append(p.getProductcontact()).append("</td>");
+//            if(p.getIsPrivate() == 0){
 //                htmlBuilder.append("<td>Công khai</td>");
 //            }else{
 //                htmlBuilder.append("<td>Riêng tư</td>");
 //            }
 //            
-//            htmlBuilder.append("<td>").append(order.getProductprice()).append("</td>");
+//            htmlBuilder.append("<td>").append(p.getProductprice()).append("</td>");
 //
-//            if (order.isFeePayer() == false) {
+//            if (p.isFeePayer() == false) {
 //                htmlBuilder.append("<td>Bên bán</td>");
 //            } else {
 //                htmlBuilder.append("<td>Bên mua</td>");
 //            }
 //
-//            htmlBuilder.append("<td>").append(order.getTransactionfee()).append("</td>");
-//            htmlBuilder.append("<td>").append(order.getTotalPrice()).append("</td>");
-//            htmlBuilder.append("<td>").append(order.getSellerReceivedTrueMoney()).append("</td>");
-//            htmlBuilder.append("<td>").append(order.getType()).append("</td>");
-//            htmlBuilder.append("<td>").append(new SimpleDateFormat("dd/MM/yyyy HH:mm:ss").format(order.getCreatedAt())).append("</td>");
-//            htmlBuilder.append("<td>").append(new SimpleDateFormat("dd/MM/yyyy HH:mm:ss").format(order.getUpdatedAt())).append("</td>");
+//            htmlBuilder.append("<td>").append(p.getTransactionfee()).append("</td>");
+//            htmlBuilder.append("<td>").append(p.getTotalPrice()).append("</td>");
+//            htmlBuilder.append("<td>").append(p.getSellerReceivedTrueMoney()).append("</td>");
+//            htmlBuilder.append("<td>").append(p.getType()).append("</td>");
+//            htmlBuilder.append("<td>").append(new SimpleDateFormat("dd/MM/yyyy HH:mm:ss").format(p.getCreatedAt())).append("</td>");
+//            htmlBuilder.append("<td>").append(new SimpleDateFormat("dd/MM/yyyy HH:mm:ss").format(p.getUpdatedAt())).append("</td>");
 //            htmlBuilder.append("<td></td>");
 //            htmlBuilder.append("</tr>");
 //        }

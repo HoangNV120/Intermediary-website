@@ -402,6 +402,7 @@ return new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBool
                 list.add(new Product(rs.getString(1), rs.getString(2), rs.getInt(6), rs.getDouble(7), rs.getString(5), rs.getString(8), rs.getInt(4), rs.getInt(3)));
             }
         } catch (Exception e) {
+            System.out.println("error when query sell order: "+ e);
         }
         return list;
     }
@@ -413,11 +414,16 @@ return new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBool
         User user = userdao.getUserbyId(1);
 //        ArrayList<Product> pdList = dao.getAllProductBySpecificType("Tài khoản", user);
        Product pdList = dao.getProductInformation("11");
+                   System.out.println(pdList);
+
+        ArrayList<Product> l = dao.getAllSell(1);
+        for (Product product : l) {
+            System.out.println(product);
+        }
 //        ArrayList<Product> pdList = dao.getAllProduct();
 //        for (Product product : pdList) {
 //            System.out.println(product);
 //        }
-            System.out.println(pdList);
 //        Product pd = dao.getProductInformation("1");
 //        System.out.println(pd);
 
