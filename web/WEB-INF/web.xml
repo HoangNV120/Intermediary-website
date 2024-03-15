@@ -99,6 +99,8 @@
     <servlet>
         <servlet-name>UpdateOrderStatusNSellerWalletController</servlet-name>
         <servlet-class>Controller.UpdateOrderStatusNSellerWalletController</servlet-class>
+    </servlet>
+    <servlet>
         <servlet-name>VnPayController</servlet-name>
         <servlet-class>Controller.VnPayController</servlet-class>
     </servlet>
@@ -221,6 +223,8 @@
     <servlet-mapping>
         <servlet-name>UpdateOrderStatusNSellerWalletController</servlet-name>
         <url-pattern>/updateorderstatusnsellerwallet</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
         <servlet-name>VnPayController</servlet-name>
         <url-pattern>/vnpay</url-pattern>
     </servlet-mapping>
