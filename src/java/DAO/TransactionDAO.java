@@ -174,11 +174,11 @@ public class TransactionDAO extends MyDAO {
         //       page hiện tại - page 2 => offset = 10 (bỏ qua 10 bản ghi đầu tiên) => hiển thị 10 bản ghi tiếp theo ở page 2 (tính từ bản ghi thứ 11)
 
         if (account.getRole() == 1) {
-            xSql = "SELECT Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy FROM \n" +
-"                  `Transaction` JOIN `User` ON User.id = Transaction.createdBy \n" +
-"                  WHERE Transaction.amount BETWEEN ? AND ? \n" +
-"                   Group by Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy \n" +
-"                   LIMIT ? OFFSET ?";
+            xSql = "SELECT Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy FROM \n"
+                    + "                  `Transaction` JOIN `User` ON User.id = Transaction.createdBy \n"
+                    + "                  WHERE Transaction.amount BETWEEN ? AND ? \n"
+                    + "                   Group by Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy \n"
+                    + "                   LIMIT ? OFFSET ?";
             try {
                 ps = con.prepareStatement(xSql);
                 ps.setString(1, priceFrom);
@@ -194,11 +194,11 @@ public class TransactionDAO extends MyDAO {
             }
         }
         if (account.getRole() == 0) {
-            xSql = "SELECT Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy FROM \n" +
-"                  `Transaction` JOIN `User` ON User.id = Transaction.createdBy \n" +
-"                  WHERE Transaction.amount BETWEEN ? AND ? AND User.id = ? \n" +
-"                   Group by Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy \n" +
-"                   LIMIT ? OFFSET ?";
+            xSql = "SELECT Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy FROM \n"
+                    + "                  `Transaction` JOIN `User` ON User.id = Transaction.createdBy \n"
+                    + "                  WHERE Transaction.amount BETWEEN ? AND ? AND User.id = ? \n"
+                    + "                   Group by Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy \n"
+                    + "                   LIMIT ? OFFSET ?";
             try {
                 ps = con.prepareStatement(xSql);
                 ps.setString(1, priceFrom);
@@ -264,8 +264,8 @@ public class TransactionDAO extends MyDAO {
         }
         return list;
     }
-    
-     public void insertNewTransaction(Transaction x) {
+
+    public void insertNewTransaction(Transaction x) {
         xSql = "insert into `transaction`(`amount`, `type`, `detail`, `status`, `createdBy`)\n"
                 + "values (?,?,?,?,?);";
         try {
@@ -277,7 +277,41 @@ public class TransactionDAO extends MyDAO {
             ps.setInt(5, x.getCreatedBy());
             ps.executeUpdate();
             ps.close();
-        } catch (Exception e) {
+        } catch (SQLException e) {
+            System.out.println(e);
+        }
+    }
+
+    public void insertNewTransactionAfterOrderSuccess(User sellerInfor, String oId, double sellerReceivedTrueMoney) {
+        // Câu truy vấn SELECT để kiểm tra xem đã tồn tại bản ghi và cột "detail" có thông tin liên quan tới oId tồn tại hay không
+        String selectSql = "SELECT * FROM `transaction` WHERE `detail` LIKE ?";
+
+        try {
+            // Thực hiện truy vấn SELECT
+            ps = con.prepareStatement(selectSql);
+            ps.setString(1, "%giao dịch trung gian số " + oId + "%");
+            rs = ps.executeQuery();
+
+            // Nếu không tìm thấy bản ghi đã tồn tại liên quan tới oId
+            if (!rs.next()) {
+                // Câu truy vấn INSERT để chèn bản ghi mới
+                String insertSql = "INSERT INTO `transaction` (`amount`, `type`, `detail`, `status`, `createdBy`) VALUES (?, ?, ?, ?, ?)";
+
+                // Thực hiện câu truy vấn INSERT
+                ps = con.prepareStatement(insertSql);
+                ps.setDouble(1, sellerReceivedTrueMoney); //số tiền người bán nhận được
+                ps.setBoolean(2, true); //giao dịch cộng tiền
+                ps.setString(3, "Nhận tiền giao dịch trung gian số " + oId);
+                ps.setInt(4, 1); //1 - đã xử lý
+                ps.setInt(5, sellerInfor.getUserId());
+                ps.executeUpdate();
+                ps.close();
+            }
+
+            // Đóng kết nối và các tài nguyên
+            rs.close();
+            ps.close();
+        } catch (SQLException e) {
             System.out.println(e);
         }
     }
@@ -289,12 +323,14 @@ public class TransactionDAO extends MyDAO {
 //            System.out.println(payment);
 //        }
         UserDAO userdao = new UserDAO();
-        User account = userdao.login("user2", "0f73528d68d75f9ba15719a25e19b3881718e6a1");
+        User account = userdao.login("user1", "0f73528d68d75f9ba15719a25e19b3881718e6a1");
         System.out.println(account);
         ArrayList<Transaction> transactionHistory = dao.getUserTransactionHistoryByTypeOfTransaction("true", "1", 4, account);
         System.out.println(transactionHistory.isEmpty());
         for (Transaction payment : transactionHistory) {
             System.out.println(payment);
         }
+        
+        dao.insertNewTransactionAfterOrderSuccess(account, "15", 100);
     }
 }

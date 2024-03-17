@@ -14,6 +14,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import java.util.Map;
 import utils.Encryption;
 import utils.JwtGenerator;
 import utils.UserTokenMap;
@@ -96,7 +97,7 @@ public class LoginController extends HttpServlet {
         String encryptedPass = Encryption.toSHA1(pass);
 
         User anAccount = dao.login(accountName, encryptedPass);
-        System.out.println(anAccount);
+//        System.out.println(anAccount);
         String captchas;
         HttpSession ss = request.getSession();
 
@@ -115,20 +116,18 @@ public class LoginController extends HttpServlet {
                 // Đăng nhập thành công, tạo JWT tương ứng với thông tin tài khoản của mỗi người dùng
                 JwtGenerator jwtGenerate = new JwtGenerator();
                 String jwt = jwtGenerate.generateJwt(anAccount);
-                
-                UserTokenMap mapToken = new UserTokenMap();
-//                mapToken.userTokenMap = ;
+
+                UserTokenMap mapToken = UserTokenMap.getInstance();
                 // Kiểm tra xem token có hết hạn hay không
                 if (jwtGenerate.isTokenExpired(jwt)) {
-                    //xử lý logic nếu token hết hạn
+                    //Đặt token mới tương ứng cho user đăng nhập
                     String newJwt = jwtGenerate.generateJwt(anAccount);
                     mapToken.putUserToTokenMap(anAccount, newJwt);
                     ss.setAttribute("jwt", newJwt);
                 } else {
-                    ss.setAttribute("jwt", jwt);
                     // Token hợp lệ, tiếp tục xử lý đăng nhập
                     mapToken.putUserToTokenMap(anAccount, jwt);
-
+                    ss.setAttribute("jwt", jwt);
                     System.out.println("JWT for user is logging in: " + jwt);
 
                     //đưa mật khẩu đã mã hoá vào session để sử dụng cho việc đổi password
@@ -151,6 +150,10 @@ public class LoginController extends HttpServlet {
                         session.removeAttribute("captchas");
                         response.sendRedirect(request.getContextPath() + "/homepage");//vẫn chuyển hướng tới homepage nhưng với context path là /homepage thay vì /login
                     }
+                }
+                System.out.println("MapToken: ");
+                for (Map.Entry<String, String> entry : mapToken.entrySet()) {
+                    System.out.println("Key: " + entry.getKey() + ", Value: " + entry.getValue());
                 }
             }
         } else {//nhập sai captcha hoặc captcha đã hết hiệu lực

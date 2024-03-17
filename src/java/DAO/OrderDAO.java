@@ -176,8 +176,6 @@ public class OrderDAO extends MyDAO {
                 list = dao.getAllOrder();
                 int length = list.size();
                 int oId = length + 1;
-                System.out.println("length: " + length);
-                System.out.println("oId: " + oId);
                 ps = con.prepareStatement(xSql);
                 ps.setString(1, String.valueOf(oId));
                 ps.setInt(2, user.getUserId());

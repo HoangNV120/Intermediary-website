@@ -83,7 +83,7 @@
                 <th>Số tiền</th>
                 <th>Loại giao dịch</th>
                 <th>Trạng thái xử lý</th>
-                <th>Người tạo giao dịch</th>
+                <!--<th>Người tạo giao dịch</th>-->
                 <th>Thời gian tạo</th>  
                 <th>Cập nhật cuối</th>
                 <th>Hành động</th>
