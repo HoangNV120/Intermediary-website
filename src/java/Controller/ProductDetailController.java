@@ -47,20 +47,12 @@ public class ProductDetailController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        ProductDAO pDAO = new ProductDAO();
-
-        String pId = request.getParameter("pid");
-        System.out.println(pId);//ok
-        Product p1 = pDAO.getProductInformation(pId); // failed
-        System.out.println("p1: "+p1);//null
-        Product p2 = getProductCreateByName(p1);
-        System.out.println("p2: "+p2);
-
-        String jsonResult = new Gson().toJson(p2);
-
-        response.setContentType("application/json");
-        response.setCharacterEncoding("UTF-8");
-        response.getWriter().write(jsonResult);
+        String productID = request.getParameter("id");
+        System.out.println("productId from ProductDetailPage.jsp: " + productID);
+//        request.setAttribute("pid", productID);
+        System.out.println("null ak: " + productID);
+        request.getRequestDispatcher("ProductDetailPage.jsp" + "?pid=" + productID).forward(request, response);
+//        response.sendRedirect("ProductDetailPage.jsp?id=" + productID
     }
 
     /**
@@ -74,7 +66,19 @@ public class ProductDetailController extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        ProductDAO pDAO = new ProductDAO();
+        String pId = request.getParameter("pid");
+        System.out.println(pId);//ok
+        Product p1 = pDAO.getProductInformation(pId); // failed
+        System.out.println("p1: " + p1);//null
+        Product p2 = getProductCreateByName(p1);
+        System.out.println("p2: " + p2);
 
+        String jsonResult = new Gson().toJson(p2);
+
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
+        response.getWriter().write(jsonResult);
     }
 
     /**
@@ -82,17 +86,17 @@ public class ProductDetailController extends HttpServlet {
      *
      * @return a String containing servlet description
      */
-        private Product getProductCreateByName(Product product) {
-            System.out.println("chay xuong day roi");
+    private Product getProductCreateByName(Product product) {
+        System.out.println("chay xuong day roi");
         int userId = product.getCreatedBy();
-            System.out.println(userId);
+        System.out.println(userId);
         UserDAO userDAO = new UserDAO();
         User user = userDAO.getUserbyId(userId);
-        
+
         product.setUser(user);
         return product;
-
     }
+
     @Override
     public String getServletInfo() {
         return "Short description";
