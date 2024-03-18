@@ -28,7 +28,7 @@
 
         <script>
             tinymce.init({
-                selector: 'textarea'
+                selector: 'p'
             });
         </script>
     </head>
@@ -70,7 +70,7 @@
                                                     <td></td>
                                                     <td></td>                
                                                 </tr>                    -->
-                    <%--<c:forEach items="${order}" var="o">--%>
+                    <%--<c:forEach items="${order}" let="o">--%>
                     <!--                        <tr>
                                                 <td>${o.id}</td>
                                                 <td>${o.name}</td>
@@ -135,7 +135,7 @@
                                                     <label><b>Chủ đề trung gian</b></label>
                                                 </div>
                                                 <div class="col-md-9">
-                                                    <textarea  id="name" rows="2" class="form-control"></textarea>
+                                                    <input id="name" rows="2" class="form-control"/>
                                                 </div>
                                             </div>
                                             <div class="position-relative row form-group">
@@ -143,7 +143,7 @@
                                                     <label><b>Giá tiền</b></label>
                                                 </div>
                                                 <div class="col-md-9">
-                                                    <input id="price" type="text" class="form-control"  value="">
+                                                    <input id="price" type="text" class="form-control" value="">
                                                 </div>
                                             </div>
                                             <div class="position-relative row form-group">
@@ -216,9 +216,9 @@
             </div>
         </div>
         <script>
-            
-            var isBenBanSelected = false;
-            var isPublicSelected = false;
+
+            let isBenBanSelected = false;
+            let isPublicSelected = false;
 //            console.log('currentPage: ' + currentPage);
 
             document.addEventListener("DOMContentLoaded", function () {
@@ -272,26 +272,35 @@
             }
 
             $('#addNewProduct').click(function () {
-                var name = $('#name').val();
-                console.log('Name:', $('#name').val());
-                var price = $('#price').val();
-                var benChiuPhi;
+                let name = $('#name').val();
+                console.log('Name: ' + name);
+                let price = $('#price').val();
+                console.log('price: ' + price);
+                let benChiuPhi;
                 if ($('#buttonBenBan').hasClass('btn-success')) {
                     benChiuPhi = $('#buttonBenBan').val();
+                    console.log('benChiuPhi: ' + benChiuPhi);
                 } else {
                     if ($('#buttonBenMua').hasClass('btn-success'))
                         benChiuPhi = $('#buttonBenMua').val();
+                    console.log('benChiuPhi: ' + benChiuPhi);
                 }
-                var type = $('#type').val();
-                var description = $('#description').val();
-                var hiddenField = $('#hiddenField').val();
-                var contact = $('#contact').val();
-                var isPublic;
+                let type = $('#type').val();
+                console.log('type: '+type);
+                let description = $('#description').val();
+                console.log('description: '+description);
+                let hiddenField = $('#hiddenField').val();
+                console.log('hiddenField: '+hiddenField);
+                let contact = $('#contact').val();
+                console.log('contact: '+contact);
+                let isPublic;
                 if ($('#publicButton').hasClass('btn-success')) {
                     isPublic = $('#publicButton').val();
+                    console.log('isPublic: '+isPublic);
                 } else {
                     if ($('#privateButton').hasClass('btn-success'))
                         isPublic = $('#privateButton').val();
+                    console.log('isPublic: '+isPublic);
                 }
                 $.ajax({
                     type: 'POST',
@@ -309,7 +318,7 @@
                     success: function (response) {
                         // Xử lý kết quả trả về từ servlet
                         console.log("ko co loi");
-                        $('#addProductModal').modal('hide');
+//                        $('#addProductModal').modal('hide');
                     },
                     error: function (xhr, status, error) {
                         // Xử lý lỗi nếu có

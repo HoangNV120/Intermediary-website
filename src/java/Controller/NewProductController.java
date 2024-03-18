@@ -2,7 +2,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Servlet.java to edit this template
  */
-
 package Controller;
 
 import DAO.ProductDAO;
@@ -15,28 +14,30 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import Model.*;
 
-
 /**
  *
  * @author ADMIN
  */
 public class NewProductController extends HttpServlet {
-   
-    /** 
-     * Processes requests for both HTTP <code>GET</code> and <code>POST</code> methods.
+
+    /**
+     * Processes requests for both HTTP <code>GET</code> and <code>POST</code>
+     * methods.
+     *
      * @param request servlet request
      * @param response servlet response
      * @throws ServletException if a servlet-specific error occurs
      * @throws IOException if an I/O error occurs
      */
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
-    throws ServletException, IOException {
-        response.setContentType("text/html;charset=UTF-8");       
-    } 
+            throws ServletException, IOException {
+        response.setContentType("text/html;charset=UTF-8");
+    }
 
     // <editor-fold defaultstate="collapsed" desc="HttpServlet methods. Click on the + sign on the left to edit the code.">
-    /** 
+    /**
      * Handles the HTTP <code>GET</code> method.
+     *
      * @param request servlet request
      * @param response servlet response
      * @throws ServletException if a servlet-specific error occurs
@@ -44,12 +45,13 @@ public class NewProductController extends HttpServlet {
      */
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
-    throws ServletException, IOException {
-       
-    } 
+            throws ServletException, IOException {
 
-    /** 
+    }
+
+    /**
      * Handles the HTTP <code>POST</code> method.
+     *
      * @param request servlet request
      * @param response servlet response
      * @throws ServletException if a servlet-specific error occurs
@@ -57,26 +59,35 @@ public class NewProductController extends HttpServlet {
      */
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
-    throws ServletException, IOException {
+            throws ServletException, IOException {
         response.setContentType("text/html;charset=UTF-8");
         PrintWriter out = response.getWriter();
         ProductDAO productdao = new ProductDAO();
         HttpSession session = request.getSession();
-        
+
         User userAccount = (User) session.getAttribute("account");
         //
         String name = request.getParameter("name");
+        System.out.println("Name: " + name);
         String price = request.getParameter("price");
+        System.out.println("price: " + price);
+        double priceDouble = Double.parseDouble(price);
         String benChiuPhi = request.getParameter("benChiuPhi");
+        System.out.println("benchiuphi: " + benChiuPhi);
         String intype = request.getParameter("type");
+        System.out.println("type: " + intype);
         String description = request.getParameter("description");
+        System.out.println("description: " + description);
         String hiddenField = request.getParameter("hiddenField");
+        System.out.println("hiddenfield: " + hiddenField);
         String contact = request.getParameter("contact");
-        String isPublic = request.getParameter("isPublic");
-        int createdby = userAccount.getUserId();
+        System.out.println("contact: " + contact);
+        String isPrivate = request.getParameter("isPublic");
+        System.out.println("ispublic: " + isPrivate);
         
-        Double pricecount = Double.parseDouble(price);
-        Double fee = pricecount*5/100;
+        int createdby = userAccount.getUserId();
+
+        double feeTrungGian = priceDouble * 5 / 100;
         String type;
         switch (intype) {
             case "tailieu":
@@ -87,20 +98,23 @@ public class NewProductController extends HttpServlet {
                 break;
             case "phanmem":
                 type = "Phần mềm";
-                break;    
+                break;
             case "khac":
                 type = "Khác";
-                break;    
+                break;
             default:
                 throw new AssertionError();
         }
-        
-        productdao.insertNewProduct2(name, price, benChiuPhi, type, description, hiddenField, contact, isPublic, createdby, fee);
-        
+        boolean isPurchased = false;
+        boolean updateable = true;
+        boolean isDeleted = false;
+        productdao.insertNewProduct2(name, description, benChiuPhi, isPrivate, hiddenField, priceDouble, feeTrungGian, contact, isPurchased, type, updateable, isDeleted, createdby);
+
     }
 
-    /** 
+    /**
      * Returns a short description of the servlet.
+     *
      * @return a String containing servlet description
      */
     @Override
