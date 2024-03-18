@@ -84,7 +84,6 @@ public class NewProductController extends HttpServlet {
         System.out.println("contact: " + contact);
         String isPrivate = request.getParameter("isPublic");
         System.out.println("ispublic: " + isPrivate);
-        
         int createdby = userAccount.getUserId();
 
         double feeTrungGian = priceDouble * 5 / 100;

@@ -350,21 +350,30 @@ public class ProductDAO extends MyDAO {
         return list;
 
     }
-
+        
     public void insertNewProduct2(String name, String description, String benChiuPhi, String isPrivate, String hiddenField, double price, double feeTrungGian, String contact, boolean isPurchased, String type, boolean updateable, boolean isDeleted, int createdby) {
-        xSql = "INSERT INTO `Product` (`id`, `name`, `description`, `feePayer`, `isPrivate`, `hiddenField`, `price`, `feeOnSuccess`, `contact`, `isPurchased`,`type`, `updateable`,`isDeleted`, `createdBy`) "
+        String newSqlStatement = "INSERT INTO `Product` (`id`, `name`, `description`, `feePayer`, `isPrivate`, `hiddenField`, `price`, `feeOnSuccess`, `contact`, `isPurchased`,`type`, `updateable`,`isDeleted`, `createdBy`) "
                 + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
         try {
             ArrayList<Product> pdList = getAllProduct();
             int size = pdList.size();
             int productId = size + 1;
             String pId = String.valueOf(productId);
-            ps = con.prepareStatement(xSql);
+            ps = con.prepareStatement(newSqlStatement);
             ps.setString(1, pId);
             ps.setString(2, name);
             ps.setString(3, description);
-            ps.setBoolean(4, benChiuPhi.equals("1"));
-            ps.setBoolean(5, isPrivate.equals("1"));
+            
+            if(benChiuPhi.equals("1")){
+                ps.setBoolean(4, true);
+            }else{
+                ps.setBoolean(4, false);
+            }
+            if(isPrivate.equals("1")){
+                ps.setString(5, "1");
+            }else{
+                ps.setString(5, "0");
+            }
             ps.setString(6, hiddenField);
             ps.setDouble(7, price);
             ps.setDouble(8, feeTrungGian);
