@@ -29,6 +29,13 @@ public class User {
     public User() {
     }
 
+    public User(int userId, String gmail, String fullName, double wallet) {
+        this.userId = userId;
+        this.gmail = gmail;
+        this.fullName = fullName;
+        this.wallet = wallet;
+    }
+
     public User(int userId, Timestamp createdAt, Timestamp updatedAt, String userName, String password, String gmail,int role, String fullName, String phoneNumber, double wallet, String description, String isDeleted, Timestamp deletedAt) {
         this.userId = userId;
         this.createdAt = createdAt;

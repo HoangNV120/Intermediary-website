@@ -91,7 +91,7 @@ public class Verification extends HttpServlet {
             session.removeAttribute("otpSignup");
 
             //chèn account mới sau khi đã sign up thành công
-            uDAO.insertNewAccount(usernameSignup, encryptedPass, emailSignup);
+            //uDAO.insertNewAccount(usernameSignup, encryptedPass, emailSignup);
             
             session.removeAttribute("passwordSignup");
             session.removeAttribute("emailSignup");
