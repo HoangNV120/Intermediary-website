@@ -125,7 +125,7 @@ public class MyPurchaseOrderController extends HttpServlet {
 //Modal "Chi tiết"
             htmlBuilder.append("<td><button type=\"button\" id=\"button-exampleModal").append(order.getId()).append("\" class=\"btn btn-outline-success\" data-bs-toggle=\"modal\" data-bs-target=\"#exampleModal").append(order.getId()).append("\">Chi tiết</button>");
             htmlBuilder.append("<div class=\"modal fade\" id=\"exampleModal").append(order.getId()).append("\" tabindex=\"-1\" aria-labelledby=\"exampleModalLabel").append(order.getId()).append("\" aria-hidden=\"true\">\n")
-                    .append("    <div class=\"modal-dialog\">\n")
+                    .append("    <div class=\"modal-dialog modal-lg\">\n")
                     .append("        <div class=\"modal-content\">\n")
                     .append("            <div class=\"modal-header\">\n")
                     .append("                <h1 class=\"modal-title fs-5\" id=\"exampleModalLabel").append(order.getId()).append("\">Thông tin đơn trung gian</h1>\n")
