@@ -121,7 +121,7 @@ public class MySellOrderController extends HttpServlet {
                 }
                 
                 htmlBuilder.append("<td>").append(p.getType()).append("</td>");
-                htmlBuilder.append("<td>Hành động</td>");
+                htmlBuilder.append("<td>Chi tiết</td>");
                 htmlBuilder.append("</tr>");
             }
             out.println(htmlBuilder.toString());

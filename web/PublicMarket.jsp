@@ -215,7 +215,13 @@
             String myProduct = request.getParameter("myProduct");//sản phẩm của chính người bán // ko được mua
             
             OrderDAO orderDao = new OrderDAO();
+            User accountSession = (User) session.getAttribute("account");
             %>
+                
+              
+                
+                
+                
 
                                 try {
                                     let productNotEnoughId = '<%=productNotEnoughId%>';
@@ -652,7 +658,13 @@
                                     }
 
                                     jQuery(document).on('click', '#confirm-information-ok' + productId, function () {
-                                        window.location.href = "IntermediateOrderInformation.jsp?productId=" + productId + "&benChiuPhi=" + benChiuPhi + "&totalPriceBuyer=" + totalNeededPrice + "&sellerReceivedTrueMoney=" + totalPriceSeller;
+                                        <%
+                                    if(accountSession == null){
+                                        %>
+                                                window.location.href = "login";
+                                        <%}%>
+        
+//                                    window.location.href = "IntermediateOrderInformation.jsp?productId=" + productId + "&benChiuPhi=" + benChiuPhi + "&totalPriceBuyer=" + totalNeededPrice + "&sellerReceivedTrueMoney=" + totalPriceSeller;
                                     });
                                 }
         </script>

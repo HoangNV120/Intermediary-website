@@ -26,19 +26,6 @@
         <div class="container" style="margin: auto">
             <div class="container d-flex justify-content-around justify-content-center" style="gap: 0 1rem">
                 <div class="row" style="gap: 1rem 1rem">
-                    <!------------------- Tìm lịch sử giao dịch theo loại sản phẩm ----------------------------->
-                    <form class="col" onsubmit="searchValidation1(); search(); return false">
-                        <div class="d-flex justify-content-center align-items-center gap-select-search" style="margin: auto">
-                            <select id="optionType" name="optionType" class="select-input form-control">
-                                <option value="">-- Loại sản phẩm --</option>
-                                <option value="Tài khoản">Tài khoản</option>
-                                <option value="Tài liệu">Tài liệu</option>
-                                <option value="Phần mềm">Phần mềm</option>
-                                <option value="Khác">Khác</option>
-                            </select>
-                            <button class="btn btn-outline-success">Tìm</button>
-                        </div>
-                    </form>
                     <!------------------- Tìm lịch sử giao dịch theo giá sản phẩm from - to ----------------------------->
                     <form class="col" onsubmit="searchValidation2(); search(); return false">
                         <div class="d-flex justify-content-center align-items-center gap-select-search" style="margin: auto">
@@ -109,13 +96,6 @@
             </ul>
         </nav>
         <script>
-            function searchValidation1() {
-                let optionType = document.getElementById("optionType").value;
-                if (optionType === "") {
-                    alert('Vui lòng chọn loại sản phẩm.');
-                    return;
-                }
-            }
             function searchValidation2() {
                 let priceFrom = document.getElementById('input-valid-price-from').value;
                 let priceTo = document.getElementById('input-valid-price-to').value;
@@ -179,7 +159,6 @@
 
 
             function search() {
-                let optionType = document.getElementById("optionType").value;
                 let priceFrom = document.getElementById('input-valid-price-from').value;
                 let priceTo = document.getElementById('input-valid-price-to').value;
                 let transactionType = document.getElementById('transactionType').value;
@@ -191,7 +170,6 @@
                     url: 'transactionmanagement',
                     type: 'POST',
                     data: {
-                        optionType: optionType,
                         priceFrom: priceFrom,
                         priceTo: priceTo,
                         optionTransactionType: transactionType,
@@ -267,14 +245,11 @@
                     currentPage++;
                 }
                 currentPageElement.innerHTML = currentPage.toString();
-                // Gọi hàm search để thực hiện truy vấn với trang mới
-//                search();
-                let optionType = document.getElementById("optionType").value;
                 let priceFrom = document.getElementById('input-valid-price-from').value;
                 let priceTo = document.getElementById('input-valid-price-to').value;
                 let transactionType = document.getElementById('transactionType').value;
                 let transactionStatus = document.getElementById('transactionStatus').value;
-                if (!optionType.trim() && !priceFrom.trim() && !priceTo.trim() && !transactionType.trim() && !transactionStatus.trim()) {
+                if (!priceFrom.trim() && !priceTo.trim() && !transactionType.trim() && !transactionStatus.trim()) {
                     loadContent();
                 } else {
                     search();

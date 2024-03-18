@@ -94,7 +94,8 @@ public class PublicMarketController extends HttpServlet {
         if (nameProduct == "" && optionProductType == "" && priceProductFrom == "" && priceProductTo == "") {
             //Hiển thị all sản phẩm khi mới load page
             if (userAccount == null) {
-                pdList = getProductsCreateByName(productdao.getAllProduct());
+                pdList = getProductsCreateByName(productdao.getAllProduct());//ok
+                
             } else {
                 pdList = getProductsCreateByName(productdao.getAllProduct(userAccount));
             }
