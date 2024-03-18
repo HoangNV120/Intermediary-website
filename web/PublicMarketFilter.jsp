@@ -69,6 +69,9 @@
         </div>
         <script src="Pagination.js/pagination.js"></script>
         <script>
+            
+            
+                
             let productType = '<%=productType%>';
             document.addEventListener("DOMContentLoaded", function () {
                 var maxDescriptionLength = 100;

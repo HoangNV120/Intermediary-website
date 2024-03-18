@@ -54,6 +54,7 @@
                             <th scope="col" >Phương thức liên hệ</th>
                             <th scope="col">Công khai/Riêng tư</th>
                             <th scope="col" >Giá tiền</th>
+                            <th scope="col" >Bên chịu phí</th>                 
                             <th scope="col" >Loại sản phẩm</th>                 
                             <th scope="col" >Hành động</th>          
                         </tr>

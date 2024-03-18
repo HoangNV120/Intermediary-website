@@ -184,7 +184,7 @@ public class ProductDAO extends MyDAO {
             ps.setString(2, priceTo);
             rs = ps.executeQuery();
             while (rs.next()) {
-                list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getString(8), rs.getString(9), rs.getBoolean(10), rs.getInt(11), rs.getTimestamp(12), rs.getTimestamp(13), rs.getTimestamp(14)));
+                list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getDouble(8), rs.getString(9), rs.getBoolean(10), rs.getString(11), rs.getBoolean(12), rs.getString(13), rs.getBoolean(14), rs.getInt(15), rs.getTimestamp(16), rs.getTimestamp(17), rs.getTimestamp(18)));
             }
         } catch (SQLException e) {
             System.out.println(e);
@@ -283,7 +283,7 @@ public class ProductDAO extends MyDAO {
             }
             rs = ps.executeQuery();
             while (rs.next()) {
-                list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getString(8), rs.getString(9), rs.getBoolean(10), rs.getInt(11), rs.getTimestamp(12), rs.getTimestamp(13), rs.getTimestamp(14)));
+                list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getDouble(8), rs.getString(9), rs.getBoolean(10), rs.getString(11), rs.getBoolean(12), rs.getString(13), rs.getBoolean(14), rs.getInt(15), rs.getTimestamp(16), rs.getTimestamp(17), rs.getTimestamp(18)));
             }
         } catch (SQLException e) {
             System.out.println(e);
@@ -342,7 +342,7 @@ public class ProductDAO extends MyDAO {
 
             rs = ps.executeQuery();
             while (rs.next()) {
-                list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getString(8), rs.getString(9), rs.getBoolean(10), rs.getInt(11), rs.getTimestamp(12), rs.getTimestamp(13), rs.getTimestamp(14)));
+                list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getDouble(8), rs.getString(9), rs.getBoolean(10), rs.getString(11), rs.getBoolean(12), rs.getString(13), rs.getBoolean(14), rs.getInt(15), rs.getTimestamp(16), rs.getTimestamp(17), rs.getTimestamp(18)));
             }
         } catch (SQLException e) {
             System.out.println(e);
@@ -434,9 +434,9 @@ public class ProductDAO extends MyDAO {
         UserDAO userdao = new UserDAO();
         User user = userdao.getUserbyId(1);
 //        ArrayList<Product> pdList = dao.getAllProductBySpecificType("Tài khoản", user);
-        ArrayList<Product> pdList = dao.getAllProduct();
+//        ArrayList<Product> pdList = dao.getAllProduct();
 //        System.out.println(pdList);
-
+         ArrayList<Product> pdList = dao.getAllProductBySearching("z", "50", "150", "Tài khoản");
 //        ArrayList<Product> l = dao.getAllSell(3, "1", 10);
         for (Product product : pdList) {
             System.out.println(product);
