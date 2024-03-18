@@ -40,6 +40,21 @@ public class ProductDAO extends MyDAO {
         return null;
     }
 
+    public void updateProductAfterBought(String productId) {
+        //Trạng thái đơn hàng hoàn tất 
+        //=> Cập nhật isPurchased của product từ 0(false - chưa ai mua) => 1(true - đã có người mua) 
+        //=> Cập nhật updateable: true -> có thể update, false -> ko thể update
+        xSql = "update `Product` set `Product`.isPurchased = true,\n"
+                + "`Product`.updateable = false where `Product`.id = ? LIMIT 1";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setString(1, productId);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println(e);
+        }
+    }
+
     public ArrayList<Product> getAllProductByUserName(String username) {
         xSql = "SELECT * \n"
                 + "FROM `Product` \n"
@@ -64,7 +79,7 @@ public class ProductDAO extends MyDAO {
             ps = con.prepareStatement(xSql);
             rs = ps.executeQuery();
             while (rs.next()) {
-                list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getString(8), rs.getString(9), rs.getBoolean(10), rs.getInt(11), rs.getTimestamp(12), rs.getTimestamp(13), rs.getTimestamp(14)));
+                list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getDouble(8), rs.getString(9), rs.getBoolean(10), rs.getString(11), rs.getBoolean(12), rs.getString(13), rs.getBoolean(14), rs.getInt(15), rs.getTimestamp(16), rs.getTimestamp(17), rs.getTimestamp(18)));
             }
         } catch (SQLException e) {
             System.out.println(e);
@@ -207,7 +222,7 @@ public class ProductDAO extends MyDAO {
             ps.setString(1, pid);
             rs = ps.executeQuery();
             while (rs.next()) {
-return new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getDouble(8), rs.getString(9), rs.getBoolean(10), rs.getString(11), rs.getBoolean(12), rs.getString(13), rs.getBoolean(14), rs.getInt(15), rs.getTimestamp(16), rs.getTimestamp(17), rs.getTimestamp(18));
+                return new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getDouble(8), rs.getString(9), rs.getBoolean(10), rs.getString(11), rs.getBoolean(12), rs.getString(13), rs.getBoolean(14), rs.getInt(15), rs.getTimestamp(16), rs.getTimestamp(17), rs.getTimestamp(18));
             }
 
         } catch (Exception e) {
@@ -336,73 +351,70 @@ return new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBool
 
     }
 
-//    public void insertNewProduct(String name, String description, boolean feePayer,
-//            boolean isPrivate, String hiddenField, double price, String contact, String type, boolean isDeleted, int createdBy) {
-//        xSql = "INSERT INTO `Product` (`pId`, `name`, `description`, `feePayer`, `isPrivate`, `hiddenField`, `price`, `contact`, `type`, `isDeleted`, `createdBy`)\n"
-//                + "values (?,  ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
-//        try {
-//            ps = con.prepareStatement(xSql);
-//            ps.setString(1, uuidString.generateUUID());
-//            ps.setString(2, name);
-//            ps.setString(3, description);
-//            ps.setBoolean(4, feePayer);
-//            ps.setBoolean(5, isPrivate);
-//            ps.setString(6, hiddenField);
-//            ps.setDouble(7, price);
-//            ps.setString(8, contact);
-//            ps.setString(9, type);
-//            ps.setBoolean(10, isDeleted);
-//            ps.setInt(11, createdBy);
-//            ps.executeUpdate();
-//            ps.close();
-//        } catch (Exception e) {
-//            System.out.println(e);
-//        }
-//
-//    }
-
-    public void insertNewProduct(String name, double price, boolean benChiuPhi, String type, String description, String hiddenField, String contact, boolean isPrivate, int createdby, double fee) {
-        xSql = "insert into product (id, name, price, feePayer, type, description, hiddenField, contact, isPrivate, createdBy,feeOnSuccess,isPurchased,updateable,isDeleted)\n"
-                + "Value (\n"
-                + "	?,?,?,?,?,?,?,?,?,?,?,?,?,?\n"
-                + ")";
+    public void insertNewProduct2(String name, String description, String benChiuPhi, String isPrivate, String hiddenField, double price, double feeTrungGian, String contact, boolean isPurchased, String type, boolean updateable, boolean isDeleted, int createdby) {
+        xSql = "INSERT INTO `Product` (`id`, `name`, `description`, `feePayer`, `isPrivate`, `hiddenField`, `price`, `feeOnSuccess`, `contact`, `isPurchased`,`type`, `updateable`,`isDeleted`, `createdBy`) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
         try {
+            ArrayList<Product> pdList = getAllProduct();
+            int size = pdList.size();
+            int productId = size + 1;
+            String pId = String.valueOf(productId);
             ps = con.prepareStatement(xSql);
-            ps.setString(1, uuidString.generateUUID());
+            ps.setString(1, pId);
             ps.setString(2, name);
-            ps.setDouble(3, price);
-            ps.setBoolean(4, benChiuPhi);
-            ps.setString(5, type);
-            ps.setString(6, description);
-            ps.setString(7, hiddenField);
-            ps.setString(8, contact);
-            ps.setBoolean(9, isPrivate);
-            ps.setInt(10, createdby);
-            ps.setDouble(11, fee);
-            ps.setString(12, "0");
-            ps.setString(13, "1");
-            ps.setString(14, "0");
+            ps.setString(3, description);
+            ps.setBoolean(4, benChiuPhi.equals("1"));
+            ps.setBoolean(5, isPrivate.equals("1"));
+            ps.setString(6, hiddenField);
+            ps.setDouble(7, price);
+            ps.setDouble(8, feeTrungGian);
+            ps.setString(9, contact);
+            ps.setBoolean(10, isPurchased);
+            ps.setString(11, type);
+            ps.setBoolean(12, updateable);
+            ps.setBoolean(13, isDeleted);
+            ps.setInt(14, createdby);
             ps.executeUpdate();
-            ps.close();
         } catch (SQLException e) {
+            System.out.println("Error when create new product: " + e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
     }
 
-    public ArrayList<Product> getAllSell(int id) {
-        xSql = "select p.id,p.name,o.status,p.createdBy,p.contact,p.isPrivate,p.price,p.type from Product p\n"
-                + "inner join correspond c on c.pId = p.id\n"
-                + "inner join `Order` o on o.id = c.oId\n"
-                + "where p.id = ?";
+    //lấy tất cả các đơn mà người bán đã đăng (chưa có người mua) và đã bán (có người mua)
+    public ArrayList<Product> getAllSell(int userId, String page, int recordsPerPage) {
+        int offset = (Integer.parseInt(page) - 1) * recordsPerPage;// xác định điểm bắt đầu của bản ghi tiếp theo
+        //ví dụ: page hiện tại - page 1 => offset = 0 (bỏ qua 0 bản ghi đầu tiên) => hiển thị 10 bản ghi đầu ở page 1
+        //       page hiện tại - page 2 => offset = 10 (bỏ qua 10 bản ghi đầu tiên) => hiển thị 10 bản ghi tiếp theo ở page 2 (tính từ bản ghi thứ 11)
+
+        xSql = "SELECT p.id, p.name, \n"
+                + "       CASE WHEN o.status IS NOT NULL THEN o.status ELSE NULL END AS orderStatus, \n"
+                + "       CASE WHEN o.createdBy IS NOT NULL THEN o.createdBy ELSE NULL END AS orderCreatedBy, \n"
+                + "       p.contact, p.isPrivate, p.price, p.type\n"
+                + "FROM Product p\n"
+                + "LEFT JOIN `User` u ON u.id = p.createdBy\n"
+                + "LEFT JOIN `Order` o ON u.id = o.createdBy\n"
+                + "WHERE p.createdBy = ?\n"
+                + "LIMIT ? OFFSET ?";
 
         try {
             ps = con.prepareStatement(xSql);
-            ps.setInt(1, id);
+            ps.setInt(1, userId);
+            ps.setInt(2, recordsPerPage);
+            ps.setInt(3, offset);
             rs = ps.executeQuery();
             while (rs.next()) {
-                list.add(new Product(rs.getString(1), rs.getString(2), rs.getInt(6), rs.getDouble(7), rs.getString(5), rs.getString(8), rs.getInt(4), rs.getInt(3)));
+                list.add(new Product(rs.getString(1), rs.getString(2), rs.getInt(3), rs.getInt(4), rs.getString(5), rs.getInt(6), rs.getDouble(7), rs.getString(8)));
             }
         } catch (Exception e) {
-            System.out.println("error when query sell order: "+ e);
+            System.out.println("error when query sell order: " + e);
         }
         return list;
     }
@@ -413,11 +425,11 @@ return new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBool
         UserDAO userdao = new UserDAO();
         User user = userdao.getUserbyId(1);
 //        ArrayList<Product> pdList = dao.getAllProductBySpecificType("Tài khoản", user);
-       Product pdList = dao.getProductInformation("11");
-                   System.out.println(pdList);
+        ArrayList<Product> pdList = dao.getAllProduct();
+//        System.out.println(pdList);
 
-        ArrayList<Product> l = dao.getAllSell(1);
-        for (Product product : l) {
+//        ArrayList<Product> l = dao.getAllSell(3, "1", 10);
+        for (Product product : pdList) {
             System.out.println(product);
         }
 //        ArrayList<Product> pdList = dao.getAllProduct();
@@ -432,7 +444,6 @@ return new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBool
 //        orderdao.createNewBuyOrder(user, pd, "benmua7", status);//chèn bản ghi vào bảng order và correspond
 //
 //        Order newestOrder = orderdao.getLastestBuyOrder(user);
-
     }
 
 }

@@ -6,6 +6,7 @@ package Controller;
 
 import DAO.OrderDAO;
 import DAO.ProductDAO;
+import DAO.TransactionDAO;
 import DAO.UserDAO;
 import Model.Order;
 import Model.Product;
@@ -72,6 +73,7 @@ public class UpdateOrderStatusNSellerWalletController extends HttpServlet {
         UserDAO userdao = new UserDAO();
         OrderDAO orderDao = new OrderDAO();
         ProductDAO pddao = new ProductDAO();
+        TransactionDAO tsDao = new TransactionDAO();
         Order o = orderDao.getOrderByProductId(productId);
 
         Product product = getProductCreateByName(pddao.getProductInformation(productId));
@@ -81,13 +83,17 @@ public class UpdateOrderStatusNSellerWalletController extends HttpServlet {
         String oldStatus = (String) session.getAttribute("orderStatus");
         if (oldStatus == "2" || oldStatus == "5") {
             session.setAttribute("orderStatus", "3");
-            orderDao.updateOrderStatusByID(o.getId(), newStatus, productId);
+            orderDao.updateOrderStatusByID(o.getId(), newStatus);
 
             //--thực hiện phần cộng tiền cho người bán chỉ sau khi người mua xác nhận đơn hàng thành công - status: 3 --
             //cộng tiền cho người bán (sellerReceivedTrueMoney - đã bao gồm trừ tiền phí trung gian của người bán (nếu người bán chịu phí))
             User sellerInfor = userdao.getUserByUsername(sellerUserName);
             double accountBalanceSeller = sellerInfor.getWallet();
             userdao.updateUserWallet(sellerUserName, (accountBalanceSeller + sellerTrueMoneyDouble));
+
+            //chèn bản ghi vào lịch sử giao dịch khi người bán đã được cộng tiền
+            tsDao.insertNewTransactionAfterOrderSuccess(sellerInfor, o.getId(), sellerTrueMoneyDouble);
+
             //Update trạng thái order và tiền cho người bán thành công
             session.removeAttribute("productId");
             session.removeAttribute("sellerTrueMoney");
