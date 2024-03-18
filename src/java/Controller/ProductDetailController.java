@@ -50,11 +50,13 @@ public class ProductDetailController extends HttpServlet {
         ProductDAO pDAO = new ProductDAO();
 
         String pId = request.getParameter("pid");
+        System.out.println(pId);//ok
+        Product p1 = pDAO.getProductInformation(pId); // failed
+        System.out.println("p1: "+p1);//null
+        Product p2 = getProductCreateByName(p1);
+        System.out.println("p2: "+p2);
 
-        Product p = getProductCreateByName(pDAO.getProductInformation(pId));
-
-
-        String jsonResult = new Gson().toJson(p);
+        String jsonResult = new Gson().toJson(p2);
 
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
@@ -81,9 +83,12 @@ public class ProductDetailController extends HttpServlet {
      * @return a String containing servlet description
      */
         private Product getProductCreateByName(Product product) {
+            System.out.println("chay xuong day roi");
         int userId = product.getCreatedBy();
+            System.out.println(userId);
         UserDAO userDAO = new UserDAO();
         User user = userDAO.getUserbyId(userId);
+        
         product.setUser(user);
         return product;
 

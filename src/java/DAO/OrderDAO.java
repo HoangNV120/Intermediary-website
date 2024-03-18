@@ -5,14 +5,11 @@
 package DAO;
 
 import Model.Order;
-import Model.Payment;
 import Model.Product;
 import Model.User;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
-import java.sql.Timestamp;
 import java.util.ArrayList;
 
 /**
@@ -29,17 +26,114 @@ public class OrderDAO extends MyDAO {
             ps = con.prepareStatement(xSql);
             rs = ps.executeQuery();
             while (rs.next()) {
-                list.add(new Order(rs.getString(1), rs.getInt(2), rs.getDouble(3), rs.getInt(4), rs.getTimestamp(5), rs.getTimestamp(6)));
+                list.add(new Order(rs.getString(1), rs.getInt(2), rs.getDouble(3), rs.getDouble(4), rs.getInt(5), rs.getInt(6), rs.getTimestamp(7), rs.getTimestamp(8)));
             }
         } catch (SQLException e) {
             System.out.println(e);
+        }finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
         return list;
     }
 
-//    //Tạo đơn mua mới
-    public void createNewBuyOrder(User user, Product product, String benChiuPhi, int transactionStatus) {
-        xSql = "INSERT INTO `Order` (`oId`, `createdBy`, `totalPrice`, `status`) VALUES (?, ?, ?, ?)";
+    public void updateOrderStatusByID(String oId, int newStatus) {
+        xSql = "update `Order` set `Order`.status = ? where `Order`.id = ? LIMIT 1";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setInt(1, newStatus);
+            ps.setString(2, oId);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println(e);
+        }finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
+        }
+    }
+
+    public void updateOrderStatusWithoutConfirm(String oId) {
+        xSql = "UPDATE `Order`\n"
+                + "SET status = 3\n"
+                + "WHERE (status = 2 OR status = 5) AND id = ?\n"
+                + "LIMIT 1";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setString(1, oId);
+            ps.executeUpdate();
+
+        } catch (SQLException e) {
+            System.out.println(e);
+        }finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
+        }
+    }
+
+    public Order getOrderByProductId(String productId) {
+        xSql = "SELECT o.*\n"
+                + "FROM `Order` o\n"
+                + "JOIN `Correspond` c ON o.id = c.oId\n"
+                + "JOIN `Product` p ON c.pId = p.id\n"
+                + "WHERE p.id = ?";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setString(1, productId);
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                return new Order(rs.getString(1), rs.getInt(2), rs.getDouble(3), rs.getDouble(4), rs.getInt(5), rs.getInt(6), rs.getTimestamp(7), rs.getTimestamp(8));
+            }
+        } catch (SQLException e) {
+            System.out.println(e);
+        }finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
+        }
+        return null;
+    }
+
+    public void deleteAnRecordOfOrderByOrderId(String orderId) {
+        xSql = "DELETE FROM Order WHERE id = ?";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setString(1, orderId);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println(e);
+        }finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
+        }
+    }
+    
+    //    //Tạo đơn mua mới -- cần sửa (có sự thay đổi trong database)
+    public void createNewBuyOrder(User user, Product product, double totalPriceBuyer, double sellerReceivedTrueMoney, String benChiuPhi, int transactionStatus) {
+        xSql = "INSERT INTO `Order` (`id`, `createdBy`, `totalPrice`, `sellerReceivedTrueMoney`, `status`) VALUES (?, ?, ?, ?, ?)";
 
         try {
             con.setAutoCommit(false); // Bắt đầu một giao dịch
@@ -53,21 +147,13 @@ public class OrderDAO extends MyDAO {
                 list = dao.getAllOrder();
                 int length = list.size();
                 int oId = length + 1;
-
-                double price = product.getPrice();
-                double transactionFee = 0.05 * price; // 5% phí giao dịch
-
                 ps = con.prepareStatement(xSql);
-                ps.setInt(1, oId);
+                ps.setString(1, String.valueOf(oId));
                 ps.setInt(2, user.getUserId());
-
-                if (benChiuPhi.contains("benban")) {
-                    ps.setDouble(3, price);
-                }
-                if (benChiuPhi.contains("benmua")) {
-                    ps.setDouble(3, price + transactionFee);
-                }
-                ps.setInt(4, transactionStatus);
+                ps.setDouble(3, totalPriceBuyer);
+//                ps.setDouble(4, totalPrice - product.getFeeOnSuccess());
+                ps.setDouble(4, sellerReceivedTrueMoney);
+                ps.setInt(5, transactionStatus);
                 ps.executeUpdate();
 
                 // Kiểm tra xem Bản ghi Tương ứng đã Tồn tại chưa
@@ -85,26 +171,14 @@ public class OrderDAO extends MyDAO {
                     ps.setInt(2, Integer.valueOf(product.getId()));
                     ps.executeUpdate();
 
-                    // Chèn vào Payment
-                    xSql = "INSERT INTO `Payment` (`transactionNo`, `amount`, `type`, `detail`, `status`, `createdBy`) VALUES (?, ?, ?, ?, ?, ?)";
+                    // Chèn vào Transaction
+                    xSql = "INSERT INTO `Transaction` (`amount`, `type`, `detail`, `status`, `createdBy`) VALUES (?, ?, ?, ?, ?)";
                     ps = con.prepareStatement(xSql);
-                    PaymentDAO paymentdao = new PaymentDAO();
-                    ArrayList<Payment> paymentList = paymentdao.getAllPayment();
-                    int size = paymentList.size();
-                    String transactionNo = "TXN" + String.valueOf((size + 1));
-                    double paymentAmount = price + transactionFee;
-
-                    ps.setString(1, transactionNo);
-                    if (benChiuPhi.contains("benban")) {
-                        ps.setDouble(2, transactionFee);
-                    }
-                    if (benChiuPhi.contains("benmua")) {
-                        ps.setDouble(2, paymentAmount);
-                    }
-                    ps.setBoolean(3, false);
-                    ps.setString(4, "Tạo giao dịch thành công");
-                    ps.setInt(5, 1);
-                    ps.setInt(6, user.getUserId());
+                    ps.setDouble(1, totalPriceBuyer); //trừ số tiền này trong wallet của người mua
+                    ps.setBoolean(2, false);
+                    ps.setString(3, "Thu phí tạo yêu cầu đơn trung gian số " + oId);
+                    ps.setInt(4, 1);
+                    ps.setInt(5, user.getUserId());
                     ps.executeUpdate();
                 }
 
@@ -119,14 +193,23 @@ public class OrderDAO extends MyDAO {
                 con.rollback(); // Quay lại trạng thái trước đó nếu có lỗi
                 con.setAutoCommit(true); // Thiết lập lại chế độ tự động commit
             } catch (SQLException rollbackException) {
-                System.out.println(rollbackException);
+                System.out.println("Lỗi transaction rollback:" + rollbackException);
             }
             System.out.println(e);
+        }finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
     }
+    
 
 // Hàm kiểm tra xem sản phẩm đã được xử lý chưa
-    private boolean checkIfProductProcessed(String productId) throws SQLException {
+    public boolean checkIfProductProcessed(String productId) throws SQLException {
         String checkSql = "SELECT COUNT(*) AS count FROM `Correspond` WHERE `pId` = ?";
         PreparedStatement checkPs = con.prepareStatement(checkSql);
         checkPs.setString(1, productId);
@@ -135,99 +218,48 @@ public class OrderDAO extends MyDAO {
         if (checkResult.next()) {
             int count = checkResult.getInt("count");
             return count > 0;
+        } else {
+            return false;
         }
-
-        return false;
-    }
-
-    //Hiển thị trên đơn bán của tôi
-    public ArrayList<Order> getSellOrder(User user, String page, int recordsPerPage) {
-        int offset = (Integer.parseInt(page) - 1) * recordsPerPage;// xác định điểm bắt đầu của bản ghi tiếp theo
-        //ví dụ: page hiện tại - page 1 => offset = 0 (bỏ qua 0 bản ghi đầu tiên) => hiển thị 10 bản ghi đầu ở page 1
-        //       page hiện tại - page 2 => offset = 10 (bỏ qua 10 bản ghi đầu tiên) => hiển thị 10 bản ghi tiếp theo ở page 2 (tính từ bản ghi thứ 11)
-
-        xSql = "SELECT \n"
-                + "                   `order`.oId, -- mã trung gian \n"
-                + "                   product.name, -- chủ đề trung gian\n"
-                + "                   `order`.status, -- trạng thái đơn hàng: 1 - sẵn sàng giao dịch, 2 - đang chờ xác nhận từ người mua, 3 - hoàn tất\n"
-                + "				`order`.createdBy, -- người mua - tạo đơn mua hàng\n"
-                + "                   product.contact, -- phương thức liên hệ\n"
-                + "				product.isPrivate, -- công khai riêgn tư\n"
-                + "                   product.hiddenField, -- nội dung ẩn \n"
-                + "                   product.price, -- giá sản phẩm\n"
-                + "                    product.feePayer, -- bên chịu phí: do người bán lựa chọn khi tạo sản phẩm\n"
-                + "                    product.price * 0.05 AS transactionFee, -- phí giao dịch: 5% tiền của sản phẩm\n"
-                + "                  CASE \n"
-                + "                       WHEN product.feePayer = 0 THEN product.price + (product.price * 0.05) \n"
-                + "                        ELSE product.price - (product.price * 0.05) \n"
-                + "                   END AS totalPrice,  -- tổng phí thu người mua\n"
-                + "                   CASE \n"
-                + "                        WHEN product.feePayer = 0 THEN product.price \n"
-                + "                        ELSE product.price - (product.price * 0.05) \n"
-                + "                    END AS trueReceivedMoney, -- tiền thực nhận\n"
-                + "                product.type, -- loại sản phẩm\n"
-                + "                product.createdAt, -- tạo lúc\n"
-                + "                product.updatedAt  -- cập nhật cuối lúc\n"
-                + "               FROM \n"
-                + "					Product product\n"
-                + "				JOIN \n"
-                + "					`Order` ON product.pId = `order`.oId\n"
-                + "				JOIN \n"
-                + "					`User` u ON product.createdBy = u.id\n"
-                + "				WHERE \n"
-                + "					u.id = ?\n"
-                + "LIMIT ? OFFSET ?";
-        try {
-            ps = con.prepareStatement(xSql);
-            ps.setInt(1, user.getUserId());
-            ps.setInt(2, recordsPerPage);
-            ps.setInt(3, offset);
-            rs = ps.executeQuery();
-            while (rs.next()) {
-                list.add(new Order(rs.getString(1), rs.getString(2), rs.getInt(3), rs.getInt(4), rs.getString(5), rs.getInt(6), rs.getString(7), rs.getDouble(8), rs.getBoolean(9),
-                        rs.getDouble(10), rs.getDouble(11), rs.getDouble(12), rs.getString(13), rs.getTimestamp(14), rs.getTimestamp(15)));
-            }
-        } catch (SQLException e) {
-            System.out.println(e);
-        }
-        return list;
     }
 
     //Hiển thị trên đơn mua của tôi
-
     public ArrayList<Order> getBuyOrder(User user, String page, int recordsPerPage) {
         int offset = (Integer.parseInt(page) - 1) * recordsPerPage;// xác định điểm bắt đầu của bản ghi tiếp theo
         //ví dụ: page hiện tại - page 1 => offset = 0 (bỏ qua 0 bản ghi đầu tiên) => hiển thị 10 bản ghi đầu ở page 1
         //       page hiện tại - page 2 => offset = 10 (bỏ qua 10 bản ghi đầu tiên) => hiển thị 10 bản ghi tiếp theo ở page 2 (tính từ bản ghi thứ 11)
 
         xSql = "SELECT \n"
-                + "    o.oId, \n"
-                + "    product.name,\n"
-                + "    o.status,\n"
-                + "    product.createdBy,\n"
-                + "    product.contact,\n"
-                + "    product.isPrivate,\n"
-                + "    product.hiddenField,\n"
-                + "    product.price,\n"
-                + "    product.feePayer,\n"
-                + "    product.price * 0.05 AS transactionFee,\n"
-                + "    CASE \n"
-                + "        WHEN product.feePayer = 0 THEN product.price + (product.price * 0.05) \n"
-                + "        ELSE product.price - (product.price * 0.05) \n"
-                + "    END AS totalPrice,\n"
-                + "    product.type,\n"
-                + "    product.createdAt,\n"
-                + "    product.updatedAt\n"
-                + "FROM \n"
-                + "    `Order` o\n"
-                + "JOIN \n"
-                + "    `Correspond` c ON o.oId = c.oId\n"
-                + "JOIN \n"
-                + "    `Product` product ON c.pId = product.pId\n"
-                + "JOIN \n"
-                + "    `User` u ON o.createdBy = u.id\n"
-                + "WHERE \n"
-                + "    u.username = ? "
+                + "       o.id, \n"
+                + "      product.name,\n"
+                + "           product.hiddenField,\n"
+                + "         o.sellerReceivedTrueMoney,\n"
+                + "         o.status,\n"
+                + "         product.createdBy,\n"
+                + "           product.contact,\n"
+                + "          product.isPrivate,\n"
+                + "           product.price,\n"
+                + "          product.feePayer,\n"
+                + "          product.price * 0.05 AS transactionFee,\n"
+                + "           CASE \n"
+                + "            WHEN product.feePayer = 0 THEN product.price\n"
+                + "           ELSE product.price + (product.price * 0.05) \n"
+                + "         END AS totalPrice,\n"
+                + "           product.type,\n"
+                + "            o.createdAt,\n"
+                + "        o.updatedAt\n"
+                + "       FROM \n"
+                + "          `Order` o\n"
+                + "      JOIN \n"
+                + "          `Correspond` c ON o.id = c.oId\n"
+                + "      JOIN \n"
+                + "       `Product` product ON c.pId = product.id\n"
+                + "       JOIN \n"
+                + "          `User` u ON o.createdBy = u.id\n"
+                + "       WHERE  u.username = ?\n"
+                + "       ORDER BY\n"
+                + "           CASE WHEN o.status <> 3 THEN 0 ELSE 1 END,\n"
+                + "          o.updatedAt DESC\n"
                 + "LIMIT ? OFFSET ?";
         try {
             ps = con.prepareStatement(xSql);
@@ -236,49 +268,84 @@ public class OrderDAO extends MyDAO {
             ps.setInt(3, offset);
             rs = ps.executeQuery();
             while (rs.next()) {
-                list.add(new Order(rs.getString(1), rs.getString(2), rs.getInt(3), rs.getInt(4), rs.getString(5), rs.getInt(6), rs.getString(7), rs.getDouble(8), rs.getBoolean(9),
-                        rs.getDouble(10), rs.getDouble(11), 0, rs.getString(12), rs.getTimestamp(13), rs.getTimestamp(14)));
+                list.add(new Order(rs.getString(1), rs.getString(2), rs.getString(3), rs.getDouble(4), rs.getInt(5), rs.getInt(6), rs.getString(7), rs.getInt(8), rs.getDouble(9), rs.getBoolean(10), rs.getDouble(11), rs.getDouble(12), rs.getString(13), rs.getTimestamp(14), rs.getTimestamp(15)));
             }
         } catch (SQLException e) {
             System.out.println(e);
+        }finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
         return list;
     }
 
-    //Lấy đơn mới nhất vừa được buyer tạo
-    public Order getLastestBuyOrder(Product product) {
+    //Lấy đơn vừa được buyer tạo
+    public Order getRecentlyBuyOrder(Product product, double totalPrice) {
         // Assuming createNewBuyOrder function adds records to Order, Correspond, etc.
         // Retrieve information for the recently purchased product
-        xSql = "SELECT `order`.oId, product.name, product.hiddenField, `order`.status, \n"
-                + "                product.createdBy, product.contact, product.isPrivate, product.price, \n"
-                + "                product.feePayer, product.price * 0.05 AS transactionFee, \n"
-                + "                CASE WHEN product.feePayer = 0 THEN product.price + (product.price * 0.05) \n"
-                + "                ELSE product.price - (product.price * 0.05) END AS totalPrice, \n"
-                + "                product.type, product.createdAt, product.updatedAt \n"
-                + "                FROM Product \n"
-                + "                JOIN `Correspond` correspond ON product.pId = correspond.pid\n"
-                + "                 JOIN `Order` ON correspond.oId = `order`.oId \n"
-                + "                WHERE `order`.oId = (SELECT MAX(oId) FROM `Order` WHERE `order`.oId = correspond.oId) AND product.pId = ?";
+        xSql = "SELECT `order`.id, product.name, product.hiddenField, `order`.sellerReceivedTrueMoney,`order`.status,\n"
+                + "    product.createdBy, product.contact, product.isPrivate, product.price,\n"
+                + "                 product.feePayer, product.price * 0.05 AS transactionFee, \n"
+                + "                        ? AS totalPrice,\n"
+                + "                             product.type, `order`.createdAt, `order`.updatedAt\n"
+                + "                         FROM Product \n"
+                + "                            JOIN `Correspond` correspond ON product.id = correspond.pid\n"
+                + "JOIN `Order` ON correspond.oId = `order`.id \n"
+                + "                       WHERE product.id = ?";
 
         try {
             ps = con.prepareStatement(xSql);
-            ps.setString(1, product.getId());  // Use the correct method to set the product ID
+            ps.setDouble(1, totalPrice);
+            ps.setString(2, product.getId());  // Use the correct method to set the product ID
             rs = ps.executeQuery();
             while (rs.next()) {
-                return new Order(
-                        rs.getString(1), rs.getString(2), rs.getString(3), rs.getInt(4),
-                        rs.getInt(5), rs.getString(6), rs.getInt(7), rs.getDouble(8),
-                        rs.getBoolean(9), rs.getDouble(10), rs.getDouble(11),
-                        rs.getString(12), rs.getTimestamp(13), rs.getTimestamp(14)
-                );
+                return new Order(rs.getString(1), rs.getString(2), rs.getString(3), rs.getDouble(4), rs.getInt(5), rs.getInt(6), rs.getString(7), rs.getInt(8), rs.getDouble(9), rs.getBoolean(10), rs.getDouble(11), rs.getDouble(12), rs.getString(13), rs.getTimestamp(14), rs.getTimestamp(15));
             }
         } catch (SQLException e) {
-            System.out.println(e);
+            System.out.println("Lỗi ở phương thức getRecentlyBuyOrder: " + e);
+        }finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
         return null;
     }
 
     public static void main(String[] args) {
         OrderDAO dao = new OrderDAO();
+//        ArrayList<Order> orderList = dao.getSellOrder("user1", "1", 1);
+        UserDAO userdao = new UserDAO();
+        User user = userdao.getUserbyId(2);
+        ProductDAO pddao = new ProductDAO();
+//        Product pd = pddao.getProductInformation(10);
+//        Order newestOrder = dao.getLastestBuyOrder(pd);
+////        ArrayList<Order> orderList = dao.getAllOrder();
+//        System.out.println("Đơn mới nhất: \n" + newestOrder);
+//        ArrayList<Order> orderList = dao.getSellOrder(user, "1", 1);
+//        ArrayList<Order> orderList = dao.getBuyOrder(user, "1", 100);
+        ArrayList<Order> orderList = dao.getAllOrder();
+//        for (Order order : orderList) {
+//            System.out.println(order);
+//        }
+//        System.out.println(orderList.size());
+//        Order o = dao.getBuyOrder("1");
+        for (Order order : orderList) {
+            System.out.println(order);
+        }
+//        ProductDAO productdao = new ProductDAO();
+////        ArrayList<Product> pdList = dao.getAllProduct("1", 100);
+//        Product product = productdao.getProductInformation(38);
+//
+//        dao.createNewBuyOrder(user, product, "benmua40", 2);
+//        System.out.println(orderList.size());
     }
 }

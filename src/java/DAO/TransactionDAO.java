@@ -6,7 +6,6 @@ package DAO;
 
 import Model.Transaction;
 import Model.User;
-import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
 
@@ -18,13 +17,13 @@ public class TransactionDAO extends MyDAO {
 
     ArrayList<Transaction> list = new ArrayList<>();
 
-    public ArrayList<Transaction> getAllPayment() {
-        xSql = "select * from `Payment`";
+    public ArrayList<Transaction> getAllTransaction() {
+        xSql = "select * from `Transaction`";
         try {
             ps = con.prepareStatement(xSql);
             rs = ps.executeQuery();
             while (rs.next()) {
-                list.add(new Transaction(rs.getInt(1), rs.getString(2), rs.getDouble(3), rs.getBoolean(4), rs.getString(5), rs.getBoolean(6), rs.getTimestamp(7), rs.getTimestamp(8), rs.getInt(9)));
+                list.add(new Transaction(rs.getInt(1), rs.getDouble(2), rs.getBoolean(3), rs.getString(4), rs.getBoolean(5), rs.getTimestamp(6), rs.getTimestamp(7), rs.getInt(8)));
             }
         } catch (SQLException e) {
             System.out.println(e);
@@ -63,7 +62,7 @@ public class TransactionDAO extends MyDAO {
             ps.setInt(3, offset);
             rs = ps.executeQuery();
             while (rs.next()) {
-                list.add(new Transaction(rs.getInt(1), rs.getString(2), rs.getDouble(3), rs.getBoolean(4), rs.getString(5), rs.getBoolean(6), rs.getTimestamp(7), rs.getTimestamp(8), rs.getInt(9)));
+                list.add(new Transaction(rs.getInt(1), rs.getDouble(2), rs.getBoolean(3), rs.getString(4), rs.getBoolean(5), rs.getTimestamp(6), rs.getTimestamp(7), rs.getInt(8)));
             }
         } catch (SQLException e) {
             System.out.println(e);
@@ -90,7 +89,7 @@ public class TransactionDAO extends MyDAO {
                 ps.setInt(3, offset);
                 rs = ps.executeQuery();
                 while (rs.next()) {
-                    list.add(new Transaction(rs.getInt(1), rs.getString(2), rs.getDouble(3), rs.getBoolean(4), rs.getString(5), rs.getBoolean(6), rs.getTimestamp(7), rs.getTimestamp(8), rs.getInt(9)));
+                    list.add(new Transaction(rs.getInt(1), rs.getDouble(2), rs.getBoolean(3), rs.getString(4), rs.getBoolean(5), rs.getTimestamp(6), rs.getTimestamp(7), rs.getInt(8)));
                 }
             } catch (SQLException e) {
                 System.out.println(e);
@@ -110,7 +109,7 @@ public class TransactionDAO extends MyDAO {
                 ps.setInt(4, offset);
                 rs = ps.executeQuery();
                 while (rs.next()) {
-                    list.add(new Transaction(rs.getInt(1), rs.getString(2), rs.getDouble(3), rs.getBoolean(4), rs.getString(5), rs.getBoolean(6), rs.getTimestamp(7), rs.getTimestamp(8), rs.getInt(9)));
+                    list.add(new Transaction(rs.getInt(1), rs.getDouble(2), rs.getBoolean(3), rs.getString(4), rs.getBoolean(5), rs.getTimestamp(6), rs.getTimestamp(7), rs.getInt(8)));
                 }
             } catch (SQLException e) {
                 System.out.println(e);
@@ -138,7 +137,7 @@ public class TransactionDAO extends MyDAO {
                 ps.setInt(3, offset);
                 rs = ps.executeQuery();
                 while (rs.next()) {
-                    list.add(new Transaction(rs.getInt(1), rs.getString(2), rs.getDouble(3), rs.getBoolean(4), rs.getString(5), rs.getBoolean(6), rs.getTimestamp(7), rs.getTimestamp(8), rs.getInt(9)));
+                    list.add(new Transaction(rs.getInt(1), rs.getDouble(2), rs.getBoolean(3), rs.getString(4), rs.getBoolean(5), rs.getTimestamp(6), rs.getTimestamp(7), rs.getInt(8)));
                 }
             } catch (SQLException e) {
                 System.out.println(e);
@@ -158,7 +157,7 @@ public class TransactionDAO extends MyDAO {
                 ps.setInt(4, offset);
                 rs = ps.executeQuery();
                 while (rs.next()) {
-                    list.add(new Transaction(rs.getInt(1), rs.getString(2), rs.getDouble(3), rs.getBoolean(4), rs.getString(5), rs.getBoolean(6), rs.getTimestamp(7), rs.getTimestamp(8), rs.getInt(9)));
+                    list.add(new Transaction(rs.getInt(1), rs.getDouble(2), rs.getBoolean(3), rs.getString(4), rs.getBoolean(5), rs.getTimestamp(6), rs.getTimestamp(7), rs.getInt(8)));
                 }
             } catch (SQLException e) {
                 System.out.println(e);
@@ -188,7 +187,7 @@ public class TransactionDAO extends MyDAO {
                 ps.setInt(4, offset);
                 rs = ps.executeQuery();
                 while (rs.next()) {
-                    list.add(new Transaction(rs.getInt(1), rs.getString(2), rs.getDouble(3), rs.getBoolean(4), rs.getString(5), rs.getBoolean(6), rs.getTimestamp(7), rs.getTimestamp(8), rs.getInt(9)));
+                    list.add(new Transaction(rs.getInt(1), rs.getDouble(2), rs.getBoolean(3), rs.getString(4), rs.getBoolean(5), rs.getTimestamp(6), rs.getTimestamp(7), rs.getInt(8)));
                 }
             } catch (SQLException e) {
                 System.out.println(e);
@@ -209,7 +208,7 @@ public class TransactionDAO extends MyDAO {
                 ps.setInt(5, offset);
                 rs = ps.executeQuery();
                 while (rs.next()) {
-                    list.add(new Transaction(rs.getInt(1), rs.getString(2), rs.getDouble(3), rs.getBoolean(4), rs.getString(5), rs.getBoolean(6), rs.getTimestamp(7), rs.getTimestamp(8), rs.getInt(9)));
+                    list.add(new Transaction(rs.getInt(1), rs.getDouble(2), rs.getBoolean(3), rs.getString(4), rs.getBoolean(5), rs.getTimestamp(6), rs.getTimestamp(7), rs.getInt(8)));
                 }
             } catch (SQLException e) {
                 System.out.println(e);
@@ -237,7 +236,7 @@ public class TransactionDAO extends MyDAO {
                 ps.setInt(3, offset);
                 rs = ps.executeQuery();
                 while (rs.next()) {
-                    list.add(new Transaction(rs.getInt(1), rs.getString(2), rs.getDouble(3), rs.getBoolean(4), rs.getString(5), rs.getBoolean(6), rs.getTimestamp(7), rs.getTimestamp(8), rs.getInt(9)));
+                    list.add(new Transaction(rs.getInt(1), rs.getDouble(2), rs.getBoolean(3), rs.getString(4), rs.getBoolean(5), rs.getTimestamp(6), rs.getTimestamp(7), rs.getInt(8)));
                 }
             } catch (SQLException e) {
                 System.out.println(e);
@@ -257,7 +256,7 @@ public class TransactionDAO extends MyDAO {
                 ps.setInt(4, offset);
                 rs = ps.executeQuery();
                 while (rs.next()) {
-                    list.add(new Transaction(rs.getInt(1), rs.getString(2), rs.getDouble(3), rs.getBoolean(4), rs.getString(5), rs.getBoolean(6), rs.getTimestamp(7), rs.getTimestamp(8), rs.getInt(9)));
+                    list.add(new Transaction(rs.getInt(1), rs.getDouble(2), rs.getBoolean(3), rs.getString(4), rs.getBoolean(5), rs.getTimestamp(6), rs.getTimestamp(7), rs.getInt(8)));
                 }
             } catch (SQLException e) {
                 System.out.println(e);
@@ -278,25 +277,60 @@ public class TransactionDAO extends MyDAO {
             ps.setInt(5, x.getCreatedBy());
             ps.executeUpdate();
             ps.close();
-        } catch (Exception e) {
+        } catch (SQLException e) {
+            System.out.println(e);
+        }
+    }
+
+    public void insertNewTransactionAfterOrderSuccess(User sellerInfor, String oId, double sellerReceivedTrueMoney) {
+        // Câu truy vấn SELECT để kiểm tra xem đã tồn tại bản ghi và cột "detail" có thông tin liên quan tới oId tồn tại hay không
+        String selectSql = "SELECT * FROM `transaction` WHERE `detail` LIKE ?";
+
+        try {
+            // Thực hiện truy vấn SELECT
+            ps = con.prepareStatement(selectSql);
+            ps.setString(1, "%giao dịch trung gian số " + oId + "%");
+            rs = ps.executeQuery();
+
+            // Nếu không tìm thấy bản ghi đã tồn tại liên quan tới oId
+            if (!rs.next()) {
+                // Câu truy vấn INSERT để chèn bản ghi mới
+                String insertSql = "INSERT INTO `transaction` (`amount`, `type`, `detail`, `status`, `createdBy`) VALUES (?, ?, ?, ?, ?)";
+
+                // Thực hiện câu truy vấn INSERT
+                ps = con.prepareStatement(insertSql);
+                ps.setDouble(1, sellerReceivedTrueMoney); //số tiền người bán nhận được
+                ps.setBoolean(2, true); //giao dịch cộng tiền
+                ps.setString(3, "Nhận tiền giao dịch trung gian số " + oId);
+                ps.setInt(4, 1); //1 - đã xử lý
+                ps.setInt(5, sellerInfor.getUserId());
+                ps.executeUpdate();
+                ps.close();
+            }
+
+            // Đóng kết nối và các tài nguyên
+            rs.close();
+            ps.close();
+        } catch (SQLException e) {
             System.out.println(e);
         }
     }
 
     public static void main(String[] args) {
         TransactionDAO dao = new TransactionDAO();
-//        ArrayList<Payment> paymentList = dao.getAllPayment();
+//        ArrayList<Transaction> paymentList = dao.getAllTransaction();
 //        for (Transaction payment : paymentList) {
 //            System.out.println(payment);
 //        }
         UserDAO userdao = new UserDAO();
-        User account = userdao.login("user2", "0f73528d68d75f9ba15719a25e19b3881718e6a1");
+        User account = userdao.login("user1", "0f73528d68d75f9ba15719a25e19b3881718e6a1");
         System.out.println(account);
         ArrayList<Transaction> transactionHistory = dao.getUserTransactionHistoryByTypeOfTransaction("true", "1", 4, account);
         System.out.println(transactionHistory.isEmpty());
         for (Transaction payment : transactionHistory) {
             System.out.println(payment);
         }
-
+        
+        dao.insertNewTransactionAfterOrderSuccess(account, "15", 100);
     }
 }

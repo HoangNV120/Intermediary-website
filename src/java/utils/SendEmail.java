@@ -35,10 +35,10 @@ public class SendEmail {
         Session session = Session.getInstance(props, auth);
         String content = "";
 
-        if (subject.equals("Xác thực tài khoản tại hệ thống giao dịch trung gian GD77_G6")) {
-            content += "Chào mừng bạn đến với bước đầu tiên trong việc đăng ký thành một thành viên mới. Đầu tiên bạn cần kích hoạt tài khoản của mình. Vui lòng không chia sẻ mã này với bất kỳ ai.\n"
-                    + "Mã OTP của bạn là: ";
-        }
+//        if (subject.equals("Xác thực tài khoản tại hệ thống giao dịch trung gian GD77_G6")) {
+//            content += "Chào mừng bạn đến với bước đầu tiên trong việc đăng ký thành một thành viên mới. Đầu tiên bạn cần kích hoạt tài khoản của mình. Vui lòng không chia sẻ mã này với bất kỳ ai.\n"
+//                    + "Mã OTP của bạn là: ";
+//        }
         if (subject.equals("Xác thực tài khoản")) {
             content += "<div\n"
                     + "      style=\"\n"
@@ -65,13 +65,11 @@ public class SendEmail {
                     + "        <h1>" + otp + "</h1>\n"
                     + "      </div>\n"
                     + "      <small\n"
-                    + "        >Nếu bạn không yêu cầu mã, bạn có thể yên tâm bỏ qua email này.</small\n"
+                    + "        >Nếu bạn không yêu cầu mã, bạn có thể bỏ qua email này.</small\n"
                     + "      >\n"
                     + "    </div>";
         }
 
-        // nối content với otp được sinh ngẫu nhiên
-        content += otp;
         MimeMessage message = new MimeMessage(session);
         try {
             // Tạo đối tượng MimeMessage

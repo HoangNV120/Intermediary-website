@@ -21,7 +21,7 @@ public class Product {
     private double price;
     private double feeOnSuccess;
     private String contact;
-    private boolean isPurchased;
+    private boolean isPurchased; //added: 3/3/2024 -- kiểm tra xem đơn hàng đã được mua hay chưa  :1 - rồi, 0 - chưa
     private String type; //phân loại sản phẩm
     private boolean updateable;
     private String shareLink;
@@ -36,7 +36,8 @@ public class Product {
     public Product() {
     }
 
-    public Product(String id, String name, int isPrivate, double price, String contact, String type, int createdBy, int status) {
+
+    public Product(String id, String name,int status, int createdBy, String contact, int isPrivate, double price, String type ) {
         this.id = id;
         this.name = name;
         this.isPrivate = isPrivate;
@@ -47,8 +48,48 @@ public class Product {
         this.status = status;
     }
 
- 
+    public Product(String id, String name, String description, boolean feePayer, int isPrivate, double price, double feeOnSuccess, String contact, boolean isPurchased, String type, boolean updateable, String shareLink, boolean isDeleted, int createdBy, Timestamp createdAt, Timestamp updatedAt, Timestamp deletedAt) {
+        this.id = id;
+        this.name = name;
+        this.description = description;
+        this.feePayer = feePayer;
+        this.isPrivate = isPrivate;
+        this.price = price;
+        this.feeOnSuccess = feeOnSuccess;
+        this.contact = contact;
+        this.isPurchased = isPurchased;
+        this.type = type;
+        this.updateable = updateable;
+        this.shareLink = shareLink;
+        this.isDeleted = isDeleted;
+        this.createdBy = createdBy;
+        this.createdAt = createdAt;
+        this.updatedAt = updatedAt;
+        this.deletedAt = deletedAt;
+    }
 
+
+
+public Product(String id, String name, String description, boolean feePayer, int isPrivate, String hiddenField, double price, double feeOnSuccess, String contact, boolean isPurchased,String type, boolean updateable,String shareLink, boolean isDeleted, int createdBy, Timestamp createdAt, Timestamp updatedAt, Timestamp deletedAt) {
+        this.id = id;
+        this.name = name;
+        this.description = description;
+        this.feePayer = feePayer;
+        this.isPrivate = isPrivate;
+        this.hiddenField = hiddenField;
+        this.price = price;
+        this.feeOnSuccess = feeOnSuccess;
+        this.contact = contact;
+        this.isPurchased = isPurchased;
+        this.type = type;
+        this.updateable = updateable;
+        this.shareLink = shareLink;
+        this.isDeleted = isDeleted;
+        this.createdBy = createdBy;
+        this.createdAt = createdAt;
+        this.updatedAt = updatedAt;
+        this.deletedAt = deletedAt;
+    }
     
     
     public Product(String id, String name, String description, boolean feePayer, int isPrivate, String hiddenField, double price, String contact, String type, boolean isDeleted, int createdBy, Timestamp createdAt, Timestamp updatedAt, Timestamp deletedAt) {

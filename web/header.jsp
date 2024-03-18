@@ -6,6 +6,10 @@
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 
+<%@page import = "utils.UserWalletMap" %>
+<%@page import = "Model.User" %>
+<%@page import = "java.util.HashMap" %>
+
 <div class="header header-top d-flex bg-success">
     <div class="header-left">
         <div class="logo-home-page">
@@ -18,9 +22,16 @@
 
     <div class="header-right">
         <c:if test="${sessionScope.accountSession != null}">
+            <%
+                UserWalletMap userWalletMap = new UserWalletMap();
+//                HttpSession session = request.getSession();
+                User account = (User) session.getAttribute("account");
+                HashMap<String, Double> walletMap = userWalletMap.getUserWalletMap(account);//chứa key-value là username và account balance
+                double balance = walletMap.get(account.getUserName());
+            %>
             <div id="walletValue" class="wallet-info">
                 <!--                        <span class="wallet-label">Số  dư:</span>-->
-                <span class="wallet-amount"><b>${sessionScope.account.wallet}VNĐ</b></span> 
+                <span class="wallet-amount"><b id="account-balance"><%=balance%></b><b>VNĐ</b></span> 
             </div>
             <div>
                 <i style="font-size: 22px;" class="fa-regular fa-bell mx-3" onclick=""></i>
@@ -46,6 +57,33 @@
 
 <!--đã đăng nhập  - user / admin --> 
 <c:if test="${sessionScope.account != null}">
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            let amountStr = document.getElementById('account-balance').innerHTML;
+            console.log('your account balance: ' + amountStr);
+
+            //tách phần thập phân, chỉ lấy phần nguyên
+            let integerPart = amountStr.split('.')[0];
+
+            // Đảo ngược chuỗi
+            let reversedStr = integerPart.split('').reverse().join('');
+
+            // Thêm dấu phẩy vào phía sau 1 số nếu số index của số đó là bội số của 3
+            let formattedStr = '';
+            for (let i = 0; i < reversedStr.length; i++) {
+                if (i > 0 && i % 3 === 0) {
+                    formattedStr += ',';
+                }
+                formattedStr += reversedStr[i];
+            }
+
+            // Reverse the string back and add the decimal part
+            let finalStr = formattedStr.split('').reverse().join('') + '.' + amountStr.split('.')[1];
+            document.getElementById("account-balance").innerHTML = finalStr;
+            console.log("Chuôi số sau khi được format theo VNĐ: " + finalStr);
+        });
+
+    </script>
     <!--thằng 1 làm admin--> 
     <c:if test="${sessionScope.accountSession == 1}">
         <nav class="navbar navbar-expand-md navbar-dark bg-dark" aria-label="Fourth navbar example">
@@ -111,29 +149,29 @@
                         <li class="nav-item">
                             <a class="nav-link" aria-current="page" href="PublicMarket.jsp">Chợ công khai</a>
                         </li>
-                            <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Giao Dịch</a>
-                                <ul class="dropdown-menu">
-                                    <li><a class="dropdown-item" href="MyPurchaseOrder.jsp">Đơn mua của tôi</a></li>
-                                    <li><a class="dropdown-item" href="sell">Đơn bán của tôi</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Giao Dịch</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="MyPurchaseOrder.jsp">Đơn mua của tôi</a></li>
+                                <li><a class="dropdown-item" href="sell">Đơn bán của tôi</a></li>
 
-                                </ul>
-                            </li>
+                            </ul>
+                        </li>
 
-                            <li class="nav-item">
-                                <a class="nav-link" aria-current="page" href="TransactionManagement.jsp">Quản lý giao dịch</a>
-                            </li>
-<!--                            <li class="nav-item">
-                                <a class="nav-link" href="UserManagement.jsp">Quản lý tài khoản</a>
-                            </li> -->
-                            <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Thanh Toán</a>
-                                <ul class="dropdown-menu">
-                                    <li><a class="dropdown-item" href="Deposit.jsp">Nạp Tiền</a></li>
-                                    <li><a class="dropdown-item" href="#">Yêu Cầu Rút Tiền</a></li>
+                        <li class="nav-item">
+                            <a class="nav-link" aria-current="page" href="TransactionManagement.jsp">Quản lý giao dịch</a>
+                        </li>
+                        <!--                            <li class="nav-item">
+                                                        <a class="nav-link" href="UserManagement.jsp">Quản lý tài khoản</a>
+                                                    </li> -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Thanh Toán</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Nạp Tiền</a></li>
+                                <li><a class="dropdown-item" href="#">Yêu Cầu Rút Tiền</a></li>
 
-                                </ul>
-                            </li>
+                            </ul>
+                        </li>
                     </ul>
 
                 </div>

@@ -14,6 +14,17 @@ import java.util.ArrayList;
  */
 public class CorrespondDAO extends MyDAO{
     ArrayList<Correspond> list = new ArrayList<>();
+    
+    public void deleteAnRecordOfCorrespondByOrderId(String orderId){
+        xSql = "DELETE FROM Correspond WHERE oId = ?";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setString(1, orderId);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println(e);
+        }
+    }
  
     public ArrayList<Correspond> getAllCorrespond() {
         xSql = "select * from `Correspond`";
