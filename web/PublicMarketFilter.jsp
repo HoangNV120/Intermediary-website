@@ -153,7 +153,7 @@
                 console.log(pid);
                 jQuery.ajax({
                     url: 'productdetail',
-                    type: 'GET',
+                    type: 'POST',
                     data: {
                         pid: pid
                     },

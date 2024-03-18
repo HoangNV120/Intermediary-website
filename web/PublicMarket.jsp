@@ -218,11 +218,6 @@
             User accountSession = (User) session.getAttribute("account");
             %>
                 
-              
-                
-                
-                
-
                                 try {
                                     let productNotEnoughId = '<%=productNotEnoughId%>';
                                     let productProcessedId = '<%=productProcessedId%>';
@@ -442,7 +437,7 @@
                                     let pid = jQuery(this).val();
                                     jQuery.ajax({
                                         url: 'productdetail',
-                                        type: 'GET',
+                                        type: 'POST',
                                         data: {
                                             pid: pid
                                         },
