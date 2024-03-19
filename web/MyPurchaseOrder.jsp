@@ -201,6 +201,7 @@
                     confirmOrder();
                 });
 
+                //Xác nhận đơn hàng bằng cách click vào button "Xác nhận" ở trang MyPurchasedOrder.jsp
                 function confirmOrder() {
                     if (productIdGlobal !== null && sellerReceivedTrueMoneyGlobal !== null) {
                         $.ajax({

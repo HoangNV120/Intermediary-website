@@ -54,55 +54,17 @@
                             <th scope="col" >Phương thức liên hệ</th>
                             <th scope="col">Công khai/Riêng tư</th>
                             <th scope="col" >Giá tiền</th>
+                            <th scope="col" >Bên chịu phí</th>                 
                             <th scope="col" >Loại sản phẩm</th>                 
                             <th scope="col" >Hành động</th>          
                         </tr>
                     </thead>
                     <tbody id="tablebody">
-                        <!--                        <tr>
-                                                    <td></td>
-                                                    <td></td>
-                                                    <td></td>
-                                                    <td></td>
-                                                    <td></td>
-                                                    <td></td>
-                                                    <td></td>
-                                                    <td></td>
-                                                    <td></td>                
-                                                </tr>                    -->
-                    <%--<c:forEach items="${order}" let="o">--%>
-                    <!--                        <tr>
-                                                <td>${o.id}</td>
-                                                <td>${o.name}</td>
-                                                <td>${o.status}</td>
-                                                <td>${o.createdBy}</td>
-                                                <td>${o.contact}</td>
-                                                <td>${o.isPrivate}</td>
-                                                <td>${o.price}</td>
-                                                <td>${o.type}</td>
-                                                <td>
-                                                    <div class="d-flex justify-content-center">
-                                                        <button class="btn btn-success btn-circle mx-2 " data-bs-toggle="modal" data-bs-target="#detailModal">
-                                                            <i class="fas fa-eye"></i>
-                                                        </button>
-                                                        <button class="btn btn-dark btn-circle mx-2 " data-bs-toggle="modal" data-bs-target="#historyModal">
-                                                            <i class="fas fa-history"></i>
-                                                        </button>
-                                                    </div>
-                                                </td>
-                                            </tr>-->
-                    <%--</c:forEach>--%>
+        
                 </tbody>
             </table>
         </div>
 
-        <!--        <nav class="mt-4 "id="nav-pagination" style="" >
-                    <ul class="pagination justify-content-center">
-                        <li class="page-item"><a id="preButton" class="page-link " onclick=""><</a></li>
-                        <li class="page-item"><a id="currentPage"class="page-link point">2</a></li>
-                        <li class="page-item"><a id="nextButton" class="page-link point" onclick="Load()">></a></li>
-                    </ul>
-                </nav>-->
         <nav class="mt-4" id="nav-pagination">
             <!--mặc định là để display none cho pagination vì lúc này chưa hiển thị bản ghi-->
             <ul class="pagination justify-content-center">
@@ -270,13 +232,13 @@
                     $('#publicButton').removeClass('btn-success').addClass('btn-secondary');
                 }
             }
-
+            let benChiuPhi;
             $('#addNewProduct').click(function () {
                 let name = $('#name').val();
                 console.log('Name: ' + name);
                 let price = $('#price').val();
                 console.log('price: ' + price);
-                let benChiuPhi;
+               
                 if ($('#buttonBenBan').hasClass('btn-success')) {
                     benChiuPhi = $('#buttonBenBan').val();
                     console.log('benChiuPhi: ' + benChiuPhi);

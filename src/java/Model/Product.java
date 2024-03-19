@@ -37,13 +37,16 @@ public class Product {
     }
 
 
-    public Product(String id, String name,int status, int createdBy, String contact, int isPrivate, double price, String type ) {
+    public Product(String id, String name, String description, int status, int createdBy, String hiddenField, String contact, int isPrivate, double price, boolean feePayer, String type ) {
         this.id = id;
         this.name = name;
+        this.description = description;
         this.isPrivate = isPrivate;
+        this.hiddenField = hiddenField;
         this.price = price;
         this.contact = contact;
         this.type = type;
+        this.feePayer = feePayer;
         this.createdBy = createdBy;
         this.status = status;
     }

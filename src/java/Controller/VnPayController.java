@@ -62,7 +62,7 @@ public class VnPayController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        response.sendRedirect("HomePage.jsp");
+        request.getRequestDispatcher("Deposit.jsp").forward(request, response);
     }
 
     /**
