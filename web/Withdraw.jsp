@@ -157,10 +157,10 @@
         ></script>
         <script>
             function formatCurrency(input) {
-                // Xóa tất cả các dấu chấm trước khi định dạng
+                // Xóa tất cả các dấu phẩy trước khi định dạng
                 let value = input.value.replace(/\,/g, '');
 
-                // Định dạng lại số tiền thành chuỗi có dấu chấm phân cách hàng nghìn
+                // Định dạng lại số tiền thành chuỗi có dấu phẩy phân cách hàng nghìn
                 value = value.replace(/\D/g, "").replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 
                 // Gán giá trị đã định dạng trở lại vào trường input

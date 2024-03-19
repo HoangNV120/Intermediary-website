@@ -164,8 +164,6 @@
             }
             ;
 
-
-
             function initializePagination(data) {
                 $('#pagination-container').pagination({
                     dataSource: data,
