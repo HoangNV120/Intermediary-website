@@ -99,9 +99,9 @@
             %>
 
                 document.addEventListener("DOMContentLoaded", function () {
-                    sendAjaxRequest();
+                    sendAjaxRequest();//gửi thông tin tạo đơn trung gian
                 });
-
+                
                 function sendAjaxRequest() {
                     $.ajax({
                         url: 'ordercreated',

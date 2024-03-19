@@ -10,7 +10,7 @@
         <meta name="description" content="Free Bulma Login Template, part of Awesome Bulma Templates" />
         <meta name="keywords" content="bulma, login, page, website, template, free, awesome" />
         <link rel="canonical" href="https://aldi.github.io/bulma-login-template/" />
-        <title>QUÊN MẬT KHẨU</title>
+        <title>Xác thực email</title>
         <link href="https://fonts.googleapis.com/css?family=Quicksand" rel="stylesheet" />
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.0/css/bulma.min.css" />
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma-social@1/bin/bulma-social.min.css" />

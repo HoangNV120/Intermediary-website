@@ -85,12 +85,14 @@
                 });
 
             <% 
+                //được gửi từ IntermediateOrderInformation.jsp trong trường hợp user không xác nhận trước đó => Vào trang MyPurchasedOrder.jsp để xác nhận
                     String sellerReceivedTrueMoney = (String) session.getAttribute("sellerTrueMoney");
                     String productId = (String) session.getAttribute("productId");
             %>
                 let sellerReceivedTrueMoneyGlobal = <%=sellerReceivedTrueMoney%>;
                 let productIdGlobal = <%=productId%>;
-
+                console.log("sellerTrueMoney: "+sellerReceivedTrueMoneyGlobal);
+                console.log("productId: "+productIdGlobal);
 //                Trường hợp dữ liệu trên ở session == null => tức là không có thông tin bắt nguồn từ trang "Thông tin đơn trung gian" - "IntermediateOrderInformation.jsp"
 //                Thì phải lấy dữ liệu trực tiếp từ trang này (MyPurchaseOrder.jsp) để gửi ajax 
                 if (sellerReceivedTrueMoneyGlobal === null || productIdGlobal === null) {
@@ -199,6 +201,7 @@
                     confirmOrder();
                 });
 
+                //Xác nhận đơn hàng bằng cách click vào button "Xác nhận" ở trang MyPurchasedOrder.jsp
                 function confirmOrder() {
                     if (productIdGlobal !== null && sellerReceivedTrueMoneyGlobal !== null) {
                         $.ajax({
@@ -210,6 +213,7 @@
                             },
                             success: function (response) {
                                 console.log("Ajax updating order status and seller wallet successfully!");
+//                                search();
                             },
                             error: function () {
                                 console.log("Error in updating order status");
