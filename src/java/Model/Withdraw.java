@@ -18,6 +18,25 @@ public class Withdraw {
     private boolean isCancelled;
     private Timestamp createdAt, updatedAt;
 
+    public Withdraw() {
+    }
+
+    public Withdraw(int id, int status, int createdBy, double withdrawAmount, String bankAccountName, String bankAccountNumber, String bankName, String response, boolean isCancelled, Timestamp createdAt, Timestamp updatedAt) {
+        this.id = id;
+        this.status = status;
+        this.createdBy = createdBy;
+        this.withdrawAmount = withdrawAmount;
+        this.bankAccountName = bankAccountName;
+        this.bankAccountNumber = bankAccountNumber;
+        this.bankName = bankName;
+        this.response = response;
+        this.isCancelled = isCancelled;
+        this.createdAt = createdAt;
+        this.updatedAt = updatedAt;
+    }
+    
+   
+    
     public int getId() {
         return id;
     }
@@ -106,4 +125,10 @@ public class Withdraw {
         this.updatedAt = updatedAt;
     }
 
+    @Override
+    public String toString() {
+        return "Withdraw{" + "id=" + id + ", status=" + status + ", createdBy=" + createdBy + ", withdrawAmount=" + withdrawAmount + ", bankAccountName=" + bankAccountName + ", bankAccountNumber=" + bankAccountNumber + ", bankName=" + bankName + ", response=" + response + ", isCancelled=" + isCancelled + ", createdAt=" + createdAt + ", updatedAt=" + updatedAt + '}';
+    }
+
+    
 }

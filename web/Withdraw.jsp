@@ -1,3 +1,4 @@
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html lang="en">
@@ -50,43 +51,43 @@
                                     </div>
                                 </div>
                                 <div class="card-body">
-                                    
-<!--                                    <form action="vnpay" id="frmCreateOrder" method="post">
-                                        <div class="position-relative row form-group">
-                                            <div class="form-label-horizontal col-md-3">
-                                                <label><b>Phương thức nạp tiền: </b></label>
-                                            </div>
-                                            <div class="col-md-9">
-                                                <button type="button" class="form-control btn btn-success active">Cổng thanh toán (phát sinh thêm phí dịch vụ nếu cần)</button>
-                                            </div>
-                                        </div>
-                                        <div class="position-relative row form-group">
-                                            <div class="form-label-horizontal col-md-3">
-                                                <label for="amount"><b>Số tiền (VND): </b></label>
-                                            </div>
-                                            <div class="col-md-9">
-                                                <input id="amount" class="form-control"  data-val="true" data-val-number="Trường này bắt buộc phải là số" data-val-required="Bạn chưa nhập trường này" max="100000000" min="1" name="amount" type="text" value="">
-                                            </div>
-                                        </div>
-                                        <div class="position-relative row form-group">
-                                            <div class="form-label-horizontal col-md-3">
-                                                <label for="description"><b>Mô tả: </b></label>
-                                            </div>
-                                            <div class="col-md-9">
-                                                <textarea id="description" name="description" class="form-control" style="height: 200px"></textarea>
-                                            </div>
-                                        </div>
-                                        <button class="position-relative btn btn-success d-flex mx-auto">Xác nhận</button>
-                                    </form>-->
-                                </div>
+                                    <table class="table table-responsive table-bordered table-hover">
+                                        <thead class="text-center">
+                                            <tr>
+                                                <th scope="col" >Mã Yêu cầu</th>
+                                                <th scope="col" >Trạng thái xử lý</th>
+                                                <th scope="col" >Số tiền rút</th>`
+                                                <th scope="col" >Số tài khoản</th>
+                                                <th scope="col">Chủ tài khoản</th>
+                                                <th scope="col" >Tên ngân hàng</th>
+                                                <th scope="col" >Phản hồi</th>
+                                                <th scope="col" >Thời gian tạo</th>                 
+                                                <th scope="col" >Cập nhật cuối</th>          
+                                            </tr>
+                                        </thead>
+                                        <tbody id="tablebody">
+                                        <c:forEach items="${withdrawList}" var="x">
+                                            <tr>
+                                                <td>${x.id}</td>
+                                                <td>${x.status}</td>
+                                                <td>${x.withdrawAmount}</td>
+                                                <td>${x.bankAccountNumber}</td>
+                                                <td>${x.bankAccountName}</td>
+                                                <td>${x.bankName}</td>
+                                                <td>${x.response}</td>
+                                                <td>${x.createdAt}</td>
+                                                <td>${x.updatedAt}</td>
+                                            </tr>
+                                        </c:forEach>
+                                    </tbody>
+                                </table>
                             </div>
-                        </div>         
-                    </div>
+                        </div>
+                    </div>         
                 </div>
             </div>
+        </div>
         <jsp:include page="footer.jsp"></jsp:include>
-
-    </div>
 
     <link href="https://pay.vnpay.vn/lib/vnpay/vnpay.css" rel="stylesheet" />
     <script src="https://pay.vnpay.vn/lib/vnpay/vnpay.min.js"></script>
@@ -96,29 +97,7 @@
         crossorigin="anonymous"
     ></script>
     <script type="text/javascript">
-        $("#frmCreateOrder").submit(function () {
-            var postData = $("#frmCreateOrder").serialize();
-            var submitUrl = $("#frmCreateOrder").attr("action");
-            $.ajax({
-                type: "POST",
-                url: submitUrl,
-                data: postData,
-                dataType: 'JSON',
-                success: function (x) {
-                    if (x.code === '00') {
-                        if (window.vnpay) {
-                            vnpay.open({width: 768, height: 600, url: x.data});
-                        } else {
-                            location.href = x.data;
-                        }
-                        return false;
-                    } else {
-                        alert(x.Message);
-                    }
-                }
-            });
-            return false;
-        });
+
     </script>       
 </body>
 </html>

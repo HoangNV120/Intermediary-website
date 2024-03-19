@@ -168,7 +168,7 @@
                             <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Thanh Toán</a>
                             <ul class="dropdown-menu">
                                 <li><a class="dropdown-item" href="#">Nạp Tiền</a></li>
-                                <li><a class="dropdown-item" href="Withdraw.jsp">Yêu Cầu Rút Tiền</a></li>
+                                <li><a class="dropdown-item" href="withdraw">Yêu Cầu Rút Tiền</a></li>
 
                             </ul>
                         </li>
