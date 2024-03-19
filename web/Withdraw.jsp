@@ -46,7 +46,7 @@
                                             <h3>Yêu cầu Rút Tiền</h3>
                                         </div>
                                         <div class="col-md-3">
-                                            <button class="btn btn-outline-success">Tạo yêu cầu rút tiền mới</button>
+                                            <button class="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#request">Tạo yêu cầu rút tiền mới</button>
                                         </div>
                                     </div>
                                 </div>
@@ -88,16 +88,84 @@
             </div>
         </div>
         <jsp:include page="footer.jsp"></jsp:include>
+        <!--Modal cho việc yêu cầu rút tiền-->
+        <div id="request" class="modal" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Yêu cầu rút tiền</h5>
+                    </div>
+                    <div class="modal-body">
+                        <div autocomplete="off">
+                            <div class="position-relative row form-group">
+                                <div class="form-label-horizontal col-md-4">
+                                    <label >
+                                        <p>Số tiền rút (*) </p>
+                                    </label>
+                                </div>
+                                <div class="col-md-8">
+                                    <input id="withdrawAmountInput" type="text" class="form-control" value="" oninput="formatCurrency(this)">
+                                    <div></div>
+                                </div>
+                            </div>
+                            <div class="position-relative row form-group">
+                                <div class="form-label-horizontal col-md-4">
+                                    <label >
+                                        <p>Số tài khoản (*) </p>
+                                    </label>
+                                </div>
+                                <div class="col-md-8">
+                                    <input type="text" class="form-control" value="" >
+                                </div>
+                            </div>
+                            <div class="position-relative row form-group">
+                                <div class="form-label-horizontal col-md-4">
+                                    <label >
+                                        <p>Chủ tài khoản (*) </p>
+                                    </label>
+                                </div>
+                                <div class="col-md-8">
+                                    <input type="text" class="form-control" value="" >
+                                </div>
+                            </div>
+                            <div class="position-relative row form-group">
+                                <div class="form-label-horizontal col-md-4">
+                                    <label >
+                                        <p>Tên ngân hàng (*) </p>
+                                    </label>
+                                </div>
+                                <div class="col-md-8">
+                                    <input type="text" class="form-control" value="" placeholder="Ex: MBBank(MB), VietcomBank(VCB)">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                        <button type="button" class="btn btn-success" >Xác nhận</button>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-    <link href="https://pay.vnpay.vn/lib/vnpay/vnpay.css" rel="stylesheet" />
-    <script src="https://pay.vnpay.vn/lib/vnpay/vnpay.min.js"></script>
-    <script
-        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
-        crossorigin="anonymous"
-    ></script>
-    <script type="text/javascript">
+        <link href="https://pay.vnpay.vn/lib/vnpay/vnpay.css" rel="stylesheet" />
+        <script src="https://pay.vnpay.vn/lib/vnpay/vnpay.min.js"></script>
+        <script
+            src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+            crossorigin="anonymous"
+        ></script>
+        <script>
+            function formatCurrency(input) {
+                // Xóa tất cả các dấu chấm trước khi định dạng
+                let value = input.value.replace(/\,/g, '');
 
-    </script>       
-</body>
+                // Định dạng lại số tiền thành chuỗi có dấu chấm phân cách hàng nghìn
+                value = value.replace(/\D/g, "").replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+
+                // Gán giá trị đã định dạng trở lại vào trường input
+                input.value = value;
+            }
+        </script>       
+    </body>
 </html>
