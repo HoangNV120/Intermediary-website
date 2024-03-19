@@ -349,7 +349,7 @@ public class ProductDAO extends MyDAO {
         return list;
 
     }
-        
+
     public void insertNewProduct2(String name, String description, String benChiuPhi, String isPrivate, String hiddenField, double price, double feeTrungGian, String contact, boolean isPurchased, String type, boolean updateable, boolean isDeleted, int createdby) {
         String newSqlStatement = "INSERT INTO `Product` (`id`, `name`, `description`, `feePayer`, `isPrivate`, `hiddenField`, `price`, `feeOnSuccess`, `contact`, `isPurchased`,`type`, `updateable`,`isDeleted`, `createdBy`) "
                 + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
@@ -362,15 +362,14 @@ public class ProductDAO extends MyDAO {
             ps.setString(1, pId);
             ps.setString(2, name);
             ps.setString(3, description);
-            
-            if(benChiuPhi.equals("1")){
+            if (benChiuPhi.equals("1")) {
                 ps.setBoolean(4, true);
-            }else{
+            } else if (benChiuPhi.equals("0")) {
                 ps.setBoolean(4, false);
             }
-            if(isPrivate.equals("1")){
+            if (isPrivate.equals("1")) {
                 ps.setString(5, "1");
-            }else{
+            } else if(isPrivate.equals("0")) {
                 ps.setString(5, "0");
             }
             ps.setString(6, hiddenField);
@@ -402,13 +401,14 @@ public class ProductDAO extends MyDAO {
         //ví dụ: page hiện tại - page 1 => offset = 0 (bỏ qua 0 bản ghi đầu tiên) => hiển thị 10 bản ghi đầu ở page 1
         //       page hiện tại - page 2 => offset = 10 (bỏ qua 10 bản ghi đầu tiên) => hiển thị 10 bản ghi tiếp theo ở page 2 (tính từ bản ghi thứ 11)
 
-        xSql = "SELECT p.id, p.name, \n"
-                + "       CASE WHEN o.status IS NOT NULL THEN o.status ELSE NULL END AS orderStatus, \n"
+        xSql = "SELECT COALESCE(o.id, ''), p.name, p.description,\n"
+                + "       CASE WHEN o.status IS NOT NULL THEN o.status ELSE 1 END AS orderStatus, \n"
                 + "       CASE WHEN o.createdBy IS NOT NULL THEN o.createdBy ELSE NULL END AS orderCreatedBy, \n"
-                + "       p.contact, p.isPrivate, p.price, p.type\n"
+                + "       p.hiddenField, p.contact, p.isPrivate, p.price,p.feePayer, p.type\n"
                 + "FROM Product p\n"
+                + "LEFT JOIN Correspond c ON c.pId = p.id\n"
+                + "LEFT JOIN `Order` o ON o.id = c.oId\n"
                 + "LEFT JOIN `User` u ON u.id = p.createdBy\n"
-                + "LEFT JOIN `Order` o ON u.id = o.createdBy\n"
                 + "WHERE p.createdBy = ?\n"
                 + "LIMIT ? OFFSET ?";
 
@@ -419,7 +419,7 @@ public class ProductDAO extends MyDAO {
             ps.setInt(3, offset);
             rs = ps.executeQuery();
             while (rs.next()) {
-                list.add(new Product(rs.getString(1), rs.getString(2), rs.getInt(3), rs.getInt(4), rs.getString(5), rs.getInt(6), rs.getDouble(7), rs.getString(8)));
+                list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getInt(4), rs.getInt(5), rs.getString(6),rs.getString(7), rs.getInt(8), rs.getDouble(9), rs.getBoolean(10), rs.getString(11)));
             }
         } catch (Exception e) {
             System.out.println("error when query sell order: " + e);
@@ -435,8 +435,8 @@ public class ProductDAO extends MyDAO {
 //        ArrayList<Product> pdList = dao.getAllProductBySpecificType("Tài khoản", user);
 //        ArrayList<Product> pdList = dao.getAllProduct();
 //        System.out.println(pdList);
-         ArrayList<Product> pdList = dao.getAllProductBySearching("z", "50", "150", "Tài khoản");
-//        ArrayList<Product> l = dao.getAllSell(3, "1", 10);
+//         ArrayList<Product> pdList = dao.getAllProductBySearching("z", "50", "150", "Tài khoản");
+        ArrayList<Product> pdList = dao.getAllSell(1, "1", 100);
         for (Product product : pdList) {
             System.out.println(product);
         }

@@ -5,7 +5,10 @@
 --%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
-<% String productType = request.getParameter("productType");%>
+<%@page import = "Model.User" %>
+<% String productType = request.getParameter("productType");
+    User accountSession = (User) session.getAttribute("account");
+%>
 <!DOCTYPE html>
 <html>
     <head>
@@ -369,8 +372,14 @@
                 }
 
                 jQuery(document).on('click', '#confirm-information-ok' + productId, function () {
-                    window.location.href = "IntermediateOrderInformation.jsp?productId=" + productId + "&benChiuPhi=" + benChiuPhi + "&totalPriceBuyer=" + totalNeededPrice + "&sellerReceivedTrueMoney=" + totalPriceSeller;
-                });
+                                        <%
+                                    if(accountSession == null){
+                                        %>
+                                                window.location.href = "login";
+                                        <%}%>
+        
+                                    window.location.href = "IntermediateOrderInformation.jsp?productId=" + productId + "&benChiuPhi=" + benChiuPhi + "&totalPriceBuyer=" + totalNeededPrice + "&sellerReceivedTrueMoney=" + totalPriceSeller;
+                                    });
             }
 
         </script>
