@@ -74,6 +74,13 @@ public class NewProductController extends HttpServlet {
         double priceDouble = Double.parseDouble(price);
         String benChiuPhi = request.getParameter("benChiuPhi");
         System.out.println("benchiuphi: " + benChiuPhi);
+        boolean benchiuphiBoolean = true;
+//        if("1".equals(benChiuPhi)){
+//            benchiuphiBoolean = true;
+//        }
+        if("0".equals(benChiuPhi)){
+            benchiuphiBoolean = false;
+        }
         String intype = request.getParameter("type");
         System.out.println("type: " + intype);
         String description = request.getParameter("description");
@@ -107,7 +114,7 @@ public class NewProductController extends HttpServlet {
         boolean isPurchased = false;
         boolean updateable = true;
         boolean isDeleted = false;
-        productdao.insertNewProduct2(name, description, benChiuPhi, isPrivate, hiddenField, priceDouble, feeTrungGian, contact, isPurchased, type, updateable, isDeleted, createdby);
+        productdao.insertNewProduct2(name, description, benchiuphiBoolean, isPrivate, hiddenField, priceDouble, feeTrungGian, contact, isPurchased, type, updateable, isDeleted, createdby);
 
     }
 

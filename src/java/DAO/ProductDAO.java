@@ -515,7 +515,7 @@ public class ProductDAO extends MyDAO {
 
     }
 
-    public void insertNewProduct2(String name, String description, String benChiuPhi, String isPrivate, String hiddenField, double price, double feeTrungGian, String contact, boolean isPurchased, String type, boolean updateable, boolean isDeleted, int createdby) {
+    public void insertNewProduct2(String name, String description, boolean benChiuPhi, String isPrivate, String hiddenField, double price, double feeTrungGian, String contact, boolean isPurchased, String type, boolean updateable, boolean isDeleted, int createdby) {
         String newSqlStatement = "INSERT INTO `Product` (`id`, `name`, `description`, `feePayer`, `isPrivate`, `hiddenField`, `price`, `feeOnSuccess`, `contact`, `isPurchased`,`type`, `updateable`,`isDeleted`, `createdBy`) "
                 + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
         try {
@@ -527,14 +527,16 @@ public class ProductDAO extends MyDAO {
             ps.setString(1, pId);
             ps.setString(2, name);
             ps.setString(3, description);
-            if (benChiuPhi.equals("1")) {
-                ps.setBoolean(4, true);
-            } else if (benChiuPhi.equals("0")) {
-                ps.setBoolean(4, false);
-            }
+
+//            if (benChiuPhi.equals("1")) {
+//                ps.setBoolean(4, true);
+//            } else if (benChiuPhi.equals("0")) {
+//                ps.setBoolean(4, true);
+//            }
+            ps.setBoolean(4, benChiuPhi);
             if (isPrivate.equals("1")) {
                 ps.setString(5, "1");
-            } else if (isPrivate.equals("0")) {
+            } else if(isPrivate.equals("0")) {
                 ps.setString(5, "0");
             }
             ps.setString(6, hiddenField);
@@ -566,10 +568,10 @@ public class ProductDAO extends MyDAO {
         //ví dụ: page hiện tại - page 1 => offset = 0 (bỏ qua 0 bản ghi đầu tiên) => hiển thị 10 bản ghi đầu ở page 1
         //       page hiện tại - page 2 => offset = 10 (bỏ qua 10 bản ghi đầu tiên) => hiển thị 10 bản ghi tiếp theo ở page 2 (tính từ bản ghi thứ 11)
 
-        xSql = "SELECT p.id, p.name, p.description,\n"
+        xSql = "SELECT COALESCE(o.id, ''), p.name, \n"
                 + "       CASE WHEN o.status IS NOT NULL THEN o.status ELSE 1 END AS orderStatus, \n"
                 + "       CASE WHEN o.createdBy IS NOT NULL THEN o.createdBy ELSE NULL END AS orderCreatedBy, \n"
-                + "       p.hiddenField, p.contact, p.isPrivate, p.price,p.feePayer, p.type, p.createdBy, COALESCE(o.id, '')\n"
+                + "       p.contact, p.isPrivate, p.price,p.feePayer, p.type\n"
                 + "FROM Product p\n"
                 + "LEFT JOIN Correspond c ON c.pId = p.id\n"
                 + "LEFT JOIN `Order` o ON o.id = c.oId\n"
@@ -584,7 +586,7 @@ public class ProductDAO extends MyDAO {
             ps.setInt(3, offset);
             rs = ps.executeQuery();
             while (rs.next()) {
-                list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getInt(4), rs.getInt(5), rs.getString(6), rs.getString(7), rs.getInt(8), rs.getDouble(9), rs.getBoolean(10), rs.getString(11), rs.getInt(12), rs.getString(13)));
+                list.add(new Product(rs.getString(1), rs.getString(2), rs.getInt(3), rs.getInt(4), rs.getString(5), rs.getInt(6), rs.getDouble(7), rs.getBoolean(8), rs.getString(9)));
             }
         } catch (Exception e) {
             System.out.println("error when query sell order: " + e);

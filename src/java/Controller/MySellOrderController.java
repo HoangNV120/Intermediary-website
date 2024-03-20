@@ -69,31 +69,24 @@ public class MySellOrderController extends HttpServlet {
         ArrayList<Product> pdList;
         ProductDAO dao = new ProductDAO();
         HttpSession session = request.getSession();
-        UserDAO userDao = new UserDAO();
-        //lấy ra token của người đang đăng nhập
-        String jwtLoggedInUser = (String) session.getAttribute("jwt");
-        UserTokenMap mapToken = UserTokenMap.getInstance();
-
-        String usernameBuyer = mapToken.getUsernameByToken(jwtLoggedInUser);
-        //không dựa vào attribute "account" ở session mà dựa vào token của người dùng để kiểm tra đó là người dùng nào
-        User userAccount = userDao.getUserByUsername(usernameBuyer);
-
+        User user = (User) session.getAttribute("account");
         int recordsPerPage = 10;
         String currentPage = request.getParameter("currentPage");
         System.out.println("currentPage: " + currentPage);
-        pdList = dao.getAllSell(userAccount.getUserId(), currentPage, recordsPerPage);
+        pdList = dao.getAllSell(user.getUserId(), currentPage, recordsPerPage);
+//        request.setAttribute("order", pdList);
+//        request.getRequestDispatcher("MySellOrder.jsp").forward(request, response);
 
+//        User userAccount = (User) session.getAttribute("account");
+//
+//        orderList = dao.getSellOrder(userAccount, currentPage, recordsPerPage);
         StringBuilder htmlBuilder = new StringBuilder();
 
         for (Product p : pdList) {
             htmlBuilder.append("<tr>");
-            if (!"".equals(p.getOrderId())) {
-                htmlBuilder.append("<td>").append(p.getOrderId()).append("</td>");
-            }
-            if ("".equals(p.getOrderId())) {
-                htmlBuilder.append("<td>Không</td>");
-            }
+            htmlBuilder.append("<td>").append(p.getId()).append("</td>");
             htmlBuilder.append("<td>").append(p.getName()).append("</td>");
+            System.out.println("p.Status: " + p.getStatus());
             if (p.getStatus() == 1) {
                 htmlBuilder.append("<td>Sẵn sàng giao dịch</td>");
             }
@@ -104,10 +97,10 @@ public class MySellOrderController extends HttpServlet {
                 htmlBuilder.append("<td>Hoàn tất</td>");
             }
             UserDAO userdao = new UserDAO();
-            if (p.getOrderCreatedBy() == 0) {
-                htmlBuilder.append("<td>Không</td>"); //người mua
+            if (p.getCreatedBy() == 0) {
+                htmlBuilder.append("<td></td>"); //người mua
             } else {
-                User u = userdao.getUserbyId(p.getOrderCreatedBy());
+                User u = userdao.getUserbyId(p.getCreatedBy());
                 htmlBuilder.append("<td>").append(u.getUserName()).append("</td>"); //người mua
 
                 System.out.println("p. (o.createdBy): " + p.getOrderCreatedBy());
