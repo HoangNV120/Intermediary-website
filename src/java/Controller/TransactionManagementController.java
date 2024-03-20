@@ -95,7 +95,7 @@ public class TransactionManagementController extends HttpServlet {
                 htmlBuilder.append("    <td>Đã xử lý</td>\n");
             }
 
-//            htmlBuilder.append("    <td>").append(anUser.getFullName()).append("</td>\n")
+            htmlBuilder.append("    <td>").append(anUser.getFullName()).append("</td>\n");
                     htmlBuilder.append("    <td>").append(o.getCreatedAt()).append("</td>\n")
                     .append("    <td>").append(o.getUpdatedAt()).append("</td>\n");
             //                        .append("    <td><a class=\"text-decoration-none\" href=\"#\">Chi tiết</a></td>\n")
@@ -125,7 +125,7 @@ public class TransactionManagementController extends HttpServlet {
                     htmlBuilder.append("    <div>Trạng thái xử lý: Đã xử lý</div>\n");
                 }
 
-                htmlBuilder.append("    <div>Người tạo giao dịch: ").append(anUser.getFullName()).append("</div>\n")
+                htmlBuilder.append("    <div>Người sở hữu: ").append(anUser.getFullName()).append("</div>\n")
                         .append("    <div>Thời gian tạo: ").append(o.getCreatedAt()).append("</div>\n")
                         .append("    <div>Cập nhật cuối: ").append(o.getUpdatedAt()).append("</div>\n")
                         .append("            </div>\n")
@@ -221,7 +221,7 @@ public class TransactionManagementController extends HttpServlet {
                     htmlBuilder.append("    <div>Trạng thái xử lý: Đã xử lý</div>\n");
                 }
 
-                htmlBuilder.append("    <div>Người tạo giao dịch: ").append(anUser.getFullName()).append("</div>\n")
+                htmlBuilder.append("    <div>Người sở hữu: ").append(anUser.getFullName()).append("</div>\n")
                         .append("    <div>Thời gian tạo: ").append(o.getCreatedAt()).append("</div>\n")
                         .append("    <div>Cập nhật cuối: ").append(o.getUpdatedAt()).append("</div>\n")
                         .append("            </div>\n")
@@ -286,7 +286,7 @@ public class TransactionManagementController extends HttpServlet {
                     htmlBuilder.append("    <div>Trạng thái xử lý: Đã xử lý</div>\n");
                 }
 
-                htmlBuilder.append("    <div>Người tạo giao dịch: ").append(anUser.getFullName()).append("</div>\n")
+                htmlBuilder.append("    <div>Người sở hữu: ").append(anUser.getFullName()).append("</div>\n")
                         .append("    <div>Thời gian tạo: ").append(o.getCreatedAt()).append("</div>\n")
                         .append("    <div>Cập nhật cuối: ").append(o.getUpdatedAt()).append("</div>\n")
                         .append("            </div>\n")
@@ -352,7 +352,7 @@ public class TransactionManagementController extends HttpServlet {
                     htmlBuilder.append("    <div>Trạng thái xử lý: Đã xử lý</div>\n");
                 }
 
-                htmlBuilder.append("    <div>Người tạo giao dịch: ").append(anUser.getFullName()).append("</div>\n")
+                htmlBuilder.append("    <div>Người sở hữu: ").append(anUser.getFullName()).append("</div>\n")
                         .append("    <div>Thời gian tạo: ").append(o.getCreatedAt()).append("</div>\n")
                         .append("    <div>Cập nhật cuối: ").append(o.getUpdatedAt()).append("</div>\n")
                         .append("            </div>\n")

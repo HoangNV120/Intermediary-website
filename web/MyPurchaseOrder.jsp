@@ -16,9 +16,6 @@
 
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
-<c:if test="${sessionScope.accountSession == null}">
-    <c:redirect url="login"/> <!-- Chuyển hướng đến trang login nếu session không tồn tại -->
-</c:if>
 <!DOCTYPE html>
 <html>
     <head>
@@ -87,18 +84,10 @@
                     search();
                 });
 
-            <% 
-                //được gửi từ IntermediateOrderInformation.jsp trong trường hợp user không xác nhận trước đó => Vào trang MyPurchasedOrder.jsp để xác nhận
-                    String sellerReceivedTrueMoney = (String) session.getAttribute("sellerTrueMoney");
-                    String productId = (String) session.getAttribute("productId");
-            %>
-                let sellerReceivedTrueMoneyGlobal = <%=sellerReceivedTrueMoney%>;
-                let productIdGlobal = <%=productId%>;
-                console.log("sellerTrueMoney: "+sellerReceivedTrueMoneyGlobal);
+                let productIdGlobal;
                 console.log("productId: "+productIdGlobal);
 //                Trường hợp dữ liệu trên ở session == null => tức là không có thông tin bắt nguồn từ trang "Thông tin đơn trung gian" - "IntermediateOrderInformation.jsp"
 //                Thì phải lấy dữ liệu trực tiếp từ trang này (MyPurchaseOrder.jsp) để gửi ajax 
-                if (sellerReceivedTrueMoneyGlobal === null || productIdGlobal === null) {
                     $(document).on("click", "[id^=button-exampleModal]", function (event) {
                         let clickedButtonId = event.target.id;
 //                    // In ra console để kiểm tra
@@ -110,7 +99,7 @@
                             url: 'updateorderstatusnsellerwallet',
                             type: 'POST',
                             data: {
-                                orderId: orderIdString
+                                orderId: orderIdString //lay orderId tu viec click vao 1 modal chi tiet bat ki cua 1 san pham cu the => lay ra productId by orderId
                             },
                             success: function (productId) {
                                 productIdGlobal = productId;
@@ -128,12 +117,7 @@
                         // Đoạn mã xử lý sau khi modal được hiển thị
                         console.log('Modal is shown!');
 
-                        // Lấy thông tin từ thẻ <td> với id="truemoneysellergot"
-                        let trueMoneySellerGot = $("#" + modalId + " [id^=truemoneysellergot]").text();//trỏ tới truemoneysellergot thông qua id của modal
-                        console.log("True Money Seller Got: " + trueMoneySellerGot);
-                        sellerReceivedTrueMoneyGlobal = trueMoneySellerGot;
                     });
-                }
 
                 function search() {
 //                let nameProduct = document.getElementById("nameProduct").value;
@@ -206,13 +190,11 @@
 
                 //Xác nhận đơn hàng bằng cách click vào button "Xác nhận" ở trang MyPurchasedOrder.jsp
                 function confirmOrder() {
-                    if (productIdGlobal !== null && sellerReceivedTrueMoneyGlobal !== null) {
                         $.ajax({
                             url: 'updateorderstatusnsellerwallet',
                             type: 'GET',
                             data: {
-                                productId: productIdGlobal,
-                                sellerReceivedTrueMoney: sellerReceivedTrueMoneyGlobal
+                                productIdByOrderId: productIdGlobal
                             },
                             success: function (response) {
                                 console.log("Ajax updating order status and seller wallet successfully!");
@@ -222,7 +204,6 @@
                                 console.log("Error in updating order status");
                             }
                         });
-                    }
                 }
         </script>
     </body>

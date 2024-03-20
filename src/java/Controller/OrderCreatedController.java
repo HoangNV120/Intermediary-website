@@ -10,6 +10,7 @@ import DAO.TransactionDAO;
 import DAO.ProductDAO;
 import DAO.UserDAO;
 import Model.Order;
+import Model.OrderListPendingSingleton;
 import Model.OrderQueueSingletonBuyer;
 import Model.OrderQueueSingletonSeller;
 import Model.Product;
@@ -28,6 +29,7 @@ import java.time.Duration;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
@@ -91,7 +93,7 @@ public class OrderCreatedController extends HttpServlet {
         String sellerReceivedTrueMoney = request.getParameter("sellerReceivedTrueMoney");
         double totalNeededPriceBuyer = Double.parseDouble(totalPriceBuyer);
         double sellerTrueMoney = Double.parseDouble(sellerReceivedTrueMoney);
-//        User userAccountBuyer = (User) session.getAttribute("account");
+        User account = (User) session.getAttribute("account");
 
         //lấy ra token của người đang đăng nhập
         String jwtLoggedInUser = (String) session.getAttribute("jwt");
@@ -143,10 +145,17 @@ public class OrderCreatedController extends HttpServlet {
                 q.add(recentlyOrder);
                 while (!q.isEmpty()) {
                     Order order = (Order) q.poll();//lấy order từ queue ra để xử lý lần lượt
-
                     if (accountBalanceBuyer >= order.getTotalPrice()) { //số dư người mua đủ để thanh toán
 
                         session.setAttribute("orderStatus", "2");
+                        OrderListPendingSingleton orderListPendingSingleton = OrderListPendingSingleton.getInstance();
+                        orderListPendingSingleton.addOrderToPendingList(usernameBuyer, order);//đưa đơn hàng người mua mới tạo, vào danh sách chờ xác nhận
+                        
+                        List<Order> orderListPending = orderListPendingSingleton.getOrdersFromPendingList(usernameBuyer);
+                        for (Order order1 : orderListPending) {
+                            System.out.println("orderpending: "+ order1);
+                        }
+                        
                         //cập nhật trạng thái của sản phẩm: isPurchased - true (đã được mua và không hiển thị ở publicmarket), updateable - false (người bán không thể cập nhật sản phẩm)
                         pddao.updateProductAfterBought(productId);
 
@@ -168,8 +177,6 @@ public class OrderCreatedController extends HttpServlet {
                         if (newWalletBalance < 0) {
                             // Reset the total price for the buyer in the OrderQueueSingletonBuyer
                             orderQueueSingletonBuyer.resetTotalPriceForBuyer(usernameBuyer);
-                            //you need to adjust this one-------
-
                             //nếu số dư không đủ => xoá bản ghi mới thêm (ở các bảng order -> correspond -> transaction)
 //                        User newUserAccount = userdao.getUserbyId(userAccountBuyer.getUserId());//lấy dữ liệu user với accountBalance mới
 //                        session.setAttribute("account", newUserAccount);
@@ -255,10 +262,11 @@ public class OrderCreatedController extends HttpServlet {
                                     session.setAttribute("orderStatus", "3");
                                     //chèn bản ghi vào lịch sử giao dịch khi người bán đã được cộng tiền
                                     tsDao.insertNewTransactionAfterOrderSuccess(sellerInfor, order.getId(), sellerTrueMoney);
-                                    
-                                    
+
                                     // Đóng scheduler sau khi công việc được thực hiện
                                     schedulerForConfirmStatus.shutdown();
+                                    //Xoá đơn hàng khỏi danh sách chờ xác nhận nếu đã xong
+                                    orderListPendingSingleton.removeOrderFromPendingList(usernameBuyer, order);
                                     System.out.println("cong viec da duoc thuc hien (1 minute later)");
                                 } catch (Exception e) {
                                     System.out.println(e);
@@ -266,7 +274,9 @@ public class OrderCreatedController extends HttpServlet {
                             }, initialDelayTime, TimeUnit.MILLISECONDS);
                             //cập nhật lại total - biến "getTotalPriceWhenUserConfirmedForSeller" về 0
                             orderQueueSingletonSeller2.resetTotalPriceWhenUserConfirmedForSeller(sellerUserName);
-                        } else if ("5".equals(orderStatus)) {
+                        } else if ("5".equals(orderStatus)) {//Trạng thái liên quan tới xử lý khiếu nại 
+                            // Nếu người mua không phản hồi lại, sau khi người bán xác nhận người mua chơi xấu
+                            //Thì sẽ tự động xác nhận đơn hàng của người mua và thanh toán tiền cho người bán
                             ScheduledExecutorService schedulerForConfirmStatus = Executors.newScheduledThreadPool(1);
 
                             // Lấy thời điểm hiện tại
@@ -310,6 +320,8 @@ public class OrderCreatedController extends HttpServlet {
 
                                     // Đóng scheduler sau khi công việc được thực hiện
                                     schedulerForConfirmStatus.shutdown();
+                                    //Xoá đơn hàng khỏi danh sách chờ xác nhận nếu đã xong
+                                    orderListPendingSingleton.removeOrderFromPendingList(usernameBuyer, order);
                                     System.out.println("cong viec da duoc thuc hien (1 minute later)");
                                 } catch (Exception e) {
                                     System.out.println(e);
