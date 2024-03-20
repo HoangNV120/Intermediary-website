@@ -43,28 +43,33 @@
             <div class="col">
                 <h3>Đơn bán của tôi</h3>
             </div>
-            <div class="col-md-3 text-center">
-                <button type="button" class="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#addProductModal" >Thêm mới</button>
+            <!-- Header -->
+            <div class=" row d-flex mt-5 mx-5 mb-4" style="margin: auto" >
+                <div class="col">
+                    <h3>Đơn bán của tôi</h3>
+                </div>
+                <div class="col-md-3 text-center">
+                    <button type="button" class="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#addProductModal" >Thêm mới</button>
+                </div>
             </div>
-        </div>
-        <div class="container-fluid" style="margin: auto">
-            <table class="table table-responsive table-bordered table-hover">
-                <thead class="text-center">
-                    <tr>
-                        <th scope="col" >Mã trung gian</th>
-                        <th scope="col" >Chủ đề trung gian</th>
-                        <th scope="col" >Trạng thái</th>
-                        <th scope="col">Người mua</th>
-                        <th scope="col" >Phương thức liên hệ</th>
-                        <th scope="col">Công khai/Riêng tư</th>
-                        <th scope="col" >Giá tiền</th>
-                        <th scope="col" >Bên chịu phí</th>                 
-                        <th scope="col" >Loại sản phẩm</th>                 
-                        <th scope="col" >Hành động</th>          
-                    </tr>
-                </thead>
-                <tbody id="tablebody">
-
+            <div class="container-fluid" style="margin: auto">
+                <table class="table table-responsive table-bordered table-hover">
+                    <thead class="text-center">
+                        <tr>
+                            <th scope="col" >Mã trung gian</th>
+                            <th scope="col" >Chủ đề trung gian</th>
+                            <th scope="col" >Trạng thái</th>
+                            <th scope="col">Người mua</th>
+                            <th scope="col" >Phương thức liên hệ</th>
+                            <th scope="col">Công khai/Riêng tư</th>
+                            <th scope="col" >Giá tiền</th>
+                            <th scope="col" >Bên chịu phí</th>                 
+                            <th scope="col" >Loại sản phẩm</th>                 
+                            <th scope="col" >Hành động</th>          
+                        </tr>
+                    </thead>
+                    <tbody id="tablebody">
+        
                 </tbody>
             </table>
         </div>
@@ -264,12 +269,12 @@
                 console.log("updatedContact: " + updatedContact);
 
                 let updatedFeePayer;
-                if ($('[id^=lbenban]').hasClass('btn-success')) {
-                    updatedFeePayer = $('[id^=lbenban]').val();
+                if ($('#lbenban' + productId).hasClass('btn-success')) {
+                    updatedFeePayer = $('#lbenban' + productId).val();
                     console.log('benChiuPhi: ' + updatedFeePayer);
                 } else {
-                    if ($('[id^=lbenmua]').hasClass('btn-success'))
-                        updatedFeePayer = $('[id^=lbenmua]').val();
+                    if ($('#lbenmua' + productId).hasClass('btn-success'))
+                        updatedFeePayer = $('#lbenmua' + productId).val();
                     console.log('benChiuPhi: ' + updatedFeePayer);
                 }
 
@@ -356,15 +361,13 @@
                     $('#publicButton').removeClass('btn-success').addClass('btn-secondary');
                 }
             }
-
-
             let benChiuPhi;
             $('#addNewProduct').click(function () {
                 let name = $('#name').val();
                 console.log('Name: ' + name);
                 let price = $('#price').val();
                 console.log('price: ' + price);
-
+               
                 if ($('#buttonBenBan').hasClass('btn-success')) {
                     benChiuPhi = $('#buttonBenBan').val();
                     console.log('benChiuPhi: ' + benChiuPhi);
@@ -407,6 +410,7 @@
                         // Xử lý kết quả trả về từ servlet
                         console.log("ko co loi");
                         $('#addProductModal').modal('hide');
+                        alert("Thêm sản phẩm thành công!");
                     },
                     error: function (xhr, status, error) {
                         // Xử lý lỗi nếu có

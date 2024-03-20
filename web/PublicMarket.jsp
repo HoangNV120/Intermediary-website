@@ -127,7 +127,7 @@
                             </div>
                             <div class="modal-footer">
                                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-                                <button type="button" class="btn btn-primary">Nạp tiền</button>
+                                <button type="button" onclick="" class="btn btn-primary">Nạp tiền</button>
                             </div>
                         </div>
                     </div>
@@ -662,6 +662,7 @@
                                     window.location.href = "IntermediateOrderInformation.jsp?productId=" + productId + "&benChiuPhi=" + benChiuPhi + "&totalPriceBuyer=" + totalNeededPrice + "&sellerReceivedTrueMoney=" + totalPriceSeller;
                                     });
                                 }
+                               
         </script>
     </body>
 </html>
