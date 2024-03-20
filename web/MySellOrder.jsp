@@ -6,6 +6,10 @@
 --%>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
+<c:if test="${sessionScope.accountSession == null}">
+    <c:redirect url="login"/> <!-- Chuyển hướng đến trang login nếu session không tồn tại -->
+</c:if>      
+
 <!DOCTYPE html>
 <html>
     <head>
@@ -34,33 +38,33 @@
     </head>
     <body>
         <jsp:include page="header.jsp"></jsp:include>
-            <!-- Header -->
-            <div class=" row d-flex mt-5 mx-5 mb-4" style="margin: auto" >
-                <div class="col">
-                    <h3>Đơn bán của tôi</h3>
-                </div>
-                <div class="col-md-3 text-center">
-                    <button type="button" class="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#addProductModal" >Thêm mới</button>
-                </div>
+        <!-- Header -->
+        <div class=" row d-flex mt-5 mx-5 mb-4" style="margin: auto" >
+            <div class="col">
+                <h3>Đơn bán của tôi</h3>
             </div>
-            <div class="container-fluid" style="margin: auto">
-                <table class="table table-responsive table-bordered table-hover">
-                    <thead class="text-center">
-                        <tr>
-                            <th scope="col" >Mã trung gian</th>
-                            <th scope="col" >Chủ đề trung gian</th>
-                            <th scope="col" >Trạng thái</th>
-                            <th scope="col">Người mua</th>
-                            <th scope="col" >Phương thức liên hệ</th>
-                            <th scope="col">Công khai/Riêng tư</th>
-                            <th scope="col" >Giá tiền</th>
-                            <th scope="col" >Bên chịu phí</th>                 
-                            <th scope="col" >Loại sản phẩm</th>                 
-                            <th scope="col" >Hành động</th>          
-                        </tr>
-                    </thead>
-                    <tbody id="tablebody">
-        
+            <div class="col-md-3 text-center">
+                <button type="button" class="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#addProductModal" >Thêm mới</button>
+            </div>
+        </div>
+        <div class="container-fluid" style="margin: auto">
+            <table class="table table-responsive table-bordered table-hover">
+                <thead class="text-center">
+                    <tr>
+                        <th scope="col" >Mã trung gian</th>
+                        <th scope="col" >Chủ đề trung gian</th>
+                        <th scope="col" >Trạng thái</th>
+                        <th scope="col">Người mua</th>
+                        <th scope="col" >Phương thức liên hệ</th>
+                        <th scope="col">Công khai/Riêng tư</th>
+                        <th scope="col" >Giá tiền</th>
+                        <th scope="col" >Bên chịu phí</th>                 
+                        <th scope="col" >Loại sản phẩm</th>                 
+                        <th scope="col" >Hành động</th>          
+                    </tr>
+                </thead>
+                <tbody id="tablebody">
+
                 </tbody>
             </table>
         </div>
@@ -181,15 +185,135 @@
 
             let isBenBanSelected = false;
             let isPublicSelected = false;
-//            console.log('currentPage: ' + currentPage);
 
-            document.addEventListener("DOMContentLoaded", function () {
+            let isBenBanUpdateSelected = false;
+            let isPublicUpdateSelected = false;
+            $(document).ready(function () {
                 let currentPage = document.getElementById('currentPage').innerHTML;
                 console.log(currentPage);
                 search();
                 console.log("loaded data");
+
+                // Sự kiện được gọi khi modal được hiển thị // TEST
+                $(document).on('click', '[id^=btn-exampleModal]', function (event) {
+                    let modalId = event.target.id;
+                    // In ra console để kiểm tra
+                    console.log("Modal showed with id: " + modalId + " at onclick");
+                    // Đoạn mã xử lý sau khi modal được hiển thị
+                    console.log('Modal is shown!');
+                });
             });
 
+            //Sự kiện cập nhật cho thay đổi của button bên bán/mua trong Modal Chi tiết
+            $(document).on('click', '[id^=lbenban]', function () {
+                isBenBanUpdateSelected = true;
+                updateButtonFeePayerModal();
+            });
+
+            $(document).on('click', '[id^=lbenmua]', function () {
+                isBenBanUpdateSelected = false;
+                updateButtonFeePayerModal();
+            });
+
+            function updateButtonFeePayerModal() {
+                if (isBenBanUpdateSelected) {
+                    $('[id^=lbenban]').removeClass('btn-secondary').addClass('btn-success');
+                    $('[id^=lbenmua]').removeClass('btn-success').addClass('btn-secondary');
+                } else {
+                    $('[id^=lbenmua]').removeClass('btn-secondary').addClass('btn-success');
+                    $('[id^=lbenban]').removeClass('btn-success').addClass('btn-secondary');
+                }
+            }
+
+            //Setup cho việc cập nhật thông tin sản phẩm trong trường hợp chưa có người mua
+            //Sự kiện cập nhật cho thay đổi của button công khai/riêng tư trong Modal Chi tiết
+            $(document).on('click', '[id^=lbuttonPublic]', function () {
+                isPublicUpdateSelected = true;
+                updateButtonPublicPrivateModal();
+            });
+
+            $(document).on('click', '[id^=lbuttonPrivate]', function () {
+                isPublicUpdateSelected = false;
+                updateButtonPublicPrivateModal();
+            });
+
+            function updateButtonPublicPrivateModal() {
+                if (isPublicUpdateSelected) {
+                    $('[id^=lbuttonPublic]').removeClass('btn-secondary').addClass('btn-success');
+                    $('[id^=lbuttonPrivate]').removeClass('btn-success').addClass('btn-secondary');
+                } else {
+                    $('[id^=lbuttonPrivate]').removeClass('btn-secondary').addClass('btn-success');
+                    $('[id^=lbuttonPublic]').removeClass('btn-success').addClass('btn-secondary');
+                }
+            }
+
+
+            function updateProduct(productId) {
+                // Lấy dữ liệu từ các trường trong modal
+                let updatedName = $('#lname' + productId).val();
+                console.log("updatedName: " + updatedName);
+                let updatedPrice = $('#lprice' + productId).val();
+                console.log("updatedPrice: " + updatedPrice);
+                let updatedType = $('#ltype' + productId).val();
+                console.log("updatedType: " + updatedType);
+                let updatedDescription = $('#ldescription' + productId).val();
+                console.log("updatedDescription: " + updatedDescription);
+                let updatedHiddenField = $('#lhiddenField' + productId).val();
+                console.log("updatedHiddenField: " + updatedHiddenField);
+                let updatedContact = $('#lcontact' + productId).val();
+                console.log("updatedContact: " + updatedContact);
+
+                let updatedFeePayer;
+                if ($('[id^=lbenban]').hasClass('btn-success')) {
+                    updatedFeePayer = $('[id^=lbenban]').val();
+                    console.log('benChiuPhi: ' + updatedFeePayer);
+                } else {
+                    if ($('[id^=lbenmua]').hasClass('btn-success'))
+                        updatedFeePayer = $('[id^=lbenmua]').val();
+                    console.log('benChiuPhi: ' + updatedFeePayer);
+                }
+
+                let updatedIsPrivate;
+                if ($('[id^=lbuttonPublic]').hasClass('btn-success')) {
+                    updatedIsPrivate = $('[id^=lbuttonPublic]').val();
+                    console.log('isPrivate ' + updatedIsPrivate);
+                } else {
+                    if ($('[id^=lbuttonPrivate]').hasClass('btn-success'))
+                        updatedIsPrivate = $('[id^=lbuttonPrivate]').val();
+                    console.log('isPrivate: ' + updatedIsPrivate);
+                }
+                let confirmUpdate = confirm("Bạn có chắc chắn muốn cập nhật thông tin sản phẩm?");
+                if (confirmUpdate){
+                    // Gửi dữ liệu cập nhật lên server bằng AJAX
+                    $.ajax({
+                        url: 'productselleredit', // Thay đổi đường dẫn URL tương ứng với servlet hoặc controller xử lý yêu cầu này
+                        type: 'GET',
+                        data: {
+                            productId: productId,
+                            updatedName: updatedName,
+                            updatedPrice: updatedPrice,
+                            updatedType: updatedType,
+                            updatedDescription: updatedDescription,
+                            updatedHiddenField: updatedHiddenField,
+                            updatedContact: updatedContact,
+                            updatedFeePayer: updatedFeePayer,
+                            updatedIsPrivate: updatedIsPrivate
+                        },
+                        success: function (response) {
+                            console.log("Update successful");
+                            $('[id^=lexampleModan]').modal('hide');
+                        },
+                        error: function () {
+                            console.log("Error in AJAX request");
+                        }
+                    });
+                    alert("Cập nhật thành công!");
+                }
+            }
+
+
+
+            //Setup cho việc thêm sản phẩm mới
             // Lắng nghe sự kiện click trên nút "BÊN BÁN"
             $('#buttonBenBan').click(function () {
                 isBenBanSelected = true;
@@ -232,13 +356,15 @@
                     $('#publicButton').removeClass('btn-success').addClass('btn-secondary');
                 }
             }
+
+
             let benChiuPhi;
             $('#addNewProduct').click(function () {
                 let name = $('#name').val();
                 console.log('Name: ' + name);
                 let price = $('#price').val();
                 console.log('price: ' + price);
-               
+
                 if ($('#buttonBenBan').hasClass('btn-success')) {
                     benChiuPhi = $('#buttonBenBan').val();
                     console.log('benChiuPhi: ' + benChiuPhi);
@@ -248,21 +374,21 @@
                     console.log('benChiuPhi: ' + benChiuPhi);
                 }
                 let type = $('#type').val();
-                console.log('type: '+type);
+                console.log('type: ' + type);
                 let description = $('#description').val();
-                console.log('description: '+description);
+                console.log('description: ' + description);
                 let hiddenField = $('#hiddenField').val();
-                console.log('hiddenField: '+hiddenField);
+                console.log('hiddenField: ' + hiddenField);
                 let contact = $('#contact').val();
-                console.log('contact: '+contact);
+                console.log('contact: ' + contact);
                 let isPublic;
                 if ($('#publicButton').hasClass('btn-success')) {
                     isPublic = $('#publicButton').val();
-                    console.log('isPublic: '+isPublic);
+                    console.log('isPublic: ' + isPublic);
                 } else {
                     if ($('#privateButton').hasClass('btn-success'))
                         isPublic = $('#privateButton').val();
-                    console.log('isPublic: '+isPublic);
+                    console.log('isPublic: ' + isPublic);
                 }
                 $.ajax({
                     type: 'POST',
@@ -280,7 +406,7 @@
                     success: function (response) {
                         // Xử lý kết quả trả về từ servlet
                         console.log("ko co loi");
-//                        $('#addProductModal').modal('hide');
+                        $('#addProductModal').modal('hide');
                     },
                     error: function (xhr, status, error) {
                         // Xử lý lỗi nếu có

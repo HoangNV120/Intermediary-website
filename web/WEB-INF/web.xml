@@ -108,6 +108,10 @@
         <servlet-name>VNPayAfterController</servlet-name>
         <servlet-class>Controller.VNPayAfterController</servlet-class>
     </servlet>
+    <servlet>
+        <servlet-name>ProductSellerEditController</servlet-name>
+        <servlet-class>Controller.ProductSellerEditController</servlet-class>
+    </servlet>
     <servlet-mapping>
         <servlet-name>Captcha</servlet-name>
         <url-pattern>/captcha</url-pattern>
@@ -231,6 +235,10 @@
     <servlet-mapping>
         <servlet-name>VNPayAfterController</servlet-name>
         <url-pattern>/vnpayafter</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>ProductSellerEditController</servlet-name>
+        <url-pattern>/productselleredit</url-pattern>
     </servlet-mapping>
     <session-config>
         <session-timeout>

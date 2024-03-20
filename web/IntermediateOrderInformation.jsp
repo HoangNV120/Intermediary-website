@@ -5,7 +5,9 @@
 --%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
-
+<c:if test="${sessionScope.accountSession == null}">
+    <c:redirect url="login"/> <!-- Chuyển hướng đến trang login nếu session không tồn tại -->
+</c:if>
 <%@page import = "DAO.OrderDAO" %>
 <%@page import = "DAO.CorrespondDAO" %>
 <%@page import = "DAO.TransactionDAO" %>

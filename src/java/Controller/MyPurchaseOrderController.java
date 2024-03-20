@@ -17,6 +17,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import utils.UserTokenMap;
 
 /**
  *
@@ -67,7 +68,16 @@ public class MyPurchaseOrderController extends HttpServlet {
         PrintWriter out = response.getWriter();
         OrderDAO dao = new OrderDAO();
         HttpSession session = request.getSession();
-        User userAccount = (User) session.getAttribute("account");
+        
+        UserDAO userDao = new UserDAO();
+        //lấy ra token của người đang đăng nhập
+        String jwtLoggedInUser = (String) session.getAttribute("jwt");
+        UserTokenMap mapToken = UserTokenMap.getInstance();
+
+        String usernameBuyer = mapToken.getUsernameByToken(jwtLoggedInUser);
+        //không dựa vào attribute "account" ở session mà dựa vào token của người dùng để kiểm tra đó là người dùng nào
+        User userAccount = userDao.getUserByUsername(usernameBuyer);
+        
         String orderStatus = (String) session.getAttribute("orderStatus");
         int orderStatusNumber = 0;
         if (orderStatus != null) {

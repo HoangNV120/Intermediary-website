@@ -6,9 +6,10 @@
 
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<c:if test="${sessionScope.accountSession == null}">
-    <c:redirect url="login"/> <!-- Chuyá»n hÆ°á»ng Äáº¿n trang login náº¿u session khÃ´ng tá»n táº¡i -->
-</c:if>
+<c:if test="${sessionScope.accountSession != 1}">
+    <c:redirect url="homepage"/> 
+</c:if> <!-- Chuyển hướng tới trang homepage nếu người vào trang quản lý user không phải là admin -->
+
 <!DOCTYPE html>
 <html>
     <head>
