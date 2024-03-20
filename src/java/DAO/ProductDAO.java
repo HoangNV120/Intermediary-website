@@ -36,6 +36,14 @@ public class ProductDAO extends MyDAO {
             }
         } catch (SQLException e) {
             System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
         return null;
     }
@@ -52,6 +60,67 @@ public class ProductDAO extends MyDAO {
             ps.executeUpdate();
         } catch (SQLException e) {
             System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
+        }
+    }
+
+    public void updateProductBySellerEdit(String productId, String updatedName, String updatedPrice, String updatedType, String updatedDescription, String updatedHiddenField, String updatedContact, String updatedFeePayer, String updatedIsPrivate) {
+        xSql = "update `Product` "
+                + "set `Product`.name = ?, "
+                + "`Product`.price = ?, "
+                + "`Product`.type = ?, "
+                + "`Product`.description = ?, "
+                + "`Product`.hiddenField = ?, "
+                + "`Product`.contact = ?, "
+                + "`Product`.feePayer = ?, "
+                + "`Product`.isPrivate = ?"
+                + " where `Product`.id = ? LIMIT 1";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setString(1, updatedName);
+            double price = Double.parseDouble(updatedPrice);
+            ps.setDouble(2, price);
+            if (updatedType == "tailieu") {
+                ps.setString(3, "Tài liệu");
+            } else if (updatedType == "taikhoan") {
+                ps.setString(3, "Tài khoản");
+            } else if (updatedType == "phanmem") {
+                ps.setString(3, "Phần mềm");
+            } else {
+                ps.setString(3, "Khác");
+            }
+            ps.setString(4, updatedDescription);
+            ps.setString(5, updatedHiddenField);
+            ps.setString(6, updatedContact);
+            if (updatedFeePayer.equals("1")) {
+                ps.setBoolean(7, true);
+            } else if (updatedFeePayer.equals("0")) {
+                ps.setBoolean(7, false);
+            }
+            if (updatedIsPrivate.equals("1")) {
+                ps.setString(8, "1");
+            } else if (updatedIsPrivate.equals("0")) {
+                ps.setString(8, "0");
+            }
+            ps.setString(9, productId);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
     }
 
@@ -68,6 +137,14 @@ public class ProductDAO extends MyDAO {
             }
         } catch (SQLException e) {
             System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
 
         return list;
@@ -83,6 +160,14 @@ public class ProductDAO extends MyDAO {
             }
         } catch (SQLException e) {
             System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
 
         return list;
@@ -101,6 +186,14 @@ public class ProductDAO extends MyDAO {
             }
         } catch (SQLException e) {
             System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
         return list;
     }
@@ -117,6 +210,14 @@ public class ProductDAO extends MyDAO {
             }
         } catch (SQLException e) {
             System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
         return list;
     }
@@ -136,6 +237,14 @@ public class ProductDAO extends MyDAO {
             }
         } catch (SQLException e) {
             System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
         return list;
     }
@@ -152,6 +261,14 @@ public class ProductDAO extends MyDAO {
             }
         } catch (SQLException e) {
             System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
         return list;
     }
@@ -171,6 +288,14 @@ public class ProductDAO extends MyDAO {
             }
         } catch (SQLException e) {
             System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
         return list;
     }
@@ -188,6 +313,14 @@ public class ProductDAO extends MyDAO {
             }
         } catch (SQLException e) {
             System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
         return list;
     }
@@ -208,6 +341,14 @@ public class ProductDAO extends MyDAO {
             }
         } catch (SQLException e) {
             System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
         return list;
     }
@@ -226,6 +367,14 @@ public class ProductDAO extends MyDAO {
             }
         } catch (Exception e) {
             System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
         return null;
     }
@@ -286,6 +435,14 @@ public class ProductDAO extends MyDAO {
             }
         } catch (SQLException e) {
             System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
         return list;
 
@@ -345,6 +502,14 @@ public class ProductDAO extends MyDAO {
             }
         } catch (SQLException e) {
             System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
         return list;
 
@@ -369,7 +534,7 @@ public class ProductDAO extends MyDAO {
             }
             if (isPrivate.equals("1")) {
                 ps.setString(5, "1");
-            } else if(isPrivate.equals("0")) {
+            } else if (isPrivate.equals("0")) {
                 ps.setString(5, "0");
             }
             ps.setString(6, hiddenField);
@@ -401,10 +566,10 @@ public class ProductDAO extends MyDAO {
         //ví dụ: page hiện tại - page 1 => offset = 0 (bỏ qua 0 bản ghi đầu tiên) => hiển thị 10 bản ghi đầu ở page 1
         //       page hiện tại - page 2 => offset = 10 (bỏ qua 10 bản ghi đầu tiên) => hiển thị 10 bản ghi tiếp theo ở page 2 (tính từ bản ghi thứ 11)
 
-        xSql = "SELECT COALESCE(o.id, ''), p.name, p.description,\n"
+        xSql = "SELECT p.id, p.name, p.description,\n"
                 + "       CASE WHEN o.status IS NOT NULL THEN o.status ELSE 1 END AS orderStatus, \n"
                 + "       CASE WHEN o.createdBy IS NOT NULL THEN o.createdBy ELSE NULL END AS orderCreatedBy, \n"
-                + "       p.hiddenField, p.contact, p.isPrivate, p.price,p.feePayer, p.type\n"
+                + "       p.hiddenField, p.contact, p.isPrivate, p.price,p.feePayer, p.type, p.createdBy, COALESCE(o.id, '')\n"
                 + "FROM Product p\n"
                 + "LEFT JOIN Correspond c ON c.pId = p.id\n"
                 + "LEFT JOIN `Order` o ON o.id = c.oId\n"
@@ -419,10 +584,18 @@ public class ProductDAO extends MyDAO {
             ps.setInt(3, offset);
             rs = ps.executeQuery();
             while (rs.next()) {
-                list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getInt(4), rs.getInt(5), rs.getString(6),rs.getString(7), rs.getInt(8), rs.getDouble(9), rs.getBoolean(10), rs.getString(11)));
+                list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getInt(4), rs.getInt(5), rs.getString(6), rs.getString(7), rs.getInt(8), rs.getDouble(9), rs.getBoolean(10), rs.getString(11), rs.getInt(12), rs.getString(13)));
             }
         } catch (Exception e) {
             System.out.println("error when query sell order: " + e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
         return list;
     }
