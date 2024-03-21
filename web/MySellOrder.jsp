@@ -283,7 +283,7 @@
                     console.log('isPrivate: ' + updatedIsPrivate);
                 }
                 let confirmUpdate = confirm("Bạn có chắc chắn muốn cập nhật thông tin sản phẩm?");
-                if (confirmUpdate){
+                if (confirmUpdate) {
                     // Gửi dữ liệu cập nhật lên server bằng AJAX
                     $.ajax({
                         url: 'productselleredit', // Thay đổi đường dẫn URL tương ứng với servlet hoặc controller xử lý yêu cầu này
@@ -390,29 +390,35 @@
                         isPublic = $('#privateButton').val();
                     console.log('isPublic: ' + isPublic);
                 }
-                $.ajax({
-                    type: 'POST',
-                    url: 'newproduct', // Thay đổi bằng URL của servlet
-                    data: {
-                        name: name,
-                        price: price,
-                        benChiuPhi: benChiuPhi,
-                        type: type,
-                        description: description,
-                        hiddenField: hiddenField,
-                        contact: contact,
-                        isPublic: isPublic
-                    },
-                    success: function (response) {
-                        // Xử lý kết quả trả về từ servlet
-                        console.log("ko co loi");
-                        $('#addProductModal').modal('hide');
-                    },
-                    error: function (xhr, status, error) {
-                        // Xử lý lỗi nếu có
-                        console.log(error);
-                    }
-                });
+
+                let confirmed = confirm("Bạn chắc chắn muốn thêm sản phẩm này?");
+                if (confirmed) {
+                    alert("Thêm sản phẩm thành công!");
+                    $.ajax({
+                        type: 'POST',
+                        url: 'newproduct', // Thay đổi bằng URL của servlet
+                        data: {
+                            name: name,
+                            price: price,
+                            benChiuPhi: benChiuPhi,
+                            type: type,
+                            description: description,
+                            hiddenField: hiddenField,
+                            contact: contact,
+                            isPublic: isPublic
+                        },
+                        success: function (response) {
+                            // Xử lý kết quả trả về từ servlet
+                            console.log("ko co loi");
+                            $('#addProductModal').modal('hide');
+                        },
+                        error: function (xhr, status, error) {
+                            // Xử lý lỗi nếu có
+                            console.log(error);
+                        }
+                    });
+                    
+                }
             });
 
             function search() {
@@ -447,8 +453,6 @@
                     error: function () {
                         console.log("Error in Ajax request");
                     }
-
-
                 });
             }
 

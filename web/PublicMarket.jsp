@@ -127,7 +127,7 @@
                             </div>
                             <div class="modal-footer">
                                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-                                <button type="button" class="btn btn-primary">Nạp tiền</button>
+                                <button id="todeposit" type="button" class="btn btn-primary" onclick="toDeposit()">Nạp tiền</button>
                             </div>
                         </div>
                     </div>
@@ -287,36 +287,10 @@
                                         return;
                                     }
                                 }
-//                                function searchValidation1() {
-//                                    let nameProduct = document.getElementById("nameProduct").value;
-//                                    if (nameProduct === "") {
-//                                        alert('Vui lòng nhập tên sản phẩm.');
-//                                        return;
-//                                    }
-//                                }
-//
-//                                function searchValidation2() {
-//                                    let optionProductType = document.getElementById("optionProductType").value;
-//                                    if (optionProductType === "") {
-//                                        alert('Vui lòng chọn loại sản phẩm.');
-//                                        return;
-//                                    }
-//                                }
-//                                function searchValidation3() {
-//                                    let priceProductFrom = document.getElementById('priceProductFrom').value;
-//                                    let priceProductTo = document.getElementById('priceProductTo').value;
-//                                    if (priceProductFrom === "" || priceProductTo === "") {
-//                                        alert('Vui lòng nhập đầy đủ giá sản phẩm.');
-//                                        return;
-//                                    }
-//                                }
-//                                function searchValidation4() {
-//                                    let productOwner = document.getElementById('productOwner').value;
-//                                    if (productOwner === "") {
-//                                        alert('Vui lòng chọn người sở hữu.');
-//                                        return;
-//                                    }
-//                                }
+                                
+                                function toDeposit(){
+                                    window.location.href = "vnpay";
+                                }
 
 
                                 function getImageUrlByType(type) {
@@ -390,7 +364,7 @@
                                         }
                                     });
                                 }
-
+                                
                                 function searchAgain() {
                                     let nameProduct = document.getElementById("nameProduct").value;
                                     let optionProductType = document.getElementById("optionProductType").value;
