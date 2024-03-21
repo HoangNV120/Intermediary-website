@@ -283,7 +283,7 @@
                     console.log('isPrivate: ' + updatedIsPrivate);
                 }
                 let confirmUpdate = confirm("Bạn có chắc chắn muốn cập nhật thông tin sản phẩm?");
-                if (confirmUpdate) {
+                if (confirmUpdate && updatedPrice !== "" && updatedPrice > 0 && updatedType !== "" && updatedDescription !== "" && updatedContact !== "") {
                     // Gửi dữ liệu cập nhật lên server bằng AJAX
                     $.ajax({
                         url: 'productselleredit', // Thay đổi đường dẫn URL tương ứng với servlet hoặc controller xử lý yêu cầu này
@@ -308,6 +308,8 @@
                         }
                     });
                     alert("Cập nhật thành công!");
+                } else {
+                    alert("Thông tin sản phẩm không hợp lệ. Vui lòng kiểm tra lại.");
                 }
             }
 
@@ -362,7 +364,7 @@
                 console.log('Name: ' + name);
                 let price = $('#price').val();
                 console.log('price: ' + price);
-               
+
                 if ($('#buttonBenBan').hasClass('btn-success')) {
                     benChiuPhi = $('#buttonBenBan').val();
                     console.log('benChiuPhi: ' + benChiuPhi);
@@ -415,7 +417,7 @@
                             console.log(error);
                         }
                     });
-                    
+
                 }
             });
 
