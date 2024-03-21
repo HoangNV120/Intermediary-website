@@ -39,7 +39,7 @@ public class Product {
     }
 
 
-    public Product(String id, String name, String description, int status, int orderCreatedBy, String hiddenField, String contact, int isPrivate, double price, boolean feePayer, String type, int createdBy, String orderId) {
+    public Product(String id, String name, String description, int status, int orderCreatedBy, String hiddenField, String contact, String shareLink, int isPrivate, double price, boolean feePayer, String type, int createdBy, String orderId) {
         this.id = id;
         this.name = name;
         this.description = description;
@@ -47,6 +47,7 @@ public class Product {
         this.hiddenField = hiddenField;
         this.price = price;
         this.contact = contact;
+        this.shareLink = shareLink;
         this.type = type;
         this.createdBy = createdBy;
         this.orderCreatedBy = orderCreatedBy;

@@ -516,8 +516,8 @@ public class ProductDAO extends MyDAO {
     }
 
     public void insertNewProduct2(String name, String description, String benChiuPhi, String isPrivate, String hiddenField, double price, double feeTrungGian, String contact, boolean isPurchased, String type, boolean updateable, boolean isDeleted, int createdby) {
-        String newSqlStatement = "INSERT INTO `Product` (`id`, `name`, `description`, `feePayer`, `isPrivate`, `hiddenField`, `price`, `feeOnSuccess`, `contact`, `isPurchased`,`type`, `updateable`,`isDeleted`, `createdBy`) "
-                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
+        String newSqlStatement = "INSERT INTO `Product` (`id`, `name`, `description`, `feePayer`, `isPrivate`, `hiddenField`, `price`, `feeOnSuccess`, `contact`, `isPurchased`,`type`, `updateable`,`shareLink`,`isDeleted`, `createdBy`) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
         try {
             ArrayList<Product> pdList = getAllProduct();
             int size = pdList.size();
@@ -544,8 +544,9 @@ public class ProductDAO extends MyDAO {
             ps.setBoolean(10, isPurchased);
             ps.setString(11, type);
             ps.setBoolean(12, updateable);
-            ps.setBoolean(13, isDeleted);
-            ps.setInt(14, createdby);
+            ps.setString(13, "http://localhost:9999/swp391_g6_se1755_net/productdetail?id="+pId);
+            ps.setBoolean(14, isDeleted);
+            ps.setInt(15, createdby);
             ps.executeUpdate();
         } catch (SQLException e) {
             System.out.println("Error when create new product: " + e);
@@ -569,7 +570,7 @@ public class ProductDAO extends MyDAO {
         xSql = "SELECT p.id, p.name, p.description,\n"
                 + "       CASE WHEN o.status IS NOT NULL THEN o.status ELSE 1 END AS orderStatus, \n"
                 + "       CASE WHEN o.createdBy IS NOT NULL THEN o.createdBy ELSE NULL END AS orderCreatedBy, \n"
-                + "       p.hiddenField, p.contact, p.isPrivate, p.price,p.feePayer, p.type, p.createdBy, COALESCE(o.id, '')\n"
+                + "       p.hiddenField, p.contact, p.shareLink, p.isPrivate, p.price,p.feePayer, p.type, p.createdBy, COALESCE(o.id, '')\n"
                 + "FROM Product p\n"
                 + "LEFT JOIN Correspond c ON c.pId = p.id\n"
                 + "LEFT JOIN `Order` o ON o.id = c.oId\n"
@@ -584,7 +585,7 @@ public class ProductDAO extends MyDAO {
             ps.setInt(3, offset);
             rs = ps.executeQuery();
             while (rs.next()) {
-                list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getInt(4), rs.getInt(5), rs.getString(6), rs.getString(7), rs.getInt(8), rs.getDouble(9), rs.getBoolean(10), rs.getString(11), rs.getInt(12), rs.getString(13)));
+                list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getInt(4), rs.getInt(5), rs.getString(6), rs.getString(7), rs.getString(8), rs.getInt(9), rs.getDouble(10), rs.getBoolean(11), rs.getString(12), rs.getInt(13), rs.getString(14)));
             }
         } catch (Exception e) {
             System.out.println("error when query sell order: " + e);
