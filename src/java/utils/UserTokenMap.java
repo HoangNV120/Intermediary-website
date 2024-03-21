@@ -7,18 +7,14 @@ import java.util.Set;
 
 public class UserTokenMap {
 
-    // Singleton instance
     private static UserTokenMap instance;
 
-    // Map to store user tokens
     private final HashMap<String, String> userTokenMap;
 
-    // Private constructor to prevent instantiation from outside
     public UserTokenMap() {
         userTokenMap = new HashMap<>();
     }
 
-    // Static method to get singleton instance
     public static synchronized UserTokenMap getInstance() {
         if (instance == null) {
             instance = new UserTokenMap();
@@ -26,12 +22,10 @@ public class UserTokenMap {
         return instance;
     }
 
-    // Method to put user and token into the map
     public synchronized void putUserToTokenMap(User user, String jwt) {
         userTokenMap.put(user.getUserName(), jwt);
     }
 
-    // Method to get username by token
     public synchronized String getUsernameByToken(String jwtToken) {
         JwtGenerator jwtGenerator = new JwtGenerator();
         // Check if token is expired

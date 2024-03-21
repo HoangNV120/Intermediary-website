@@ -95,9 +95,6 @@
                 String benChiuPhi = request.getParameter("benChiuPhi");
                 String totalPriceBuyer = request.getParameter("totalPriceBuyer");
                 String sellerReceivedTrueMoney = request.getParameter("sellerReceivedTrueMoney");
-                
-                session.setAttribute("sellerTrueMoney", sellerReceivedTrueMoney);
-                session.setAttribute("productId", productId);
             %>
 
                 document.addEventListener("DOMContentLoaded", function () {

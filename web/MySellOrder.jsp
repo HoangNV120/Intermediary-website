@@ -264,12 +264,12 @@
                 console.log("updatedContact: " + updatedContact);
 
                 let updatedFeePayer;
-                if ($('[id^=lbenban]').hasClass('btn-success')) {
-                    updatedFeePayer = $('[id^=lbenban]').val();
+                if ($('#lbenban' + productId).hasClass('btn-success')) {
+                    updatedFeePayer = $('#lbenban' + productId).val();
                     console.log('benChiuPhi: ' + updatedFeePayer);
                 } else {
-                    if ($('[id^=lbenmua]').hasClass('btn-success'))
-                        updatedFeePayer = $('[id^=lbenmua]').val();
+                    if ($('#lbenmua' + productId).hasClass('btn-success'))
+                        updatedFeePayer = $('#lbenmua' + productId).val();
                     console.log('benChiuPhi: ' + updatedFeePayer);
                 }
 
@@ -283,7 +283,7 @@
                     console.log('isPrivate: ' + updatedIsPrivate);
                 }
                 let confirmUpdate = confirm("Bạn có chắc chắn muốn cập nhật thông tin sản phẩm?");
-                if (confirmUpdate){
+                if (confirmUpdate) {
                     // Gửi dữ liệu cập nhật lên server bằng AJAX
                     $.ajax({
                         url: 'productselleredit', // Thay đổi đường dẫn URL tương ứng với servlet hoặc controller xử lý yêu cầu này
@@ -356,15 +356,13 @@
                     $('#publicButton').removeClass('btn-success').addClass('btn-secondary');
                 }
             }
-
-
             let benChiuPhi;
             $('#addNewProduct').click(function () {
                 let name = $('#name').val();
                 console.log('Name: ' + name);
                 let price = $('#price').val();
                 console.log('price: ' + price);
-
+               
                 if ($('#buttonBenBan').hasClass('btn-success')) {
                     benChiuPhi = $('#buttonBenBan').val();
                     console.log('benChiuPhi: ' + benChiuPhi);
@@ -390,29 +388,35 @@
                         isPublic = $('#privateButton').val();
                     console.log('isPublic: ' + isPublic);
                 }
-                $.ajax({
-                    type: 'POST',
-                    url: 'newproduct', // Thay đổi bằng URL của servlet
-                    data: {
-                        name: name,
-                        price: price,
-                        benChiuPhi: benChiuPhi,
-                        type: type,
-                        description: description,
-                        hiddenField: hiddenField,
-                        contact: contact,
-                        isPublic: isPublic
-                    },
-                    success: function (response) {
-                        // Xử lý kết quả trả về từ servlet
-                        console.log("ko co loi");
-                        $('#addProductModal').modal('hide');
-                    },
-                    error: function (xhr, status, error) {
-                        // Xử lý lỗi nếu có
-                        console.log(error);
-                    }
-                });
+
+                let confirmed = confirm("Bạn chắc chắn muốn thêm sản phẩm này?");
+                if (confirmed) {
+                    alert("Thêm sản phẩm thành công!");
+                    $.ajax({
+                        type: 'POST',
+                        url: 'newproduct', // Thay đổi bằng URL của servlet
+                        data: {
+                            name: name,
+                            price: price,
+                            benChiuPhi: benChiuPhi,
+                            type: type,
+                            description: description,
+                            hiddenField: hiddenField,
+                            contact: contact,
+                            isPublic: isPublic
+                        },
+                        success: function (response) {
+                            // Xử lý kết quả trả về từ servlet
+                            console.log("ko co loi");
+                            $('#addProductModal').modal('hide');
+                        },
+                        error: function (xhr, status, error) {
+                            // Xử lý lỗi nếu có
+                            console.log(error);
+                        }
+                    });
+                    
+                }
             });
 
             function search() {
@@ -447,8 +451,6 @@
                     error: function () {
                         console.log("Error in Ajax request");
                     }
-
-
                 });
             }
 

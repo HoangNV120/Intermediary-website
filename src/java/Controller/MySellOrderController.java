@@ -302,13 +302,22 @@ public class MySellOrderController extends HttpServlet {
                         + "                                                </div>\n"
                         + "                                                <div class=\"col-md-9\">\n");
 //
+//                if (p.isFeePayer() == false) {
+//                    htmlBuilder.append("<button id=\"lbenban").append(p.getId()).append("\" data-product-id=\"").append(p.getId()).append("\" type=\"button\" class=\"btn btn-success\">BÊN BÁN</button>\n");
+//                    htmlBuilder.append("<button id=\"lbenmua").append(p.getId()).append("\" data-product-id=\"").append(p.getId()).append("\" type=\"button\" class=\"btn btn-secondary\">BÊN MUA</button>\n");
+//                }
+//                if (p.isFeePayer() == true) {
+//                    htmlBuilder.append("<button id=\"lbenban").append(p.getId()).append("\" data-product-id=\"").append(p.getId()).append("\" type=\"button\" class=\"btn btn-secondary\">BÊN BÁN</button>\n");
+//                    htmlBuilder.append("<button id=\"lbenmua").append(p.getId()).append("\" data-product-id=\"").append(p.getId()).append("\" type=\"button\" class=\"btn btn-success\">BÊN MUA</button>\n");
+//                }
+                
                 if (p.isFeePayer() == false) {
-                    htmlBuilder.append("<button id=\"lbenban").append(p.getId()).append("\" data-product-id=\"").append(p.getId()).append("\" type=\"button\" class=\"btn btn-success\">BÊN BÁN</button>\n");
-                    htmlBuilder.append("<button id=\"lbenmua").append(p.getId()).append("\" data-product-id=\"").append(p.getId()).append("\" type=\"button\" class=\"btn btn-secondary\">BÊN MUA</button>\n");
+                    htmlBuilder.append("<button value=\"0\" id=\"lbenban").append(p.getId()).append("\" data-product-id=\"").append(p.getId()).append("\" type=\"button\" class=\"btn btn-success\">BÊN BÁN</button>\n");
+                    htmlBuilder.append("<button value=\"1\" id=\"lbenmua").append(p.getId()).append("\" data-product-id=\"").append(p.getId()).append("\" type=\"button\" class=\"btn btn-secondary\">BÊN MUA</button>\n");
                 }
                 if (p.isFeePayer() == true) {
-                    htmlBuilder.append("<button id=\"lbenban").append(p.getId()).append("\" data-product-id=\"").append(p.getId()).append("\" type=\"button\" class=\"btn btn-secondary\">BÊN BÁN</button>\n");
-                    htmlBuilder.append("<button id=\"lbenmua").append(p.getId()).append("\" data-product-id=\"").append(p.getId()).append("\" type=\"button\" class=\"btn btn-success\">BÊN MUA</button>\n");
+                    htmlBuilder.append("<button value=\"0\" id=\"lbenban").append(p.getId()).append("\" data-product-id=\"").append(p.getId()).append("\" type=\"button\" class=\"btn btn-secondary\">BÊN BÁN</button>\n");
+                    htmlBuilder.append("<button value=\"1\" id=\"lbenmua").append(p.getId()).append("\" data-product-id=\"").append(p.getId()).append("\" type=\"button\" class=\"btn btn-success\">BÊN MUA</button>\n");
                 }
 //
                 htmlBuilder.append("</div>\n"
@@ -386,7 +395,7 @@ public class MySellOrderController extends HttpServlet {
                         + "                                        <div class=\"modal-footer\">\n"
                         + "                                            <button type=\"button\" class=\"btn btn-secondary\" data-bs-dismiss=\"modal\">Đóng</button>\n");
                 if (p.getOrderCreatedBy() == 0) {
-                    htmlBuilder.append("                                            <button type=\"button\" onclick=\"updateProduct(").append(p.getId()).append(")\" class=\"btn btn-success\" id=\"lupdateProduct").append(p.getId()).append("\" onclick=\"\">Cập nhật</button>\n");
+                    htmlBuilder.append("                                            <button type=\"button\" onclick=\"updateProduct(").append(p.getId()).append(")\" class=\"btn btn-warning\" id=\"lupdateProduct").append(p.getId()).append("\" onclick=\"\">Cập nhật</button>\n");
                 }
                 htmlBuilder.append("                                        </div>\n"
                         + "                                    </div>\n"
