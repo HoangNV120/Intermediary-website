@@ -151,7 +151,8 @@ public class ProductDAO extends MyDAO {
     }
 
     public ArrayList<Product> getAllProduct() {
-        xSql = "select * from `Product`";
+        xSql = "select * from `Product`"
+                + " where isPurchased = 0";
         try {
             ps = con.prepareStatement(xSql);
             rs = ps.executeQuery();

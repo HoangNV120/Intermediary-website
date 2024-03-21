@@ -94,7 +94,8 @@ public class OrderCreatedController extends HttpServlet {
         double totalNeededPriceBuyer = Double.parseDouble(totalPriceBuyer);
         double sellerTrueMoney = Double.parseDouble(sellerReceivedTrueMoney);
         User account = (User) session.getAttribute("account");
-
+        // ép kiểu productId từ string về int
+        int id = Integer.parseInt(productId);
         //lấy ra token của người đang đăng nhập
         String jwtLoggedInUser = (String) session.getAttribute("jwt");
         UserTokenMap mapToken = UserTokenMap.getInstance();
@@ -102,7 +103,10 @@ public class OrderCreatedController extends HttpServlet {
         String usernameBuyer = mapToken.getUsernameByToken(jwtLoggedInUser);
         //không dựa vào attribute "account" ở session mà dựa vào token của người dùng để kiểm tra đó là người dùng nào
         User userAccountBuyer = userdao.getUserByUsername(usernameBuyer);
-
+        if(userAccountBuyer.getUserId() == id){
+            request.getRequestDispatcher("ProductDetailPage.jsp?id=" + id).forward(request, response);
+        }
+        
         //--------------tạo đơn mua của tôi-------------------------
         ProductDAO pddao = new ProductDAO();
         Product product = pddao.getProductInformation(productId);//lấy thông tin sản phẩm
