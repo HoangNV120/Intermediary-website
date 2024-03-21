@@ -312,12 +312,12 @@ public class MySellOrderController extends HttpServlet {
 //                }
                 
                 if (p.isFeePayer() == false) {
-                    htmlBuilder.append("<button id=\"lbenban").append(p.getId()).append("\" data-product-id=\"").append(p.getId()).append("\" type=\"button\" class=\"btn btn-success\">BÊN BÁN</button>\n");
-                    htmlBuilder.append("<button id=\"lbenmua").append(p.getId()).append("\" data-product-id=\"").append(p.getId()).append("\" type=\"button\" class=\"btn btn-secondary\">BÊN MUA</button>\n");
+                    htmlBuilder.append("<button value=\"0\" id=\"lbenban").append(p.getId()).append("\" data-product-id=\"").append(p.getId()).append("\" type=\"button\" class=\"btn btn-success\">BÊN BÁN</button>\n");
+                    htmlBuilder.append("<button value=\"1\" id=\"lbenmua").append(p.getId()).append("\" data-product-id=\"").append(p.getId()).append("\" type=\"button\" class=\"btn btn-secondary\">BÊN MUA</button>\n");
                 }
                 if (p.isFeePayer() == true) {
-                    htmlBuilder.append("<button id=\"lbenban").append(p.getId()).append("\" data-product-id=\"").append(p.getId()).append("\" type=\"button\" class=\"btn btn-secondary\">BÊN BÁN</button>\n");
-                    htmlBuilder.append("<button id=\"lbenmua").append(p.getId()).append("\" data-product-id=\"").append(p.getId()).append("\" type=\"button\" class=\"btn btn-success\">BÊN MUA</button>\n");
+                    htmlBuilder.append("<button value=\"0\" id=\"lbenban").append(p.getId()).append("\" data-product-id=\"").append(p.getId()).append("\" type=\"button\" class=\"btn btn-secondary\">BÊN BÁN</button>\n");
+                    htmlBuilder.append("<button value=\"1\" id=\"lbenmua").append(p.getId()).append("\" data-product-id=\"").append(p.getId()).append("\" type=\"button\" class=\"btn btn-success\">BÊN MUA</button>\n");
                 }
 //
                 htmlBuilder.append("</div>\n"
