@@ -636,6 +636,7 @@
                                     window.location.href = "IntermediateOrderInformation.jsp?productId=" + productId + "&benChiuPhi=" + benChiuPhi + "&totalPriceBuyer=" + totalNeededPrice + "&sellerReceivedTrueMoney=" + totalPriceSeller;
                                     });
                                 }
+                               
         </script>
     </body>
 </html>

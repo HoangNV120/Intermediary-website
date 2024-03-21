@@ -264,12 +264,12 @@
                 console.log("updatedContact: " + updatedContact);
 
                 let updatedFeePayer;
-                if ($('[id^=lbenban]').hasClass('btn-success')) {
-                    updatedFeePayer = $('[id^=lbenban]').val();
+                if ($('#lbenban' + productId).hasClass('btn-success')) {
+                    updatedFeePayer = $('#lbenban' + productId).val();
                     console.log('benChiuPhi: ' + updatedFeePayer);
                 } else {
-                    if ($('[id^=lbenmua]').hasClass('btn-success'))
-                        updatedFeePayer = $('[id^=lbenmua]').val();
+                    if ($('#lbenmua' + productId).hasClass('btn-success'))
+                        updatedFeePayer = $('#lbenmua' + productId).val();
                     console.log('benChiuPhi: ' + updatedFeePayer);
                 }
 
@@ -356,15 +356,13 @@
                     $('#publicButton').removeClass('btn-success').addClass('btn-secondary');
                 }
             }
-
-
             let benChiuPhi;
             $('#addNewProduct').click(function () {
                 let name = $('#name').val();
                 console.log('Name: ' + name);
                 let price = $('#price').val();
                 console.log('price: ' + price);
-
+               
                 if ($('#buttonBenBan').hasClass('btn-success')) {
                     benChiuPhi = $('#buttonBenBan').val();
                     console.log('benChiuPhi: ' + benChiuPhi);
