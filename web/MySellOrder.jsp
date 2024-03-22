@@ -6,7 +6,7 @@
 --%>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
-<c:if test="${sessionScope.accountSession == null}">
+<c:if test="${sessionScope.account == null}">
     <c:redirect url="login"/> <!-- Chuyển hướng đến trang login nếu session không tồn tại -->
 </c:if>      
 
@@ -358,13 +358,13 @@
                     $('#publicButton').removeClass('btn-success').addClass('btn-secondary');
                 }
             }
-            let benChiuPhi;
+            
             $('#addNewProduct').click(function () {
                 let name = $('#name').val();
                 console.log('Name: ' + name);
                 let price = $('#price').val();
                 console.log('price: ' + price);
-
+                let benChiuPhi;
                 if ($('#buttonBenBan').hasClass('btn-success')) {
                     benChiuPhi = $('#buttonBenBan').val();
                     console.log('benChiuPhi: ' + benChiuPhi);

@@ -78,10 +78,18 @@ public class MySellOrderController extends HttpServlet {
         //không dựa vào attribute "account" ở session mà dựa vào token của người dùng để kiểm tra đó là người dùng nào
         User userAccount = userDao.getUserByUsername(usernameBuyer);
 
+//        User userAccount = (User) session.getAttribute("account");
+        
         int recordsPerPage = 10;
         String currentPage = request.getParameter("currentPage");
-        System.out.println("currentPage: " + currentPage);
-        pdList = dao.getAllSell(userAccount.getUserId(), currentPage, recordsPerPage);
+        String currentPageString = null;
+        try{
+             currentPageString = currentPage;
+        }catch(NumberFormatException e){
+            System.out.println("lỗi NumberFormatException khi ép kiểu currentPage: "+e);
+        }
+        System.out.println("currentPage: " + currentPageString);
+        pdList = dao.getAllSell(userAccount.getUserId(), currentPageString, recordsPerPage);
 
         StringBuilder htmlBuilder = new StringBuilder();
 
@@ -102,6 +110,9 @@ public class MySellOrderController extends HttpServlet {
             }
             if (p.getStatus() == 3) {
                 htmlBuilder.append("<td>Hoàn tất</td>");
+            }
+            if(p.getStatus() == 4){
+                htmlBuilder.append("<td>Bên mua khiếu nại sản phẩm không đúng mô tả</td>");
             }
             UserDAO userdao = new UserDAO();
             if (p.getOrderCreatedBy() == 0) {

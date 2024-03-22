@@ -70,6 +70,9 @@ public class UpdateOrderStatusNSellerWalletController extends HttpServlet {
 //        processRequest(request, response);
         String productId = request.getParameter("productId");//duoc gui tu intermediateOrderInformation
         String sellerReceivedTrueMoney = request.getParameter("sellerReceivedTrueMoney");//duoc gui tu intermediateOrderInformation
+        String productIdByOrderId = request.getParameter("productIdByOrderId");//lay bang cach trich xuat productId by orderId khi user click vao 1 modal "Chi tiet" bat ki
+        String orderSttReport = request.getParameter("orderStt");
+        System.out.println("orderStt report: "+orderSttReport);
         HttpSession session = request.getSession();
         User account = (User) session.getAttribute("account");
         int newStatus = 3;
@@ -78,6 +81,7 @@ public class UpdateOrderStatusNSellerWalletController extends HttpServlet {
         ProductDAO pddao = new ProductDAO();
         TransactionDAO tsDao = new TransactionDAO();
 
+        //Cập nhật khi người mua xác nhận ngay sau khi xem đơn hàng ở trang IntermediateOrderInformation.jsp
         if (productId != null && sellerReceivedTrueMoney != null) {
             //Xác nhận đơn hàng trực tiếp từ trang intermediateInformation
             double sellerTrueMoneyDouble = Double.parseDouble(sellerReceivedTrueMoney);
@@ -87,27 +91,19 @@ public class UpdateOrderStatusNSellerWalletController extends HttpServlet {
             Product product = getProductCreateByName(pddao.getProductInformation(productId));
             String sellerUserName = product.getUser().getUserName();
 
-            String oldStatus = (String) session.getAttribute("orderStatus");
-//            if (oldStatus == "2" || oldStatus == "5") {
-                session.setAttribute("orderStatus", "3");
-                orderDao.updateOrderStatusByID(o.getId(), newStatus);
+            session.setAttribute("orderStatus", "3");
+            orderDao.updateOrderStatusByID(o.getId(), newStatus);
 
-                //--thực hiện phần cộng tiền cho người bán chỉ sau khi người mua xác nhận đơn hàng thành công - status: 3 --
-                //cộng tiền cho người bán (sellerReceivedTrueMoney - đã bao gồm trừ tiền phí trung gian của người bán (nếu người bán chịu phí))
-                User sellerInfor = userdao.getUserByUsername(sellerUserName);
-                double accountBalanceSeller = sellerInfor.getWallet();
-                userdao.updateUserWallet(sellerUserName, (accountBalanceSeller + sellerTrueMoneyDouble));
+            //--thực hiện phần cộng tiền cho người bán chỉ sau khi người mua xác nhận đơn hàng thành công - status: 3 --
+            //cộng tiền cho người bán (sellerReceivedTrueMoney - đã bao gồm trừ tiền phí trung gian của người bán (nếu người bán chịu phí))
+            User sellerInfor = userdao.getUserByUsername(sellerUserName);
+            double accountBalanceSeller = sellerInfor.getWallet();
+            userdao.updateUserWallet(sellerUserName, (accountBalanceSeller + sellerTrueMoneyDouble));
 
-                //chèn bản ghi vào lịch sử giao dịch khi người bán đã được cộng tiền
-                tsDao.insertNewTransactionAfterOrderSuccess(sellerInfor, o.getId(), sellerTrueMoneyDouble);
-
-                //Update trạng thái order và tiền cho người bán thành công
-//            session.removeAttribute("productId");
-//            session.removeAttribute("sellerTrueMoney");
-//            }
-        } else {
-            //Xác nận ở trang MyPurchasedOrder
-            String productIdByOrderId = request.getParameter("productIdByOrderId");//lay bang cach trich xuat productId by orderId khi user click vao 1 modal "Chi tiet" bat ki
+            //chèn bản ghi vào lịch sử giao dịch khi người bán đã được cộng tiền
+            tsDao.insertNewTransactionAfterOrderSuccess(sellerInfor, o.getId(), sellerTrueMoneyDouble);
+        } else if (productIdByOrderId != null) {
+            //Xác nận ở trang MyPurchasedOrder   
             Order orderPendingByproductId = orderDao.getOrderByProductId(productIdByOrderId);
             double sellerTrueMoney = orderPendingByproductId.getSellerReceivedTrueMoney();
 
@@ -121,19 +117,19 @@ public class UpdateOrderStatusNSellerWalletController extends HttpServlet {
                 if (order.getId().equals(orderPendingByproductId.getId())) {
                     String oldStatus = (String) session.getAttribute("orderStatus");
 //                    if (oldStatus == "2" || oldStatus == "5") {
-                        session.setAttribute("orderStatus", "3");
-                        orderDao.updateOrderStatusByID(order.getId(), newStatus);
+                    session.setAttribute("orderStatus", "3");
+                    orderDao.updateOrderStatusByID(order.getId(), newStatus);
 
-                        //--thực hiện phần cộng tiền cho người bán chỉ sau khi người mua xác nhận đơn hàng thành công - status: 3 --
-                        //cộng tiền cho người bán (sellerReceivedTrueMoney - đã bao gồm trừ tiền phí trung gian của người bán (nếu người bán chịu phí))
-                        User sellerInfor = userdao.getUserByUsername(sellerUserName);
-                        double accountBalanceSeller = sellerInfor.getWallet();
-                        userdao.updateUserWallet(sellerUserName, (accountBalanceSeller + sellerTrueMoney));
-                        
-                        //chèn bản ghi vào lịch sử giao dịch khi người bán đã được cộng tiền
-                        tsDao.insertNewTransactionAfterOrderSuccess(sellerInfor, order.getId(), sellerTrueMoney);
+                    //--thực hiện phần cộng tiền cho người bán chỉ sau khi người mua xác nhận đơn hàng thành công - status: 3 --
+                    //cộng tiền cho người bán (sellerReceivedTrueMoney - đã bao gồm trừ tiền phí trung gian của người bán (nếu người bán chịu phí))
+                    User sellerInfor = userdao.getUserByUsername(sellerUserName);
+                    double accountBalanceSeller = sellerInfor.getWallet();
+                    userdao.updateUserWallet(sellerUserName, (accountBalanceSeller + sellerTrueMoney));
 
-                        //Update trạng thái order và tiền cho người bán thành công
+                    //chèn bản ghi vào lịch sử giao dịch khi người bán đã được cộng tiền
+                    tsDao.insertNewTransactionAfterOrderSuccess(sellerInfor, order.getId(), sellerTrueMoney);
+
+                    //Update trạng thái order và tiền cho người bán thành công
 //            session.removeAttribute("productId");
 //            session.removeAttribute("sellerTrueMoney");
 //                    }
@@ -141,8 +137,7 @@ public class UpdateOrderStatusNSellerWalletController extends HttpServlet {
                     break;
                 }
             }
-        }
-
+        } 
     }
 
     /**

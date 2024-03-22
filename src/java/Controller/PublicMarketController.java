@@ -94,10 +94,10 @@ public class PublicMarketController extends HttpServlet {
         if (nameProduct == "" && optionProductType == "" && priceProductFrom == "" && priceProductTo == "") {
             //Hiển thị all sản phẩm khi mới load page
             if (userAccount == null) {
-                pdList = getProductsCreateByName(productdao.getAllProduct());//ok
+                pdList = getProductsCreateByName(productdao.getAllProductWithNotPurchased());//ok
                 
             } else {
-                pdList = getProductsCreateByName(productdao.getAllProduct(userAccount));
+                pdList = getProductsCreateByName(productdao.getAllProductWithNotPurchased(userAccount));
             }
             // Tìm kiếm và lấy dữ liệu từ cơ sở dữ liệu dựa trên các trường được chọn
         } else {
