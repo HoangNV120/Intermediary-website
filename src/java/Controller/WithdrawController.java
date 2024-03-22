@@ -7,6 +7,8 @@ package Controller;
 import DAO.WithdrawDAO;
 import Model.User;
 import Model.Withdraw;
+import com.google.gson.Gson;
+import com.google.gson.JsonObject;
 import java.io.IOException;
 import java.io.PrintWriter;
 import jakarta.servlet.ServletException;
@@ -59,17 +61,8 @@ public class WithdrawController extends HttpServlet {
      */
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
-        HttpSession session = request.getSession();
-        User user = (User) session.getAttribute("account");
-        if (session == null || user == null) {
-            request.getRequestDispatcher("401.jsp").forward(request, response);
-        } else {
-            WithdrawDAO dao = new WithdrawDAO();
-            ArrayList<Withdraw> list = dao.loadWithDrawById(user.getUserId());
-            request.setAttribute("withdrawList", list); // Đổi tên biến để tránh trùng lặp với biến "withdraw" trong JSP
+            throws ServletException, IOException {      
             request.getRequestDispatcher("Withdraw.jsp").forward(request, response);
-        }
 
     }
 
@@ -84,7 +77,25 @@ public class WithdrawController extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        processRequest(request, response);
+        int start = Integer.parseInt(request.getParameter("start"));
+        int length = Integer.parseInt(request.getParameter("length"));
+        String columnIndex = request.getParameter("columnIndex");
+        String columnDirection = request.getParameter("columnDirection");
+        HttpSession session = request.getSession();
+        User user = (User) session.getAttribute("account");
+        WithdrawDAO dao = new WithdrawDAO();
+        ArrayList<Withdraw> list = dao.loadWithDrawbByUser(start, length, user.getUserId(), columnIndex, columnDirection);
+        int recordsTotal = dao.getTotalRecordsByUser(user.getUserId());
+        int recordsFiltered = dao.getTotalRecordsByUser(user.getUserId());
+        Gson gson = new Gson();
+        JsonObject jsonObject = new JsonObject();
+        jsonObject.addProperty("recordsTotal", recordsTotal);
+        jsonObject.addProperty("recordsFiltered", recordsFiltered);
+        jsonObject.add("data", gson.toJsonTree(list));
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
+        PrintWriter out = response.getWriter();
+        out.print(jsonObject.toString());
     }
 
     /**
