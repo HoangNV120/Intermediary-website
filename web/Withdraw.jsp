@@ -335,7 +335,7 @@
                     // Ẩn modal xác nhận
                     $('#confirmRequestModal').modal('hide');
                     // Hiển thị modal "Đang chờ xử lý"
-                    $('#processingModal').modal('show');
+                   // $('#processingModal').modal('show');
                     // Lấy dữ liệu từ các trường input
                     var withdrawAmount = removeCommas($('#withdrawAmountInput').val());
                     var bankAccountNumber = $('#bankAccountNumberInput').val();
@@ -355,7 +355,7 @@
                         },
                         dataType: 'json',
                         success: function (response) {
-                            $('#processingModal').modal('hide'); // Ẩn modal "Đang chờ xử lý"
+                           // $('#processingModal').modal('hide'); // Ẩn modal "Đang chờ xử lý"
                             // Kiểm tra giá trị của response.action
                             if (response.action === true) { // Kiểm tra là chuỗi "true"
                                 $('#successModal').modal('show');
@@ -373,7 +373,7 @@
                         error: function (xhr, status, error) {
                             // Xử lý lỗi khi không thể gửi dữ liệu đến máy chủ
                             // Hiển thị modal thông báo thất bại
-                            $('#processingModal').modal('hide');
+                           // $('#processingModal').modal('hide');
                             console.error(error);
                         }
                     });
