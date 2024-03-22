@@ -55,35 +55,32 @@
                     <div class="col-md-12">
                         <div class="card-group mt-3">
                             <div class="card">
-                                <div class="card-header">
-                                    <div class="row">
-                                        <div class="col">
-                                            <h3>Yêu cầu Rút Tiền</h3>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <button class="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#request">Tạo yêu cầu rút tiền mới</button>
-                                        </div>
-                                    </div>
+                                <div class="card-header d-flex justify-content-between align-items-center">
+                                    <h3 class="m-0">Yêu cầu Rút Tiền</h3>
+                                    <button class="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#request">Tạo yêu cầu rút tiền mới</button>
                                 </div>
                                 <div class="card-body">
-                                    <table id="example" class="table table-responsive table-bordered table-hover">
-                                        <thead class="text-center">
-                                            <tr>
-                                                <th scope="col" >Mã Yêu cầu</th>
-                                                <th scope="col" >Trạng thái xử lý</th>
-                                                <th scope="col" >Số tiền rút</th>`
-                                                <th scope="col" >Số tài khoản</th>
-                                                <th scope="col">Chủ tài khoản</th>
-                                                <th scope="col" >Tên ngân hàng</th>
-                                                <th scope="col" >Phản hồi</th>
-                                                <th scope="col" >Thời gian tạo</th>                 
-                                                <th scope="col" >Cập nhật cuối</th>   
-                                                <th scope="col" >Hành động</th>    
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                        </tbody>
-                                    </table>
+                                    <div class="table-responsive">
+                                        <table id="example" class="table table-bordered table-hover">
+                                            <thead class="text-center">
+                                                <tr>
+                                                    <th scope="col">Mã Yêu cầu</th>
+                                                    <th scope="col">Trạng thái xử lý</th>
+                                                    <th scope="col">Số tiền rút</th>
+                                                    <th scope="col">Số tài khoản</th>
+                                                    <th scope="col">Chủ tài khoản</th>
+                                                    <th scope="col">Tên ngân hàng</th>
+                                                    <th scope="col">Phản hồi</th>
+                                                    <th scope="col">Thời gian tạo</th>                 
+                                                    <th scope="col">Cập nhật cuối</th>   
+                                                    <th scope="col">Hành động</th>    
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <!-- Dữ liệu của bảng sẽ được thêm ở đây -->
+                                            </tbody>
+                                        </table>
+                                    </div>
                                 </div>
                             </div>
                         </div>         
@@ -118,7 +115,7 @@
                                     </label>
                                 </div>
                                 <div class="col-md-8">
-                                    <input type="text" class="form-control" value="" >
+                                    <input id="bankAccountNumberInput" type="text" class="form-control" value="" >
                                 </div>
                             </div>
                             <div class="position-relative row form-group">
@@ -128,7 +125,7 @@
                                     </label>
                                 </div>
                                 <div class="col-md-8">
-                                    <input type="text" class="form-control" value="" >
+                                    <input id="bankAccountNameInput" type="text" class="form-control" value="" >
                                 </div>
                             </div>
                             <div class="position-relative row form-group">
@@ -138,7 +135,7 @@
                                     </label>
                                 </div>
                                 <div class="col-md-8">
-                                    <input type="text" class="form-control" value="" placeholder="Ex: MBBank(MB), VietcomBank(VCB)">
+                                    <input id="bankNameInput" type="text" class="form-control" value="" placeholder="Ex: MBBank(MB), VietcomBank(VCB)">
                                 </div>
                             </div>
                         </div>
@@ -167,6 +164,73 @@
                 </div>
             </div>
         </div>
+        <!-- Modal xác nhận yêu cầu -->
+        <div class="modal fade" id="confirmRequestModal" tabindex="-1" aria-labelledby="confirmRequestModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="confirmRequestModalLabel">Xác nhận yêu cầu</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p></p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                        <button type="button" class="btn btn-primary btn-confirm">Xác nhận</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Modal cho trạng thái "Đang chờ xử lý" -->
+        <div class="modal fade" id="processingModal" tabindex="-1" aria-labelledby="processingModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-body text-center">
+                        <p>Đang xử lý...</p>
+                        <div class="spinner-border" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal thông báo thành công -->
+        <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="successModalLabel">Thành công!</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Yêu cầu của bạn đã được xử lý thành công.</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal thông báo thất bại -->
+        <div class="modal fade" id="errorModal" tabindex="-1" aria-labelledby="errorModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="errorModalLabel">Thất bại!</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Đã xảy ra lỗi khi xử lý yêu cầu của bạn. Vui lòng thử lại sau.</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                    </div>
+                </div>
+            </div>
+        </div>
 
 
         <link href="https://pay.vnpay.vn/lib/vnpay/vnpay.css" rel="stylesheet" />
@@ -185,10 +249,8 @@
                 "sZeroRecords": "Không tìm thấy bản ghi phù hợp",
                 "sSearch": "Tìm kiếm:"
             };
-
             $(document).ready(function () {
                 var order = null;
-
                 var table = $('#example').DataTable({
                     "dom": 'lrtip',
                     "processing": true,
@@ -230,7 +292,12 @@
                         {"data": "bankAccountNumber"},
                         {"data": "bankAccountName"},
                         {"data": "bankName"},
-                        {"data": "response"},
+                        {
+                            "data": "response",
+                            "render": function (data, type, row) {
+                                return data ? data : ""; // Nếu data không null thì trả về data, ngược lại trả về chuỗi trống
+                            }
+                        },
                         {"data": "createdAt"},
                         {"data": "updatedAt"},
                         {
@@ -241,11 +308,9 @@
                         }
                     ]
                 });
-
                 table.on('init.dt', function () {
                     order = table.order();
                 });
-
                 $("#example").colResizable({
                     liveDrag: true,
                     gripInnerHtml: "<div class='grip'></div>",
@@ -253,9 +318,65 @@
                     resizeMode: 'fit'
                 });
                 const detailModal = new bootstrap.Modal(document.getElementById('detailModal'));
-
                 $(document).on('click', '#detailModal .btn-close', function () {
                     detailModal.hide();
+                });
+                $('#request .btn-success').click(function () {
+                    var withdrawAmount = $('#withdrawAmountInput').val();
+                    // Hiển thị giá trị số tiền rút vào modal xác nhận
+                    $('#withdrawAmount').text(withdrawAmount);
+                    // Cập nhật nội dung của phần body trong modal xác nhận
+                    $('#confirmRequestModal .modal-body p').text('Bạn có chắc chắn muốn gửi yêu cầu rút tiền số tiền ' + withdrawAmount + ' vào tài khoản?');
+                    // Hiển thị modal xác nhận trước khi gửi yêu cầu
+                    $('#confirmRequestModal').modal('show');
+                });
+                // Xử lý sự kiện khi nhấn nút "Xác nhận" trong modal xác nhận
+                $('#confirmRequestModal .btn-confirm').click(function () {
+                    // Ẩn modal xác nhận
+                    $('#confirmRequestModal').modal('hide');
+                    // Hiển thị modal "Đang chờ xử lý"
+                    $('#processingModal').modal('show');
+                    // Lấy dữ liệu từ các trường input
+                    var withdrawAmount = removeCommas($('#withdrawAmountInput').val());
+                    var bankAccountNumber = $('#bankAccountNumberInput').val();
+                    var bankAccountName = $('#bankAccountNameInput').val();
+                    var bankName = $('#bankNameInput').val();
+                    // Thực hiện kiểm tra dữ liệu ở đây (ví dụ: kiểm tra xem các trường có rỗng không)
+
+                    // Gửi dữ liệu đến máy chủ bằng AJAX
+                    $.ajax({
+                        url: 'createwithdraw', // Thay đổi thành URL của máy chủ của bạn
+                        type: 'POST',
+                        data: {
+                            withdrawAmount: withdrawAmount,
+                            bankAccountNumber: bankAccountNumber,
+                            bankAccountName: bankAccountName,
+                            bankName: bankName
+                        },
+                        dataType: 'json',
+                        success: function (response) {
+                            $('#processingModal').modal('hide'); // Ẩn modal "Đang chờ xử lý"
+                            // Kiểm tra giá trị của response.action
+                            if (response.action === true) { // Kiểm tra là chuỗi "true"
+                                $('#successModal').modal('show');
+                            } else if (response.action === false) { // Kiểm tra là chuỗi "false"
+                                $('#errorModal').modal('show');
+                            } else {
+                                // Nếu response.action không phải là chuỗi "true" hoặc "false"
+                                console.error("Invalid value for response.action:", response.action);
+                            }
+                            // Đóng modal sau khi gửi dữ liệu thành công
+                            $('#request').modal('hide');
+                            // Làm mới bảng dữ liệu hoặc thực hiện các thao tác cần thiết khác
+                            table.draw();
+                        },
+                        error: function (xhr, status, error) {
+                            // Xử lý lỗi khi không thể gửi dữ liệu đến máy chủ
+                            // Hiển thị modal thông báo thất bại
+                            $('#processingModal').modal('hide');
+                            console.error(error);
+                        }
+                    });
                 });
             });
             $('#example').on('click', '.btn-detail', function () {
@@ -392,8 +513,10 @@
                         console.error(error);
                     }
                 });
-
             });
+            function removeCommas(input) {
+                return input.replace(/,/g, '');
+            }
             function formatCurrency(input) {
                 // Xóa tất cả các dấu phẩy trước khi định dạng
                 let value = input.value.replace(/\,/g, '');

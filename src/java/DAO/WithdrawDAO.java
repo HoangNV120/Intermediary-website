@@ -97,6 +97,22 @@ public class WithdrawDAO extends MyDAO {
         }
         return null;
     }
+    public void createNewWithdraw(int status, double withdrawAmount, String bankAccountNumber, String bankAccountName, String bankName, int createdBy){
+        xSql = "INSERT INTO `Withdraw` (status, withdrawAmount, bankAccountNumber, bankAccountName, bankName, createdBy)\n" +
+"VALUES (?, ?, ?, ?, ?, ?);";
+        try{
+            ps = con.prepareStatement(xSql);
+            ps.setInt(1, status);
+            ps.setDouble(2, withdrawAmount);
+            ps.setString(3, bankAccountNumber);
+            ps.setString(4, bankAccountName);
+            ps.setString(5, bankName);
+            ps.setInt(6, createdBy);
+            ps.executeUpdate();
+        }catch(Exception e){
+            System.out.println(e);
+        }
+    }
 
     public static void main(String[] args) {
 WithdrawDAO dao = new WithdrawDAO();
