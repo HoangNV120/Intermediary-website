@@ -71,38 +71,6 @@
                                 <button class="btn btn-outline-success">Tìm</button>
                             </div>
                         </form>
-                        <!------------------- Tìm kiếm sản phẩm theo tên ----------------------------->
-                        <!--                        <form class="col" onsubmit="searchValidation1(); search(); return false">  
-                                                    return false: ngăn chặn sự kiện submit mặc định. Chỉ khi "searchValidation1(); search();" thành công
-                                                    <div class="d-flex justify-content-center align-items-center gap-select-search" style="margin: auto">
-                                                        <input id="nameProduct" class="select-input form-control" name="nameProduct" placeholder="Tên sản phẩm" type="text">
-                                                        <button class="btn btn-outline-success">Tìm</button>
-                                                    </div>
-                                                </form>
-                        
-                                                ----------------- Tìm kiếm sản phẩm theo thể loại ---------------------------
-                                                <form class="col" onsubmit="searchValidation2(); search(); return false">
-                                                    return false: ngăn chặn sự kiện submit mặc định. Chỉ khi "searchValidation1(); search();" thành công
-                                                    <div class="d-flex justify-content-center align-items-center gap-select-search" style="margin: auto">
-                                                        <select id="optionProductType" name="optionProductType" class="select-input form-control">
-                                                            <option value="">-- Loại sản phẩm --</option>
-                                                            <option value="Tài khoản">Tài khoản</option>
-                                                            <option value="Tài liệu">Tài liệu</option>
-                                                            <option value="Phần mềm">Phần mềm</option>
-                                                            <option value="Khác">Khác</option>
-                                                        </select>
-                                                        <button class="btn btn-outline-success">Tìm</button>
-                                                    </div>
-                                                </form>
-                                                ----------------- Tìm kiếm sản phẩm theo mức giá ---------------------------
-                                                <form class="col" onsubmit="searchValidation3(); search(); return false">
-                                                    return false: ngăn chặn sự kiện submit mặc định. Chỉ khi "searchValidation1(); search();" thành công
-                                                    <div class="d-flex justify-content-center align-items-center gap-select-search" style="margin: auto">
-                                                        <input id="priceProductFrom" class="select-input form-control" style="width: 6.3rem;" placeholder="Giá SP từ" pattern="^[0-9]+(\.[0-9]+)?$" name="priceProductFrom">
-                                                        <input id="priceProductTo" class="select-input form-control" style="width: 6.3rem;" placeholder="Giá SP đến" pattern="^[0-9]+(\.[0-9]+)?$" name="priceProductTo">
-                                                        <button class="btn btn-outline-success">Tìm</button>
-                                                    </div>
-                                                </form>-->
                     </div>
                     <div class="row">
                         <div class="col d-flex justify-content-center align-items-center gap-select-search" style="gap: 1rem 1rem">

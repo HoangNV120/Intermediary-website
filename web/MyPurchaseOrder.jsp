@@ -31,245 +31,260 @@
     </head>
     <body>
         <jsp:include page="header.jsp"></jsp:include>
-        <!-- Header -->
-        <div class="d-flex mt-5 mx-5 mb-4">
-            <h3>Đơn mua của tôi</h3>
-        </div>
+            <!-- Header -->
+            <div class="d-flex mt-5 mx-5 mb-4">
+                <h3>Đơn mua của tôi</h3>
+            </div>
 
-        <div class="container-fluid" >
-            <table class="table table-responsive table-bordered table-hover ">
-                <thead>
-                    <tr>
-                        <th scope="col">Mã trung gian</th>
-                        <th scope="col">Chủ đề trung gian</th>
-                        <th scope="col">Nội dung ẩn</th>
-                        <!--<th scope="col">Loại sản phẩm</th>--> <!-- xem "Chi tiết" để biết thêm thông tin --> 
-                        <th scope="col">Trạng thái</th>
-                        <th scope="col">Người bán</th>
-                        <!--<th scope="col">Phương thức liên hệ</th>--> <!-- xem "Chi tiết" để biết thêm thông tin --> 
-                        <!--<th scope="col">Công khai/Riêng tư</th>--> <!-- xem "Chi tiết" để biết thêm thông tin --> 
-                        <th scope="col">Giá tiền</th>
-                        <th scope="col">Bên chịu phí</th>
-                        <!--<th scope="col">Phí giao dịch</th>-->  <!-- xem "Chi tiết" để biết thêm thông tin --> 
-                        <th scope="col">Tổng tiền bên mua đã thanh toán</th>
-                        <th scope="col">Tổng tiền bên bán thực nhận</th>
-                        <!--<th scope="col">Thời gian tạo</th>--> <!-- xem "Chi tiết" để biết thêm thông tin --> 
-                        <!--<th scope="col">Cập nhật cuối</th>--> <!-- xem "Chi tiết" để biết thêm thông tin --> 
-                        <th scope="col">Hành động</th>   
-                    </tr>
-                </thead>
-                <tbody id="tableBody">
-                    <!--hiển thị phần dữ liệu được phản hồi từ servlet sau khi gửi yêu cầu ajax thành công tới servlet từ jsp-->
-                </tbody>
-            </table>
+            <div class="container-fluid" >
+                <table class="table table-responsive table-bordered table-hover ">
+                    <thead>
+                        <tr>
+                            <th scope="col">Mã trung gian</th>
+                            <th scope="col">Chủ đề trung gian</th>
+                            <th scope="col">Nội dung ẩn</th>
+                            <!--<th scope="col">Loại sản phẩm</th>--> <!-- xem "Chi tiết" để biết thêm thông tin --> 
+                            <th scope="col">Trạng thái</th>
+                            <th scope="col">Người bán</th>
+                            <!--<th scope="col">Phương thức liên hệ</th>--> <!-- xem "Chi tiết" để biết thêm thông tin --> 
+                            <!--<th scope="col">Công khai/Riêng tư</th>--> <!-- xem "Chi tiết" để biết thêm thông tin --> 
+                            <th scope="col">Giá tiền</th>
+                            <th scope="col">Bên chịu phí</th>
+                            <!--<th scope="col">Phí giao dịch</th>-->  <!-- xem "Chi tiết" để biết thêm thông tin --> 
+                            <th scope="col">Tổng tiền bên mua đã thanh toán</th>
+                            <th scope="col">Tổng tiền bên bán thực nhận</th>
+                            <!--<th scope="col">Thời gian tạo</th>--> <!-- xem "Chi tiết" để biết thêm thông tin --> 
+                            <!--<th scope="col">Cập nhật cuối</th>--> <!-- xem "Chi tiết" để biết thêm thông tin --> 
+                            <th scope="col">Hành động</th>   
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!--hiển thị phần dữ liệu được phản hồi từ servlet sau khi gửi yêu cầu ajax thành công tới servlet từ jsp-->
+                    </tbody>
+                </table>
 
-            <h5 id="notification" class="text-center mt-3 mb-3"></h5>
-            <nav class="mt-4" id="nav-pagination" style="display: none">
-                <!--mặc định là để display none cho pagination vì lúc này chưa hiển thị bản ghi-->
-                <ul class="pagination justify-content-center">
-                    <!-- Nút "Previous" -->
-                    <li class="page-item">
-                        <a id="preButton" class="page-link button-fake" onclick="updateDirection('previous')">Previous</a>
-                    </li>
-                    <li class="page-item"><a id="currentPage" class="page-link button-fake">1</a></li>
-                    <!-- Nút "Next" -->
-                    <li class="page-item">
-                        <a id="nextButton" class="page-link button-fake" onclick="updateDirection('next')">Next</a>
-                    </li>
-                </ul>
-            </nav>
-        </div>
-        <!--Modal Xác nhận khiếu nại-->
-        <div class="modal fade" id="reportModal" tabindex="-1" aria-labelledby="reportLabel" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h1 class="modal-title fs-5" id="reportLabel">Khiếu nại thông tin đơn hàng</h1>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div>Bạn cho rằng thông tin đơn hàng của bên bán cung cấp không chính xác?</div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-                        <button type="button" class="btn btn-success" id="confirmButtonReport">Xác nhận</button>
+                <h5 id="notification" class="text-center mt-3 mb-3"></h5>
+                <nav class="mt-4" id="nav-pagination" style="display: none">
+                    <!--mặc định là để display none cho pagination vì lúc này chưa hiển thị bản ghi-->
+                    <ul class="pagination justify-content-center">
+                        <!-- Nút "Previous" -->
+                        <li class="page-item">
+                            <a id="preButton" class="page-link button-fake" onclick="updateDirection('previous')">Previous</a>
+                        </li>
+                        <li class="page-item"><a id="currentPage" class="page-link button-fake">1</a></li>
+                        <!-- Nút "Next" -->
+                        <li class="page-item">
+                            <a id="nextButton" class="page-link button-fake" onclick="updateDirection('next')">Next</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+            <!--Modal Xác nhận khiếu nại-->
+            <div class="modal fade" id="reportModal" tabindex="-1" aria-labelledby="reportLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1 class="modal-title fs-5" id="reportLabel">Khiếu nại thông tin đơn hàng</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div>Bạn cho rằng thông tin đơn hàng của bên bán cung cấp không chính xác?</div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                            <button type="button" class="btn btn-success" id="confirmButtonReport">Xác nhận</button>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-        <!-- Modal "Hoàn tất khiếu nại" -->
-        <div class="modal fade" id="acceptedConfirmReport" tabindex="-1" aria-labelledby="acceptLabel" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h1 class="modal-title fs-5" id="acceptLabel">Khiếu nại thông tin đơn hàng</h1>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div>Khiếu nại thành công và đang chờ người bán kiểm tra lại sản phẩm.</div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+            <!-- Modal "Hoàn tất khiếu nại" -->
+            <div class="modal fade" id="acceptedConfirmReport" tabindex="-1" aria-labelledby="acceptLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1 class="modal-title fs-5" id="acceptLabel">Khiếu nại thông tin đơn hàng</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div>Khiếu nại thành công và đang chờ người bán kiểm tra lại sản phẩm.</div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-        <script>
-            document.addEventListener("DOMContentLoaded", function () {
-                search();
-            });
 
-            let productIdGlobal;
-            console.log("productId: " + productIdGlobal);
-//                Trường hợp dữ liệu trên ở session == null => tức là không có thông tin bắt nguồn từ trang "Thông tin đơn trung gian" - "IntermediateOrderInformation.jsp"
-//                Thì phải lấy dữ liệu trực tiếp từ trang này (MyPurchaseOrder.jsp) để gửi ajax 
-            $(document).on("click", "[id^=button-exampleModal]", function (event) {
-                let clickedButtonId = event.target.id;
-//                    // In ra console để kiểm tra
-                console.log("Clicked button with id: " + clickedButtonId + " at onclick");
-
-                let orderIdString = clickedButtonId.replace(/\D/g, '');
-
-                $.ajax({
-                    url: 'updateorderstatusnsellerwallet',
-                    type: 'POST',
-                    data: {
-                        orderId: orderIdString //lay orderId tu viec click vao 1 modal chi tiet bat ki cua 1 san pham cu the => lay ra productId by orderId
-                    },
-                    success: function (productId) {
-                        productIdGlobal = productId;
-                        console.log("Ajax successfully!");
-                    },
-                    error: function () {
-                        console.log("Error when get data from servlet updateorderstatusnsellerwallet POST");
-                    }
+            <!--Modal "Đã xác nhận rồi, không thể khiếu nại"-->
+            <div class="modal fade" id="alreadyConfirmModal" tabindex="-1" aria-labelledby="c" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1 class="modal-title fs-5" id="alreadyLabel">Xác nhận thông tin đơn hàng</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div>Bạn đã xác nhận đơn hàng này trước đó và không thể khiếu nại.</div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <script>
+                document.addEventListener("DOMContentLoaded", function () {
+                    search();
                 });
-            });
-            $(document).on('shown.bs.modal', '[id^=exampleModal]', function (event) {
-                modalId = event.target.id;
-                // In ra console để kiểm tra
-                console.log("Modal showed with id: " + modalId + " at onclick");
-                // Đoạn mã xử lý sau khi modal được hiển thị
-                console.log('Modal is shown!');
 
-            });
+                let productIdGlobal;
+                console.log("productId: " + productIdGlobal);
+                //                Trường hợp dữ liệu trên ở session == null => tức là không có thông tin bắt nguồn từ trang "Thông tin đơn trung gian" - "IntermediateOrderInformation.jsp"
+                //                Thì phải lấy dữ liệu trực tiếp từ trang này (MyPurchaseOrder.jsp) để gửi ajax 
+                $(document).on("click", "[id^=button-exampleModal]", function (event) {
+                    let clickedButtonId = event.target.id;
+                    //                    // In ra console để kiểm tra
+                    console.log("Clicked button with id: " + clickedButtonId + " at onclick");
 
-            function search() {
-//                let nameProduct = document.getElementById("nameProduct").value;
-//                let optionProductType = document.getElementById("optionProductType").value;
-//                let priceProductFrom = document.getElementById('priceProductFrom').value;
-//                let priceProductTo = document.getElementById('priceProductTo').value;
-                let currentPage = document.getElementById('currentPage').innerHTML;
-                let notifications = document.getElementById('notification');
+                    let orderIdString = clickedButtonId.replace(/\D/g, '');
 
-                $.ajax({
-                    url: 'purchase',
-                    type: 'GET',
-                    data: {
-//                        nameProduct: nameProduct,
-//                        optionProductType: optionProductType,
-//                        priceProductFrom: priceProductFrom,
-//                        priceProductTo: priceProductTo,
-                        currentPage: currentPage
-                    },
-                    success: function (product) {
-                        console.log('Khong co loi gi');
-                        // Xóa nội dung cũ trong bảng trước khi hiển thị dữ liệu mới
-                        let row = document.getElementById("tableBody");
-                        row.innerHTML = "";
-                        if (product !== null && product.trim() !== "") {//nếu có dữ liệu phản hồi từ servlet 
-                            // Thêm dữ liệu mới vào bảng
-                            row.innerHTML = product;
-                            document.getElementById("nav-pagination").style.display = 'block';
-                            notifications.innerHTML = "";
-                            console.log('respone not null');
-                        } else {//hết dữ liệu để hiển thị
-                            notifications.innerHTML = "--- Không còn bản ghi phù hợp ---";
-                            document.getElementById("nextButton").style.display = 'none';
-                            console.log('respone null');
-                        }
-                        if (currentPage === "1") {
-                            preButton.style.display = 'none';
-                        } else {
-                            preButton.style.display = 'block';
-                        }
-
-                    },
-                    error: function () {
-                        console.log("Error in Ajax request");
-                    }
-                });
-            }
-
-            function updateDirection(direction) {
-                let currentPageElement = document.getElementById('currentPage');
-                let currentPage = parseInt(currentPageElement.innerHTML);
-
-                if (direction === 'previous') {
-                    if (currentPage > 1) {
-                        currentPage--;
-                        document.getElementById("nextButton").style.display = 'block';
-                    }
-                } else {
-                    currentPage++;
-                }
-                currentPageElement.innerHTML = currentPage.toString();
-
-                // Gọi hàm search để thực hiện truy vấn với trang mới
-                search();
-            }
-
-            $(document).on("click", "[id^='confirm-information-ok']", function () {
-                confirmOrder();
-            });
-
-            //Xác nhận đơn hàng bằng cách click vào button "Xác nhận" ở trang MyPurchasedOrder.jsp
-            function confirmOrder() {
-                $.ajax({
-                    url: 'updateorderstatusnsellerwallet',
-                    type: 'GET',
-                    data: {
-                        productIdByOrderId: productIdGlobal
-                    },
-                    success: function (response) {
-                        console.log("Ajax updating order status and seller wallet successfully!");
-//                                search();
-                    },
-                    error: function () {
-                        console.log("Error in updating order status");
-                    }
-                });
-            }
-
-
-            $(document).on("click", "[id^='report-order']", function () {
-                // Gắn productIdGlobal vào id của button trong modal
-//                    $('#confirmButtonReport').attr('id', 'confirmButtonReport-' + productIdGlobal);
-                $("[id^='exampleModal']").modal('hide');
-                $('#reportModal').modal('show');
-                // Khi button trong modal được click
-                $(document).on('click', '#confirmButtonReport', function () {
-                    $('#reportModal').modal('hide');
-                    $('#acceptedConfirmReport').modal('show');
-                    // Thực hiện AJAX request với productIdGlobal
                     $.ajax({
-                        url: 'updateorderstatusreport',
+                        url: 'updateorderstatusnsellerwallet',
+                        type: 'POST',
+                        data: {
+                            orderId: orderIdString //lay orderId tu viec click vao 1 modal chi tiet bat ki cua 1 san pham cu the => lay ra productId by orderId
+                        },
+                        success: function (productId) {
+                            productIdGlobal = productId;
+                            console.log("Ajax successfully!");
+                        },
+                        error: function () {
+                            console.log("Error when get data from servlet updateorderstatusnsellerwallet POST");
+                        }
+                    });
+                });
+                $(document).on('shown.bs.modal', '[id^=exampleModal]', function (event) {
+                    modalId = event.target.id;
+                    // In ra console để kiểm tra
+                    console.log("Modal showed with id: " + modalId + " at onclick");
+                    // Đoạn mã xử lý sau khi modal được hiển thị
+                    console.log('Modal is shown!');
+
+                });
+
+                function search() {
+                    //                let nameProduct = document.getElementById("nameProduct").value;
+                    //                let optionProductType = document.getElementById("optionProductType").value;
+                    //                let priceProductFrom = document.getElementById('priceProductFrom').value;
+                    //                let priceProductTo = document.getElementById('priceProductTo').value;
+                    let currentPage = document.getElementById('currentPage').innerHTML;
+                    let notifications = document.getElementById('notification');
+
+                    $.ajax({
+                        url: 'purchase',
                         type: 'GET',
                         data: {
-                            productId: productIdGlobal,
-                            orderStt: "4"
+                            //                        nameProduct: nameProduct,
+                            //                        optionProductType: optionProductType,
+                            //                        priceProductFrom: priceProductFrom,
+                            //                        priceProductTo: priceProductTo,
+                            currentPage: currentPage
+                        },
+                        success: function (product) {
+                            console.log('Khong co loi gi');
+                            // Xóa nội dung cũ trong bảng trước khi hiển thị dữ liệu mới
+                            let row = document.getElementById("tableBody");
+                            row.innerHTML = "";
+                            if (product !== null && product.trim() !== "") {//nếu có dữ liệu phản hồi từ servlet 
+                                // Thêm dữ liệu mới vào bảng
+                                row.innerHTML = product;
+                                document.getElementById("nav-pagination").style.display = 'block';
+                                notifications.innerHTML = "";
+                                console.log('respone not null');
+                            } else {//hết dữ liệu để hiển thị
+                                notifications.innerHTML = "--- Không còn bản ghi phù hợp ---";
+                                document.getElementById("nextButton").style.display = 'none';
+                                console.log('respone null');
+                            }
+                            if (currentPage === "1") {
+                                preButton.style.display = 'none';
+                            } else {
+                                preButton.style.display = 'block';
+                            }
+
+                        },
+                        error: function () {
+                            console.log("Error in Ajax request");
+                        }
+                    });
+                }
+
+                function updateDirection(direction) {
+                    let currentPageElement = document.getElementById('currentPage');
+                    let currentPage = parseInt(currentPageElement.innerHTML);
+
+                    if (direction === 'previous') {
+                        if (currentPage > 1) {
+                            currentPage--;
+                            document.getElementById("nextButton").style.display = 'block';
+                        }
+                    } else {
+                        currentPage++;
+                    }
+                    currentPageElement.innerHTML = currentPage.toString();
+
+                    // Gọi hàm search để thực hiện truy vấn với trang mới
+                    search();
+                }
+                $(document).on("click", "[id^='confirm-information-ok']", function () {
+                    confirmOrder();
+                });
+
+                //Xác nhận đơn hàng bằng cách click vào button "Xác nhận" ở trang MyPurchasedOrder.jsp
+                function confirmOrder() {
+                    $.ajax({
+                        url: 'updateorderstatusnsellerwallet',
+                        type: 'GET',
+                        data: {
+                            productIdByOrderId: productIdGlobal
                         },
                         success: function (response) {
-                            console.log("Ajax successfully when sending request to update order status (4)!");
+                            console.log("Ajax updating order status and seller wallet successfully!");
+                            //                                search();
                         },
                         error: function () {
                             console.log("Error in updating order status");
                         }
                     });
-                    $('#button-confirm').remove();
-                    $('#button-report').remove();
+                }
+
+                
+                $(document).on("click", "[id^='report-order']", function () {
+                    $("[id^='exampleModal']").modal('hide');
+                    $('#reportModal').modal('show');
+                    // Khi button trong modal được click
+                    $(document).on('click', '#confirmButtonReport', function () {
+                            $('#reportModal').modal('hide');
+                            $('#acceptedConfirmReport').modal('show');
+                            // Thực hiện AJAX request với productIdGlobal
+                            $.ajax({
+                                url: 'updateorderstatusreport',
+                                type: 'GET',
+                                data: {
+                                    productId: productIdGlobal,
+                                    orderStt: "4"
+                                },
+                                success: function (response) {
+                                    console.log("Ajax successfully when sending request to update order status (4)!");
+                                },
+                                error: function () {
+                                    console.log("Error in updating order status");
+                                }
+                            });
+                            $('#button-confirm').remove();
+                            $('#button-report').remove();
+                    });
                 });
-            });
 
         </script>
     </body>
