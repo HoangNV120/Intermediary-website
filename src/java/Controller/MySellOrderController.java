@@ -158,8 +158,11 @@ public class MySellOrderController extends HttpServlet {
                         + "                                        <div class=\"card-header\">\n"
                         + "                                            <h3 class=\"mb-0\">Thông tin mặt hàng trung gian</h3>\n"
                         + "                                        </div>\n"
-                        + "                                        <div class=\"card-body\">\n"
-                        + "                                            <div class=\"position-relative row form-group\">\n"
+                        + "                                        <div class=\"card-body\">\n");
+                        if(p.getStatus() == 4){
+                        htmlBuilder.append("<div class=\"d-flex justify-content-end\" ><button type=\"button\" onclick=\"(").append(p.getId()).append(")\" class=\"btn btn-danger mb-3\" id=\"reportAdmin").append(p.getId()).append("\">Yêu cầu Admin giải quyết</button></div>\n");
+                        }        
+                        htmlBuilder.append("                                            <div class=\"position-relative row form-group\">\n"
                         + "                                                <div class=\"form-label-horizontal col-md-3\">\n"
                         + "                                                    <label><b>Chủ đề trung gian</b></label>\n"
                         + "                                                </div>\n"
@@ -261,19 +264,23 @@ public class MySellOrderController extends HttpServlet {
                         + "                                                </div>\n"
                         + "                                                <div class=\"col-md-9\">\n");
                 if (p.getIsPrivate() == 1) {
-                    htmlBuilder.append("                                                    <button disabled id=\"lbuttonPrivate").append(p.getId()).append("\" type=\"button\" value=\"1\"  class=\"btn btn-success\">Chỉ ai có link mới xem được</button>\n");
-                    htmlBuilder.append("                     <button disabled id=\"lbuttonPublic").append(p.getId()).append("\" type=\"button\" value=\"0\"  class=\"btn btn-secondary\">Công khai</button>\n");
+                    htmlBuilder.append("<button disabled id=\"lbuttonPrivate").append(p.getId()).append("\" type=\"button\" value=\"1\"  class=\"btn btn-success\">Chỉ ai có link mới xem được</button>\n");
+                    htmlBuilder.append("<button disabled id=\"lbuttonPublic").append(p.getId()).append("\" type=\"button\" value=\"0\"  class=\"btn btn-secondary\">Công khai</button>\n");
                 } else {
-                    htmlBuilder.append("                                                    <button disabled id=\"lbuttonPrivate").append(p.getId()).append("\" type=\"button\" value=\"1\"  class=\"btn btn-secondary\">Chỉ ai có link mới xem được</button>\n");
-                    htmlBuilder.append("                     <button disabled id=\"lbuttonPublic").append(p.getId()).append("\" type=\"button\" value=\"0\"  class=\"btn btn-success\">Công khai</button>\n");
+                    htmlBuilder.append("<button disabled id=\"lbuttonPrivate").append(p.getId()).append("\" type=\"button\" value=\"1\"  class=\"btn btn-secondary\">Chỉ ai có link mới xem được</button>\n");
+                    htmlBuilder.append("<button disabled id=\"lbuttonPublic").append(p.getId()).append("\" type=\"button\" value=\"0\"  class=\"btn btn-success\">Công khai</button>\n");
                 }
                 htmlBuilder.append("                                                </div>\n"
                         + "                                            </div>\n"
                         + "                                        </div>\n"
-                        + "                                        <div class=\"modal-footer\">\n"
-                        + "                                            <button type=\"button\" class=\"btn btn-secondary\" data-bs-dismiss=\"modal\">Đóng</button>\n");
+                        + "                                        <div class=\"modal-footer\">\n");
                 if (p.getOrderCreatedBy() == 0) {
+                    htmlBuilder.append("<button type=\"button\" class=\"btn btn-secondary\" data-bs-dismiss=\"modal\">Đóng</button>\n");
                     htmlBuilder.append("                                            <button type=\"button\" onclick=\"updateProduct(").append(p.getId()).append(")\" class=\"btn btn-success\" id=\"lupdateProduct").append(p.getId()).append("\">Cập nhật</button>\n");
+                }
+                if(p.getStatus() == 4){
+                    htmlBuilder.append("          <button type=\"button\" onclick=\"inforFalse(").append(p.getId()).append(")\" class=\"btn btn-success\" id=\"informationFalse").append(p.getId()).append("\" >Thông tin sai, xác nhận hủy đơn</button>\n");
+                    htmlBuilder.append("          <button type=\"button\" onclick=\"inforTrue").append(p.getId()).append(")\" class=\"btn btn-warning\" id=\"informationTrue").append(p.getId()).append("\" >Thông tin đúng, yêu cầu bên mua kiểm tra lại</button>\n");
                 }
                 htmlBuilder.append("                                        </div>\n"
                         + "                                    </div>\n"
