@@ -119,10 +119,12 @@
                             <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Thanh Toán</a>
                             <ul class="dropdown-menu">
                                 <li><a class="dropdown-item" href="vnpay">Nạp Tiền</a></li>
-                                <li><a class="dropdown-item" href="#">Rút tiền</a></li>
-                                <li><a class="dropdown-item" href="#">Hoàn tiền cho người dùng</a></li>
+                                <li><a class="dropdown-item" href="withdraw">Yêu Cầu Rút Tiền</a></li>
 
                             </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" aria-current="page" href="withdraw-manage">Quản lý rút tiền</a>
                         </li>
                     </ul>
 
@@ -166,11 +168,12 @@
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Thanh Toán</a>
                             <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="#">Nạp Tiền</a></li>
+                                <li><a class="dropdown-item" href="vnpay">Nạp Tiền</a></li>
                                 <li><a class="dropdown-item" href="withdraw">Yêu Cầu Rút Tiền</a></li>
 
                             </ul>
                         </li>
+
                     </ul>
 
                 </div>
