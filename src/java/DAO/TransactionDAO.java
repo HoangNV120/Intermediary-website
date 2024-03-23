@@ -54,6 +54,7 @@ public class TransactionDAO extends MyDAO {
         xSql = "SELECT Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy FROM "
                 + "`Transaction` JOIN `User` ON User.id = Transaction.createdBy WHERE User.id = ? "
                 + "Group by Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy "
+                + "ORDER BY Transaction.createdAt DESC "
                 + "LIMIT ? OFFSET ?";
         try {
             ps = con.prepareStatement(xSql);
@@ -72,15 +73,13 @@ public class TransactionDAO extends MyDAO {
 
     //Tìm kiếm lịch sử giao dịch của 1 user bằng loại sản phẩm (type of product)
     public ArrayList<Transaction> getUserTransactionHistoryByTypeOfProduct(String productType, String page, int recordsPerPage, User account) {
-        int offset = (Integer.parseInt(page) - 1) * recordsPerPage;// xác định điểm bắt đầu của bản ghi tiếp theo
-        //ví dụ: page hiện tại - page 1 => offset = 0 (bỏ qua 0 bản ghi đầu tiên) => hiển thị 10 bản ghi đầu ở page 1
-        //       page hiện tại - page 2 => offset = 10 (bỏ qua 10 bản ghi đầu tiên) => hiển thị 10 bản ghi tiếp theo ở page 2 (tính từ bản ghi thứ 11)
+        int offset = (Integer.parseInt(page) - 1) * recordsPerPage;
 
-        if (account.getRole() == 1) {//admin
+        if (account.getRole() == 1) { // Admin
             xSql = "SELECT Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy FROM "
                     + "`Transaction` JOIN `User` ON User.id = Transaction.createdBy "
-                    + "JOIN `Product` ON User.id = Product.createdBy WHERE Product.type = ?"
-                    + "Group by Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy "
+                    + "JOIN `Product` ON User.id = Product.createdBy WHERE Product.type = ? "
+                    + "ORDER BY Transaction.createdAt DESC " // Sắp xếp theo thời gian gần nhất
                     + "LIMIT ? OFFSET ?";
             try {
                 ps = con.prepareStatement(xSql);
@@ -95,11 +94,12 @@ public class TransactionDAO extends MyDAO {
                 System.out.println(e);
             }
         }
-        if (account.getRole() == 0) {//user
+
+        if (account.getRole() == 0) { // User
             xSql = "SELECT Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy FROM "
                     + "`Transaction` JOIN `User` ON User.id = Transaction.createdBy "
                     + "JOIN `Product` ON User.id = Product.createdBy WHERE Product.type = ? and User.id = ? "
-                    + "Group by Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy "
+                    + "ORDER BY Transaction.createdAt DESC " // Sắp xếp theo thời gian gần nhất
                     + "LIMIT ? OFFSET ?";
             try {
                 ps = con.prepareStatement(xSql);
@@ -118,17 +118,14 @@ public class TransactionDAO extends MyDAO {
         return list;
     }
 
-    //Tìm kiếm lịch sử giao dịch của 1 user bằng tên sản phẩm (name of product)
     public ArrayList<Transaction> getUserTransactionHistoryByStatus(String status, String page, int recordsPerPage, User account) {
-        int offset = (Integer.parseInt(page) - 1) * recordsPerPage;// xác định điểm bắt đầu của bản ghi tiếp theo
-        //ví dụ: page hiện tại - page 1 => offset = 0 (bỏ qua 0 bản ghi đầu tiên) => hiển thị 10 bản ghi đầu ở page 1
-        //       page hiện tại - page 2 => offset = 10 (bỏ qua 10 bản ghi đầu tiên) => hiển thị 10 bản ghi tiếp theo ở page 2 (tính từ bản ghi thứ 11)
+        int offset = (Integer.parseInt(page) - 1) * recordsPerPage;
 
         if (account.getRole() == 1) {
             xSql = "SELECT Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy FROM "
                     + "`Transaction` JOIN `User` ON User.id = Transaction.createdBy "
                     + " WHERE Transaction.status = ? "
-                    + "Group by Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy "
+                    + "ORDER BY Transaction.createdAt DESC " // Sắp xếp theo thời gian gần nhất
                     + "LIMIT ? OFFSET ?";
             try {
                 ps = con.prepareStatement(xSql);
@@ -143,11 +140,12 @@ public class TransactionDAO extends MyDAO {
                 System.out.println(e);
             }
         }
+
         if (account.getRole() == 0) {
             xSql = "SELECT Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy FROM "
                     + "`Transaction` JOIN `User` ON User.id = Transaction.createdBy "
                     + " WHERE Transaction.status = ? and User.id = ? "
-                    + "Group by Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy "
+                    + "ORDER BY Transaction.createdAt DESC " // Sắp xếp theo thời gian gần nhất
                     + "LIMIT ? OFFSET ?";
             try {
                 ps = con.prepareStatement(xSql);
@@ -163,22 +161,18 @@ public class TransactionDAO extends MyDAO {
                 System.out.println(e);
             }
         }
-
         return list;
     }
 
-    //Tìm kiếm lịch sử giao dịch của 1 user bằng giá sản phẩm (price of product)
     public ArrayList<Transaction> getUserTransactionHistoryByAmount(String priceFrom, String priceTo, String page, int recordsPerPage, User account) {
-        int offset = (Integer.parseInt(page) - 1) * recordsPerPage;// xác định điểm bắt đầu của bản ghi tiếp theo
-        //ví dụ: page hiện tại - page 1 => offset = 0 (bỏ qua 0 bản ghi đầu tiên) => hiển thị 10 bản ghi đầu ở page 1
-        //       page hiện tại - page 2 => offset = 10 (bỏ qua 10 bản ghi đầu tiên) => hiển thị 10 bản ghi tiếp theo ở page 2 (tính từ bản ghi thứ 11)
+        int offset = (Integer.parseInt(page) - 1) * recordsPerPage;
 
         if (account.getRole() == 1) {
             xSql = "SELECT Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy FROM \n"
                     + "                  `Transaction` JOIN `User` ON User.id = Transaction.createdBy \n"
                     + "                  WHERE Transaction.amount BETWEEN ? AND ? \n"
-                    + "                   Group by Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy \n"
-                    + "                   LIMIT ? OFFSET ?";
+                    + "                  ORDER BY Transaction.createdAt DESC " // Sắp xếp theo thời gian gần nhất
+                    + "                  LIMIT ? OFFSET ?";
             try {
                 ps = con.prepareStatement(xSql);
                 ps.setString(1, priceFrom);
@@ -193,18 +187,20 @@ public class TransactionDAO extends MyDAO {
                 System.out.println(e);
             }
         }
+
         if (account.getRole() == 0) {
             xSql = "SELECT Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy FROM \n"
                     + "                  `Transaction` JOIN `User` ON User.id = Transaction.createdBy \n"
                     + "                  WHERE Transaction.amount BETWEEN ? AND ? AND User.id = ? \n"
-                    + "                   Group by Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy \n"
-                    + "                   LIMIT ? OFFSET ?";
+                    + "                  ORDER BY Transaction.createdAt DESC " // Sắp xếp theo thời gian gần nhất
+                    + "                  LIMIT ? OFFSET ?";
             try {
                 ps = con.prepareStatement(xSql);
                 ps.setString(1, priceFrom);
                 ps.setString(2, priceTo);
                 ps.setInt(3, account.getUserId());
-                ps.setInt(4, recordsPerPage);
+                ps
+                        .setInt(4, recordsPerPage);
                 ps.setInt(5, offset);
                 rs = ps.executeQuery();
                 while (rs.next()) {
@@ -217,17 +213,14 @@ public class TransactionDAO extends MyDAO {
         return list;
     }
 
-    //Tìm kiếm lịch sử giao dịch của 1 user bằng loại giao dịch (type of transaction), default false (-), true (+)
     public ArrayList<Transaction> getUserTransactionHistoryByTypeOfTransaction(String transactionType, String page, int recordsPerPage, User account) {
-        int offset = (Integer.parseInt(page) - 1) * recordsPerPage;// xác định điểm bắt đầu của bản ghi tiếp theo
-        //ví dụ: page hiện tại - page 1 => offset = 0 (bỏ qua 0 bản ghi đầu tiên) => hiển thị 10 bản ghi đầu ở page 1
-        //       page hiện tại - page 2 => offset = 10 (bỏ qua 10 bản ghi đầu tiên) => hiển thị 10 bản ghi tiếp theo ở page 2 (tính từ bản ghi thứ 11)
+        int offset = (Integer.parseInt(page) - 1) * recordsPerPage;
 
         if (account.getRole() == 1) {
             xSql = "SELECT Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy FROM "
                     + "`Transaction` JOIN `User` ON User.id = Transaction.createdBy"
                     + " WHERE Transaction.type = ? "
-                    + "Group by Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy "
+                    + "ORDER BY Transaction.createdAt DESC " // Sắp xếp theo thời gian gần nhất
                     + "LIMIT ? OFFSET ?";
             try {
                 ps = con.prepareStatement(xSql);
@@ -242,11 +235,12 @@ public class TransactionDAO extends MyDAO {
                 System.out.println(e);
             }
         }
+
         if (account.getRole() == 0) {
             xSql = "SELECT Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy FROM "
                     + "`Transaction` JOIN `User` ON User.id = Transaction.createdBy"
                     + " WHERE Transaction.type = ? and User.id = ? "
-                    + "Group by Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy "
+                    + "ORDER BY Transaction.createdAt DESC " // Sắp xếp theo thời gian gần nhất
                     + "LIMIT ? OFFSET ?";
             try {
                 ps = con.prepareStatement(xSql);
@@ -330,7 +324,7 @@ public class TransactionDAO extends MyDAO {
         for (Transaction payment : transactionHistory) {
             System.out.println(payment);
         }
-        
+
         dao.insertNewTransactionAfterOrderSuccess(account, "15", 100);
     }
 }

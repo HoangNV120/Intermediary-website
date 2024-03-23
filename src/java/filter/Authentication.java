@@ -42,22 +42,28 @@ public class Authentication implements Filter {
         HttpSession session = request.getSession();
         User user = (User) session.getAttribute("account");
         String url = request.getRequestURI() + "?" + request.getQueryString();
+//        if(url.contains("productdetail")){
+//                if(user == null){
+//                    session.removeAttribute("account");
+//                    filterchain.doFilter(servletRequest, servletResponse);
+//                }
+//        }
         if (url.contains("TransactionManagement.jsp") || url.contains("/profile")
-                ||url.contains("MyPurchaseOrder.jsp")||url.contains("sell") || url.contains("purchase") || url.contains("ordercreated") || url.contains("Withdraw.jsp")) {
+                || url.contains("MyPurchaseOrder.jsp") || url.contains("sell") || url.contains("purchase") || url.contains("ordercreated")){
             if (user != null) {
                 filterchain.doFilter(servletRequest, servletResponse);
             } else {
                 response.sendRedirect(request.getContextPath() + "/401");
             }
-        } 
-        else {
+        } else {
             filterchain.doFilter(servletRequest, servletResponse);
-        }      
+        }
     }
 
     /**
      * Return the filter configuration object for this filter.
-     * @return 
+     *
+     * @return
      */
     public FilterConfig getFilterConfig() {
         return (this.filterConfig);
@@ -81,6 +87,7 @@ public class Authentication implements Filter {
 
     /**
      * Init method for this filter
+     *
      * @param filterConfig
      */
     @Override

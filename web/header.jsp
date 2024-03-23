@@ -24,10 +24,9 @@
         <c:if test="${sessionScope.accountSession != null}">
             <%
                 UserWalletMap userWalletMap = new UserWalletMap();
-//                HttpSession session = request.getSession();
                 User account = (User) session.getAttribute("account");
                 HashMap<String, Double> walletMap = userWalletMap.getUserWalletMap(account);//chứa key-value là username và account balance
-                double balance = walletMap.get(account.getUserName());
+                double balance = walletMap.get(account.getUserName());//lấy ra số dư tương ứng của username có trong walletMap
             %>
             <div id="walletValue" class="wallet-info">
                 <!--                        <span class="wallet-label">Số  dư:</span>-->
@@ -153,7 +152,7 @@
                             <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Giao Dịch</a>
                             <ul class="dropdown-menu">
                                 <li><a class="dropdown-item" href="MyPurchaseOrder.jsp">Đơn mua của tôi</a></li>
-                                <li><a class="dropdown-item" href="sell">Đơn bán của tôi</a></li>
+                                <li><a class="dropdown-item" href="MySellOrder.jsp">Đơn bán của tôi</a></li>
 
                             </ul>
                         </li>

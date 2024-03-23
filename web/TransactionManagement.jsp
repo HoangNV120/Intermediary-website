@@ -6,7 +6,9 @@
 
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-
+<c:if test="${sessionScope.accountSession == null}">
+    <c:redirect url="login"/> <!-- Chuyển hướng đến trang login nếu session không tồn tại -->
+</c:if>
 <!DOCTYPE html>
 <html>
     <head>
@@ -70,7 +72,7 @@
                 <th>Số tiền</th>
                 <th>Loại giao dịch</th>
                 <th>Trạng thái xử lý</th>
-                <!--<th>Người tạo giao dịch</th>-->
+                <th>Người sở hữu</th>
                 <th>Thời gian tạo</th>  
                 <th>Cập nhật cuối</th>
                 <th>Hành động</th>

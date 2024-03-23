@@ -71,38 +71,6 @@
                                 <button class="btn btn-outline-success">Tìm</button>
                             </div>
                         </form>
-                        <!------------------- Tìm kiếm sản phẩm theo tên ----------------------------->
-                        <!--                        <form class="col" onsubmit="searchValidation1(); search(); return false">  
-                                                    return false: ngăn chặn sự kiện submit mặc định. Chỉ khi "searchValidation1(); search();" thành công
-                                                    <div class="d-flex justify-content-center align-items-center gap-select-search" style="margin: auto">
-                                                        <input id="nameProduct" class="select-input form-control" name="nameProduct" placeholder="Tên sản phẩm" type="text">
-                                                        <button class="btn btn-outline-success">Tìm</button>
-                                                    </div>
-                                                </form>
-                        
-                                                ----------------- Tìm kiếm sản phẩm theo thể loại ---------------------------
-                                                <form class="col" onsubmit="searchValidation2(); search(); return false">
-                                                    return false: ngăn chặn sự kiện submit mặc định. Chỉ khi "searchValidation1(); search();" thành công
-                                                    <div class="d-flex justify-content-center align-items-center gap-select-search" style="margin: auto">
-                                                        <select id="optionProductType" name="optionProductType" class="select-input form-control">
-                                                            <option value="">-- Loại sản phẩm --</option>
-                                                            <option value="Tài khoản">Tài khoản</option>
-                                                            <option value="Tài liệu">Tài liệu</option>
-                                                            <option value="Phần mềm">Phần mềm</option>
-                                                            <option value="Khác">Khác</option>
-                                                        </select>
-                                                        <button class="btn btn-outline-success">Tìm</button>
-                                                    </div>
-                                                </form>
-                                                ----------------- Tìm kiếm sản phẩm theo mức giá ---------------------------
-                                                <form class="col" onsubmit="searchValidation3(); search(); return false">
-                                                    return false: ngăn chặn sự kiện submit mặc định. Chỉ khi "searchValidation1(); search();" thành công
-                                                    <div class="d-flex justify-content-center align-items-center gap-select-search" style="margin: auto">
-                                                        <input id="priceProductFrom" class="select-input form-control" style="width: 6.3rem;" placeholder="Giá SP từ" pattern="^[0-9]+(\.[0-9]+)?$" name="priceProductFrom">
-                                                        <input id="priceProductTo" class="select-input form-control" style="width: 6.3rem;" placeholder="Giá SP đến" pattern="^[0-9]+(\.[0-9]+)?$" name="priceProductTo">
-                                                        <button class="btn btn-outline-success">Tìm</button>
-                                                    </div>
-                                                </form>-->
                     </div>
                     <div class="row">
                         <div class="col d-flex justify-content-center align-items-center gap-select-search" style="gap: 1rem 1rem">
@@ -127,7 +95,7 @@
                             </div>
                             <div class="modal-footer">
                                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-                                <button type="button" class="btn btn-primary">Nạp tiền</button>
+                                <button id="todeposit" type="button" class="btn btn-primary" onclick="toDeposit()">Nạp tiền</button>
                             </div>
                         </div>
                     </div>
@@ -287,36 +255,10 @@
                                         return;
                                     }
                                 }
-//                                function searchValidation1() {
-//                                    let nameProduct = document.getElementById("nameProduct").value;
-//                                    if (nameProduct === "") {
-//                                        alert('Vui lòng nhập tên sản phẩm.');
-//                                        return;
-//                                    }
-//                                }
-//
-//                                function searchValidation2() {
-//                                    let optionProductType = document.getElementById("optionProductType").value;
-//                                    if (optionProductType === "") {
-//                                        alert('Vui lòng chọn loại sản phẩm.');
-//                                        return;
-//                                    }
-//                                }
-//                                function searchValidation3() {
-//                                    let priceProductFrom = document.getElementById('priceProductFrom').value;
-//                                    let priceProductTo = document.getElementById('priceProductTo').value;
-//                                    if (priceProductFrom === "" || priceProductTo === "") {
-//                                        alert('Vui lòng nhập đầy đủ giá sản phẩm.');
-//                                        return;
-//                                    }
-//                                }
-//                                function searchValidation4() {
-//                                    let productOwner = document.getElementById('productOwner').value;
-//                                    if (productOwner === "") {
-//                                        alert('Vui lòng chọn người sở hữu.');
-//                                        return;
-//                                    }
-//                                }
+                                
+                                function toDeposit(){
+                                    window.location.href = "vnpay";
+                                }
 
 
                                 function getImageUrlByType(type) {
@@ -390,7 +332,7 @@
                                         }
                                     });
                                 }
-
+                                
                                 function searchAgain() {
                                     let nameProduct = document.getElementById("nameProduct").value;
                                     let optionProductType = document.getElementById("optionProductType").value;
@@ -562,7 +504,7 @@
                                                 detailHtml += '<label><b>Link của đơn trung gian (dùng khi ở đơn ở trạng thái riêng tư)</b></label>';
                                                 detailHtml += '</div>';
                                                 detailHtml += '<div class="col-md-9">';
-                                                detailHtml += '<input type="text" class="form-control" value=>';
+                                                detailHtml += '<input type="text" disabled class="form-control" value="'+ product.shareLink + '">';
                                                 detailHtml += '</div>';
                                                 detailHtml += '</div>';
                                                 detailHtml += '</div>'; // Kết thúc card-body
@@ -662,6 +604,7 @@
                                     window.location.href = "IntermediateOrderInformation.jsp?productId=" + productId + "&benChiuPhi=" + benChiuPhi + "&totalPriceBuyer=" + totalNeededPrice + "&sellerReceivedTrueMoney=" + totalPriceSeller;
                                     });
                                 }
+                               
         </script>
     </body>
 </html>

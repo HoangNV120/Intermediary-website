@@ -12,7 +12,6 @@ import java.sql.Timestamp;
  */
 public class Transaction {
     private int id;
-//    private String transactionNo; removed
     private double amount;
     private boolean type; // type of "+" or "-" transaction
     private String detail;
@@ -26,7 +25,6 @@ public class Transaction {
 
     public Transaction(int id, double amount, boolean type, String detail, boolean status, Timestamp createdAt, Timestamp updatedAt, int createdBy) {
         this.id = id;
-//        this.transactionNo = transactionNo; removed
         this.amount = amount;
         this.type = type;
         this.detail = detail;
@@ -43,14 +41,6 @@ public class Transaction {
     public void setId(int id) {
         this.id = id;
     }
-
-//    public String getTransactionNo() {
-//        return transactionNo;
-//    }
-//
-//    public void setTransactionNo(String transactionNo) {
-//        this.transactionNo = transactionNo;
-//    }
 
     public double getAmount() {
         return amount;

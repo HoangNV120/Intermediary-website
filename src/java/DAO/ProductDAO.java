@@ -7,7 +7,6 @@ package DAO;
 import Model.Order;
 import Model.Product;
 import Model.User;
-import com.sun.org.apache.bcel.internal.generic.AALOAD;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import utils.GenerateUUID;
@@ -20,6 +19,33 @@ public class ProductDAO extends MyDAO {
 
     static GenerateUUID uuidString = new GenerateUUID();
     ArrayList<Product> list = new ArrayList<>();
+
+    public String getUserByProductId(String pid) {
+        xSql = "select u.username from User u\n"
+                + "                    join `Order` o on u.id = o.createdBy\n"
+                + "                    join `Correspond` c on c.oId = o.id\n"
+                + "                    join `Product` p on p.id = c.pId\n"
+                + "                    where p.id = ?";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setString(1, pid);
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                return rs.getString(1);
+            }
+        } catch (SQLException e) {
+            System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
+        }
+        return null;
+    }
 
     public String getProductIdbyOrderId(String oId) {
         xSql = "		SELECT product.id\n"
@@ -36,6 +62,14 @@ public class ProductDAO extends MyDAO {
             }
         } catch (SQLException e) {
             System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
         return null;
     }
@@ -52,13 +86,75 @@ public class ProductDAO extends MyDAO {
             ps.executeUpdate();
         } catch (SQLException e) {
             System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
+        }
+    }
+
+    public void updateProductBySellerEdit(String productId, String updatedName, String updatedPrice, String updatedType, String updatedDescription, String updatedHiddenField, String updatedContact, String updatedFeePayer, String updatedIsPrivate) {
+        xSql = "update `Product` "
+                + "set `Product`.name = ?, "
+                + "`Product`.price = ?, "
+                + "`Product`.type = ?, "
+                + "`Product`.description = ?, "
+                + "`Product`.hiddenField = ?, "
+                + "`Product`.contact = ?, "
+                + "`Product`.feePayer = ?, "
+                + "`Product`.isPrivate = ?"
+                + " where `Product`.id = ? LIMIT 1";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setString(1, updatedName);
+            double price = Double.parseDouble(updatedPrice);
+            ps.setDouble(2, price);
+            if (updatedType == "tailieu") {
+                ps.setString(3, "Tài liệu");
+            } else if (updatedType == "taikhoan") {
+                ps.setString(3, "Tài khoản");
+            } else if (updatedType == "phanmem") {
+                ps.setString(3, "Phần mềm");
+            } else {
+                ps.setString(3, "Khác");
+            }
+            ps.setString(4, updatedDescription);
+            ps.setString(5, updatedHiddenField);
+            ps.setString(6, updatedContact);
+            if (updatedFeePayer.equals("1")) {
+                ps.setBoolean(7, true);
+            } else if (updatedFeePayer.equals("0")) {
+                ps.setBoolean(7, false);
+            }
+            if (updatedIsPrivate.equals("1")) {
+                ps.setString(8, "1");
+            } else if (updatedIsPrivate.equals("0")) {
+                ps.setString(8, "0");
+            }
+            ps.setString(9, productId);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
     }
 
     public ArrayList<Product> getAllProductByUserName(String username) {
         xSql = "SELECT * \n"
                 + "FROM `Product` \n"
-                + "WHERE `createdBy` = (SELECT `id` FROM `User` WHERE `username` = ?)";
+                + "WHERE `createdBy` = (SELECT `id` FROM `User` WHERE `username` = ?)"
+                + " ORDER BY createdAt DESC";
         try {
             ps = con.prepareStatement(xSql);
             ps.setString(1, username);
@@ -68,13 +164,21 @@ public class ProductDAO extends MyDAO {
             }
         } catch (SQLException e) {
             System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
 
         return list;
     }
 
     public ArrayList<Product> getAllProduct() {
-        xSql = "select * from `Product`";
+        xSql = "select * from `Product` ORDER BY createdAt DESC";
         try {
             ps = con.prepareStatement(xSql);
             rs = ps.executeQuery();
@@ -83,15 +187,49 @@ public class ProductDAO extends MyDAO {
             }
         } catch (SQLException e) {
             System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
 
         return list;
     }
 
-    public ArrayList<Product> getAllProduct(User userAccount) {
+    public ArrayList<Product> getAllProductWithNotPurchased() {
+        xSql = "select * from `Product`"
+                + " where isPurchased = 0 "
+                + "ORDER BY createdAt DESC";
+        try {
+            ps = con.prepareStatement(xSql);
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getDouble(8), rs.getString(9), rs.getBoolean(10), rs.getString(11), rs.getBoolean(12), rs.getString(13), rs.getBoolean(14), rs.getInt(15), rs.getTimestamp(16), rs.getTimestamp(17), rs.getTimestamp(18)));
+            }
+        } catch (SQLException e) {
+            System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
+        }
+
+        return list;
+    }
+
+    public ArrayList<Product> getAllProductWithNotPurchased(User userAccount) {
         xSql = "select * from `Product` p "
                 + "where p.id not in (select pid from Correspond) "
-                + "and p.createdBy <> ?";
+                + "and p.createdBy <> ? "
+                + "ORDER BY p.createdAt DESC";
         try {
             ps = con.prepareStatement(xSql);
             ps.setInt(1, userAccount.getUserId());
@@ -101,13 +239,21 @@ public class ProductDAO extends MyDAO {
             }
         } catch (SQLException e) {
             System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
         return list;
     }
 
     //Tìm kiếm sản phẩm theo type
     public ArrayList<Product> getAllProductBySpecificType(String type) {
-        xSql = "select * from Product where Product.type = ?";
+        xSql = "select * from Product where Product.type = ? ORDER BY Product.createdAt DESC";
         try {
             ps = con.prepareStatement(xSql);
             ps.setString(1, type);
@@ -117,6 +263,14 @@ public class ProductDAO extends MyDAO {
             }
         } catch (SQLException e) {
             System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
         return list;
     }
@@ -125,7 +279,8 @@ public class ProductDAO extends MyDAO {
         xSql = "select * from `Product` p "
                 + "where p.type = ? "
                 + "and not exists (select 1 from Correspond c where c.pId = p.id) "
-                + "and p.createdBy <> ?";
+                + "and p.createdBy <> ?"
+                + " ORDER BY p.createdAt DESC";
         try {
             ps = con.prepareStatement(xSql);
             ps.setString(1, type);
@@ -136,13 +291,22 @@ public class ProductDAO extends MyDAO {
             }
         } catch (SQLException e) {
             System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
         return list;
     }
 
     //Tìm kiếm sản phẩm theo tên
     public ArrayList<Product> getAllProductByName(String productName) {
-        xSql = "select * from Product where Product.name LIKE ?";
+        xSql = "select * from Product where Product.name LIKE ? "
+                + "ORDER BY Product.createdAt DESC";
         try {
             ps = con.prepareStatement(xSql);
             ps.setString(1, '%' + productName + '%');
@@ -152,6 +316,14 @@ public class ProductDAO extends MyDAO {
             }
         } catch (SQLException e) {
             System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
         return list;
     }
@@ -160,7 +332,8 @@ public class ProductDAO extends MyDAO {
         xSql = "select * from `Product` p "
                 + "where p.name like ? "
                 + "and not exists (select 1 from Correspond c where c.pId = p.id) "
-                + "and p.createdBy <> ?";
+                + "and p.createdBy <> ? "
+                + "ORDER BY p.createdAt DESC";
         try {
             ps = con.prepareStatement(xSql);
             ps.setString(1, '%' + productName + '%');
@@ -171,13 +344,22 @@ public class ProductDAO extends MyDAO {
             }
         } catch (SQLException e) {
             System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
         return list;
     }
 
     //Tìm kiếm sản phẩm theo giá from - to
     public ArrayList<Product> getAllProductByPriceFromTo(String priceFrom, String priceTo) {
-        xSql = "select * from Product where Product.price BETWEEN ? AND ?";
+        xSql = "select * from Product where Product.price BETWEEN ? AND ? "
+                + "ORDER BY Product.createdAt DESC";
         try {
             ps = con.prepareStatement(xSql);
             ps.setString(1, priceFrom);
@@ -188,6 +370,14 @@ public class ProductDAO extends MyDAO {
             }
         } catch (SQLException e) {
             System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
         return list;
     }
@@ -196,7 +386,8 @@ public class ProductDAO extends MyDAO {
         xSql = "select * from `Product` p "
                 + "where p.price between ? and ? "
                 + "and not exists (select 1 from Correspond c where c.pId = p.id) "
-                + "and p.createdBy <> ?";
+                + "and p.createdBy <> ? "
+                + "ORDER BY p.createdAt DESC";
         try {
             ps = con.prepareStatement(xSql);
             ps.setString(1, priceFrom);
@@ -208,6 +399,14 @@ public class ProductDAO extends MyDAO {
             }
         } catch (SQLException e) {
             System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
         return list;
     }
@@ -215,7 +414,7 @@ public class ProductDAO extends MyDAO {
     public Product getProductInformation(String pid) {
 
         xSql = "select * from product\n"
-                + "where id = ?;";
+                + "where id = ?";
 
         try {
             ps = con.prepareStatement(xSql);
@@ -226,6 +425,14 @@ public class ProductDAO extends MyDAO {
             }
         } catch (Exception e) {
             System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
         return null;
     }
@@ -235,22 +442,22 @@ public class ProductDAO extends MyDAO {
         xSql = "SELECT * FROM Product WHERE 1=1";
 
         if (!productName.isEmpty()) {
-            xSql += " AND Product.name LIKE ?";
+            xSql += " AND Product.name LIKE ? ORDER BY Product.createdAt DESC";
         }
 
 //        if (!priceFrom.isEmpty() && !priceTo.isEmpty()) {
 //            xSql += " AND Product.price BETWEEN ? AND ?";
 //        }
         if (!priceFrom.isEmpty()) {
-            xSql += " AND Product.price >= ?";
+            xSql += " AND Product.price >= ? ORDER BY Product.createdAt DESC";
         }
 
         if (!priceTo.isEmpty()) {
-            xSql += " AND Product.price <= ?";
+            xSql += " AND Product.price <= ? ORDER BY Product.createdAt DESC";
         }
 
         if (!type.isEmpty()) {
-            xSql += " AND Product.type = ?";
+            xSql += " AND Product.type = ? ORDER BY Product.createdAt DESC";
         }
 
         try {
@@ -286,6 +493,14 @@ public class ProductDAO extends MyDAO {
             }
         } catch (SQLException e) {
             System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
         return list;
 
@@ -312,7 +527,7 @@ public class ProductDAO extends MyDAO {
         }
 
         xSql += " AND not exists (select 1 from Correspond c where c.pId = p.id)";
-        xSql += " AND p.createdBy <> ?";
+        xSql += " AND p.createdBy <> ? ORDER BY p.createdAt DESC";
         try {
 
             ps = con.prepareStatement(xSql);
@@ -345,19 +560,29 @@ public class ProductDAO extends MyDAO {
             }
         } catch (SQLException e) {
             System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
         return list;
 
     }
 
     public void insertNewProduct2(String name, String description, String benChiuPhi, String isPrivate, String hiddenField, double price, double feeTrungGian, String contact, boolean isPurchased, String type, boolean updateable, boolean isDeleted, int createdby) {
-        String newSqlStatement = "INSERT INTO `Product` (`id`, `name`, `description`, `feePayer`, `isPrivate`, `hiddenField`, `price`, `feeOnSuccess`, `contact`, `isPurchased`,`type`, `updateable`,`isDeleted`, `createdBy`) "
-                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
+        String newSqlStatement = "INSERT INTO `Product` (`id`, `name`, `description`, `feePayer`, `isPrivate`, `hiddenField`, `price`, `feeOnSuccess`, `contact`, `isPurchased`,`type`, `updateable`,`shareLink`,`isDeleted`, `createdBy`) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);";
         try {
             ArrayList<Product> pdList = getAllProduct();
             int size = pdList.size();
+            System.out.println("productID before: " + size);
             int productId = size + 1;
             String pId = String.valueOf(productId);
+            System.out.println("productID after: " + pId);
             ps = con.prepareStatement(newSqlStatement);
             ps.setString(1, pId);
             ps.setString(2, name);
@@ -369,7 +594,7 @@ public class ProductDAO extends MyDAO {
             }
             if (isPrivate.equals("1")) {
                 ps.setString(5, "1");
-            } else if(isPrivate.equals("0")) {
+            } else if (isPrivate.equals("0")) {
                 ps.setString(5, "0");
             }
             ps.setString(6, hiddenField);
@@ -379,8 +604,9 @@ public class ProductDAO extends MyDAO {
             ps.setBoolean(10, isPurchased);
             ps.setString(11, type);
             ps.setBoolean(12, updateable);
-            ps.setBoolean(13, isDeleted);
-            ps.setInt(14, createdby);
+            ps.setString(13, "http://localhost:9999/swp391_g6_se1755_net/productdetail?id=" + pId);
+            ps.setBoolean(14, isDeleted);
+            ps.setInt(15, createdby);
             ps.executeUpdate();
         } catch (SQLException e) {
             System.out.println("Error when create new product: " + e);
@@ -401,15 +627,16 @@ public class ProductDAO extends MyDAO {
         //ví dụ: page hiện tại - page 1 => offset = 0 (bỏ qua 0 bản ghi đầu tiên) => hiển thị 10 bản ghi đầu ở page 1
         //       page hiện tại - page 2 => offset = 10 (bỏ qua 10 bản ghi đầu tiên) => hiển thị 10 bản ghi tiếp theo ở page 2 (tính từ bản ghi thứ 11)
 
-        xSql = "SELECT COALESCE(o.id, ''), p.name, p.description,\n"
+        xSql = "SELECT p.id, p.name, p.description,\n"
                 + "       CASE WHEN o.status IS NOT NULL THEN o.status ELSE 1 END AS orderStatus, \n"
                 + "       CASE WHEN o.createdBy IS NOT NULL THEN o.createdBy ELSE NULL END AS orderCreatedBy, \n"
-                + "       p.hiddenField, p.contact, p.isPrivate, p.price,p.feePayer, p.type\n"
+                + "       p.hiddenField, p.contact, p.shareLink, p.isPrivate, p.price,p.feePayer, p.type, p.createdBy, COALESCE(o.id, '')\n"
                 + "FROM Product p\n"
                 + "LEFT JOIN Correspond c ON c.pId = p.id\n"
                 + "LEFT JOIN `Order` o ON o.id = c.oId\n"
                 + "LEFT JOIN `User` u ON u.id = p.createdBy\n"
-                + "WHERE p.createdBy = ?\n"
+                + "WHERE p.createdBy = ?"
+                + " ORDER BY o.createdAt DESC "
                 + "LIMIT ? OFFSET ?";
 
         try {
@@ -419,10 +646,18 @@ public class ProductDAO extends MyDAO {
             ps.setInt(3, offset);
             rs = ps.executeQuery();
             while (rs.next()) {
-                list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getInt(4), rs.getInt(5), rs.getString(6),rs.getString(7), rs.getInt(8), rs.getDouble(9), rs.getBoolean(10), rs.getString(11)));
+                list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getInt(4), rs.getInt(5), rs.getString(6), rs.getString(7), rs.getString(8), rs.getInt(9), rs.getDouble(10), rs.getBoolean(11), rs.getString(12), rs.getInt(13), rs.getString(14)));
             }
         } catch (Exception e) {
             System.out.println("error when query sell order: " + e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
         return list;
     }
@@ -436,7 +671,7 @@ public class ProductDAO extends MyDAO {
 //        ArrayList<Product> pdList = dao.getAllProduct();
 //        System.out.println(pdList);
 //         ArrayList<Product> pdList = dao.getAllProductBySearching("z", "50", "150", "Tài khoản");
-        ArrayList<Product> pdList = dao.getAllSell(1, "1", 100);
+        ArrayList<Product> pdList = dao.getAllSell(2, "1", 100);
         for (Product product : pdList) {
             System.out.println(product);
         }

@@ -9,6 +9,7 @@ import DAO.ProductDAO;
 import DAO.TransactionDAO;
 import DAO.UserDAO;
 import Model.Order;
+import Model.OrderListPendingSingleton;
 import Model.Product;
 import Model.User;
 import com.google.gson.Gson;
@@ -20,6 +21,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -66,38 +68,65 @@ public class UpdateOrderStatusNSellerWalletController extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 //        processRequest(request, response);
-        String productId = request.getParameter("productId");
-        String sellerReceivedTrueMoney = request.getParameter("sellerReceivedTrueMoney");
-        double sellerTrueMoneyDouble = Double.parseDouble(sellerReceivedTrueMoney);
+        String productId = request.getParameter("productId");//duoc gui tu intermediateOrderInformation
+        String sellerReceivedTrueMoney = request.getParameter("sellerReceivedTrueMoney");//duoc gui tu intermediateOrderInformation
+        String productIdByOrderId = request.getParameter("productIdByOrderId");//lay bang cach trich xuat productId by orderId khi user click vao 1 modal "Chi tiet" bat ki
+        String orderSttReport = request.getParameter("orderStt");
+        System.out.println("orderStt report: "+orderSttReport);
+        HttpSession session = request.getSession();
+        User account = (User) session.getAttribute("account");
         int newStatus = 3;
         UserDAO userdao = new UserDAO();
         OrderDAO orderDao = new OrderDAO();
         ProductDAO pddao = new ProductDAO();
         TransactionDAO tsDao = new TransactionDAO();
-        Order o = orderDao.getOrderByProductId(productId);
 
-        Product product = getProductCreateByName(pddao.getProductInformation(productId));
-        String sellerUserName = product.getUser().getUserName();
+        //Cập nhật khi người mua xác nhận ngay sau khi xem đơn hàng ở trang IntermediateOrderInformation.jsp
+        if (productId != null && sellerReceivedTrueMoney != null) {
+            //Xác nhận đơn hàng trực tiếp từ trang intermediateInformation
+            double sellerTrueMoneyDouble = Double.parseDouble(sellerReceivedTrueMoney);
 
-        HttpSession session = request.getSession();
-        String oldStatus = (String) session.getAttribute("orderStatus");
-        if (oldStatus == "2" || oldStatus == "5") {
-            session.setAttribute("orderStatus", "3");
+            Order o = orderDao.getOrderByProductId(productId);
+
+            Product product = getProductCreateByName(pddao.getProductInformation(productId));
+            String sellerUserName = product.getUser().getUserName();
+
             orderDao.updateOrderStatusByID(o.getId(), newStatus);
 
-            //--thực hiện phần cộng tiền cho người bán chỉ sau khi người mua xác nhận đơn hàng thành công - status: 3 --
-            //cộng tiền cho người bán (sellerReceivedTrueMoney - đã bao gồm trừ tiền phí trung gian của người bán (nếu người bán chịu phí))
+            //--thực hiện phần cộng tiền cho người bán sau khi người mua xác nhận đơn hàng thành công 
             User sellerInfor = userdao.getUserByUsername(sellerUserName);
             double accountBalanceSeller = sellerInfor.getWallet();
             userdao.updateUserWallet(sellerUserName, (accountBalanceSeller + sellerTrueMoneyDouble));
 
             //chèn bản ghi vào lịch sử giao dịch khi người bán đã được cộng tiền
             tsDao.insertNewTransactionAfterOrderSuccess(sellerInfor, o.getId(), sellerTrueMoneyDouble);
+        } else if (productIdByOrderId != null) {
+            //Xác nhận ở trang MyPurchasedOrder   
+            Order orderPendingByproductId = orderDao.getOrderByProductId(productIdByOrderId);
+            double sellerTrueMoney = orderPendingByproductId.getSellerReceivedTrueMoney();
 
-            //Update trạng thái order và tiền cho người bán thành công
-            session.removeAttribute("productId");
-            session.removeAttribute("sellerTrueMoney");
-        }
+            Product product = getProductCreateByName(pddao.getProductInformation(productIdByOrderId));
+            String sellerUserName = product.getUser().getUserName();
+
+            //Nếu order này khớp với order có trong list pending, thì cập nhật và xoá order đó khỏi list pending sau khi đã hoàn tất
+            OrderListPendingSingleton orderListPendingSingleton = OrderListPendingSingleton.getInstance();
+            List<Order> listOrderPending = orderListPendingSingleton.getOrdersFromPendingList(account.getUserName());
+            for (Order order : listOrderPending) {
+                if (order.getId().equals(orderPendingByproductId.getId())) {
+                    orderDao.updateOrderStatusByID(order.getId(), newStatus);
+
+                    //--thực hiện phần cộng tiền cho người bán sau khi người mua xác nhận đơn hàng thành công
+                    User sellerInfor = userdao.getUserByUsername(sellerUserName);
+                    double accountBalanceSeller = sellerInfor.getWallet();
+                    userdao.updateUserWallet(sellerUserName, (accountBalanceSeller + sellerTrueMoney));
+
+                    //chèn bản ghi vào lịch sử giao dịch khi người bán đã được cộng tiền
+                    tsDao.insertNewTransactionAfterOrderSuccess(sellerInfor, order.getId(), sellerTrueMoney);
+                    orderListPendingSingleton.removeOrderFromPendingList(account.getUserName(), order);
+                    break;
+                }
+            }
+        } 
     }
 
     /**
