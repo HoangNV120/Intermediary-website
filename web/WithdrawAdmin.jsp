@@ -365,7 +365,11 @@
                         detailHtml += '<label><b>Bằng chứng:</b></label>';
                         detailHtml += '</div>';
                         detailHtml += '<div class="col-md-9">';
-                        detailHtml += '<input type="text" class="form-control" disabled value="' + response.evident + '">';
+                        if (response.evident) {
+                            detailHtml += '<img src="' + response.evident + '" class="img-fluid">';
+                        } else {
+                            detailHtml += '<p>Không có ảnh</p>';
+                        }
                         detailHtml += '</div>';
                         detailHtml += '</div>';
 // Created At
