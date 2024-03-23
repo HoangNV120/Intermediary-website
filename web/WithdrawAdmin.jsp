@@ -366,7 +366,7 @@
                         detailHtml += '</div>';
                         detailHtml += '<div class="col-md-9">';
                         if (response.evident) {
-                            detailHtml += '<img src="' + response.evident + '" class="img-fluid">';
+                            detailHtml += '<img src="./logo_icon_blabla/meme_meow_1.jpg" class="img-fluid">';
                         } else {
                             detailHtml += '<p>Không có ảnh</p>';
                         }
