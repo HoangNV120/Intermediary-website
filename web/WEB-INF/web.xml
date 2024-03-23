@@ -120,6 +120,10 @@
         <servlet-name>CreateWithdrawRequestController</servlet-name>
         <servlet-class>Controller.CreateWithdrawRequestController</servlet-class>
     </servlet>
+    <servlet>
+        <servlet-name>WithdrawManagementController</servlet-name>
+        <servlet-class>Controller.WithdrawManagementController</servlet-class>
+    </servlet>
     <servlet-mapping>
         <servlet-name>Captcha</servlet-name>
         <url-pattern>/captcha</url-pattern>
@@ -255,6 +259,10 @@
     <servlet-mapping>
         <servlet-name>CreateWithdrawRequestController</servlet-name>
         <url-pattern>/createwithdraw</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>WithdrawManagementController</servlet-name>
+        <url-pattern>/withdraw-manage</url-pattern>
     </servlet-mapping>
     <session-config>
         <session-timeout>

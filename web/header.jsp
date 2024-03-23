@@ -124,6 +124,9 @@
 
                             </ul>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link" aria-current="page" href="withdraw-manage">Quản lý rút tiền</a>
+                        </li>
                     </ul>
 
                 </div>
@@ -171,6 +174,7 @@
 
                             </ul>
                         </li>
+
                     </ul>
 
                 </div>

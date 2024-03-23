@@ -84,7 +84,7 @@ public class WithdrawController extends HttpServlet {
         HttpSession session = request.getSession();
         User user = (User) session.getAttribute("account");
         WithdrawDAO dao = new WithdrawDAO();
-        ArrayList<Withdraw> list = dao.loadWithDrawbByUser(start, length, user.getUserId(), columnIndex, columnDirection);
+        ArrayList<Withdraw> list = dao.loadWithDrawByUser(start, length, user.getUserId(), columnIndex, columnDirection);
         int recordsTotal = dao.getTotalRecordsByUser(user.getUserId());
         int recordsFiltered = dao.getTotalRecordsByUser(user.getUserId());
         Gson gson = new Gson();

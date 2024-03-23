@@ -16,7 +16,7 @@ public class WithdrawDAO extends MyDAO {
 
     ArrayList<Withdraw> list = new ArrayList();
 
-    public ArrayList<Withdraw> loadWithDrawbByUser(int start, int length, int id, String columnName, String direction) {
+    public ArrayList<Withdraw> loadWithDrawByUser(int start, int length, int id, String columnName, String direction) {
         xSql = "select * from Withdraw where createdBy = ?";
         if (columnName != null) {
             switch (columnName) {
@@ -47,6 +47,9 @@ public class WithdrawDAO extends MyDAO {
                 case "8":
                     xSql += " order by updatedAt " + direction;
                     break;
+                case "9":
+                    xSql += " order by id " + direction;
+                    break;
                 default:
                     break;
             }
@@ -67,11 +70,80 @@ public class WithdrawDAO extends MyDAO {
         return list;
     }
 
+    public ArrayList<Withdraw> loadWithDrawByAdmin(int start, int length, String columnName, String direction) {
+        xSql = "select * from Withdraw";
+        if (columnName != null) {
+            switch (columnName) {
+                case "0":
+                    xSql += " order by id " + direction;
+                    break;
+                case "1":
+                    xSql += " order by status " + direction;
+                    break;
+                case "2":
+                    xSql += " order by createdBy " + direction;
+                    break;
+                case "3":
+                    xSql += " order by withdrawAmount " + direction;
+                    break;
+                case "4":
+                    xSql += " order by bankAccountNumber " + direction;
+                    break;
+                case "5":
+                    xSql += " order by bankAccountName " + direction;
+                    break;
+                case "6":
+                    xSql += " order by bankName " + direction;
+                    break;
+                case "7":
+                    xSql += " order by response " + direction;
+                    break;
+                case "8":
+                    xSql += " order by createdAt " + direction;
+                    break;
+                case "9":
+                    xSql += " order by updatedAt " + direction;
+                    break;
+                case "10":
+                    xSql += " order by id " + direction;
+                    break;
+                default:
+                    break;
+            }
+        }
+        xSql += " limit ? offset ?";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setInt(1, length);
+            ps.setInt(2, start);
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                list.add(new Withdraw(rs.getInt(1), rs.getInt(2), rs.getDouble(3), rs.getString(4), rs.getString(5), rs.getString(6), rs.getString(7), rs.getTimestamp(8), rs.getInt(9), rs.getTimestamp(10), rs.getString(11)));
+            }
+            ps.close();
+        } catch (Exception e) {
+        }
+        return list;
+    }
     public int getTotalRecordsByUser(int userId) {
         try {
             xSql = "SELECT COUNT(*) AS total FROM Withdraw where createdBy = ?";
             ps = con.prepareStatement(xSql);
             ps.setInt(1, userId);
+            rs = ps.executeQuery();
+            rs.next();
+            int total = rs.getInt("total");
+            return total;
+
+        } catch (SQLException e) {
+            System.out.println("Error: " + e);
+        }
+        return 0;
+    }
+    public int getTotalRecordsByAdmin() {
+        try {
+            xSql = "SELECT COUNT(*) AS total FROM Withdraw";
+            ps = con.prepareStatement(xSql);
             rs = ps.executeQuery();
             rs.next();
             int total = rs.getInt("total");
@@ -97,9 +169,16 @@ public class WithdrawDAO extends MyDAO {
         }
         return null;
     }
+    public void updateWithdrawByAdmin(){
+    }
+    public void updateWithdrawByUser(){
+    }
+    public void updateWithdrawStatusByAdmin(){
+    }
+    
     public void createNewWithdraw(int status, double withdrawAmount, String bankAccountNumber, String bankAccountName, String bankName, int createdBy){
-        xSql = "INSERT INTO `Withdraw` (status, withdrawAmount, bankAccountNumber, bankAccountName, bankName, createdBy)\n" +
-"VALUES (?, ?, ?, ?, ?, ?);";
+        xSql = "INSERT INTO `Withdraw` (status, withdrawAmount, bankAccountNumber, bankAccountName, bankName, createdBy, evident, respone)\n" +
+"VALUES (?, ?, ?, ?, ?, ?, '', '');";
         try{
             ps = con.prepareStatement(xSql);
             ps.setInt(1, status);
@@ -117,7 +196,7 @@ public class WithdrawDAO extends MyDAO {
     public static void main(String[] args) {
 WithdrawDAO dao = new WithdrawDAO();
         System.out.println(1);
-        ArrayList<Withdraw> Wlist = dao.loadWithDrawbByUser(0, 5, 1, null, null);
+        ArrayList<Withdraw> Wlist = dao.loadWithDrawByUser(0, 5, 1, null, null);
         for (Withdraw withdraw : Wlist) {
             System.out.println(withdraw.toString());
         }

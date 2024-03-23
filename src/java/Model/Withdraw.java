@@ -11,18 +11,19 @@ import java.sql.Timestamp;
  * @author ADMIN
  */
 public class Withdraw {
+
     private int id;
     private int status;
     private double withdrawAmount;
     private String bankAccountNumber;
     private String bankAccountName;
-    private String bankName ;
+    private String bankName;
     private String response;
     private Timestamp createdAt;
     private int createdBy;
     private Timestamp updatedAt;
     private String evident;
-    
+
     private User user;
 
     public Withdraw(int id, int status, double withdrawAmount, String bankAccountNumber, String bankAccountName, String bankName, String response, Timestamp createdAt, int createdBy, Timestamp updatedAt, String evident) {
@@ -127,9 +128,17 @@ public class Withdraw {
         this.evident = evident;
     }
 
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
+
     @Override
     public String toString() {
-        return "Withdraw{" + "id=" + id + ", status=" + status + ", withdrawAmount=" + withdrawAmount + ", bankAccountNumber=" + bankAccountNumber + ", bankAccountName=" + bankAccountName + ", bankName=" + bankName + ", response=" + response + ", createdAt=" + createdAt + ", createdBy=" + createdBy + ", updatedAt=" + updatedAt + ", evident=" + evident + ", user=" + user + '}';
+        return "Withdraw{" + "id=" + id + ", status=" + status + ", withdrawAmount=" + withdrawAmount + ", bankAccountNumber=" + bankAccountNumber + ", bankAccountName=" + bankAccountName + ", bankName=" + bankName + ", response=" + response + ", createdAt=" + createdAt + ", createdBy=" + createdBy + ", updatedAt=" + updatedAt + ", evident=" + evident + ", user=" + (user == null ? "null" : user.toString()) + '}';
     }
-    
+
 }
