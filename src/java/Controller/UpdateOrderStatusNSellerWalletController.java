@@ -91,11 +91,9 @@ public class UpdateOrderStatusNSellerWalletController extends HttpServlet {
             Product product = getProductCreateByName(pddao.getProductInformation(productId));
             String sellerUserName = product.getUser().getUserName();
 
-            session.setAttribute("orderStatus", "3");
             orderDao.updateOrderStatusByID(o.getId(), newStatus);
 
-            //--thực hiện phần cộng tiền cho người bán chỉ sau khi người mua xác nhận đơn hàng thành công - status: 3 --
-            //cộng tiền cho người bán (sellerReceivedTrueMoney - đã bao gồm trừ tiền phí trung gian của người bán (nếu người bán chịu phí))
+            //--thực hiện phần cộng tiền cho người bán sau khi người mua xác nhận đơn hàng thành công 
             User sellerInfor = userdao.getUserByUsername(sellerUserName);
             double accountBalanceSeller = sellerInfor.getWallet();
             userdao.updateUserWallet(sellerUserName, (accountBalanceSeller + sellerTrueMoneyDouble));
@@ -103,7 +101,7 @@ public class UpdateOrderStatusNSellerWalletController extends HttpServlet {
             //chèn bản ghi vào lịch sử giao dịch khi người bán đã được cộng tiền
             tsDao.insertNewTransactionAfterOrderSuccess(sellerInfor, o.getId(), sellerTrueMoneyDouble);
         } else if (productIdByOrderId != null) {
-            //Xác nận ở trang MyPurchasedOrder   
+            //Xác nhận ở trang MyPurchasedOrder   
             Order orderPendingByproductId = orderDao.getOrderByProductId(productIdByOrderId);
             double sellerTrueMoney = orderPendingByproductId.getSellerReceivedTrueMoney();
 
@@ -115,24 +113,15 @@ public class UpdateOrderStatusNSellerWalletController extends HttpServlet {
             List<Order> listOrderPending = orderListPendingSingleton.getOrdersFromPendingList(account.getUserName());
             for (Order order : listOrderPending) {
                 if (order.getId().equals(orderPendingByproductId.getId())) {
-                    String oldStatus = (String) session.getAttribute("orderStatus");
-//                    if (oldStatus == "2" || oldStatus == "5") {
-                    session.setAttribute("orderStatus", "3");
                     orderDao.updateOrderStatusByID(order.getId(), newStatus);
 
-                    //--thực hiện phần cộng tiền cho người bán chỉ sau khi người mua xác nhận đơn hàng thành công - status: 3 --
-                    //cộng tiền cho người bán (sellerReceivedTrueMoney - đã bao gồm trừ tiền phí trung gian của người bán (nếu người bán chịu phí))
+                    //--thực hiện phần cộng tiền cho người bán sau khi người mua xác nhận đơn hàng thành công
                     User sellerInfor = userdao.getUserByUsername(sellerUserName);
                     double accountBalanceSeller = sellerInfor.getWallet();
                     userdao.updateUserWallet(sellerUserName, (accountBalanceSeller + sellerTrueMoney));
 
                     //chèn bản ghi vào lịch sử giao dịch khi người bán đã được cộng tiền
                     tsDao.insertNewTransactionAfterOrderSuccess(sellerInfor, order.getId(), sellerTrueMoney);
-
-                    //Update trạng thái order và tiền cho người bán thành công
-//            session.removeAttribute("productId");
-//            session.removeAttribute("sellerTrueMoney");
-//                    }
                     orderListPendingSingleton.removeOrderFromPendingList(account.getUserName(), order);
                     break;
                 }

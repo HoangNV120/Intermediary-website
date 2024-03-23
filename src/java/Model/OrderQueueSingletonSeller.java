@@ -47,7 +47,6 @@ public class OrderQueueSingletonSeller {
 
     // Thêm phương thức để reset giá trị về 0 sau khi công việc được thực hiện
     public void resetTotalPriceWhenUserConfirmedForSeller(String sellerUsername) {
-//        setSellerTotalPrice(sellerUsername, 0.0);
         sellerTotalPrices.put(sellerUsername, 0.0);
     }
 }

@@ -267,12 +267,13 @@
                             $('#reportModal').modal('hide');
                             $('#acceptedConfirmReport').modal('show');
                             // Thực hiện AJAX request với productIdGlobal
+                            let orderStt = 4;
                             $.ajax({
                                 url: 'updateorderstatusreport',
                                 type: 'GET',
                                 data: {
                                     productId: productIdGlobal,
-                                    orderStt: "4"
+                                    orderStt: orderStt
                                 },
                                 success: function (response) {
                                     console.log("Ajax successfully when sending request to update order status (4)!");

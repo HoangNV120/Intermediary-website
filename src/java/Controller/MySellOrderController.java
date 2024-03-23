@@ -114,6 +114,12 @@ public class MySellOrderController extends HttpServlet {
             if(p.getStatus() == 4){
                 htmlBuilder.append("<td>Bên mua khiếu nại sản phẩm không đúng mô tả</td>");
             }
+            if(p.getStatus() == 5){
+                htmlBuilder.append("<td>Bên bán xác nhận sản phẩm đúng mô tả</td>");
+            }
+            if(p.getStatus() == 6){
+                htmlBuilder.append("<td>Huỷ đơn hàng - Bên bán xác nhận thông tin đơn hàng không chính xác</td>");
+            }
             UserDAO userdao = new UserDAO();
             if (p.getOrderCreatedBy() == 0) {
                 htmlBuilder.append("<td>Không</td>"); //người mua
@@ -145,7 +151,7 @@ public class MySellOrderController extends HttpServlet {
 
 //            //Modal "Chi tiết"
             if (p.getStatus() != 1) { //Nếu không ở trạng thái sẵn sàng giao dịch thì sẽ không thể cập nhật sản phẩm của mình
-                htmlBuilder.append("<td><button type=\"button\" id=\"btn-exampleModal1").append(p.getId()).append("\" class=\"btn btn-outline-success\" data-bs-toggle=\"modal\" data-bs-target=\"#lexampleModan").append(p.getId()).append("\">Chi tiết</button>");
+                htmlBuilder.append("<td><button type=\"button\" id=\"btn-exampleModal").append(p.getId()).append("\" class=\"btn btn-outline-success\" data-bs-toggle=\"modal\" data-bs-target=\"#lexampleModan").append(p.getId()).append("\">Chi tiết</button>");
 
                 htmlBuilder.append("<div id=\"lexampleModan").append(p.getId()).append("\" class=\"modal fade\" tabindex=\"-1\">\n"
                         + "            <div class=\"modal-dialog modal-dialog-scrollable modal-lg\">\n"
@@ -279,8 +285,8 @@ public class MySellOrderController extends HttpServlet {
                     htmlBuilder.append("                                            <button type=\"button\" onclick=\"updateProduct(").append(p.getId()).append(")\" class=\"btn btn-success\" id=\"lupdateProduct").append(p.getId()).append("\">Cập nhật</button>\n");
                 }
                 if(p.getStatus() == 4){
-                    htmlBuilder.append("          <button type=\"button\" onclick=\"inforFalse(").append(p.getId()).append(")\" class=\"btn btn-success\" id=\"informationFalse").append(p.getId()).append("\" >Thông tin sai, xác nhận hủy đơn</button>\n");
-                    htmlBuilder.append("          <button type=\"button\" onclick=\"inforTrue").append(p.getId()).append(")\" class=\"btn btn-warning\" id=\"informationTrue").append(p.getId()).append("\" >Thông tin đúng, yêu cầu bên mua kiểm tra lại</button>\n");
+                    htmlBuilder.append("          <button type=\"button\" class=\"btn btn-success\" id=\"informationFalse").append(p.getId()).append("\" >Thông tin sai, xác nhận hủy đơn</button>\n");
+                    htmlBuilder.append("          <button type=\"button\" class=\"btn btn-warning\" id=\"informationTrue").append(p.getId()).append("\" >Thông tin đúng, yêu cầu bên mua kiểm tra lại</button>\n");
                 }
                 htmlBuilder.append("                                        </div>\n"
                         + "                                    </div>\n"
@@ -292,7 +298,7 @@ public class MySellOrderController extends HttpServlet {
                         + "            </div>\n"
                         + "        </div>");
             } else {
-                htmlBuilder.append("<td><button type=\"button\" id=\"btn-exampleModal1").append(p.getId()).append("\" class=\"btn btn-outline-success\" data-bs-toggle=\"modal\" data-bs-target=\"#lexampleModan").append(p.getId()).append("\">Chi tiết</button>");
+                htmlBuilder.append("<td><button type=\"button\" id=\"btn-exampleModal").append(p.getId()).append("\" class=\"btn btn-outline-success\" data-bs-toggle=\"modal\" data-bs-target=\"#lexampleModan").append(p.getId()).append("\">Chi tiết</button>");
 
                 htmlBuilder.append("<div id=\"lexampleModan").append(p.getId()).append("\" class=\"modal fade\" tabindex=\"-1\">\n"
                         + "            <div class=\"modal-dialog modal-dialog-scrollable modal-lg\">\n"

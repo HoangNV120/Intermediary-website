@@ -110,6 +110,10 @@ public class MyPurchaseOrderController extends HttpServlet {
                 htmlBuilder.append("<td>Hoàn tất</td>");
             }else if(order.getStatus() == 4){
                htmlBuilder.append("<td>Bên mua khiếu nại sản phẩm không đúng mô tả</td>");
+            }else if(order.getStatus() == 5){
+                htmlBuilder.append("<td>Bên bán xác nhận sản phẩm đúng mô tả</td>");
+            }else if(order.getStatus() == 6){
+                htmlBuilder.append("<td>Huỷ đơn hàng - Bên bán xác nhận thông tin đơn hàng không chính xác</td>");
             }
             UserDAO userdao = new UserDAO();
             User u = userdao.getUserbyId(order.getProductCreatedBy());
@@ -163,6 +167,10 @@ public class MyPurchaseOrderController extends HttpServlet {
                 htmlBuilder.append("Hoàn tất");
             }else if(order.getStatus() == 4){
                 htmlBuilder.append("Bên mua khiếu nại sản phẩm không đúng mô tả");
+            }else if(order.getStatus() == 5){
+                htmlBuilder.append("Bên bán xác nhận sản phẩm đúng mô tả");
+            }else if(order.getStatus() == 6){
+                htmlBuilder.append("Huỷ đơn hàng - Bên bán xác nhận thông tin đơn hàng không chính xác");
             }
             htmlBuilder.append("</td></tr>");
 
@@ -206,16 +214,6 @@ public class MyPurchaseOrderController extends HttpServlet {
                 htmlBuilder.append("</div>");
                 htmlBuilder.append("</div>");
             }
-//else if(order.getStatus() == 4){
-//                 htmlBuilder.append("<div class=\"row justify-content-center mb-3 mt-3\">");
-//                htmlBuilder.append("<div id=\"button-report\" class=\"col col-3 d-flex justify-content-center\">");
-//                htmlBuilder.append("<button type=\"button\" class=\"btn d-block mx-auto\" style=\"background-color: #ff3333; color: white\">Huỷ đơn hàng</button>");
-//                htmlBuilder.append("</div>");
-//                htmlBuilder.append("<div id=\"button-confirm-info\" class=\"col col-3 d-flex justify-content-center\">");
-//                htmlBuilder.append("<button type=\"button\" class=\"btn btn-success\" data-bs-toggle=\"modal\" data-bs-target=\"#confirmModal").append(order.getId()).append("\">Xác nhận bên mua cố ý chơi xấu</button>");
-//                htmlBuilder.append("</div>");
-//                htmlBuilder.append("</div>");
-//            }
             htmlBuilder.append("</div>\n")
                     .append("</div>\n")
                     .append("</div>\n")

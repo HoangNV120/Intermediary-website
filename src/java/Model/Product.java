@@ -30,6 +30,8 @@ public class Product {
     private Timestamp createdAt;
     private Timestamp updatedAt;
     private Timestamp deletedAt;
+    
+    //Additional field for create other constructors
     private User user;
     private int status;
     private int orderCreatedBy; //corresponding to userId of user table

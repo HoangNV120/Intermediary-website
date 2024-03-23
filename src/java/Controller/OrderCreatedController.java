@@ -116,18 +116,8 @@ public class OrderCreatedController extends HttpServlet {
 //        userdao.updateUserWallet(totalPriceBuyer, totalNeededPriceBuyer);
         User sellerInfor = userdao.getUserByUsername(sellerUserName);//lấy thông tin người bán dựa vào tên
 
-        //Nếu thông tin đơn productId (tức là bản ghi product với productId đó) mà có createdBy == với thông tin sellerInfor.id 
-        //Thì xác nhận là sản phẩm đó được tạo bởi seller đó, không cho phép mua
-//        ArrayList<Product> pdList = pddao.getAllProductByUserName(sellerUserName);
-//        for (Product pd : pdList) {
-//            if(userAccountBuyer.getUserId() == pd.getCreatedBy()){
-//                
-//            }
-//        }
+        //Người mua hiện tại mua sản phẩm của chính mình
         if (product.getCreatedBy() == userAccountBuyer.getUserId()) {
-            
-            //   Copy link kết quả đơn hàng của user1 (với người bán là user2) sang phiên đăng nhập của user2 
-            //=>   Không cho phép user2 mua sản phẩm của chính mình
             StringBuilder htmlBuilder = new StringBuilder();
             //trả về trang public market khi số dư không đủ (hiển thị modal và option chuyển hướng tới nạp tiền)
             System.out.println("Không thể mua sản phẩm của chính mình.");
@@ -157,7 +147,6 @@ public class OrderCreatedController extends HttpServlet {
                         if (accountBalanceBuyer >= order.getTotalPrice()) { //số dư người mua đủ để thanh toán
                             //Trường hợp link đơn hàng đã được tạo, và copy + paste vào session của người bán => Không cho phép người bán mua sản phẩm của chính mình
 
-                            session.setAttribute("orderStatus", "2");
                             OrderListPendingSingleton orderListPendingSingleton = OrderListPendingSingleton.getInstance();
                             orderListPendingSingleton.addOrderToPendingList(usernameBuyer, order);//đưa đơn hàng người mua mới tạo, vào danh sách chờ xác nhận
 
@@ -188,8 +177,6 @@ public class OrderCreatedController extends HttpServlet {
                                 // Reset the total price for the buyer in the OrderQueueSingletonBuyer
                                 orderQueueSingletonBuyer.resetTotalPriceForBuyer(usernameBuyer);
                                 //nếu số dư không đủ => xoá bản ghi mới thêm (ở các bảng order -> correspond -> transaction)
-//                        User newUserAccount = userdao.getUserbyId(userAccountBuyer.getUserId());//lấy dữ liệu user với accountBalance mới
-//                        session.setAttribute("account", newUserAccount);
                                 //xoá bản ghi transaction
                                 TransactionDAO transactionDao = new TransactionDAO();
                                 transactionDao.deleteNewestTransaction();
@@ -225,10 +212,11 @@ public class OrderCreatedController extends HttpServlet {
                             //Nếu user không xác nhận đơn thành công (status của đơn mua vẫn là trạng thái 2: bên mua kiểm tra đơn hàng
                             // hoặc trạng thái vẫn là 5: bên bán xác định đơn hàng đúng)
                             // thì tự động chuyển thành trạng thái 3: hoàn tất giao dịch
-                            String orderStatus = (String) session.getAttribute("orderStatus");
+//                            String orderStatus = (String) session.getAttribute("orderStatus");
+                            int statusRecently = order.getStatus();
                             OrderQueueSingletonSeller orderQueueSingletonSeller2 = OrderQueueSingletonSeller.getInstance();
 //                        orderQueueSingleton.getInstancetotalPriceWhenUserConfirmedForSellerInstance();
-                            if ("2".equals(orderStatus)) {//và chưa cập nhật trạng thái "hoàn tất" trong vòng 1 ngày kể từ thời điểm tạo đơn hàng
+                            if (2 == statusRecently) {//và chưa cập nhật trạng thái "hoàn tất" trong vòng 1 ngày kể từ thời điểm tạo đơn hàng
                                 System.out.println("Kich hoat xu ly cong viec duoc schedule sau 1 phut");
 
                                 ScheduledExecutorService schedulerForConfirmStatus = Executors.newScheduledThreadPool(1);
@@ -245,7 +233,6 @@ public class OrderCreatedController extends HttpServlet {
                                 // Tạo và kích hoạt công việc sau khoảng thời gian cố định
                                 schedulerForConfirmStatus.schedule(() -> {
                                     try {
-
                                         orderDao.updateOrderStatusWithoutConfirm(order.getId());
 
                                         // Lấy danh sách các đơn hàng từ queue của người bán cụ thể
@@ -269,7 +256,6 @@ public class OrderCreatedController extends HttpServlet {
                                         System.out.println("SellerTotalGot: " + (orderQueueSingletonSeller2.getSellerTotalPrice(sellerUserName)) + ", sellerInfor: " + sellerUserName);
                                         System.out.println("SellerFinal: " + (newWalletSeller) + ", sellerInfor: " + sellerUserName);
 
-                                        session.setAttribute("orderStatus", "3");
                                         //chèn bản ghi vào lịch sử giao dịch khi người bán đã được cộng tiền
                                         tsDao.insertNewTransactionAfterOrderSuccess(sellerInfor, order.getId(), sellerTrueMoney);
 
@@ -284,7 +270,7 @@ public class OrderCreatedController extends HttpServlet {
                                 }, initialDelayTime, TimeUnit.MILLISECONDS);
                                 //cập nhật lại total - biến "getTotalPriceWhenUserConfirmedForSeller" về 0
                                 orderQueueSingletonSeller2.resetTotalPriceWhenUserConfirmedForSeller(sellerUserName);
-                            } else if ("5".equals(orderStatus)) {//Trạng thái liên quan tới xử lý khiếu nại 
+                            } else if (statusRecently == 5) {//Trạng thái liên quan tới xử lý khiếu nại 
                                 // Nếu người mua không phản hồi lại, sau khi người bán xác nhận người mua chơi xấu
                                 //Thì sẽ tự động xác nhận đơn hàng của người mua và thanh toán tiền cho người bán
                                 ScheduledExecutorService schedulerForConfirmStatus = Executors.newScheduledThreadPool(1);
@@ -324,7 +310,6 @@ public class OrderCreatedController extends HttpServlet {
                                         System.out.println("SellerTotalGot: " + (orderQueueSingletonSeller2.getSellerTotalPrice(sellerUserName)) + ", sellerInfor: " + sellerUserName);
                                         System.out.println("SellerFinal: " + (newWalletSeller) + ", sellerInfor: " + sellerUserName);
 
-                                        session.setAttribute("orderStatus", "3");
                                         //chèn bản ghi vào lịch sử giao dịch khi người bán đã được cộng tiền
                                         tsDao.insertNewTransactionAfterOrderSuccess(sellerInfor, order.getId(), sellerTrueMoney);
 
@@ -420,8 +405,6 @@ public class OrderCreatedController extends HttpServlet {
                             htmlBuilder.append("</tr>");
                             out.println(htmlBuilder.toString());
                         } else {//nếu số dư không đủ => xoá bản ghi mới thêm (ở các bảng order -> correspond -> transaction)
-//                        User newUserAccount = userdao.getUserbyId(userAccountBuyer.getUserId());//lấy dữ liệu user với accountBalance mới
-//                        session.setAttribute("account", newUserAccount);
                             //xoá bản ghi transaction
                             TransactionDAO transactionDao = new TransactionDAO();
                             transactionDao.deleteNewestTransaction();
@@ -445,14 +428,7 @@ public class OrderCreatedController extends HttpServlet {
                         }
                     }
                 } else {
-//                System.out.println("Đơn hàng không tồn tại.");
-//                User newUserAccount = userdao.getUserbyId(userAccountBuyer.getUserId());//lấy dữ liệu user với accountBalance mới
-//                session.setAttribute("account", newUserAccount);
-                    //trả về trang public market khi đơn hàng selected đã được mua và không còn (hiển thị modal)
                     StringBuilder htmlBuilder = new StringBuilder();
-//                if (productFilter == "true") {
-//                    htmlBuilder.append("PublicMarketFilter.jsp?productProcessedId=").append(product.getId());
-//                } else {
                     htmlBuilder.append("PublicMarket.jsp?productProcessedId=true&pId=").append(product.getId());
 //                }
                     out.println(htmlBuilder.toString());

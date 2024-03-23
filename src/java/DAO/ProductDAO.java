@@ -7,7 +7,6 @@ package DAO;
 import Model.Order;
 import Model.Product;
 import Model.User;
-import com.sun.org.apache.bcel.internal.generic.AALOAD;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import utils.GenerateUUID;
@@ -20,6 +19,33 @@ public class ProductDAO extends MyDAO {
 
     static GenerateUUID uuidString = new GenerateUUID();
     ArrayList<Product> list = new ArrayList<>();
+
+    public String getUserByProductId(String pid) {
+        xSql = "select u.username from User u\n"
+                + "                    join `Order` o on u.id = o.createdBy\n"
+                + "                    join `Correspond` c on c.oId = o.id\n"
+                + "                    join `Product` p on p.id = c.pId\n"
+                + "                    where p.id = ?";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setString(1, pid);
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                return rs.getString(1);
+            }
+        } catch (SQLException e) {
+            System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
+        }
+        return null;
+    }
 
     public String getProductIdbyOrderId(String oId) {
         xSql = "		SELECT product.id\n"
@@ -173,6 +199,7 @@ public class ProductDAO extends MyDAO {
 
         return list;
     }
+
     public ArrayList<Product> getAllProductWithNotPurchased() {
         xSql = "select * from `Product`"
                 + " where isPurchased = 0 "
@@ -552,10 +579,10 @@ public class ProductDAO extends MyDAO {
         try {
             ArrayList<Product> pdList = getAllProduct();
             int size = pdList.size();
-            System.out.println("productID before: "+size);
+            System.out.println("productID before: " + size);
             int productId = size + 1;
             String pId = String.valueOf(productId);
-            System.out.println("productID after: "+pId);
+            System.out.println("productID after: " + pId);
             ps = con.prepareStatement(newSqlStatement);
             ps.setString(1, pId);
             ps.setString(2, name);
@@ -577,7 +604,7 @@ public class ProductDAO extends MyDAO {
             ps.setBoolean(10, isPurchased);
             ps.setString(11, type);
             ps.setBoolean(12, updateable);
-            ps.setString(13, "http://localhost:9999/swp391_g6_se1755_net/productdetail?id="+pId);
+            ps.setString(13, "http://localhost:9999/swp391_g6_se1755_net/productdetail?id=" + pId);
             ps.setBoolean(14, isDeleted);
             ps.setInt(15, createdby);
             ps.executeUpdate();
@@ -609,7 +636,7 @@ public class ProductDAO extends MyDAO {
                 + "LEFT JOIN `Order` o ON o.id = c.oId\n"
                 + "LEFT JOIN `User` u ON u.id = p.createdBy\n"
                 + "WHERE p.createdBy = ?"
-                + " ORDER BY p.createdAt DESC "
+                + " ORDER BY o.createdAt DESC "
                 + "LIMIT ? OFFSET ?";
 
         try {

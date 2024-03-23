@@ -17,6 +17,9 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import java.util.HashMap;
+import utils.UserTokenMap;
+import utils.UserWalletMap;
 
 /**
  *
@@ -65,20 +68,32 @@ public class UpdateOrderStatusReport extends HttpServlet {
 //        processRequest(request, response);
         String productId = request.getParameter("productId");//duoc gui tu intermediateOrderInformation
         String orderSttReport = request.getParameter("orderStt");
-        System.out.println("orderStt report: " + orderSttReport);
-        HttpSession session = request.getSession();
-        User account = (User) session.getAttribute("account");
-        int newStatus = 4;
-        UserDAO userdao = new UserDAO();
-        OrderDAO orderDao = new OrderDAO();
-        ProductDAO pddao = new ProductDAO();
-        TransactionDAO tsDao = new TransactionDAO();
-        
-        //Cập nhật trạng thái đơn hàng thành 4 sau khi user khiếu nại
-        session.setAttribute("orderStatus", "4");
-        Order order = orderDao.getOrderByProductId(productId);
-        orderDao.updateOrderStatusByID(order.getId(), newStatus);
-        
+
+        if (orderSttReport.equals("4")) {
+            System.out.println("orderStt report: " + orderSttReport);
+            int newStatus = 4;
+            OrderDAO orderDao = new OrderDAO();
+            Order order = orderDao.getOrderByProductId(productId);
+            orderDao.updateOrderStatusByID(order.getId(), newStatus);
+        } else if (orderSttReport.equals("6")) {
+            int newStatus = 6;
+            OrderDAO orderDao = new OrderDAO();
+
+            Order order = orderDao.getOrderByProductId(productId);
+            orderDao.updateOrderStatusByID(order.getId(), newStatus);
+
+            //Người bán xác nhận thông tin đơn hàng sai => Hoàn tiền cho người mua
+            UserDAO userdao = new UserDAO();
+            ProductDAO pddao = new ProductDAO();
+            String buyerName = pddao.getUserByProductId(productId);
+            double balance = userdao.getUserWalletByUsername(buyerName);
+
+            double newBalance = order.getProductprice() + balance;
+            userdao.updateUserWallet(buyerName, newBalance);
+            
+            TransactionDAO tsdao = new TransactionDAO();
+            //In progress...   
+        }
     }
 
     /**
@@ -93,6 +108,7 @@ public class UpdateOrderStatusReport extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         processRequest(request, response);
+
     }
 
     /**
