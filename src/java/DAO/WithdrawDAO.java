@@ -177,7 +177,7 @@ public class WithdrawDAO extends MyDAO {
     }
     
     public void createNewWithdraw(int status, double withdrawAmount, String bankAccountNumber, String bankAccountName, String bankName, int createdBy){
-        xSql = "INSERT INTO `Withdraw` (status, withdrawAmount, bankAccountNumber, bankAccountName, bankName, createdBy, evident, respone)\n" +
+        xSql = "INSERT INTO `Withdraw` (status, withdrawAmount, bankAccountNumber, bankAccountName, bankName, createdBy, evident, response)\n" +
 "VALUES (?, ?, ?, ?, ?, ?, '', '');";
         try{
             ps = con.prepareStatement(xSql);

@@ -90,6 +90,77 @@
                         <!-- Thông tin chi tiết yêu cầu rút tiền sẽ được hiển thị ở đây -->
                     </div>
                     <div class="modal-footer">
+                        <button id="transferBtn" class="btn btn-primary" data-action="2" data-value="2">Thực hiện chuyển khoản</button>
+                        <button id="rejectBtn" class="btn btn-danger" data-action="4" data-value="4">Từ chối</button>
+                        <button id="completeBtn" class="btn btn-success" data-action="3" data-value="3">Hoàn thành chuyển khoản</button>
+                        <button id="errorBtn" class="btn btn-warning" data-action="5" data-value="5">Lỗi chuyển khoản</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Modal xác nhận yêu cầu -->
+        <div class="modal fade" id="confirmRequestModal" tabindex="-1" aria-labelledby="confirmRequestModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="confirmRequestModalLabel">Xác nhận yêu cầu</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Bạn có chắc chắn thực hiện việc này?</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                        <button type="button" class="btn btn-primary btn-confirm">Xác nhận</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Modal cho trạng thái "Đang chờ xử lý" -->
+        <div class="modal fade" id="processingModal" tabindex="-1" aria-labelledby="processingModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-body text-center">
+                        <p>Đang xử lý...</p>
+                        <div class="spinner-border" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal thông báo thành công -->
+        <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="successModalLabel">Thành công!</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Xử lý thành công.</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal thông báo thất bại -->
+        <div class="modal fade" id="errorModal" tabindex="-1" aria-labelledby="errorModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="errorModalLabel">Thất bại!</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Đã xảy ra lỗi khi xử lý yêu cầu của bạn. Vui lòng thử lại sau.</p>
+                    </div>
+                    <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
                     </div>
                 </div>
@@ -176,63 +247,6 @@
                 const detailModal = new bootstrap.Modal(document.getElementById('detailModal'));
                 $(document).on('click', '#detailModal .btn-close', function () {
                     detailModal.hide();
-                });
-                $('#request .btn-success').click(function () {
-                    var withdrawAmount = $('#withdrawAmountInput').val();
-                    // Hiển thị giá trị số tiền rút vào modal xác nhận
-                    $('#withdrawAmount').text(withdrawAmount);
-                    // Cập nhật nội dung của phần body trong modal xác nhận
-                    $('#confirmRequestModal .modal-body p').text('Bạn có chắc chắn muốn gửi yêu cầu rút tiền số tiền ' + withdrawAmount + ' vào tài khoản?');
-                    // Hiển thị modal xác nhận trước khi gửi yêu cầu
-                    $('#confirmRequestModal').modal('show');
-                });
-                // Xử lý sự kiện khi nhấn nút "Xác nhận" trong modal xác nhận
-                $('#confirmRequestModal .btn-confirm').click(function () {
-// Ẩn modal xác nhận
-                    $('#confirmRequestModal').modal('hide');
-                    // Hiển thị modal "Đang chờ xử lý"
-                    // $('#processingModal').modal('show');
-                    // Lấy dữ liệu từ các trường input
-                    var withdrawAmount = removeCommas($('#withdrawAmountInput').val());
-                    var bankAccountNumber = $('#bankAccountNumberInput').val();
-                    var bankAccountName = $('#bankAccountNameInput').val();
-                    var bankName = $('#bankNameInput').val();
-                    // Thực hiện kiểm tra dữ liệu ở đây (ví dụ: kiểm tra xem các trường có rỗng không)
-
-                    // Gửi dữ liệu đến máy chủ bằng AJAX
-                    $.ajax({
-                        url: 'createwithdraw', // Thay đổi thành URL của máy chủ của bạn
-                        type: 'POST',
-                        data: {
-                            withdrawAmount: withdrawAmount,
-                            bankAccountNumber: bankAccountNumber,
-                            bankAccountName: bankAccountName,
-                            bankName: bankName
-                        },
-                        dataType: 'json',
-                        success: function (response) {
-                            // $('#processingModal').modal('hide'); // Ẩn modal "Đang chờ xử lý"
-                            // Kiểm tra giá trị của response.action
-                            if (response.action === true) { // Kiểm tra là chuỗi "true"
-                                $('#successModal').modal('show');
-                            } else if (response.action === false) { // Kiểm tra là chuỗi "false"
-                                $('#errorModal').modal('show');
-                            } else {
-                                // Nếu response.action không phải là chuỗi "true" hoặc "false"
-                                console.error("Invalid value for response.action:", response.action);
-                            }
-                            // Đóng modal sau khi gửi dữ liệu thành công
-                            $('#request').modal('hide');
-                            // Làm mới bảng dữ liệu hoặc thực hiện các thao tác cần thiết khác
-                            table.draw();
-                        },
-                        error: function (xhr, status, error) {
-                            // Xử lý lỗi khi không thể gửi dữ liệu đến máy chủ
-                            // Hiển thị modal thông báo thất bại
-                            // $('#processingModal').modal('hide');
-                            console.error(error);
-                        }
-                    });
                 });
             });
             $('#example').on('click', '.btn-detail', function () {
@@ -379,6 +393,22 @@
                         detailHtml += '</div>'; // Kết thúc row
 
                         $('#detailModalBody').append(detailHtml);
+                        // Ẩn tất cả các nút trước khi hiển thị nút tương ứng với trạng thái
+                        $('#transferBtn, #rejectBtn, #completeBtn, #errorBtn').hide();
+
+                        // Hiển thị nút tương ứng với trạng thái của yêu cầu rút tiền
+                        switch (response.status) {
+                            case 1: // Trạng thái mới tạo
+                                $('#transferBtn').show();
+                                $('#rejectBtn').show();
+                                break;
+                            case 2: // Trạng thái chờ chuyển khoản
+                                $('#completeBtn').show();
+                                $('#errorBtn').show();
+                                break;
+                            default:
+                                break;
+                        }
                         // Hiển thị modal
                         $('#detailModal').modal('show');
                     },
@@ -388,6 +418,42 @@
                     }
                 });
             });
+            var selectedAction = "";
+
+// Thêm sự kiện click cho các nút chức năng
+            $('#transferBtn, #rejectBtn, #completeBtn, #errorBtn').on('click', function () {
+                // Lưu hành động được chọn vào biến selectedAction từ thuộc tính data-action
+                selectedAction = $(this).data('action');
+                // Mở modal xác nhận
+                $('#confirmRequestModal').modal('show');
+            });
+
+// Thêm sự kiện click cho nút xác nhận trong modal xác nhận
+            $('.btn-confirm').on('click', function () {
+                // Ẩn modal xác nhận
+                $('#confirmRequestModal').modal('hide');
+                // Gửi Ajax với hành động đã được chọn
+                $.ajax({
+                    url: 'your-ajax-url',
+                    type: 'POST',
+                    data: {action: selectedAction},
+                    success: function (response) {
+                        // Xử lý thành công
+                        $('#successModal').modal('show');
+                        clearAndHideDetailModal();
+                        table.draw();
+                    },
+                    error: function (xhr, status, error) {
+                        // Xử lý lỗi
+                        $('#errorModal').modal('show');
+                        clearAndHideDetailModal();
+                    }
+                });
+            });
+            function clearAndHideDetailModal() {
+                $('#detailModalBody').empty(); // Xóa nội dung trong modal chi tiết
+                $('#detailModal').modal('hide'); // Ẩn modal chi tiết
+            }
             function removeCommas(input) {
                 return input.replace(/,/g, '');
             }
