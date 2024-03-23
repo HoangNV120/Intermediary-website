@@ -6,7 +6,7 @@
 --%>
 <%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
-<c:if test="${sessionScope.accountSession == null}">
+<c:if test="${sessionScope.account == null}">
     <c:redirect url="login"/> <!-- Chuyển hướng đến trang login nếu session không tồn tại -->
 </c:if>      
 
@@ -181,6 +181,41 @@
                 </div>
             </div>
         </div>
+        <!--Modal xác nhận huỷ đơn-->
+        <div class="modal fade" id="confirmCancel" tabindex="-1" aria-labelledby="acceptLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="acceptLabel">Xác nhận huỷ đơn hàng</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div>Bạn có chắc chắn muốn huỷ đơn hàng?</div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                        <button type="button" class="btn btn-success" id="acceptConfirmCancel">Xác nhận</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Modal huỷ đơn thành công-->
+        <div class="modal fade" id="cancelSuccessfull" tabindex="-1" aria-labelledby="acceptLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="acceptLabel">Xác nhận huỷ đơn hàng</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div>Huỷ đơn hàng thành công.</div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                    </div>
+                </div>
+            </div>
+        </div>
         <script>
 
             let isBenBanSelected = false;
@@ -195,13 +230,13 @@
                 console.log("loaded data");
 
                 // Sự kiện được gọi khi modal được hiển thị // TEST
-                $(document).on('click', '[id^=btn-exampleModal]', function (event) {
-                    let modalId = event.target.id;
-                    // In ra console để kiểm tra
-                    console.log("Modal showed with id: " + modalId + " at onclick");
-                    // Đoạn mã xử lý sau khi modal được hiển thị
-                    console.log('Modal is shown!');
-                });
+//                $(document).on('click', '[id^=btn-exampleModal]', function (event) {
+//                    let modalId = event.target.id;
+//                    // In ra console để kiểm tra
+//                    console.log("Modal showed with id: " + modalId + " at onclick");
+//                    // Đoạn mã xử lý sau khi modal được hiển thị
+//                    console.log('Modal is shown!');
+//                });
             });
 
             //Sự kiện cập nhật cho thay đổi của button bên bán/mua trong Modal Chi tiết
@@ -358,13 +393,13 @@
                     $('#publicButton').removeClass('btn-success').addClass('btn-secondary');
                 }
             }
-            let benChiuPhi;
+
             $('#addNewProduct').click(function () {
                 let name = $('#name').val();
                 console.log('Name: ' + name);
                 let price = $('#price').val();
                 console.log('price: ' + price);
-
+                let benChiuPhi;
                 if ($('#buttonBenBan').hasClass('btn-success')) {
                     benChiuPhi = $('#buttonBenBan').val();
                     console.log('benChiuPhi: ' + benChiuPhi);
@@ -474,6 +509,52 @@
                 // Gọi hàm search để thực hiện truy vấn với trang mới
                 search();
             }
+
+            let productIdGlobal;
+            console.log("productId: " + productIdGlobal);
+            //                Trường hợp dữ liệu trên ở session == null => tức là không có thông tin bắt nguồn từ trang "Thông tin đơn trung gian" - "IntermediateOrderInformation.jsp"
+            //                Thì phải lấy dữ liệu trực tiếp từ trang này (MyPurchaseOrder.jsp) để gửi ajax 
+            $(document).on("click", "[id^=btn-exampleModal]", function (event) {
+                let clickedButtonId = event.target.id;
+                //                    // In ra console để kiểm tra
+                console.log("Clicked button with id: " + clickedButtonId + " at onclick");
+
+                let orderIdString = clickedButtonId.replace(/\D/g, '');
+                productIdGlobal = orderIdString;
+                console.log(productIdGlobal);
+            });
+
+            //Xác nhận huỷ đơn hàng => Đổi trạng thái: 6 - Huỷ đơn - Bên bán xác nhận thông tin sai
+            //Hoàn lại tiền cho người mua (tiền trả: bằng tiền sản phẩm đó)
+            $(document).on('click', '[id^=informationFalse]', function () {
+                $('[id^=lexampleModan]').modal('hide');
+                $('#confirmCancel').modal('show');
+                $(document).on('click', '[id^=acceptConfirmCancel]', function () {
+                    $.ajax({
+                        url: 'updateorderstatusreport',
+                        type: 'GET',
+                        data: {
+                            productId: productIdGlobal,
+                            orderStt: 6
+                        },
+                        success: function (response) {
+                            console.log("Ajax successfully when sending request to update order status (6)!");
+                            $('#confirmCancel').modal('hide');
+                            $('#cancelSuccessfull').modal('show');
+                        },
+                        error: function () {
+                            console.log("Error in updating order status");
+                        }
+                    });
+
+                });
+            });
+//
+//            $(document).on('click', '[id^=informationTrue]', function () {
+//
+//            });
+
+
         </script> 
     </body>
 </html>

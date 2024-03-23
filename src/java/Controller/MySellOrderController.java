@@ -78,10 +78,18 @@ public class MySellOrderController extends HttpServlet {
         //không dựa vào attribute "account" ở session mà dựa vào token của người dùng để kiểm tra đó là người dùng nào
         User userAccount = userDao.getUserByUsername(usernameBuyer);
 
+//        User userAccount = (User) session.getAttribute("account");
+        
         int recordsPerPage = 10;
         String currentPage = request.getParameter("currentPage");
-        System.out.println("currentPage: " + currentPage);
-        pdList = dao.getAllSell(userAccount.getUserId(), currentPage, recordsPerPage);
+        String currentPageString = null;
+        try{
+             currentPageString = currentPage;
+        }catch(NumberFormatException e){
+            System.out.println("lỗi NumberFormatException khi ép kiểu currentPage: "+e);
+        }
+        System.out.println("currentPage: " + currentPageString);
+        pdList = dao.getAllSell(userAccount.getUserId(), currentPageString, recordsPerPage);
 
         StringBuilder htmlBuilder = new StringBuilder();
 
@@ -102,6 +110,15 @@ public class MySellOrderController extends HttpServlet {
             }
             if (p.getStatus() == 3) {
                 htmlBuilder.append("<td>Hoàn tất</td>");
+            }
+            if(p.getStatus() == 4){
+                htmlBuilder.append("<td>Bên mua khiếu nại sản phẩm không đúng mô tả</td>");
+            }
+            if(p.getStatus() == 5){
+                htmlBuilder.append("<td>Bên bán xác nhận sản phẩm đúng mô tả</td>");
+            }
+            if(p.getStatus() == 6){
+                htmlBuilder.append("<td>Huỷ đơn hàng - Bên bán xác nhận thông tin đơn hàng không chính xác</td>");
             }
             UserDAO userdao = new UserDAO();
             if (p.getOrderCreatedBy() == 0) {
@@ -134,7 +151,7 @@ public class MySellOrderController extends HttpServlet {
 
 //            //Modal "Chi tiết"
             if (p.getStatus() != 1) { //Nếu không ở trạng thái sẵn sàng giao dịch thì sẽ không thể cập nhật sản phẩm của mình
-                htmlBuilder.append("<td><button type=\"button\" id=\"btn-exampleModal1").append(p.getId()).append("\" class=\"btn btn-outline-success\" data-bs-toggle=\"modal\" data-bs-target=\"#lexampleModan").append(p.getId()).append("\">Chi tiết</button>");
+                htmlBuilder.append("<td><button type=\"button\" id=\"btn-exampleModal").append(p.getId()).append("\" class=\"btn btn-outline-success\" data-bs-toggle=\"modal\" data-bs-target=\"#lexampleModan").append(p.getId()).append("\">Chi tiết</button>");
 
                 htmlBuilder.append("<div id=\"lexampleModan").append(p.getId()).append("\" class=\"modal fade\" tabindex=\"-1\">\n"
                         + "            <div class=\"modal-dialog modal-dialog-scrollable modal-lg\">\n"
@@ -147,8 +164,11 @@ public class MySellOrderController extends HttpServlet {
                         + "                                        <div class=\"card-header\">\n"
                         + "                                            <h3 class=\"mb-0\">Thông tin mặt hàng trung gian</h3>\n"
                         + "                                        </div>\n"
-                        + "                                        <div class=\"card-body\">\n"
-                        + "                                            <div class=\"position-relative row form-group\">\n"
+                        + "                                        <div class=\"card-body\">\n");
+                        if(p.getStatus() == 4){
+                        htmlBuilder.append("<div class=\"d-flex justify-content-end\" ><button type=\"button\" onclick=\"(").append(p.getId()).append(")\" class=\"btn btn-danger mb-3\" id=\"reportAdmin").append(p.getId()).append("\">Yêu cầu Admin giải quyết</button></div>\n");
+                        }        
+                        htmlBuilder.append("                                            <div class=\"position-relative row form-group\">\n"
                         + "                                                <div class=\"form-label-horizontal col-md-3\">\n"
                         + "                                                    <label><b>Chủ đề trung gian</b></label>\n"
                         + "                                                </div>\n"
@@ -250,19 +270,23 @@ public class MySellOrderController extends HttpServlet {
                         + "                                                </div>\n"
                         + "                                                <div class=\"col-md-9\">\n");
                 if (p.getIsPrivate() == 1) {
-                    htmlBuilder.append("                                                    <button disabled id=\"lbuttonPrivate").append(p.getId()).append("\" type=\"button\" value=\"1\"  class=\"btn btn-success\">Chỉ ai có link mới xem được</button>\n");
-                    htmlBuilder.append("                     <button disabled id=\"lbuttonPublic").append(p.getId()).append("\" type=\"button\" value=\"0\"  class=\"btn btn-secondary\">Công khai</button>\n");
+                    htmlBuilder.append("<button disabled id=\"lbuttonPrivate").append(p.getId()).append("\" type=\"button\" value=\"1\"  class=\"btn btn-success\">Chỉ ai có link mới xem được</button>\n");
+                    htmlBuilder.append("<button disabled id=\"lbuttonPublic").append(p.getId()).append("\" type=\"button\" value=\"0\"  class=\"btn btn-secondary\">Công khai</button>\n");
                 } else {
-                    htmlBuilder.append("                                                    <button disabled id=\"lbuttonPrivate").append(p.getId()).append("\" type=\"button\" value=\"1\"  class=\"btn btn-secondary\">Chỉ ai có link mới xem được</button>\n");
-                    htmlBuilder.append("                     <button disabled id=\"lbuttonPublic").append(p.getId()).append("\" type=\"button\" value=\"0\"  class=\"btn btn-success\">Công khai</button>\n");
+                    htmlBuilder.append("<button disabled id=\"lbuttonPrivate").append(p.getId()).append("\" type=\"button\" value=\"1\"  class=\"btn btn-secondary\">Chỉ ai có link mới xem được</button>\n");
+                    htmlBuilder.append("<button disabled id=\"lbuttonPublic").append(p.getId()).append("\" type=\"button\" value=\"0\"  class=\"btn btn-success\">Công khai</button>\n");
                 }
                 htmlBuilder.append("                                                </div>\n"
                         + "                                            </div>\n"
                         + "                                        </div>\n"
-                        + "                                        <div class=\"modal-footer\">\n"
-                        + "                                            <button type=\"button\" class=\"btn btn-secondary\" data-bs-dismiss=\"modal\">Đóng</button>\n");
+                        + "                                        <div class=\"modal-footer\">\n");
                 if (p.getOrderCreatedBy() == 0) {
+                    htmlBuilder.append("<button type=\"button\" class=\"btn btn-secondary\" data-bs-dismiss=\"modal\">Đóng</button>\n");
                     htmlBuilder.append("                                            <button type=\"button\" onclick=\"updateProduct(").append(p.getId()).append(")\" class=\"btn btn-success\" id=\"lupdateProduct").append(p.getId()).append("\">Cập nhật</button>\n");
+                }
+                if(p.getStatus() == 4){
+                    htmlBuilder.append("          <button type=\"button\" class=\"btn btn-success\" id=\"informationFalse").append(p.getId()).append("\" >Thông tin sai, xác nhận hủy đơn</button>\n");
+                    htmlBuilder.append("          <button type=\"button\" class=\"btn btn-warning\" id=\"informationTrue").append(p.getId()).append("\" >Thông tin đúng, yêu cầu bên mua kiểm tra lại</button>\n");
                 }
                 htmlBuilder.append("                                        </div>\n"
                         + "                                    </div>\n"
@@ -274,7 +298,7 @@ public class MySellOrderController extends HttpServlet {
                         + "            </div>\n"
                         + "        </div>");
             } else {
-                htmlBuilder.append("<td><button type=\"button\" id=\"btn-exampleModal1").append(p.getId()).append("\" class=\"btn btn-outline-success\" data-bs-toggle=\"modal\" data-bs-target=\"#lexampleModan").append(p.getId()).append("\">Chi tiết</button>");
+                htmlBuilder.append("<td><button type=\"button\" id=\"btn-exampleModal").append(p.getId()).append("\" class=\"btn btn-outline-success\" data-bs-toggle=\"modal\" data-bs-target=\"#lexampleModan").append(p.getId()).append("\">Chi tiết</button>");
 
                 htmlBuilder.append("<div id=\"lexampleModan").append(p.getId()).append("\" class=\"modal fade\" tabindex=\"-1\">\n"
                         + "            <div class=\"modal-dialog modal-dialog-scrollable modal-lg\">\n"

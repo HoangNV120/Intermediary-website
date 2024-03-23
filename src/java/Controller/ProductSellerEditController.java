@@ -63,7 +63,6 @@ public class ProductSellerEditController extends HttpServlet {
         String updatedHiddenField = request.getParameter("updatedHiddenField");
         String updatedContact = request.getParameter("updatedContact");
         String updatedFeePayer = request.getParameter("updatedFeePayer");
-        System.out.println("");
         String updatedIsPrivate = request.getParameter("updatedIsPrivate");
         
         ProductDAO pdDao = new ProductDAO();

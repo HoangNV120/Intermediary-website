@@ -7,7 +7,6 @@ package DAO;
 import Model.Order;
 import Model.Product;
 import Model.User;
-import com.sun.org.apache.bcel.internal.generic.AALOAD;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import utils.GenerateUUID;
@@ -20,6 +19,33 @@ public class ProductDAO extends MyDAO {
 
     static GenerateUUID uuidString = new GenerateUUID();
     ArrayList<Product> list = new ArrayList<>();
+
+    public String getUserByProductId(String pid) {
+        xSql = "select u.username from User u\n"
+                + "                    join `Order` o on u.id = o.createdBy\n"
+                + "                    join `Correspond` c on c.oId = o.id\n"
+                + "                    join `Product` p on p.id = c.pId\n"
+                + "                    where p.id = ?";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setString(1, pid);
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                return rs.getString(1);
+            }
+        } catch (SQLException e) {
+            System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
+        }
+        return null;
+    }
 
     public String getProductIdbyOrderId(String oId) {
         xSql = "		SELECT product.id\n"
@@ -127,7 +153,8 @@ public class ProductDAO extends MyDAO {
     public ArrayList<Product> getAllProductByUserName(String username) {
         xSql = "SELECT * \n"
                 + "FROM `Product` \n"
-                + "WHERE `createdBy` = (SELECT `id` FROM `User` WHERE `username` = ?)";
+                + "WHERE `createdBy` = (SELECT `id` FROM `User` WHERE `username` = ?)"
+                + " ORDER BY createdAt DESC";
         try {
             ps = con.prepareStatement(xSql);
             ps.setString(1, username);
@@ -151,7 +178,7 @@ public class ProductDAO extends MyDAO {
     }
 
     public ArrayList<Product> getAllProduct() {
-        xSql = "select * from `Product`";
+        xSql = "select * from `Product` ORDER BY createdAt DESC";
         try {
             ps = con.prepareStatement(xSql);
             rs = ps.executeQuery();
@@ -173,10 +200,36 @@ public class ProductDAO extends MyDAO {
         return list;
     }
 
-    public ArrayList<Product> getAllProduct(User userAccount) {
+    public ArrayList<Product> getAllProductWithNotPurchased() {
+        xSql = "select * from `Product`"
+                + " where isPurchased = 0 "
+                + "ORDER BY createdAt DESC";
+        try {
+            ps = con.prepareStatement(xSql);
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getBoolean(4), rs.getInt(5), rs.getString(6), rs.getDouble(7), rs.getDouble(8), rs.getString(9), rs.getBoolean(10), rs.getString(11), rs.getBoolean(12), rs.getString(13), rs.getBoolean(14), rs.getInt(15), rs.getTimestamp(16), rs.getTimestamp(17), rs.getTimestamp(18)));
+            }
+        } catch (SQLException e) {
+            System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
+        }
+
+        return list;
+    }
+
+    public ArrayList<Product> getAllProductWithNotPurchased(User userAccount) {
         xSql = "select * from `Product` p "
                 + "where p.id not in (select pid from Correspond) "
-                + "and p.createdBy <> ?";
+                + "and p.createdBy <> ? "
+                + "ORDER BY p.createdAt DESC";
         try {
             ps = con.prepareStatement(xSql);
             ps.setInt(1, userAccount.getUserId());
@@ -200,7 +253,7 @@ public class ProductDAO extends MyDAO {
 
     //Tìm kiếm sản phẩm theo type
     public ArrayList<Product> getAllProductBySpecificType(String type) {
-        xSql = "select * from Product where Product.type = ?";
+        xSql = "select * from Product where Product.type = ? ORDER BY Product.createdAt DESC";
         try {
             ps = con.prepareStatement(xSql);
             ps.setString(1, type);
@@ -226,7 +279,8 @@ public class ProductDAO extends MyDAO {
         xSql = "select * from `Product` p "
                 + "where p.type = ? "
                 + "and not exists (select 1 from Correspond c where c.pId = p.id) "
-                + "and p.createdBy <> ?";
+                + "and p.createdBy <> ?"
+                + " ORDER BY p.createdAt DESC";
         try {
             ps = con.prepareStatement(xSql);
             ps.setString(1, type);
@@ -251,7 +305,8 @@ public class ProductDAO extends MyDAO {
 
     //Tìm kiếm sản phẩm theo tên
     public ArrayList<Product> getAllProductByName(String productName) {
-        xSql = "select * from Product where Product.name LIKE ?";
+        xSql = "select * from Product where Product.name LIKE ? "
+                + "ORDER BY Product.createdAt DESC";
         try {
             ps = con.prepareStatement(xSql);
             ps.setString(1, '%' + productName + '%');
@@ -277,7 +332,8 @@ public class ProductDAO extends MyDAO {
         xSql = "select * from `Product` p "
                 + "where p.name like ? "
                 + "and not exists (select 1 from Correspond c where c.pId = p.id) "
-                + "and p.createdBy <> ?";
+                + "and p.createdBy <> ? "
+                + "ORDER BY p.createdAt DESC";
         try {
             ps = con.prepareStatement(xSql);
             ps.setString(1, '%' + productName + '%');
@@ -302,7 +358,8 @@ public class ProductDAO extends MyDAO {
 
     //Tìm kiếm sản phẩm theo giá from - to
     public ArrayList<Product> getAllProductByPriceFromTo(String priceFrom, String priceTo) {
-        xSql = "select * from Product where Product.price BETWEEN ? AND ?";
+        xSql = "select * from Product where Product.price BETWEEN ? AND ? "
+                + "ORDER BY Product.createdAt DESC";
         try {
             ps = con.prepareStatement(xSql);
             ps.setString(1, priceFrom);
@@ -329,7 +386,8 @@ public class ProductDAO extends MyDAO {
         xSql = "select * from `Product` p "
                 + "where p.price between ? and ? "
                 + "and not exists (select 1 from Correspond c where c.pId = p.id) "
-                + "and p.createdBy <> ?";
+                + "and p.createdBy <> ? "
+                + "ORDER BY p.createdAt DESC";
         try {
             ps = con.prepareStatement(xSql);
             ps.setString(1, priceFrom);
@@ -356,7 +414,7 @@ public class ProductDAO extends MyDAO {
     public Product getProductInformation(String pid) {
 
         xSql = "select * from product\n"
-                + "where id = ?;";
+                + "where id = ?";
 
         try {
             ps = con.prepareStatement(xSql);
@@ -384,22 +442,22 @@ public class ProductDAO extends MyDAO {
         xSql = "SELECT * FROM Product WHERE 1=1";
 
         if (!productName.isEmpty()) {
-            xSql += " AND Product.name LIKE ?";
+            xSql += " AND Product.name LIKE ? ORDER BY Product.createdAt DESC";
         }
 
 //        if (!priceFrom.isEmpty() && !priceTo.isEmpty()) {
 //            xSql += " AND Product.price BETWEEN ? AND ?";
 //        }
         if (!priceFrom.isEmpty()) {
-            xSql += " AND Product.price >= ?";
+            xSql += " AND Product.price >= ? ORDER BY Product.createdAt DESC";
         }
 
         if (!priceTo.isEmpty()) {
-            xSql += " AND Product.price <= ?";
+            xSql += " AND Product.price <= ? ORDER BY Product.createdAt DESC";
         }
 
         if (!type.isEmpty()) {
-            xSql += " AND Product.type = ?";
+            xSql += " AND Product.type = ? ORDER BY Product.createdAt DESC";
         }
 
         try {
@@ -469,7 +527,7 @@ public class ProductDAO extends MyDAO {
         }
 
         xSql += " AND not exists (select 1 from Correspond c where c.pId = p.id)";
-        xSql += " AND p.createdBy <> ?";
+        xSql += " AND p.createdBy <> ? ORDER BY p.createdAt DESC";
         try {
 
             ps = con.prepareStatement(xSql);
@@ -521,8 +579,10 @@ public class ProductDAO extends MyDAO {
         try {
             ArrayList<Product> pdList = getAllProduct();
             int size = pdList.size();
+            System.out.println("productID before: " + size);
             int productId = size + 1;
             String pId = String.valueOf(productId);
+            System.out.println("productID after: " + pId);
             ps = con.prepareStatement(newSqlStatement);
             ps.setString(1, pId);
             ps.setString(2, name);
@@ -544,7 +604,7 @@ public class ProductDAO extends MyDAO {
             ps.setBoolean(10, isPurchased);
             ps.setString(11, type);
             ps.setBoolean(12, updateable);
-            ps.setString(13, "http://localhost:9999/swp391_g6_se1755_net/productdetail?id="+pId);
+            ps.setString(13, "http://localhost:9999/swp391_g6_se1755_net/productdetail?id=" + pId);
             ps.setBoolean(14, isDeleted);
             ps.setInt(15, createdby);
             ps.executeUpdate();
@@ -575,7 +635,8 @@ public class ProductDAO extends MyDAO {
                 + "LEFT JOIN Correspond c ON c.pId = p.id\n"
                 + "LEFT JOIN `Order` o ON o.id = c.oId\n"
                 + "LEFT JOIN `User` u ON u.id = p.createdBy\n"
-                + "WHERE p.createdBy = ?\n"
+                + "WHERE p.createdBy = ?"
+                + " ORDER BY o.createdAt DESC "
                 + "LIMIT ? OFFSET ?";
 
         try {
@@ -610,7 +671,7 @@ public class ProductDAO extends MyDAO {
 //        ArrayList<Product> pdList = dao.getAllProduct();
 //        System.out.println(pdList);
 //         ArrayList<Product> pdList = dao.getAllProductBySearching("z", "50", "150", "Tài khoản");
-        ArrayList<Product> pdList = dao.getAllSell(1, "1", 100);
+        ArrayList<Product> pdList = dao.getAllSell(2, "1", 100);
         for (Product product : pdList) {
             System.out.println(product);
         }

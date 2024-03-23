@@ -151,6 +151,7 @@ public class LoginController extends HttpServlet {
                         response.sendRedirect(request.getContextPath() + "/homepage");//vẫn chuyển hướng tới homepage nhưng với context path là /homepage thay vì /login
                     }
                 }
+                //hiển thị Map bao gồm các user với token tương ứng đang tồn tại trong hệ thống
                 System.out.println("MapToken: ");
                 for (Map.Entry<String, String> entry : mapToken.entrySet()) {
                     System.out.println("Key: " + entry.getKey() + ", Value: " + entry.getValue());

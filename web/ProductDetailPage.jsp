@@ -318,7 +318,7 @@
                                     detailHtml += '<label><b>Link của đơn trung gian (dùng khi ở đơn ở trạng thái riêng tư)</b></label>';
                                     detailHtml += '</div>';
                                     detailHtml += '<div class="col-md-9">';
-                                    detailHtml += '<input type="text" disabled class="form-control" value=>';
+                                    detailHtml += '<input type="text" value="' + product.shareLink + '" disabled class="form-control" value=>';
                                     detailHtml += '</div>';
                                     detailHtml += '</div>';
                                     detailHtml += '</div>'; // Kết thúc card-body

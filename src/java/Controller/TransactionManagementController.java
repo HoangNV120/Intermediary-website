@@ -98,11 +98,8 @@ public class TransactionManagementController extends HttpServlet {
             htmlBuilder.append("    <td>").append(anUser.getFullName()).append("</td>\n");
                     htmlBuilder.append("    <td>").append(o.getCreatedAt()).append("</td>\n")
                     .append("    <td>").append(o.getUpdatedAt()).append("</td>\n");
-            //                        .append("    <td><a class=\"text-decoration-none\" href=\"#\">Chi tiết</a></td>\n")
-// Thay thế thẻ <a> Chi tiết bằng thẻ <button>
-                htmlBuilder.append("    <td><button type=\"button\" class=\"btn btn-outline-success\" data-bs-toggle=\"modal\" data-bs-target=\"#exampleModal").append(o.getId()).append("\">Chi tiết</button></td>\n");
 
-// Modal được thêm vào sau phần HTML để nằm bên ngoài vòng lặp, chỉ hiển thị nội dung Modal tương ứng với dòng được chọn
+                htmlBuilder.append("    <td><button type=\"button\" class=\"btn btn-outline-success\" data-bs-toggle=\"modal\" data-bs-target=\"#exampleModal").append(o.getId()).append("\">Chi tiết</button></td>\n");
                 htmlBuilder.append("<div class=\"modal fade\" id=\"exampleModal").append(o.getId()).append("\" tabindex=\"-1\" aria-labelledby=\"exampleModalLabel").append(o.getId()).append("\" aria-hidden=\"true\">\n")
                         .append("    <div class=\"modal-dialog\">\n")
                         .append("        <div class=\"modal-content\">\n")
@@ -122,9 +119,9 @@ public class TransactionManagementController extends HttpServlet {
                 if (!o.isStatus()) {
                     htmlBuilder.append("    <div>Trạng thái xử lý: Chưa xử lý</div>\n");
                 } else {
-                    htmlBuilder.append("    <div>Trạng thái xử lý: Đã xử lý</div>\n");
+                    htmlBuilder.append("    <div>Mô tả: ").append(o.getDetail()).append("</div>\n");
                 }
-
+                htmlBuilder.append("    <div>Trạng thái xử lý: Đã xử lý</div>\n");
                 htmlBuilder.append("    <div>Người sở hữu: ").append(anUser.getFullName()).append("</div>\n")
                         .append("    <div>Thời gian tạo: ").append(o.getCreatedAt()).append("</div>\n")
                         .append("    <div>Cập nhật cuối: ").append(o.getUpdatedAt()).append("</div>\n")
@@ -170,7 +167,7 @@ public class TransactionManagementController extends HttpServlet {
             // Tìm kiếm và lấy dữ liệu từ cơ sở dữ liệu dựa trên các trường được chọn
             if (priceFrom != null && priceTo != null && !priceFrom.isEmpty() && !priceTo.isEmpty()) {
                 ArrayList<Transaction> transactionList2 = paymentDao.getUserTransactionHistoryByAmount(priceFrom, priceTo, currentPage, recordsPerPage, account);
-                // Kiểm tra xem có đủ bản ghi hay không
+
                 StringBuilder htmlBuilder = new StringBuilder();
 
                 for (Transaction o : transactionList2) {
@@ -194,11 +191,7 @@ public class TransactionManagementController extends HttpServlet {
                     htmlBuilder.append("    <td>").append(anUser.getFullName()).append("</td>\n")
                             .append("    <td>").append(o.getCreatedAt()).append("</td>\n")
                             .append("    <td>").append(o.getUpdatedAt()).append("</td>\n");
-                    //                        .append("    <td><a class=\"text-decoration-none\" href=\"#\">Chi tiết</a></td>\n")
-// Thay thế thẻ <a> Chi tiết bằng thẻ <button>
                 htmlBuilder.append("    <td><button type=\"button\" class=\"btn btn-outline-success\" data-bs-toggle=\"modal\" data-bs-target=\"#exampleModal").append(o.getId()).append("\">Chi tiết</button></td>\n");
-
-// Modal được thêm vào sau phần HTML để nằm bên ngoài vòng lặp, chỉ hiển thị nội dung Modal tương ứng với dòng được chọn
                 htmlBuilder.append("<div class=\"modal fade\" id=\"exampleModal").append(o.getId()).append("\" tabindex=\"-1\" aria-labelledby=\"exampleModalLabel").append(o.getId()).append("\" aria-hidden=\"true\">\n")
                         .append("    <div class=\"modal-dialog\">\n")
                         .append("        <div class=\"modal-content\">\n")
@@ -259,11 +252,7 @@ public class TransactionManagementController extends HttpServlet {
                     htmlBuilder.append("    <td>").append(anUser.getFullName()).append("</td>\n")
                             .append("    <td>").append(o.getCreatedAt()).append("</td>\n")
                             .append("    <td>").append(o.getUpdatedAt()).append("</td>\n");
-                    //                        .append("    <td><a class=\"text-decoration-none\" href=\"#\">Chi tiết</a></td>\n")
-// Thay thế thẻ <a> Chi tiết bằng thẻ <button>
                 htmlBuilder.append("    <td><button type=\"button\" class=\"btn btn-outline-success\" data-bs-toggle=\"modal\" data-bs-target=\"#exampleModal").append(o.getId()).append("\">Chi tiết</button></td>\n");
-
-// Modal được thêm vào sau phần HTML để nằm bên ngoài vòng lặp, chỉ hiển thị nội dung Modal tương ứng với dòng được chọn
                 htmlBuilder.append("<div class=\"modal fade\" id=\"exampleModal").append(o.getId()).append("\" tabindex=\"-1\" aria-labelledby=\"exampleModalLabel").append(o.getId()).append("\" aria-hidden=\"true\">\n")
                         .append("    <div class=\"modal-dialog\">\n")
                         .append("        <div class=\"modal-content\">\n")
@@ -325,12 +314,8 @@ public class TransactionManagementController extends HttpServlet {
                     htmlBuilder.append("    <td>").append(anUser.getFullName()).append("</td>\n")
                             .append("    <td>").append(o.getCreatedAt()).append("</td>\n")
                             .append("    <td>").append(o.getUpdatedAt()).append("</td>\n");
-                    //                        .append("    <td><a class=\"text-decoration-none\" href=\"#\">Chi tiết</a></td>\n")
-// Thay thế thẻ <a> Chi tiết bằng thẻ <button>
                 htmlBuilder.append("    <td><button type=\"button\" class=\"btn btn-outline-success\" data-bs-toggle=\"modal\" data-bs-target=\"#exampleModal").append(o.getId()).append("\">Chi tiết</button></td>\n");
-
-// Modal được thêm vào sau phần HTML để nằm bên ngoài vòng lặp, chỉ hiển thị nội dung Modal tương ứng với dòng được chọn
-                htmlBuilder.append("<div class=\"modal fade\" id=\"exampleModal").append(o.getId()).append("\" tabindex=\"-1\" aria-labelledby=\"exampleModalLabel").append(o.getId()).append("\" aria-hidden=\"true\">\n")
+           htmlBuilder.append("<div class=\"modal fade\" id=\"exampleModal").append(o.getId()).append("\" tabindex=\"-1\" aria-labelledby=\"exampleModalLabel").append(o.getId()).append("\" aria-hidden=\"true\">\n")
                         .append("    <div class=\"modal-dialog\">\n")
                         .append("        <div class=\"modal-content\">\n")
                         .append("            <div class=\"modal-header\">\n")

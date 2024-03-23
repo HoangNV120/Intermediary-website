@@ -79,51 +79,104 @@
                     </ul>
                 </nav>
             </div>
+            <!--Modal Xác nhận khiếu nại-->
+            <div class="modal fade" id="reportModal" tabindex="-1" aria-labelledby="reportLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1 class="modal-title fs-5" id="reportLabel">Khiếu nại thông tin đơn hàng</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div>Bạn cho rằng thông tin đơn hàng của bên bán cung cấp không chính xác?</div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                            <button type="button" class="btn btn-success" id="confirmButtonReport">Xác nhận</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Modal "Hoàn tất khiếu nại" -->
+            <div class="modal fade" id="acceptedConfirmReport" tabindex="-1" aria-labelledby="acceptLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1 class="modal-title fs-5" id="acceptLabel">Khiếu nại thông tin đơn hàng</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div>Khiếu nại thành công và đang chờ người bán kiểm tra lại sản phẩm.</div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--Modal "Đã xác nhận rồi, không thể khiếu nại"-->
+            <div class="modal fade" id="alreadyConfirmModal" tabindex="-1" aria-labelledby="c" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1 class="modal-title fs-5" id="alreadyLabel">Xác nhận thông tin đơn hàng</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div>Bạn đã xác nhận đơn hàng này trước đó và không thể khiếu nại.</div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
             <script>
                 document.addEventListener("DOMContentLoaded", function () {
                     search();
                 });
 
                 let productIdGlobal;
-                console.log("productId: "+productIdGlobal);
-//                Trường hợp dữ liệu trên ở session == null => tức là không có thông tin bắt nguồn từ trang "Thông tin đơn trung gian" - "IntermediateOrderInformation.jsp"
-//                Thì phải lấy dữ liệu trực tiếp từ trang này (MyPurchaseOrder.jsp) để gửi ajax 
-                    $(document).on("click", "[id^=button-exampleModal]", function (event) {
-                        let clickedButtonId = event.target.id;
-//                    // In ra console để kiểm tra
-                        console.log("Clicked button with id: " + clickedButtonId + " at onclick");
+                console.log("productId: " + productIdGlobal);
+                //                Trường hợp dữ liệu trên ở session == null => tức là không có thông tin bắt nguồn từ trang "Thông tin đơn trung gian" - "IntermediateOrderInformation.jsp"
+                //                Thì phải lấy dữ liệu trực tiếp từ trang này (MyPurchaseOrder.jsp) để gửi ajax 
+                $(document).on("click", "[id^=button-exampleModal]", function (event) {
+                    let clickedButtonId = event.target.id;
+                    //                    // In ra console để kiểm tra
+                    console.log("Clicked button with id: " + clickedButtonId + " at onclick");
 
-                        let orderIdString = clickedButtonId.replace(/\D/g, '');
+                    let orderIdString = clickedButtonId.replace(/\D/g, '');
 
-                        $.ajax({
-                            url: 'updateorderstatusnsellerwallet',
-                            type: 'POST',
-                            data: {
-                                orderId: orderIdString //lay orderId tu viec click vao 1 modal chi tiet bat ki cua 1 san pham cu the => lay ra productId by orderId
-                            },
-                            success: function (productId) {
-                                productIdGlobal = productId;
-                                console.log("Ajax successfully!");
-                            },
-                            error: function () {
-                                console.log("Error when get data from servlet updateorderstatusnsellerwallet POST");
-                            }
-                        });
+                    $.ajax({
+                        url: 'updateorderstatusnsellerwallet',
+                        type: 'POST',
+                        data: {
+                            orderId: orderIdString //lay orderId tu viec click vao 1 modal chi tiet bat ki cua 1 san pham cu the => lay ra productId by orderId
+                        },
+                        success: function (productId) {
+                            productIdGlobal = productId;
+                            console.log("Ajax successfully!");
+                        },
+                        error: function () {
+                            console.log("Error when get data from servlet updateorderstatusnsellerwallet POST");
+                        }
                     });
-                    $(document).on('shown.bs.modal', '[id^=exampleModal]', function (event) {
-                        modalId = event.target.id;
-                        // In ra console để kiểm tra
-                        console.log("Modal showed with id: " + modalId + " at onclick");
-                        // Đoạn mã xử lý sau khi modal được hiển thị
-                        console.log('Modal is shown!');
+                });
+                $(document).on('shown.bs.modal', '[id^=exampleModal]', function (event) {
+                    modalId = event.target.id;
+                    // In ra console để kiểm tra
+                    console.log("Modal showed with id: " + modalId + " at onclick");
+                    // Đoạn mã xử lý sau khi modal được hiển thị
+                    console.log('Modal is shown!');
 
-                    });
+                });
 
                 function search() {
-//                let nameProduct = document.getElementById("nameProduct").value;
-//                let optionProductType = document.getElementById("optionProductType").value;
-//                let priceProductFrom = document.getElementById('priceProductFrom').value;
-//                let priceProductTo = document.getElementById('priceProductTo').value;
+                    //                let nameProduct = document.getElementById("nameProduct").value;
+                    //                let optionProductType = document.getElementById("optionProductType").value;
+                    //                let priceProductFrom = document.getElementById('priceProductFrom').value;
+                    //                let priceProductTo = document.getElementById('priceProductTo').value;
                     let currentPage = document.getElementById('currentPage').innerHTML;
                     let notifications = document.getElementById('notification');
 
@@ -131,10 +184,10 @@
                         url: 'purchase',
                         type: 'GET',
                         data: {
-//                        nameProduct: nameProduct,
-//                        optionProductType: optionProductType,
-//                        priceProductFrom: priceProductFrom,
-//                        priceProductTo: priceProductTo,
+                            //                        nameProduct: nameProduct,
+                            //                        optionProductType: optionProductType,
+                            //                        priceProductFrom: priceProductFrom,
+                            //                        priceProductTo: priceProductTo,
                             currentPage: currentPage
                         },
                         success: function (product) {
@@ -183,28 +236,57 @@
                     // Gọi hàm search để thực hiện truy vấn với trang mới
                     search();
                 }
-
                 $(document).on("click", "[id^='confirm-information-ok']", function () {
                     confirmOrder();
                 });
 
                 //Xác nhận đơn hàng bằng cách click vào button "Xác nhận" ở trang MyPurchasedOrder.jsp
                 function confirmOrder() {
-                        $.ajax({
-                            url: 'updateorderstatusnsellerwallet',
-                            type: 'GET',
-                            data: {
-                                productIdByOrderId: productIdGlobal
-                            },
-                            success: function (response) {
-                                console.log("Ajax updating order status and seller wallet successfully!");
-//                                search();
-                            },
-                            error: function () {
-                                console.log("Error in updating order status");
-                            }
-                        });
+                    $.ajax({
+                        url: 'updateorderstatusnsellerwallet',
+                        type: 'GET',
+                        data: {
+                            productIdByOrderId: productIdGlobal
+                        },
+                        success: function (response) {
+                            console.log("Ajax updating order status and seller wallet successfully!");
+                            //                                search();
+                        },
+                        error: function () {
+                            console.log("Error in updating order status");
+                        }
+                    });
                 }
+
+                
+                $(document).on("click", "[id^='report-order']", function () {
+                    $("[id^='exampleModal']").modal('hide');
+                    $('#reportModal').modal('show');
+                    // Khi button trong modal được click
+                    $(document).on('click', '#confirmButtonReport', function () {
+                            $('#reportModal').modal('hide');
+                            $('#acceptedConfirmReport').modal('show');
+                            // Thực hiện AJAX request với productIdGlobal
+                            let orderStt = 4;
+                            $.ajax({
+                                url: 'updateorderstatusreport',
+                                type: 'GET',
+                                data: {
+                                    productId: productIdGlobal,
+                                    orderStt: orderStt
+                                },
+                                success: function (response) {
+                                    console.log("Ajax successfully when sending request to update order status (4)!");
+                                },
+                                error: function () {
+                                    console.log("Error in updating order status");
+                                }
+                            });
+                            $('#button-confirm').remove();
+                            $('#button-report').remove();
+                    });
+                });
+
         </script>
     </body>
 </html>
