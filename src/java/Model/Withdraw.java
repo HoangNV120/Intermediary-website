@@ -48,7 +48,7 @@ public class Withdraw {
         this.id = id;
     }
 
-    public int isStatus() {
+    public int getStatus() {
         return status;
     }
 

@@ -36,6 +36,16 @@ public class Transaction {
         this.createdBy = createdBy;
     }
 
+    public Transaction(double amount, boolean type, String detail, boolean status, int createdBy) {
+        this.amount = amount;
+        this.type = type;
+        this.detail = detail;
+        this.status = status;
+        this.createdBy = createdBy;
+    }
+    
+    
+
     public int getId() {
         return id;
     }

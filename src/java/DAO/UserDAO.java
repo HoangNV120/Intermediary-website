@@ -295,6 +295,17 @@ public class UserDAO extends MyDAO {
             System.out.println(e);
         }
     }
+    public void updateUserWalletById(int uId, double balance) {
+        xSql = "update User Set wallet = ? where User.id = ?";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setDouble(1, balance);
+            ps.setInt(2, uId);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println(e);
+        }
+    }
     
     public String getFullnameByUserid(int userId){
         xSql = "select fullname from User where User.id = ?";

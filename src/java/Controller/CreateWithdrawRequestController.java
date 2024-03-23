@@ -4,8 +4,10 @@
  */
 package Controller;
 
+import DAO.TransactionDAO;
 import DAO.UserDAO;
 import DAO.WithdrawDAO;
+import Model.Transaction;
 import Model.User;
 import Model.Withdraw;
 import com.google.gson.Gson;
@@ -79,6 +81,7 @@ public class CreateWithdrawRequestController extends HttpServlet {
         boolean action = false;
         UserDAO uDAO = new UserDAO();
         WithdrawDAO wDAO = new WithdrawDAO();
+        TransactionDAO tDAO = new TransactionDAO();
         HttpSession session = request.getSession();
         User user = (User) session.getAttribute("account");
         double wallet = uDAO.getUserWalletByUsername(user.getUserName());
@@ -89,6 +92,7 @@ public class CreateWithdrawRequestController extends HttpServlet {
         if (withdrawAmount <= wallet) {
             uDAO.updateUserWallet(user.getUserName(), wallet - withdrawAmount);
             wDAO.createNewWithdraw(1, withdrawAmount, bankAccountNumber, bankAccountName, bankName, user.getUserId());
+            tDAO.insertNewTransaction(new Transaction(withdrawAmount, false, "Tạo yêu cầu rút tiền mã số "+ withdrawAmount, true, user.getUserId()));
             action = true;
         }
         // Tạo một đối tượng JSON

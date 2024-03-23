@@ -175,9 +175,10 @@
                 "sZeroRecords": "Không tìm thấy bản ghi phù hợp",
                 "sSearch": "Tìm kiếm:"
             };
+            var table = null;
             $(document).ready(function () {
                 var order = null;
-                var table = $('#example').DataTable({
+                table = $('#example').DataTable({
                     "dom": 'lrtip',
                     "processing": true,
                     "serverSide": true,
@@ -249,6 +250,7 @@
                     detailModal.hide();
                 });
             });
+            var withdrawRequestId;
             $('#example').on('click', '.btn-detail', function () {
                 var id = $(this).data('id'); // Lấy ID từ thuộc tính data-id của nút
                 // Gửi AJAX request để lấy dữ liệu
@@ -257,6 +259,7 @@
                     type: 'POST',
                     data: {id: id}, // Gửi ID trong request
                     success: function (response) {
+                        withdrawRequestId = response.id;
                         // Hiển thị dữ liệu trong modal
                         $('#detailModalBody').empty(); // Xóa nội dung cũ của modal body trước khi thêm mới
                         var detailHtml = '<div class="row">';
@@ -311,7 +314,7 @@
                         detailHtml += '<label><b>Người tạo:</b></label>';
                         detailHtml += '</div>';
                         detailHtml += '<div class="col-md-9">';
-                        detailHtml += '<input type="text" class="form-control" disabled value="' + response.user.fullname + '">';
+                        detailHtml += '<input type="text" class="form-control" disabled value="' + response.user.fullName + '">';
                         detailHtml += '</div>';
                         detailHtml += '</div>';
 // Withdraw Amount
@@ -398,11 +401,11 @@
 
                         // Hiển thị nút tương ứng với trạng thái của yêu cầu rút tiền
                         switch (response.status) {
-                            case 1: // Trạng thái mới tạo
+                            case 1:
                                 $('#transferBtn').show();
                                 $('#rejectBtn').show();
                                 break;
-                            case 2: // Trạng thái chờ chuyển khoản
+                            case 2:
                                 $('#completeBtn').show();
                                 $('#errorBtn').show();
                                 break;
@@ -432,28 +435,26 @@
             $('.btn-confirm').on('click', function () {
                 // Ẩn modal xác nhận
                 $('#confirmRequestModal').modal('hide');
-                // Gửi Ajax với hành động đã được chọn
+                // Gửi Ajax với hành động đã được chọn và withdrawRequestId
                 $.ajax({
-                    url: 'your-ajax-url',
+                    url: 'handlewithdraw',
                     type: 'POST',
-                    data: {action: selectedAction},
+                    data: {selectedAction: selectedAction, withdrawRequestId: withdrawRequestId},
                     success: function (response) {
-                        // Xử lý thành công
-                        $('#successModal').modal('show');
-                        clearAndHideDetailModal();
+                        if (response.action === true) {
+                            $('#successModal').modal('show');
+                        } else if (response === false) {
+                            $('#errorModal').modal('show');
+                        }
+                        $('#detailModal').modal('hide');
                         table.draw();
                     },
                     error: function (xhr, status, error) {
                         // Xử lý lỗi
-                        $('#errorModal').modal('show');
-                        clearAndHideDetailModal();
+                        $('#detailModal').modal('hide');
                     }
                 });
             });
-            function clearAndHideDetailModal() {
-                $('#detailModalBody').empty(); // Xóa nội dung trong modal chi tiết
-                $('#detailModal').modal('hide'); // Ẩn modal chi tiết
-            }
             function removeCommas(input) {
                 return input.replace(/,/g, '');
             }
