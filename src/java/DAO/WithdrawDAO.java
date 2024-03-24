@@ -215,6 +215,33 @@ public class WithdrawDAO extends MyDAO {
             }
         }
     }
+    public void updateWithdraw(int wId, int status, String response, String imgUrl) {
+        xSql = "UPDATE `Withdraw` \n"
+                + "SET status = ?, \n"
+                + "response = ?, \n"
+                + "evident = ? \n"
+                + "WHERE id = ? \n"
+                + "LIMIT 1";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setInt(1, status);
+            ps.setString(2,response);
+            ps.setString(3, imgUrl);
+            ps.setInt(4, wId);
+            ps.executeUpdate();
+
+        } catch (SQLException e) {
+            System.out.println(e);
+        }finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
+        }
+    }
 
     public static void main(String[] args) {
 WithdrawDAO dao = new WithdrawDAO();

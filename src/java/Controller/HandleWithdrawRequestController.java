@@ -79,6 +79,8 @@ public class HandleWithdrawRequestController extends HttpServlet {
         boolean action = false;
         int selectedAction = Integer.parseInt(request.getParameter("selectedAction"));
         int withdrawRequestId = Integer.parseInt(request.getParameter("withdrawRequestId"));
+        String responseWithdraw = request.getParameter("responseWithdraw");
+        String imgUrl = request.getParameter("imgUrl");
         WithdrawDAO wDAO = new WithdrawDAO();
         UserDAO uDAO = new UserDAO();
         TransactionDAO tDAO = new TransactionDAO();
@@ -86,10 +88,10 @@ public class HandleWithdrawRequestController extends HttpServlet {
         switch (withdraw.getStatus()) {
             case 1:
                 if (selectedAction == 2) {
-                    wDAO.updateWithdrawStatus(withdrawRequestId, 2);
+                    wDAO.updateWithdraw(withdrawRequestId, 2, responseWithdraw, imgUrl);
                     action = true;
                 } else if (selectedAction == 4) {
-                    wDAO.updateWithdrawStatus(withdrawRequestId, 4);
+                    wDAO.updateWithdraw(withdrawRequestId, 4, responseWithdraw, imgUrl);
                     User user = uDAO.getUserbyId(withdraw.getCreatedBy());
                     double amount = withdraw.getWithdrawAmount() * 90 / 100;
                     uDAO.updateUserWalletById(withdraw.getCreatedBy(), user.getWallet() + amount);
@@ -100,10 +102,10 @@ public class HandleWithdrawRequestController extends HttpServlet {
                 break;
             case 2:
                 if (selectedAction == 3) {
-                    wDAO.updateWithdrawStatus(withdraw.getId(), 3);
+                    wDAO.updateWithdraw(withdrawRequestId, 3, responseWithdraw, imgUrl);
                     action = true;
                 } else if (selectedAction == 5) {
-                    wDAO.updateWithdrawStatus(withdrawRequestId, 5);
+                    wDAO.updateWithdraw(withdrawRequestId, 5, responseWithdraw, imgUrl);
                     User user = uDAO.getUserbyId(withdraw.getCreatedBy());
                     double amount = withdraw.getWithdrawAmount();
                     uDAO.updateUserWalletById(withdraw.getCreatedBy(), user.getWallet() + amount);

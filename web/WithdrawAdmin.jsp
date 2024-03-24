@@ -260,6 +260,7 @@
                     data: {id: id}, // Gửi ID trong request
                     success: function (response) {
                         withdrawRequestId = response.id;
+                        responseWithdraw = response.response;
                         // Hiển thị dữ liệu trong modal
                         $('#detailModalBody').empty(); // Xóa nội dung cũ của modal body trước khi thêm mới
                         var detailHtml = '<div class="row">';
@@ -359,7 +360,11 @@
                         detailHtml += '<label><b>Phản hồi:</b></label>';
                         detailHtml += '</div>';
                         detailHtml += '<div class="col-md-9">';
-                        detailHtml += '<input type="text" class="form-control" disabled value="' + response.response + '">';
+                        if (response.status === 2 || response.status === 1) {
+                            detailHtml += '<input type="text" class="form-control response-input" value="' + (response.response || '') + '">';
+                        } else {
+                            detailHtml += '<input type="text" class="form-control" disabled value="' + (response.response || '') + '">';
+                        }
                         detailHtml += '</div>';
                         detailHtml += '</div>';
                         // Evident
@@ -368,7 +373,13 @@
                         detailHtml += '<label><b>Bằng chứng:</b></label>';
                         detailHtml += '</div>';
                         detailHtml += '<div class="col-md-9">';
-                        detailHtml += '<input type="text" class="form-control" disabled value="' + response.evident + '">';
+                        // Kiểm tra nếu response.status bằng 2 hoặc 1
+                        if (response.status === 2 || response.status === 1) {
+                            detailHtml += '<input type="file" class="form-control-file" id="imageInput">';
+                        }
+                        else {
+                            detailHtml += '<img src="' + response.evident + '" class="img-fluid" alt="Evident Image">';
+                        }
                         detailHtml += '</div>';
                         detailHtml += '</div>';
 // Created At
@@ -422,8 +433,47 @@
                 });
             });
             var selectedAction = "";
+            var responseWithdraw = "";
+            var imgUrl = "";
 
-// Thêm sự kiện click cho các nút chức năng
+            $('#detailModal').on('shown.bs.modal', function () {
+                $('.response-input').on('change', function () {
+                    responseWithdraw = $(this).val();
+                });
+                $('#imageInput').on('change', function () {
+                    var file = this.files[0];
+                    if (file) {
+                        // Kiểm tra loại file
+                        var validTypes = ['image/jpeg', 'image/png', 'image/gif'];
+                        if (validTypes.includes(file.type)) {
+                            // Hình ảnh hợp lệ, tiến hành tải lên Cloudinary
+                            var formData = new FormData();
+                            formData.append('file', file);
+                            formData.append('upload_preset', 'upload-withdrawal'); // Thay thế bằng upload preset của bạn
+
+                            $.ajax({
+                                url: 'https://api.cloudinary.com/v1_1/drb41o4sh/image/upload',
+                                method: 'POST',
+                                data: formData,
+                                processData: false,
+                                contentType: false,
+                                success: function (data) {
+                                    console.log('Upload successful');
+                                    imgUrl = data.secure_url;
+                                },
+                                error: function (error) {
+                                    console.error('Error:', error);
+                                    alert('An error occurred while uploading the image.');
+                                }
+                            });
+                        } else {
+                            // Loại file không hợp lệ
+                            alert('Please select a valid image file (JPG, PNG, GIF).');
+                        }
+                    }
+                });
+            });
+            // Thêm sự kiện click cho các nút chức năng
             $('#transferBtn, #rejectBtn, #completeBtn, #errorBtn').on('click', function () {
                 // Lưu hành động được chọn vào biến selectedAction từ thuộc tính data-action
                 selectedAction = $(this).data('action');
@@ -431,7 +481,7 @@
                 $('#confirmRequestModal').modal('show');
             });
 
-// Thêm sự kiện click cho nút xác nhận trong modal xác nhận
+            // Thêm sự kiện click cho nút xác nhận trong modal xác nhận
             $('.btn-confirm').on('click', function () {
                 // Ẩn modal xác nhận
                 $('#confirmRequestModal').modal('hide');
@@ -439,7 +489,12 @@
                 $.ajax({
                     url: 'handlewithdraw',
                     type: 'POST',
-                    data: {selectedAction: selectedAction, withdrawRequestId: withdrawRequestId},
+                    data: {
+                        selectedAction: selectedAction,
+                        withdrawRequestId: withdrawRequestId,
+                        responseWithdraw: responseWithdraw,
+                        imgUrl: imgUrl
+                    },
                     success: function (response) {
                         if (response.action === true) {
                             $('#successModal').modal('show');
@@ -455,6 +510,7 @@
                     }
                 });
             });
+
             function removeCommas(input) {
                 return input.replace(/,/g, '');
             }

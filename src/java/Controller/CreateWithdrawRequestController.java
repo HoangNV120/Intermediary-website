@@ -85,15 +85,22 @@ public class CreateWithdrawRequestController extends HttpServlet {
         HttpSession session = request.getSession();
         User user = (User) session.getAttribute("account");
         double wallet = uDAO.getUserWalletByUsername(user.getUserName());
-        double withdrawAmount = Double.parseDouble(request.getParameter("withdrawAmount"));
-        String bankAccountNumber = request.getParameter("bankAccountNumber");
-        String bankAccountName = request.getParameter("bankAccountName");
-        String bankName = request.getParameter("bankName");
-        if (withdrawAmount <= wallet) {
-            uDAO.updateUserWallet(user.getUserName(), wallet - withdrawAmount);
-            wDAO.createNewWithdraw(1, withdrawAmount, bankAccountNumber, bankAccountName, bankName, user.getUserId());
-            tDAO.insertNewTransaction(new Transaction(withdrawAmount, false, "Tạo yêu cầu rút tiền mã số "+ withdrawAmount, true, user.getUserId()));
-            action = true;
+        double withdrawAmount = -1;
+        try {
+            withdrawAmount = Double.parseDouble(request.getParameter("withdrawAmount"));
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+        String bankAccountNumber = request.getParameter("bankAccountNumber").trim();
+        String bankAccountName = request.getParameter("bankAccountName").trim();
+        String bankName = request.getParameter("bankName").trim();
+        if (withdrawAmount != -1 && withdrawAmount >= 100000 && !bankAccountName.equals("") && !bankAccountNumber.equals("") && !bankName.equals("")) {
+            if (withdrawAmount <= wallet) {
+                uDAO.updateUserWallet(user.getUserName(), wallet - withdrawAmount);
+                wDAO.createNewWithdraw(1, withdrawAmount, bankAccountNumber, bankAccountName, bankName, user.getUserId());
+                tDAO.insertNewTransaction(new Transaction(withdrawAmount, false, "Tạo yêu cầu rút tiền mã số " + withdrawAmount, true, user.getUserId()));
+                action = true;
+            }
         }
         // Tạo một đối tượng JSON
         JsonObject jsonResponse = new JsonObject();

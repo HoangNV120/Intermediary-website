@@ -21,7 +21,7 @@
         <script src="https://cdn.rawgit.com/alvaro-prieto/colResizable/master/colResizable-1.6.min.js"></script>
         <link rel="stylesheet" href="https://cdn.datatables.net/2.0.1/css/dataTables.dataTables.css">
         <link rel="stylesheet" href="./style_CSS/homePage.css">
-        
+
         <style>
             .position-relative{
                 margin-top: 20px;
@@ -224,7 +224,7 @@
             </div>
         </div>
 
-        
+
         <script>
             var customLanguage = {
                 "sLengthMenu": "Hiển thị _MENU_ bản ghi mỗi trang",
@@ -307,7 +307,34 @@
                     detailModal.hide();
                 });
                 $('#request .btn-success').click(function () {
-                    var withdrawAmount = $('#withdrawAmountInput').val();
+                    // Lấy dữ liệu từ các trường input
+                    var withdrawAmount = removeCommas($('#withdrawAmountInput').val());
+                    var bankAccountNumber = $('#bankAccountNumberInput').val();
+                    var bankAccountName = $('#bankAccountNameInput').val();
+                    var bankName = $('#bankNameInput').val();
+
+                    // Kiểm tra xem các trường thông tin có được điền đầy đủ hay không
+                    if (withdrawAmount === '' || bankAccountNumber === '' || bankAccountName === '' || bankName === '') {
+                        // Hiển thị thông báo lỗi nếu thông tin không đầy đủ
+                        alert('Vui lòng điền đầy đủ thông tin.');
+                        return;
+                    }
+
+                    // Kiểm tra xem số tiền nhập vào có phải là số không
+                    if (isNaN(withdrawAmount)) {
+                        // Hiển thị thông báo lỗi nếu số tiền không phải là số
+                        alert('Số tiền phải là một số.');
+                        return;
+                    }
+
+                    // Kiểm tra xem số tiền nhập vào có lớn hơn hoặc bằng 100,000 không
+                    if (parseInt(withdrawAmount) < 100000) {
+                        // Hiển thị thông báo lỗi nếu số tiền nhỏ hơn 100,000
+                        alert('Số tiền phải lớn hơn hoặc bằng 100,000 đồng.');
+                        return;
+                    }
+
+                    // Nếu thông tin hợp lệ, tiếp tục quá trình gửi yêu cầu
                     // Hiển thị giá trị số tiền rút vào modal xác nhận
                     $('#withdrawAmount').text(withdrawAmount);
                     // Cập nhật nội dung của phần body trong modal xác nhận
@@ -320,7 +347,7 @@
                     // Ẩn modal xác nhận
                     $('#confirmRequestModal').modal('hide');
                     // Hiển thị modal "Đang chờ xử lý"
-                   // $('#processingModal').modal('show');
+                    // $('#processingModal').modal('show');
                     // Lấy dữ liệu từ các trường input
                     var withdrawAmount = removeCommas($('#withdrawAmountInput').val());
                     var bankAccountNumber = $('#bankAccountNumberInput').val();
@@ -340,7 +367,7 @@
                         },
                         dataType: 'json',
                         success: function (response) {
-                           // $('#processingModal').modal('hide'); // Ẩn modal "Đang chờ xử lý"
+                            // $('#processingModal').modal('hide'); // Ẩn modal "Đang chờ xử lý"
                             // Kiểm tra giá trị của response.action
                             if (response.action === true) { // Kiểm tra là chuỗi "true"
                                 $('#successModal').modal('show');
@@ -358,7 +385,7 @@
                         error: function (xhr, status, error) {
                             // Xử lý lỗi khi không thể gửi dữ liệu đến máy chủ
                             // Hiển thị modal thông báo thất bại
-                           // $('#processingModal').modal('hide');
+                            // $('#processingModal').modal('hide');
                             console.error(error);
                         }
                     });
