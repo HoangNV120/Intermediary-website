@@ -113,7 +113,9 @@ public class UpdateOrderStatusNSellerWalletController extends HttpServlet {
             List<Order> listOrderPending = orderListPendingSingleton.getOrdersFromPendingList(account.getUserName());
             for (Order order : listOrderPending) {
                 if (order.getId().equals(orderPendingByproductId.getId())) {
-                    orderDao.updateOrderStatusByID(order.getId(), newStatus);
+                    // Xác nhận là đơn hàng tương ứng mà user click vào để xác nhận - có nằm trong order list pending
+                    //Cập nhật thông tin đơn hàng
+                    orderDao.updateOrderStatusByID(orderPendingByproductId.getId(), newStatus);
 
                     //--thực hiện phần cộng tiền cho người bán sau khi người mua xác nhận đơn hàng thành công
                     User sellerInfor = userdao.getUserByUsername(sellerUserName);
@@ -121,8 +123,10 @@ public class UpdateOrderStatusNSellerWalletController extends HttpServlet {
                     userdao.updateUserWallet(sellerUserName, (accountBalanceSeller + sellerTrueMoney));
 
                     //chèn bản ghi vào lịch sử giao dịch khi người bán đã được cộng tiền
-                    tsDao.insertNewTransactionAfterOrderSuccess(sellerInfor, order.getId(), sellerTrueMoney);
-                    orderListPendingSingleton.removeOrderFromPendingList(account.getUserName(), order);
+                    tsDao.insertNewTransactionAfterOrderSuccess(sellerInfor, orderPendingByproductId.getId(), sellerTrueMoney);
+                    if(orderPendingByproductId.getStatus() == 3){ //Chỉ khi order này ở trạng thái "Hoàn tất" thì mới remove khỏi list pending
+                        orderListPendingSingleton.removeOrderFromPendingList(account.getUserName(), orderPendingByproductId);
+                    }
                     break;
                 }
             }

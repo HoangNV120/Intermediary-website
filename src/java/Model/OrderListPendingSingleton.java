@@ -12,7 +12,7 @@ import java.util.Map;
 public class OrderListPendingSingleton {
 
     private static OrderListPendingSingleton instance;
-    private final Map<String, List<Order>> mapUserOrderPending;//1 user tương ứng với 1 order list
+    private final Map<String, List<Order>> mapUserOrderPending;//1 user tương ứng với 1 order list - người mua
 
     private OrderListPendingSingleton() {
         mapUserOrderPending = new HashMap<>();

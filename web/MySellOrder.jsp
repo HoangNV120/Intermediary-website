@@ -216,6 +216,41 @@
                 </div>
             </div>
         </div>
+        <!--Modal Thông tin đúng, yêu cầu bên mua kiểm tra lại-->
+        <div class="modal fade" id="informationOK" tabindex="-1" aria-labelledby="informationOKLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="informationOKLabel">Xác nhận thông tin đúng</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div>Bạn chắc chắn rằng thông tin đã chính xác và yêu cầu bên mua kiểm tra lại?</div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                        <button type="button" class="btn btn-success" id="acceptInformationOK">Xác nhận</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Modal chắc chắn thông tin đúng, bên mua kiểm tra lại-->
+        <div class="modal fade" id="acceptInformationSuccess" tabindex="-1" aria-labelledby="acceptInformationSuccessLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="acceptInformationSuccessLabel">Xác nhận thông tin đúng</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div>Xác nhận thành công và chờ phản hồi từ bên mua.</div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                    </div>
+                </div>
+            </div>
+        </div>
         <script>
 
             let isBenBanSelected = false;
@@ -228,15 +263,6 @@
                 console.log(currentPage);
                 search();
                 console.log("loaded data");
-
-                // Sự kiện được gọi khi modal được hiển thị // TEST
-//                $(document).on('click', '[id^=btn-exampleModal]', function (event) {
-//                    let modalId = event.target.id;
-//                    // In ra console để kiểm tra
-//                    console.log("Modal showed with id: " + modalId + " at onclick");
-//                    // Đoạn mã xử lý sau khi modal được hiển thị
-//                    console.log('Modal is shown!');
-//                });
             });
 
             //Sự kiện cập nhật cho thay đổi của button bên bán/mua trong Modal Chi tiết
@@ -549,10 +575,32 @@
 
                 });
             });
-//
-//            $(document).on('click', '[id^=informationTrue]', function () {
-//
-//            });
+
+            //Xác nhận thông tin đúng, yêu cầu bên mua kiểm tra lại
+            $(document).on('click', '[id^=informationTrue]', function () {
+                $('[id^=lexampleModan]').modal('hide');
+                $('#informationOK').modal('show');
+                
+                 $(document).on('click', '[id^=acceptInformationOK]', function () {
+                    $.ajax({
+                        url: 'updateorderstatusreport',
+                        type: 'GET',
+                        data: {
+                            productId: productIdGlobal,
+                            orderStt: 5
+                        },
+                        success: function (response) {
+                            console.log("Ajax successfully when sending request to update order status (5)!");
+                            $('#informationOK').modal('hide');
+                            $('#acceptInformationSuccess').modal('show');
+                        },
+                        error: function () {
+                            console.log("Error in updating order status");
+                        }
+                    });
+
+                });
+            });
 
 
         </script> 

@@ -310,6 +310,24 @@ public class TransactionDAO extends MyDAO {
         }
     }
 
+    public void insertTransactionAfterCancelBySeller(double productPrice, String oId, User buyer) {
+        String insertSql = "INSERT INTO `transaction` (`amount`, `type`, `detail`, `status`, `createdBy`) VALUES (?, ?, ?, ?, ?)";
+
+        try {
+            // Thực hiện câu truy vấn INSERT
+            ps = con.prepareStatement(insertSql);
+            ps.setDouble(1, productPrice); //số tiền người bán nhận được
+            ps.setBoolean(2, true); //giao dịch cộng tiền
+            ps.setString(3, "Hoàn tiền do người bán huỷ đơn hàng " + oId);
+            ps.setInt(4, 1); //1 - đã xử lý
+            ps.setInt(5, buyer.getUserId());
+            ps.executeUpdate();
+            ps.close();
+        } catch (SQLException e) {
+            System.out.println("lỗi khi chèn bản ghi mới vào transaction: "+e);
+        }
+    }
+
     public static void main(String[] args) {
         TransactionDAO dao = new TransactionDAO();
 //        ArrayList<Transaction> paymentList = dao.getAllTransaction();

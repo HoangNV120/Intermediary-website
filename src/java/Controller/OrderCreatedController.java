@@ -217,7 +217,7 @@ public class OrderCreatedController extends HttpServlet {
                             OrderQueueSingletonSeller orderQueueSingletonSeller2 = OrderQueueSingletonSeller.getInstance();
 //                        orderQueueSingleton.getInstancetotalPriceWhenUserConfirmedForSellerInstance();
                             if (2 == statusRecently) {//và chưa cập nhật trạng thái "hoàn tất" trong vòng 1 ngày kể từ thời điểm tạo đơn hàng
-                                System.out.println("Kich hoat xu ly cong viec duoc schedule sau 1 phut");
+                                System.out.println("Kich hoat xu ly cong viec duoc schedule sau 1 phut: status 2");
 
                                 ScheduledExecutorService schedulerForConfirmStatus = Executors.newScheduledThreadPool(1);
 
@@ -263,7 +263,7 @@ public class OrderCreatedController extends HttpServlet {
                                         schedulerForConfirmStatus.shutdown();
                                         //Xoá đơn hàng khỏi danh sách chờ xác nhận nếu đã xong
                                         orderListPendingSingleton.removeOrderFromPendingList(usernameBuyer, order);
-                                        System.out.println("cong viec da duoc thuc hien (1 minute later)");
+                                        System.out.println("cong viec da duoc thuc hien (1 minute later): status 2");
                                     } catch (Exception e) {
                                         System.out.println(e);
                                     }
@@ -274,7 +274,7 @@ public class OrderCreatedController extends HttpServlet {
                                 // Nếu người mua không phản hồi lại, sau khi người bán xác nhận người mua chơi xấu
                                 //Thì sẽ tự động xác nhận đơn hàng của người mua và thanh toán tiền cho người bán
                                 ScheduledExecutorService schedulerForConfirmStatus = Executors.newScheduledThreadPool(1);
-
+                                System.out.println("Kich hoat xu ly cong viec duoc schedule sau 1 phut: status 5");
                                 // Lấy thời điểm hiện tại
                                 Instant nowFromCreated = Instant.now();
 
@@ -317,7 +317,7 @@ public class OrderCreatedController extends HttpServlet {
                                         schedulerForConfirmStatus.shutdown();
                                         //Xoá đơn hàng khỏi danh sách chờ xác nhận nếu đã xong
                                         orderListPendingSingleton.removeOrderFromPendingList(usernameBuyer, order);
-                                        System.out.println("cong viec da duoc thuc hien (1 minute later)");
+                                        System.out.println("cong viec da duoc thuc hien (1 minute later): status 5");
                                     } catch (Exception e) {
                                         System.out.println(e);
                                     }

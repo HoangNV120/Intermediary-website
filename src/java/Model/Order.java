@@ -32,6 +32,7 @@ public class Order{
     private String type;
     private String hiddenField;
     private int productCreatedBy;
+    private String sellerName;
 
     public Order() {
     }
@@ -79,6 +80,25 @@ public class Order{
         this.id = id;
         this.hiddenField = hiddenField;
         this.productCreatedBy = productCreatedBy;
+        this.totalPrice = totalPrice;
+        this.status = status;
+        this.createdAt = createdAt;
+        this.updatedAt = updatedAt;
+        this.productname = productname;
+        this.productcontact = productcontact;
+        this.isPrivate = isPrivate;
+        this.productprice = productprice;
+        this.feePayer = feePayer;
+        this.transactionfee = transactionfee;
+        this.sellerReceivedTrueMoney = sellerReceivedTrueMoney;
+        this.type = type;
+    }
+    
+    //15 param - change int productCreatedBy to sellerName
+    public Order(String id, String productname, String hiddenField, double sellerReceivedTrueMoney,int status, String sellerName, String productcontact, int isPrivate, double productprice,boolean feePayer, double transactionfee, double totalPrice,  String type,  Timestamp createdAt, Timestamp updatedAt) {
+        this.id = id;
+        this.hiddenField = hiddenField;
+        this.sellerName = sellerName;
         this.totalPrice = totalPrice;
         this.status = status;
         this.createdAt = createdAt;
@@ -228,6 +248,14 @@ public class Order{
 
     public void setCustomerId(int customerId) {
         this.customerId = customerId;
+    }
+
+    public String getSellerName() {
+        return sellerName;
+    }
+
+    public void setSellerName(String sellerName) {
+        this.sellerName = sellerName;
     }
 
     @Override
