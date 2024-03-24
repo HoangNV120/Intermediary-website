@@ -115,13 +115,13 @@ public class TransactionManagementController extends HttpServlet {
                 } else {
                     htmlBuilder.append("    <div>Loại giao dịch: Cộng tiền</div>\n");
                 }
-
+                htmlBuilder.append("    <div>Mô tả: ").append(o.getDetail()).append("</div>\n");
                 if (!o.isStatus()) {
                     htmlBuilder.append("    <div>Trạng thái xử lý: Chưa xử lý</div>\n");
                 } else {
-                    htmlBuilder.append("    <div>Mô tả: ").append(o.getDetail()).append("</div>\n");
+                    htmlBuilder.append("    <div>Trạng thái xử lý: Đã xử lý</div>\n");
                 }
-                htmlBuilder.append("    <div>Trạng thái xử lý: Đã xử lý</div>\n");
+                
                 htmlBuilder.append("    <div>Người sở hữu: ").append(anUser.getFullName()).append("</div>\n")
                         .append("    <div>Thời gian tạo: ").append(o.getCreatedAt()).append("</div>\n")
                         .append("    <div>Cập nhật cuối: ").append(o.getUpdatedAt()).append("</div>\n")
@@ -181,7 +181,6 @@ public class TransactionManagementController extends HttpServlet {
                     } else {
                         htmlBuilder.append("    <td>+</td>\n");
                     }
-
                     if (!o.isStatus()) {
                         htmlBuilder.append("    <td>Chưa xử lý</td>\n");
                     } else {
@@ -207,7 +206,7 @@ public class TransactionManagementController extends HttpServlet {
                 } else {
                     htmlBuilder.append("    <div>Loại giao dịch: Cộng tiền</div>\n");
                 }
-
+                htmlBuilder.append("    <div>Mô tả: ").append(o.getDetail()).append("</div>\n");
                 if (!o.isStatus()) {
                     htmlBuilder.append("    <div>Trạng thái xử lý: Chưa xử lý</div>\n");
                 } else {
@@ -268,7 +267,7 @@ public class TransactionManagementController extends HttpServlet {
                 } else {
                     htmlBuilder.append("    <div>Loại giao dịch: Cộng tiền</div>\n");
                 }
-
+                htmlBuilder.append("    <div>Mô tả: ").append(o.getDetail()).append("</div>\n");
                 if (!o.isStatus()) {
                     htmlBuilder.append("    <div>Trạng thái xử lý: Chưa xử lý</div>\n");
                 } else {
@@ -330,7 +329,7 @@ public class TransactionManagementController extends HttpServlet {
                 } else {
                     htmlBuilder.append("    <div>Loại giao dịch: Cộng tiền</div>\n");
                 }
-
+                htmlBuilder.append("    <div>Mô tả: ").append(o.getDetail()).append("</div>\n");
                 if (!o.isStatus()) {
                     htmlBuilder.append("    <div>Trạng thái xử lý: Chưa xử lý</div>\n");
                 } else {
