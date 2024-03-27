@@ -84,35 +84,40 @@ public class UpdateOrderStatusReport extends HttpServlet {
             System.out.println("orderStt report: " + orderSttReport);
             int newStatus = 4;
             String buyerName = pddao.getUserByProductId(productId);
-            
+
             //Thêm order vào listPending của người bán (trường hợp người bán có thể có nhiều đơn hàng đang cần giải quyết khiếu nại)
             //Ví dụ: người bán huỷ nhiều đơn cùng lúc => Trả lại đầy đủ số tiền cho người mua
             Product product = getProductCreateByName(pddao.getProductInformation(productId));
-            System.out.println("product after 2 time check: "+product);//ok
+            System.out.println("product after 2 time check: " + product);//ok
             String sellerUserName = product.getUser().getUserName();
-            System.out.println("sellername: "+sellerUserName);//ok
-            
+            System.out.println("sellername: " + sellerUserName);//ok
+
             OrderListPendingSingleton orderListPendingSingleton = OrderListPendingSingleton.getInstance();
             //Đưa các đơn hàng người mua khiếu nại, vào list pending của người bán
             orderListPendingSingleton.addOrderToPendingList(sellerUserName, order);
-            
+
             orderDao.updateOrderStatusByID(order.getId(), newStatus);
         } else if (orderSttReport.equals("6")) {//Huỷ đơn - bên bán xác nhận thông tin sai - hoàn tiền cho người mua
             int newStatus = 6;
 //            Product product = pddao.getProductInformation(productId);
             Product p = getProductCreateByName(pddao.getProductInformation(productId));
-            System.out.println("product after 2 time check: "+p);//ok
+            System.out.println("product after 2 time check: " + p);//ok
             String sellerUserName = p.getUser().getUserName();
-            System.out.println("sellername: "+sellerUserName);//ok
-            
+            System.out.println("sellername: " + sellerUserName);//ok
+
             //Lấy ra listPending của người bán
             OrderListPendingSingleton orderListPendingSingleton = OrderListPendingSingleton.getInstance();
             List<Order> listOrderPendingSeller = orderListPendingSingleton.getOrdersFromPendingList(sellerUserName);//list pending của người bán
+            //Lấy ra thông tin order (orderId) tương ứng mà người mua đang click vào để cập nhật trạng thái (huỷ đơn hàng)
+            Order orderCheckCancel = orderDao.getOrderByProductId(productId);
             
             Iterator<Order> iterator = listOrderPendingSeller.iterator();
-                while (iterator.hasNext()) {
-                    Order orderPendingCancel = iterator.next();
-                    //Huỷ đơn
+            while (iterator.hasNext()) {
+                //Trong list của seller có thể có nhiều đơn pending
+                Order orderPendingCancel = iterator.next();
+                //Huỷ đơn
+                
+                if (orderPendingCancel.getId() == null ? orderCheckCancel.getId() == null : orderPendingCancel.getId().equals(orderCheckCancel.getId())) {
                     orderDao.updateOrderStatusByID(orderPendingCancel.getId(), newStatus);
 
                     //Hoàn tiền cho người mua
@@ -133,30 +138,29 @@ public class UpdateOrderStatusReport extends HttpServlet {
                     //Xoá khỏi list pending của người mua lan nguoi ban khi đơn hàng đã bị huỷ
                     iterator.remove();
                 }
+            }
 
- 
-          
-        }else if(orderSttReport.equals("5")){//Bên bán xác nhận đơn hàng đúng - yêu cầu bên mua kiểm tra lại
+        } else if (orderSttReport.equals("5")) {//Bên bán xác nhận đơn hàng đúng - yêu cầu bên mua kiểm tra lại
             int newStatus = 5;
-            
+
             //Người bán xác nhận thông tin đơn hàng sai => Hoàn tiền cho người mua
             String buyerName = pddao.getUserByProductId(productId);
-            
+
             orderDao.updateOrderStatusByID(order.getId(), newStatus);
-        }else if(orderSttReport.equals("3")){
+        } else if (orderSttReport.equals("3")) {
             int newStatus = 3;
             String buyerName = pddao.getUserByProductId(productIdByOrderId);
-            System.out.println("buyerName: "+buyerName); //ok
-            System.out.println("ProductId after 2 time check: "+productIdByOrderId);//ok
+            System.out.println("buyerName: " + buyerName); //ok
+            System.out.println("ProductId after 2 time check: " + productIdByOrderId);//ok
             //Xác nhận ở trang MyPurchasedOrder   
             Order orderPendingByproductId = orderDao.getOrderByProductId(productIdByOrderId);
-            System.out.println("Order by productId: "+orderPendingByproductId);//ok
+            System.out.println("Order by productId: " + orderPendingByproductId);//ok
             double sellerTrueMoney = orderPendingByproductId.getSellerReceivedTrueMoney();//ok
 
             Product product = getProductCreateByName(pddao.getProductInformation(productIdByOrderId));
-            System.out.println("product after 2 time check: "+product);//ok
+            System.out.println("product after 2 time check: " + product);//ok
             String sellerUserName = product.getUser().getUserName();
-            System.out.println("sellername: "+sellerUserName);//ok
+            System.out.println("sellername: " + sellerUserName);//ok
             //Nếu order này khớp với order có trong list pending, thì cập nhật và xoá order đó khỏi list pending sau khi đã hoàn tất
             OrderListPendingSingleton orderListPendingSingleton = OrderListPendingSingleton.getInstance();
             List<Order> listOrderPending = orderListPendingSingleton.getOrdersFromPendingList(buyerName);//list pending của người mua
@@ -165,8 +169,8 @@ public class UpdateOrderStatusReport extends HttpServlet {
                 System.out.println(order1);
             }
             for (Order o : listOrderPending) {
-                if (o.getId().equals(orderPendingByproductId.getId())) { 
-                // Xác nhận là đơn hàng tương ứng mà user click vào để xác nhận - có nằm trong order list pending
+                if (o.getId().equals(orderPendingByproductId.getId())) {
+                    // Xác nhận là đơn hàng tương ứng mà user click vào để xác nhận - có nằm trong order list pending
                     //Cập nhật thông tin đơn hàng
                     orderDao.updateOrderStatusByID(orderPendingByproductId.getId(), newStatus);
 
@@ -193,7 +197,7 @@ public class UpdateOrderStatusReport extends HttpServlet {
         product.setUser(user);
         return product;
     }
-    
+
     /**
      * Handles the HTTP <code>POST</code> method.
      *
