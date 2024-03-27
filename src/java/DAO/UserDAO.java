@@ -26,6 +26,14 @@ public class UserDAO extends MyDAO {
             return rs.next();
         } catch (SQLException e) {
             System.out.println("Error: " + e);
+        }finally {
+            try {
+                if (ps != null) {
+                    ps.close(); System.out.println("Closing connection successfully");
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
         return false;
     }
@@ -44,6 +52,14 @@ public class UserDAO extends MyDAO {
             }
         } catch (SQLException e) {
             System.out.println("Error: " + e);
+        }finally {
+            try {
+                if (ps != null) {
+                    ps.close(); System.out.println("Closing connection successfully");
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
         return null;
     }
@@ -60,6 +76,14 @@ public class UserDAO extends MyDAO {
             }
         } catch (SQLException e) {
             System.out.println("Error: " + e);
+        }finally {
+            try {
+                if (ps != null) {
+                    ps.close(); System.out.println("Closing connection successfully");
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
         return null;
     }
@@ -76,9 +100,17 @@ public class UserDAO extends MyDAO {
             ps.setString(5, phone);
             ps.setString(6, description);
             ps.executeUpdate();
-            ps.close();
+            ps.close(); System.out.println("Closing connection successfully");
         } catch (SQLException e) {
             System.out.println("Error: " + e);
+        }finally {
+            try {
+                if (ps != null) {
+                    ps.close(); System.out.println("Closing connection successfully");
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
     }
 
@@ -96,9 +128,17 @@ public class UserDAO extends MyDAO {
             ps.setString(3, description);
             ps.setString(4, username);
             ps.executeUpdate();
-            ps.close();
+            ps.close(); System.out.println("Closing connection successfully");
         } catch (SQLException e) {
             System.out.println("Error: " + e);
+        }finally {
+            try {
+                if (ps != null) {
+                    ps.close(); System.out.println("Closing connection successfully");
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
     }
 
@@ -112,6 +152,15 @@ public class UserDAO extends MyDAO {
                 return rs.getString(1);
             }
         } catch (SQLException e) {
+            System.out.println(e);
+        }finally {
+            try {
+                if (ps != null) {
+                    ps.close(); System.out.println("Closing connection successfully");
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
         return "";
     }
@@ -123,8 +172,17 @@ public class UserDAO extends MyDAO {
             ps.setString(1, newPassword);
             ps.setString(2, username);
             ps.executeUpdate();
-            ps.close();
+            ps.close(); System.out.println("Closing connection successfully");
         } catch (SQLException e) {
+            System.out.println(e);
+        }finally {
+            try {
+                if (ps != null) {
+                    ps.close(); System.out.println("Closing connection successfully");
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
     }
 
@@ -138,6 +196,15 @@ public class UserDAO extends MyDAO {
                 return rs.getString(1);
             }
         } catch (SQLException e) {
+            System.out.println(e);
+        }finally {
+            try {
+                if (ps != null) {
+                    ps.close(); System.out.println("Closing connection successfully");
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
         return null;
     }
@@ -155,6 +222,14 @@ public class UserDAO extends MyDAO {
             }
         } catch (SQLException e) {
             System.out.println(e);
+        }finally {
+            try {
+                if (ps != null) {
+                    ps.close(); System.out.println("Closing connection successfully");
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
         return null;
     }
@@ -172,6 +247,14 @@ public class UserDAO extends MyDAO {
             }
         } catch (SQLException e) {
             System.out.println(e);
+        }finally {
+            try {
+                if (ps != null) {
+                    ps.close(); System.out.println("Closing connection successfully");
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
         return null;
     }
@@ -191,8 +274,17 @@ public class UserDAO extends MyDAO {
             ps.setString(4, gmail);
             ps.setString(5, id);
             ps.executeUpdate();
-            ps.close();
+            ps.close(); System.out.println("Closing connection successfully");
         } catch (SQLException e) {
+            System.out.println(e);
+        }finally {
+            try {
+                if (ps != null) {
+                    ps.close(); System.out.println("Closing connection successfully");
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
 
     }
@@ -218,6 +310,14 @@ public class UserDAO extends MyDAO {
             }
         } catch (Exception e) {
             System.out.println(e);
+        }finally {
+            try {
+                if (ps != null) {
+                    ps.close(); System.out.println("Closing connection successfully");
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
         return list;
     }
@@ -233,6 +333,14 @@ public class UserDAO extends MyDAO {
             }
         } catch (Exception e) {
             System.out.println(e);
+        }finally {
+            try {
+                if (ps != null) {
+                    ps.close(); System.out.println("Closing connection successfully");
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
         return 0;
     }
@@ -245,10 +353,18 @@ public class UserDAO extends MyDAO {
             ps = con.prepareStatement(xSql);
             ps.setInt(1, id);
             ps.executeUpdate();
-            ps.close();
+            ps.close(); System.out.println("Closing connection successfully");
 
         } catch (Exception e) {
             System.out.println(e);
+        }finally {
+            try {
+                if (ps != null) {
+                    ps.close(); System.out.println("Closing connection successfully");
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
     }
 
@@ -261,9 +377,17 @@ public class UserDAO extends MyDAO {
             ps.setDouble(1, newBalance);
             ps.setString(2, username);
             ps.executeUpdate();
-            ps.close();
+            ps.close(); System.out.println("Closing connection successfully");
         } catch (Exception e) {
             System.out.println(e);
+        }finally {
+            try {
+                if (ps != null) {
+                    ps.close(); System.out.println("Closing connection successfully");
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
     }
     
@@ -276,9 +400,17 @@ public class UserDAO extends MyDAO {
             while(rs.next()){
                 return rs.getDouble(1);
             }
-            ps.close();
+            ps.close(); System.out.println("Closing connection successfully");
         } catch (Exception e) {
             System.out.println(e);
+        }finally {
+            try {
+                if (ps != null) {
+                    ps.close(); System.out.println("Closing connection successfully");
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
         return 0;
     }
@@ -292,6 +424,14 @@ public class UserDAO extends MyDAO {
             ps.executeUpdate();
         } catch (SQLException e) {
             System.out.println(e);
+        }finally {
+            try {
+                if (ps != null) {
+                    ps.close(); System.out.println("Closing connection successfully");
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
     }
 
