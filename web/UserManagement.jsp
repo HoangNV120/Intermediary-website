@@ -69,20 +69,6 @@
                                 <input type="text" style="max-width: 250px" class="form-control" placeholder="Tìm thông qua username" aria-label="Type something" aria-describedby="button-addon2">
                                 <button class="btn btn-outline-success" type="button" id="button-addon2">Tìm</button>    
                             </div>
-                            <!--                            <form class="col" onsubmit="searchValidation(); search(); return false">
-                                                            <div class="d-flex justify-content-center align-items-center gap-select-search" style="margin: auto">
-                                                                <select id="transactionType" name="optionTransactionType" class="select-input form-control">
-                                                                    <option value="">-- Số lượng bản ghi hiển thị --</option>
-                                                                    <option value="5">5</option>
-                                                                    <option value="6">6</option>
-                                                                    <option value="5">7</option>
-                                                                    <option value="6">8</option>
-                                                                    <option value="5">9</option>
-                                                                    <option value="6">10</option>
-                                                                </select>
-                                                                <button class="btn btn-outline-success">OK</button>
-                                                            </div>
-                                                        </form>-->
                         </div>
 
 
@@ -178,8 +164,6 @@
                 });
             }
             ;
-
-
 
             function initializePagination(data) {
                 $('#pagination-container').pagination({

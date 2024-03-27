@@ -11,7 +11,8 @@ import Model.VNPayTransaction;
  * @author ADMIN
  */
 public class VNPayTransactionDAO extends MyDAO {
-
+    
+    
     public void insertNewVnPayTrans(VNPayTransaction x) {
         xSql = "insert into `vnpaytransaction`(`id`, `status`, `amount`, `createdBy`)\n"
                 + "values(?, ?, ?, ?);";
@@ -62,6 +63,7 @@ public class VNPayTransactionDAO extends MyDAO {
         }
     }
     
+
     
     public static void main(String[] args) {
         

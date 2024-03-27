@@ -5,6 +5,7 @@
 package DAO;
 
 import Model.User;
+import Model.Withdraw;
 import java.sql.SQLException;
 import java.util.*;
 import utils.Encryption;
@@ -434,9 +435,44 @@ public class UserDAO extends MyDAO {
             }
         }
     }
+    public void updateUserWalletById(int uId, double balance) {
+        xSql = "update User Set wallet = ? where User.id = ?";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setDouble(1, balance);
+            ps.setInt(2, uId);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println(e);
+        }
+    }
+    
+    public String getFullnameByUserid(int userId){
+        xSql = "select fullname from User where User.id = ?";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setInt(1, userId);
+            rs = ps.executeQuery();
+            while(rs.next()){
+                return rs.getString(1);
+            }
+            ps.close();
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+        return null;
+    }
 
     public static void main(String[] args) {
-//        UserDAO dao = new UserDAO();
+       
+        UserDAO dao = new UserDAO();
+        WithdrawDAO dao2 = new WithdrawDAO();
+        ArrayList<Withdraw> list = dao2.loadWithDrawByAdmin(0, 20, null, null);
+        for (Withdraw withdraw : list) {
+            User user = new User(dao.getFullnameByUserid(withdraw.getCreatedBy()));
+            withdraw.setUser(user);
+            System.out.println(withdraw);
+        }
 //        //test case for Encryption
 //        Encryption encrypt = new Encryption();
 //        String username = "admin";
