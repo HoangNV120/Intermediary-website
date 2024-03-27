@@ -352,7 +352,7 @@
                                     case 6:
                                         return "Hủy đơn hàng - Bên bán xác nhận thông tin đơn hàng không chính xác";
                                     case 7:
-                                        return "Đơn đang được Admin phân xử";
+                                        return "Yêu cầu khiếu nại đang được Admin giải quyết";
                                 }
                             }
                         },

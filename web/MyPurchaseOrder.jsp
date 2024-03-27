@@ -332,6 +332,8 @@
                                         return "Bên bán xác nhận sản phẩm đúng mô tả";
                                     case 6:
                                         return "Huỷ đơn hàng - Bên bán xác nhận thông tin đơn hàng không chính xác";
+                                    case 7:
+                                        return "Yêu cầu khiếu nại đang được Admin giải quyết";
                                 }
                             }
                         },
@@ -395,7 +397,7 @@
                         detailHtml += '<h3 class="mb-0"></h3>';
                         detailHtml += '</div>';
                         detailHtml += '<div class="card-body">';
-                        if (response.status === 4) {//Yêu cầu admin giải quyết khiếu nại từ phía người mua
+                        if (response.status === 5) {//Yêu cầu admin giải quyết khiếu nại từ phía người mua
                             detailHtml += '<div class="d-flex justify-content-end"><button type="button" class="btn btn-danger mb-3" id="reportAdminByUser' + response.id + '">Yêu cầu Admin giải quyết</button></div>';
                         }
 // ID
@@ -461,6 +463,9 @@
                                 break;
                             case 6:
                                 statusText = 'Huỷ đơn hàng - Bên bán xác nhận thông tin đơn hàng không chính xác';
+                                break;
+                            case 7:
+                                statusText = 'Yêu cầu khiếu nại đang được Admin giải quyết';
                                 break;
                             default:
                                 statusText = response.status;
@@ -635,8 +640,22 @@
                 $("[id^='exampleModal']").modal('hide');
                 $("#requireAdminHandle").modal('show');
                 $(document).on("click", "#confirmRequireAdmin", function () {
-                      $("#requireAdminHandle").modal('hide');
-                      $("#acceptRequireAdmin").modal('show');
+                    $.ajax({
+                        url: 'updateorderstatusreport',
+                        type: 'GET',
+                        data: {
+                            productId: productIdGlobal,
+                            orderStt: 7
+                        },
+                        success: function (response) {
+                            console.log("Ajax successfully when sending request to update order status (7)!");
+                        },
+                        error: function () {
+                            console.log("Error in updating order status");
+                        }
+                    });
+                    $("#requireAdminHandle").modal('hide');
+                    $("#acceptRequireAdmin").modal('show');
                 });
             });
 
