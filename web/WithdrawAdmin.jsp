@@ -20,6 +20,8 @@
         <script src="https://cdn.datatables.net/2.0.1/js/dataTables.min.js"></script>
         <script src="https://cdn.rawgit.com/alvaro-prieto/colResizable/master/colResizable-1.6.min.js"></script>
         <link rel="stylesheet" href="https://cdn.datatables.net/2.0.1/css/dataTables.dataTables.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/css/lightbox.min.css">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/js/lightbox.min.js"></script>
         <link rel="stylesheet" href="./style_CSS/homePage.css">
         <style>
             .position-relative{
@@ -376,9 +378,10 @@
                         // Kiểm tra nếu response.status bằng 2 hoặc 1
                         if (response.status === 2 || response.status === 1) {
                             detailHtml += '<input type="file" class="form-control-file" id="imageInput">';
-                        }
-                        else {
-                            detailHtml += '<img src="' + response.evident + '" class="img-fluid" alt="Evident Image">';
+                        } else {
+                            detailHtml += '<a href="' + response.evident + '" data-lightbox="evident-image">';
+                            detailHtml += '<img src="' + response.evident + '" class="img-fluid evidence-img" alt="Evident Image">';
+                            detailHtml += '</a>';
                         }
                         detailHtml += '</div>';
                         detailHtml += '</div>';
@@ -472,6 +475,7 @@
                         }
                     }
                 });
+                
             });
             // Thêm sự kiện click cho các nút chức năng
             $('#transferBtn, #rejectBtn, #completeBtn, #errorBtn').on('click', function () {
@@ -510,7 +514,6 @@
                     }
                 });
             });
-
             function removeCommas(input) {
                 return input.replace(/,/g, '');
             }
