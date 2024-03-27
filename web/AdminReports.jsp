@@ -78,7 +78,6 @@
                 </div>
             </div>
         <jsp:include page="footer.jsp"></jsp:include>
-        <!--Modal hiển thị chi tiết đơn-->
 
         <!--Modal hiển thị chi tiết khiếu nại-->
         <div class="modal fade" id="detailModal" tabindex="-1" aria-labelledby="detailModalLabel" aria-hidden="true">
@@ -92,6 +91,9 @@
                         <!-- Thông tin chi tiết sẽ được hiển thị ở đây -->
                     </div>
                     <div class="modal-footer">
+                        <button id="oneBtn" class="btn btn-primary" data-action="2" data-value="2">Thực hiện trung gian</button>
+                        <button id="twoBtn" class="btn btn-warning" data-action="3" data-value="3">Xác nhận bên mua đúng </button>
+                        <button id="threeBtn" class="btn btn-success" data-action="4" data-value="4">Xác nhận bên bán đúng</button>
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
                     </div>
                 </div>
@@ -172,7 +174,6 @@
             <div class="modal-dialog modal-dialog-scrollable modal-lg">
                 <div class="modal-content">
                     <div class="modal-body" id="productDetailModal">
-
                     </div>
                 </div>
             </div>
@@ -249,6 +250,8 @@
                     resizeMode: 'fit'
                 });
             });
+            var reportId;
+            var reportStatus;
             $('#example').on('click', '.btn-detail', function () {
 
                 var id = $(this).data('id'); // Lấy ID từ thuộc tính data-id của nút
@@ -259,6 +262,8 @@
                     data: {id: id}, // Gửi ID trong request
                     success: function (response) {
                         // Hiển thị dữ liệu trong modal
+                        reportId = response.id;
+                        reportStatus = response.status;
                         $('#detailModalBody').empty(); // Xóa nội dung cũ của modal body trước khi thêm mới
                         var detailHtml = '<div class="row">';
                         detailHtml += '<div class="col-md-12">';
@@ -376,11 +381,28 @@
                         detailHtml += '<input type="text" class="form-control" disabled value="' + response.updatedAt + '">';
                         detailHtml += '</div>';
                         detailHtml += '</div>';
+                       
                         detailHtml += '</div>'; // Kết thúc card-body
                         detailHtml += '</div>'; // Kết thúc card
                         detailHtml += '</div>'; // Kết thúc card-group
                         detailHtml += '</div>'; // Kết thúc col-md-12
                         detailHtml += '</div>'; // Kết thúc row
+                        
+                        // Ẩn tất cả các nút trước khi hiển thị nút tương ứng với trạng thái
+                        $('#oneBtn, #twoBtn, #threeBtn').hide();
+
+                        // Hiển thị nút tương ứng với trạng thái của yêu cầu rút tiền
+                        switch (response.status) {
+                            case 1:
+                                $('#oneBtn').show();
+                                break;
+                            case 2:
+                                $('#twoBtn').show();
+                                $('#threeBtn').show();
+                                break;
+                            default:
+                                break;
+                        }
                         $('#detailModalBody').append(detailHtml);
                         // Hiển thị modal
                         $('#detailModal').modal('show');
@@ -555,12 +577,12 @@
                     }
                 });
             });
-
+            var actionStatus = "";
+            
             $('#detailModal').on('shown.bs.modal', function () {
                 $('.btn-user-detail').on('click', function () {
                     var id = $(this).data('id'); // Lấy ID từ thuộc tính data-id của nút được nhấp
 
-                    // Thực hiện cuộc gọi AJAX với ID và URL tương ứng
                     $.ajax({
                         url: 'userdetails',
                         type: 'POST',
@@ -582,7 +604,7 @@
                             detailHtml += '<label><b>ID:</b></label>';
                             detailHtml += '</div>';
                             detailHtml += '<div class="col-md-9">';
-                            detailHtml += '<input type="text" class="form-control" disabled value="' + response.id + '">';
+                            detailHtml += '<input type="text" class="form-control" disabled value="' + response.userId + '">';
                             detailHtml += '</div>';
                             detailHtml += '</div>';
 
@@ -592,7 +614,7 @@
                             detailHtml += '<label><b>Họ tên: </b></label>';
                             detailHtml += '</div>';
                             detailHtml += '<div class="col-md-9">';
-                            detailHtml += '<input type="text" class="form-control" disabled value="' + response.fullname + '">';
+                            detailHtml += '<input type="text" class="form-control" disabled value="' + response.fullName + '">';
                             detailHtml += '</div>';
                             detailHtml += '</div>';
 
@@ -631,7 +653,7 @@
                             detailHtml += '</div>'; // Kết thúc card-group
                             detailHtml += '</div>'; // Kết thúc col-md-12
                             detailHtml += '</div>'; // Kết thúc row
-                            
+
                             $('#userModalBody').append(detailHtml);
                             // Hiển thị modal
                             $('#userModal').modal('show');
@@ -640,6 +662,42 @@
                             // Xử lý lỗi nếu có
                         }
                     });
+                });
+            });
+            // Thêm sự kiện click cho các nút chức năng
+            $('#oneBtn, #twoBtn, #threeBtn').on('click', function () {
+                // Lưu hành động được chọn vào biến selectedAction từ thuộc tính data-action
+                actionStatus = $(this).data('action');
+                // Mở modal xác nhận
+                $('#confirmRequestModal').modal('show');
+            });
+
+            // Thêm sự kiện click cho nút xác nhận trong modal xác nhận
+            $('.btn-confirm').on('click', function () {
+                // Ẩn modal xác nhận
+                $('#confirmRequestModal').modal('hide');
+                // Gửi Ajax với hành động đã được chọn
+                $.ajax({
+                    url: 'handlereport',
+                    type: 'POST',
+                    data: {
+                        actionStatus: actionStatus,
+                        id: reportId,
+                        status: reportStatus
+                    },
+                    success: function (response) {
+                        if (response.action === true) {
+                            $('#successModal').modal('show');
+                        } else if (response === false) {
+                            $('#errorModal').modal('show');
+                        }
+                        $('#detailModal').modal('hide');
+                        table.draw();
+                    },
+                    error: function (xhr, status, error) {
+                        // Xử lý lỗi
+                        $('#detailModal').modal('hide');
+                    }
                 });
             });
 
