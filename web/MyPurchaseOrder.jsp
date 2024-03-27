@@ -648,7 +648,7 @@
                             orderStt: 7
                         },
                         success: function (response) {
-                            console.log("Ajax successfully when sending request to update order status (7)!");
+                            console.log("Ajax successfully when sending request to update order status (7) by buyer!");
                         },
                         error: function () {
                             console.log("Error in updating order status");

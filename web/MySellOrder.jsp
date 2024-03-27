@@ -279,8 +279,8 @@
                 </div>
             </div>
         </div>
-       <!--Modal xác nhận yêu cầu admin giải quyết-->
-       <div class="modal fade" id="acceptRequireAdmin" tabindex="-1" aria-labelledby="c" aria-hidden="true">
+        <!--Modal xác nhận yêu cầu admin giải quyết-->
+        <div class="modal fade" id="acceptRequireAdmin" tabindex="-1" aria-labelledby="c" aria-hidden="true">
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
@@ -296,7 +296,7 @@
                 </div>
             </div>
         </div>
-        
+
         <script>
 
             let isBenBanSelected = false;
@@ -917,7 +917,7 @@
                     });
                 }
             });
-         
+
 
             let productIdGlobal;
             //                Trường hợp dữ liệu trên ở session == null => tức là không có thông tin bắt nguồn từ trang "Thông tin đơn trung gian" - "IntermediateOrderInformation.jsp"
@@ -948,14 +948,14 @@
                             console.log("Ajax successfully when sending request to update order status (6)!");
                             $('#confirmCancel').modal('hide');
                             $('#cancelSuccessfull').modal('show');
-                            $('#informationFalse' +productIdGlobal).remove();
-                            $('#informationTrue' +productIdGlobal).remove();
+                            $('#informationFalse' + productIdGlobal).remove();
+                            $('#informationTrue' + productIdGlobal).remove();
                         },
                         error: function () {
                             console.log("Error in updating order status, productId: " + productIdGlobal);
                         }
                     });
-                    
+
                 });
             });
 
@@ -975,8 +975,8 @@
                             console.log("Ajax successfully when sending request to update order status (5)!");
                             $('#informationOK').modal('hide');
                             $('#acceptInformationSuccess').modal('show');
-                            $('#informationFalse' +productIdGlobal).remove();
-                             $('#informationTrue' +productIdGlobal).remove();
+                            $('#informationFalse' + productIdGlobal).remove();
+                            $('#informationTrue' + productIdGlobal).remove();
                         },
                         error: function () {
                             console.log("Error in updating order status");
@@ -990,8 +990,22 @@
                 $("[id^='openProductDetail']").modal('hide');
                 $("#requireAdminHandle").modal('show');
                 $(document).on("click", "#confirmRequireAdmin", function () {
-                      $("#requireAdminHandle").modal('hide');
-                      $("#acceptRequireAdmin").modal('show');
+                    $.ajax({
+                        url: 'updateorderstatusreport',
+                        type: 'GET',
+                        data: {
+                            productId: productIdGlobal,
+                            orderStt: 7
+                        },
+                        success: function (response) {
+                            console.log("Ajax successfully when sending request to update order status (7) by seller!");
+                        },
+                        error: function () {
+                            console.log("Error in updating order status");
+                        }
+                    });
+                    $("#requireAdminHandle").modal('hide');
+                    $("#acceptRequireAdmin").modal('show');
                 });
             });
 

@@ -225,7 +225,7 @@ public class OrderCreatedController extends HttpServlet {
                                 Instant nowFromCreated = Instant.now();
 
                                 // Tính thời điểm kích hoạt công việc sau 1 phút
-                                Instant activationTimeFromCreated = nowFromCreated.plus(30, ChronoUnit.SECONDS);
+                                Instant activationTimeFromCreated = nowFromCreated.plus(3600, ChronoUnit.SECONDS);
 
                                 // Tính khoảng thời gian giữa hiện tại và thời điểm kích hoạt
                                 long initialDelayTime = Duration.between(nowFromCreated, activationTimeFromCreated).toMillis();
@@ -288,7 +288,7 @@ public class OrderCreatedController extends HttpServlet {
                                 Instant nowFromCreated = Instant.now();
 
                                 // Tính thời điểm kích hoạt công việc sau 1 phút
-                                Instant activationTimeFromCreated = nowFromCreated.plus(30, ChronoUnit.SECONDS);
+                                Instant activationTimeFromCreated = nowFromCreated.plus(3600, ChronoUnit.SECONDS);
 
                                 // Tính khoảng thời gian giữa hiện tại và thời điểm kích hoạt
                                 long initialDelayTime = Duration.between(nowFromCreated, activationTimeFromCreated).toMillis();
