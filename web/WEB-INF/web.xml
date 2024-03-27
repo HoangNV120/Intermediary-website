@@ -123,8 +123,8 @@
     <servlet>
         <servlet-name>SellModalDetailController</servlet-name>
         <servlet-class>Controller.SellModalDetailController</servlet-class>
-</servlet>
- <servlet>
+    </servlet>
+    <servlet>
         <servlet-name>WithdrawController</servlet-name>
         <servlet-class>Controller.WithdrawController</servlet-class>
     </servlet>
@@ -283,8 +283,8 @@
     <servlet-mapping>
         <servlet-name>SellModalDetailController</servlet-name>
         <url-pattern>/sellmodaldetail</url-pattern>
-</servlet-mapping>
- <servlet-mapping>
+    </servlet-mapping>
+    <servlet-mapping>
         <servlet-name>WithdrawController</servlet-name>
         <url-pattern>/withdraw</url-pattern>
     </servlet-mapping>
@@ -303,7 +303,6 @@
     <servlet-mapping>
         <servlet-name>HandleWithdrawRequestController</servlet-name>
         <url-pattern>/handlewithdraw</url-pattern>
- </servlet-mapping>
     </servlet-mapping>
     <session-config>
         <session-timeout>
