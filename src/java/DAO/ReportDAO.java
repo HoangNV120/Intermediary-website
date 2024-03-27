@@ -8,14 +8,15 @@ import Model.Report;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.sql.SQLException;
+
 /**
  *
  * @author ADMIN
  */
 public class ReportDAO extends MyDAO {
-    
+
     ArrayList<Report> list = new ArrayList<>();
-    
+
     public ArrayList<Report> loadReports(int start, int length, String columnIndex, String direction) {
         xSql = "select * from Report";
         if (columnIndex != null) {
@@ -62,7 +63,7 @@ public class ReportDAO extends MyDAO {
         }
         return list;
     }
-    
+
     public int getTotalRecords() {
         try {
             xSql = "SELECT COUNT(*) AS total FROM Report";
@@ -77,7 +78,7 @@ public class ReportDAO extends MyDAO {
         }
         return 0;
     }
-    
+
     public Report getReportDetails(int id) {
         xSql = "select * from Report where id =?;";
         try {
@@ -92,8 +93,23 @@ public class ReportDAO extends MyDAO {
         }
         return null;
     }
-    
+
+    public void updateReportStatus(int reportId, int status) {
+        xSql = "update `report`\n"
+                + "set `status` = ? \n"
+                + "where `id` = ?;";
+        try{
+            ps = con.prepareStatement(xSql);
+            ps.setInt(1, status);
+            ps.setInt(2, reportId);
+            ps.executeUpdate();
+            ps.close();
+        }catch(Exception e){
+            System.out.println(e);
+        }
+    }
+
     public static void main(String[] args) {
-        
+
     }
 }
