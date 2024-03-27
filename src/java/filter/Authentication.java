@@ -42,22 +42,49 @@ public class Authentication implements Filter {
         HttpSession session = request.getSession();
         User user = (User) session.getAttribute("account");
         String url = request.getRequestURI() + "?" + request.getQueryString();
-        if (url.contains("TransactionManagement.jsp") || url.contains("/profile")
-                ||url.contains("MyPurchaseOrder.jsp")||url.contains("sell") || url.contains("purchase") || url.contains("ordercreated") || url.contains("Withdraw.jsp")) {
-            if (user != null) {
-                filterchain.doFilter(servletRequest, servletResponse);
-            } else {
-                response.sendRedirect(request.getContextPath() + "/401");
+
+        // Kiểm tra xem người dùng đã đăng nhập hay chưa
+        if (user != null) {
+            // Nếu người dùng đã đăng nhập
+
+            // Kiểm tra nếu đang truy cập vào trang đăng nhập, chuyển hướng đến trang chính
+            if (url.contains("/login") || url.contains("/signup") || url.contains("/forget-password")) {
+                response.sendRedirect(request.getContextPath() + "/homepage");
+                return;
             }
-        } 
-        else {
-            filterchain.doFilter(servletRequest, servletResponse);
-        }      
+
+            // Kiểm tra quyền truy cập của người dùng dựa trên vai trò của họ
+            if (user.getRole() == 1) {
+                // Nếu là admin, cho phép truy cập mọi trang
+                filterchain.doFilter(servletRequest, servletResponse);
+                return;
+            } else {
+                // Nếu là user, kiểm tra truy cập vào các trang đặc biệt
+                if (url.contains("/withdraw-manage")) {
+                    response.sendRedirect(request.getContextPath() + "/401");
+                    return;
+                }
+            }
+        } else {
+            // Nếu người dùng chưa đăng nhập
+            // Kiểm tra nếu truy cập vào các trang đặc biệt
+            if (url.contains("/withdraw-manage") || url.contains("/TransactionManagement.jsp")
+                    || url.contains("/profile") || url.contains("/MyPurchaseOrder.jsp")
+                    || url.contains("/sell") || url.contains("/purchase") || url.contains("/ordercreated")
+                    || url.contains("/withdraw")) {
+                response.sendRedirect(request.getContextPath() + "/401");
+                return;
+            }
+        }
+
+        // Nếu không phải trường hợp đặc biệt nào, tiếp tục chuyển tiếp yêu cầu
+        filterchain.doFilter(servletRequest, servletResponse);
     }
 
     /**
      * Return the filter configuration object for this filter.
-     * @return 
+     *
+     * @return
      */
     public FilterConfig getFilterConfig() {
         return (this.filterConfig);
@@ -81,6 +108,7 @@ public class Authentication implements Filter {
 
     /**
      * Init method for this filter
+     *
      * @param filterConfig
      */
     @Override
