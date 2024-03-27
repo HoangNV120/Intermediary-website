@@ -55,7 +55,7 @@ public class ReportDAO extends MyDAO {
             ps.setInt(2, start);
             rs = ps.executeQuery();
             while (rs.next()) {
-                list.add(new Report(rs.getInt(1), rs.getTimestamp(2), rs.getTimestamp(3), rs.getInt(4), rs.getInt(5), rs.getInt(6), rs.getInt(7), rs.getInt(8), rs.getString(9)));
+                list.add(new Report(rs.getInt(1), rs.getTimestamp(2), rs.getTimestamp(3), rs.getInt(4), rs.getString(5), rs.getInt(6), rs.getInt(7), rs.getInt(8), rs.getString(9)));
             }
             ps.close();
         } catch (Exception e) {
@@ -85,7 +85,7 @@ public class ReportDAO extends MyDAO {
             ps.setInt(1, id);
             rs = ps.executeQuery();
             while (rs.next()) {
-                return new Report(rs.getInt(1), rs.getTimestamp(2), rs.getTimestamp(3), rs.getInt(4), rs.getInt(5), rs.getInt(6), rs.getInt(7), rs.getInt(8), rs.getString(9));
+                return new Report(rs.getInt(1), rs.getTimestamp(2), rs.getTimestamp(3), rs.getInt(4), rs.getString(5), rs.getInt(6), rs.getInt(7), rs.getInt(8), rs.getString(9));
             }
         } catch (SQLException e) {
             System.out.println(e);

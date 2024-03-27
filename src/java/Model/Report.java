@@ -15,7 +15,7 @@ public class Report {
     private Timestamp createdAt;
     private Timestamp updatedAt;
     private int createdBy;
-    private int orderId;
+    private String orderId;
     private int buyerId;
     private int sellerId;
     private int status;
@@ -29,7 +29,7 @@ public class Report {
     public Report() {
     }
     
-    public Report(int id, Timestamp createdAt, Timestamp updatedAt, int createdBy, int orderId, int buyerId, int sellerId, int status, String description) {
+    public Report(int id, Timestamp createdAt, Timestamp updatedAt, int createdBy, String orderId, int buyerId, int sellerId, int status, String description) {
         this.id = id;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
@@ -41,7 +41,7 @@ public class Report {
         this.description = description;
     }
 
-    public Report(int id, Timestamp createdAt, Timestamp updatedAt, int createdBy, int orderId, int buyerId, int sellerId, int status, String description, String createdByFullname, String buyerFullname, String sellerFullname) {
+    public Report(int id, Timestamp createdAt, Timestamp updatedAt, int createdBy, String orderId, int buyerId, int sellerId, int status, String description, String createdByFullname, String buyerFullname, String sellerFullname) {
         this.id = id;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
@@ -88,11 +88,11 @@ public class Report {
         this.createdBy = createdBy;
     }
 
-    public int getOrderId() {
+    public String getOrderId() {
         return orderId;
     }
 
-    public void setOrderId(int orderId) {
+    public void setOrderId(String orderId) {
         this.orderId = orderId;
     }
 
