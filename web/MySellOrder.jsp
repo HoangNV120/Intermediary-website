@@ -261,7 +261,42 @@
                 </div>
             </div>
         </div>
-
+        <!--Modal yêu cầu admin giải quyết-->
+        <div class="modal fade" id="requireAdminHandle" tabindex="-1" aria-labelledby="c" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="requireAdminHandleLabel">Yêu cầu giải quyết khiếu nại</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div>Bạn chắc chắc muốn yêu cầu admin giải quyết khiếu nại do nghi ngờ bên mua chơi xấu?</div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Huỷ</button>
+                        <button id="confirmRequireAdmin" type="button" class="btn btn-success" data-bs-dismiss="modal">Xác nhận</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+       <!--Modal xác nhận yêu cầu admin giải quyết-->
+       <div class="modal fade" id="acceptRequireAdmin" tabindex="-1" aria-labelledby="c" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="acceptRequireAdminLabel">Yêu cầu giải quyết khiếu nại</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div>Yêu cầu giải quyết khiếu nại của bạn đã được gửi tới admin. Vui lòng chờ.</div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
         <script>
 
             let isBenBanSelected = false;
@@ -317,7 +352,7 @@
                                     case 6:
                                         return "Hủy đơn hàng - Bên bán xác nhận thông tin đơn hàng không chính xác";
                                     case 7:
-                                        return "Đơn đang được Admin phân xử";
+                                        return "Yêu cầu khiếu nại đang được Admin giải quyết";
                                 }
                             }
                         },
@@ -528,7 +563,7 @@
                                 detailHtml += '</div>';
                                 detailHtml += '<div class="card-body">';
                                 if (product.status === 4) {
-                                    detailHtml += '<div class="d-flex justify-content-end" ><button type="button" onclick="(' + product.id + ')" class="btn btn-danger mb-3" id="reportAdmin' + product.id + '">Yêu cầu Admin giải quyết</button></div>';
+                                    detailHtml += '<div class="d-flex justify-content-end" ><button type="button" class="btn btn-danger mb-3" id="reportAdminBySeller' + product.id + '">Yêu cầu Admin giải quyết</button></div>';
                                 }
                                 detailHtml += '<div class="position-relative row form-group">';
                                 detailHtml += '<div class="form-label-horizontal col-md-3">';
@@ -950,6 +985,15 @@
                 });
             });
 
+            //Người bán yêu cầu admin giải quyết khiếu nại
+            $(document).on("click", "[id^='reportAdminBySeller']", function () {
+                $("[id^='openProductDetail']").modal('hide');
+                $("#requireAdminHandle").modal('show');
+                $(document).on("click", "#confirmRequireAdmin", function () {
+                      $("#requireAdminHandle").modal('hide');
+                      $("#acceptRequireAdmin").modal('show');
+                });
+            });
 
         </script> 
     </body>
