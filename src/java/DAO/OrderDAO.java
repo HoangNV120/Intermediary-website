@@ -728,6 +728,23 @@ public class OrderDAO extends MyDAO {
         }
         return -1;
     }
+    
+    public Order getOrderDetails(String orderId){
+        xSql = "select * from `Order` where `id` = ?;";
+        
+        try{
+            ps = con.prepareStatement(xSql);
+            rs= ps.executeQuery();
+            while(rs.next()){
+                return new Order(rs.getString(1), rs.getInt(2), rs.getDouble(3), rs.getDouble(4),
+                        rs.getInt(5), rs.getInt(6), rs.getTimestamp(7), rs.getTimestamp(8));
+            }
+        }catch(Exception e){
+            System.out.println(e);
+        }
+        return null;
+    }
+    
     public static void main(String[] args) {
         OrderDAO dao = new OrderDAO();
 //        ArrayList<Order> orderList = dao.getSellOrder("user1", "1", 1);
