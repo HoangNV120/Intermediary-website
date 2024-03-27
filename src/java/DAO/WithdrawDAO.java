@@ -169,11 +169,24 @@ public class WithdrawDAO extends MyDAO {
         }
         return null;
     }
-    public void updateWithdrawByAdmin(){
-    }
-    public void updateWithdrawByUser(){
-    }
-    public void updateWithdrawStatusByAdmin(){
+    public void updateWithdrawalByUser(int wId,String bankAccountNumber, String bankAccountName,String bankName ){
+         xSql = "UPDATE `Withdraw` \n"
+                + "SET bankAccountNumber = ?, \n"
+                + "bankAccountName = ?, \n"
+                + "bankName = ? \n"
+                + "WHERE id = ? \n"
+                + "LIMIT 1";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setString(1,bankAccountNumber);
+            ps.setString(2,bankAccountName);
+            ps.setString(3,bankName);
+            ps.setInt(4, wId);
+            ps.executeUpdate();
+
+        } catch (SQLException e) {
+            System.out.println(e);
+        }
     }
     
     public void createNewWithdraw(int status, double withdrawAmount, String bankAccountNumber, String bankAccountName, String bankName, int createdBy){
@@ -205,14 +218,6 @@ public class WithdrawDAO extends MyDAO {
 
         } catch (SQLException e) {
             System.out.println(e);
-        }finally {
-            try {
-                if (ps != null) {
-                    ps.close();
-                }
-            } catch (SQLException e) {
-                System.out.println("Error closing resources: " + e);
-            }
         }
     }
     public void updateWithdraw(int wId, int status, String response, String imgUrl) {
@@ -232,14 +237,6 @@ public class WithdrawDAO extends MyDAO {
 
         } catch (SQLException e) {
             System.out.println(e);
-        }finally {
-            try {
-                if (ps != null) {
-                    ps.close();
-                }
-            } catch (SQLException e) {
-                System.out.println("Error closing resources: " + e);
-            }
         }
     }
 

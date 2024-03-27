@@ -33,7 +33,8 @@ public class OrderDAO extends MyDAO {
         } finally {
             try {
                 if (ps != null) {
-                    ps.close(); System.out.println("Closing connection successfully");
+                    ps.close();
+                    System.out.println("Closing connection successfully");
                 }
             } catch (SQLException e) {
                 System.out.println("Error closing resources: " + e);
@@ -41,7 +42,32 @@ public class OrderDAO extends MyDAO {
         }
         return list;
     }
-    
+
+    public String getOrderCreatedByWithOrderId(String orderId) {
+        xSql = "select o.createdBy from `Order` o where o.id = ?";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setString(1, orderId);
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                return rs.getString(1);
+            }
+
+        } catch (SQLException e) {
+            System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                    System.out.println("Closing connection successfully");
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
+        }
+        return null;
+    }
+
     public String getOrderStatusById(String oId) {
         xSql = "select status from `Order` where `Order`.id = ?";
         try {
@@ -56,7 +82,8 @@ public class OrderDAO extends MyDAO {
         } finally {
             try {
                 if (ps != null) {
-                    ps.close(); System.out.println("Closing connection successfully");
+                    ps.close();
+                    System.out.println("Closing connection successfully");
                 }
             } catch (SQLException e) {
                 System.out.println("Error closing resources: " + e);
@@ -64,7 +91,6 @@ public class OrderDAO extends MyDAO {
         }
         return null;
     }
-    
 
     public int getTotalRecordsByUser(User buyer) {
         ArrayList<Order> orderList = getBuyOrder(buyer);
@@ -147,13 +173,15 @@ public class OrderDAO extends MyDAO {
             while (rs.next()) {
                 list.add(new Order(rs.getString(1), rs.getString(2), rs.getString(3), rs.getDouble(4), rs.getInt(5), rs.getInt(6), rs.getString(7), rs.getInt(8), rs.getDouble(9), rs.getBoolean(10), rs.getDouble(11), rs.getDouble(12), rs.getString(13), rs.getTimestamp(14), rs.getTimestamp(15)));
             }
-            ps.close(); System.out.println("Closing connection successfully");
+            ps.close();
+            System.out.println("Closing connection successfully");
         } catch (Exception e) {
             System.out.println(e);
-        }finally {
+        } finally {
             try {
                 if (ps != null) {
-                    ps.close(); System.out.println("Closing connection successfully");
+                    ps.close();
+                    System.out.println("Closing connection successfully");
                 }
             } catch (SQLException e) {
                 System.out.println("Error closing resources: " + e);
@@ -161,7 +189,7 @@ public class OrderDAO extends MyDAO {
         }
         return list;
     }
-    
+
     public Order getOrderByUserNProductId(User user, String productIdGlobal) {
         xSql = "SELECT \n"
                 + "       o.id, \n"
@@ -235,13 +263,15 @@ public class OrderDAO extends MyDAO {
             while (rs.next()) {
                 return new Order(rs.getString(1), rs.getString(2), rs.getString(3), rs.getDouble(4), rs.getInt(5), rs.getInt(6), rs.getString(7), rs.getInt(8), rs.getDouble(9), rs.getBoolean(10), rs.getDouble(11), rs.getDouble(12), rs.getString(13), rs.getTimestamp(14), rs.getTimestamp(15));
             }
-            ps.close(); System.out.println("Closing connection successfully");
+            ps.close();
+            System.out.println("Closing connection successfully");
         } catch (Exception e) {
-            System.out.println("Loi khi truy van: "+e);
-        }finally {
+            System.out.println("Loi khi truy van: " + e);
+        } finally {
             try {
                 if (ps != null) {
-                    ps.close(); System.out.println("Closing connection successfully");
+                    ps.close();
+                    System.out.println("Closing connection successfully");
                 }
             } catch (SQLException e) {
                 System.out.println("Error closing resources: " + e);
@@ -249,7 +279,95 @@ public class OrderDAO extends MyDAO {
         }
         return null;
     }
-    
+
+    public Order getOrderByUserForReport(String productId) {
+        xSql = "  SELECT \n"
+                + "                    o.id, \n"
+                + "                      product.name,\n"
+                + "                        product.hiddenField,\n"
+                + "                    o.sellerReceivedTrueMoney,\n"
+                + "                        o.status,\n"
+                + "                   product.createdBy,\n"
+                + "                        product.contact,\n"
+                + "                        product.isPrivate,\n"
+                + "                        product.price,\n"
+                + "                   product.feePayer,\n"
+                + "                       product.price * 0.05 AS transactionFee,\n"
+                + "                         CASE \n"
+                + "                         WHEN product.feePayer = 0 THEN product.price\n"
+                + "                          ELSE product.price + (product.price * 0.05) \n"
+                + "                         END AS totalPrice,\n"
+                + "                      product.type,\n"
+                + "                         o.createdAt,\n"
+                + "                    o.updatedAt\n"
+                + "                  FROM \n"
+                + "                       `Order` o\n"
+                + "                 JOIN \n"
+                + "                        `Correspond` c ON o.id = c.oId\n"
+                + "                  JOIN \n"
+                + "                `Product` product ON c.pId = product.id\n"
+                + "                   JOIN\n"
+                + "                    `User` u ON o.createdBy = u.id\n"
+                + "				WHERE product.id = ?";
+//        if (columnName != null) {
+//            switch (columnName) {
+//                case "0":
+//                    xSql += " order by id " + direction;
+//                    break;
+//                case "1":
+//                    xSql += " order by status " + direction;
+//                    break;
+//                case "2":
+//                    xSql += " order by withdrawAmount " + direction;
+//                    break;
+//                case "3":
+//                    xSql += " order by bankAccountNumber " + direction;
+//                    break;
+//                case "4":
+//                    xSql += " order by bankAccountName " + direction;
+//                    break;
+//                case "5":
+//                    xSql += " order by bankName " + direction;
+//                    break;
+//                case "6":
+//                    xSql += " order by response " + direction;
+//                    break;
+//                case "7":
+//                    xSql += " order by createdAt " + direction;
+//                    break;
+//                case "8":
+//                    xSql += " order by updatedAt " + direction;
+//                    break;
+//                case "9":
+//                    xSql += " order by id " + direction;
+//                    break;
+//                default:
+//                    break;
+//            }
+//        }
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setString(1, productId);
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                return new Order(rs.getString(1), rs.getString(2), rs.getString(3), rs.getDouble(4), rs.getInt(5), rs.getInt(6), rs.getString(7), rs.getInt(8), rs.getDouble(9), rs.getBoolean(10), rs.getDouble(11), rs.getDouble(12), rs.getString(13), rs.getTimestamp(14), rs.getTimestamp(15));
+            }
+            ps.close();
+            System.out.println("Closing connection successfully");
+        } catch (Exception e) {
+            System.out.println("Loi khi truy van: " + e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                    System.out.println("Closing connection successfully");
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
+        }
+        return null;
+    }
 
     public void updateOrderStatusByID(String oId, int newStatus) {
         xSql = "update `Order` set `Order`.status = ? where `Order`.id = ? LIMIT 1";
@@ -259,11 +377,12 @@ public class OrderDAO extends MyDAO {
             ps.setString(2, oId);
             ps.executeUpdate();
         } catch (SQLException e) {
-            System.out.println(e);
+            System.out.println("loi khi update order status: " + e);
         } finally {
             try {
                 if (ps != null) {
-                    ps.close(); System.out.println("Closing connection successfully");
+                    ps.close();
+                    System.out.println("Closing connection successfully");
                 }
             } catch (SQLException e) {
                 System.out.println("Error closing resources: " + e);
@@ -286,7 +405,8 @@ public class OrderDAO extends MyDAO {
         } finally {
             try {
                 if (ps != null) {
-                    ps.close(); System.out.println("Closing connection successfully");
+                    ps.close();
+                    System.out.println("Closing connection successfully");
                 }
             } catch (SQLException e) {
                 System.out.println("Error closing resources: " + e);
@@ -312,7 +432,8 @@ public class OrderDAO extends MyDAO {
         } finally {
             try {
                 if (ps != null) {
-                    ps.close(); System.out.println("Closing connection successfully");
+                    ps.close();
+                    System.out.println("Closing connection successfully");
                 }
             } catch (SQLException e) {
                 System.out.println("Error closing resources: " + e);
@@ -332,7 +453,8 @@ public class OrderDAO extends MyDAO {
         } finally {
             try {
                 if (ps != null) {
-                    ps.close(); System.out.println("Closing connection successfully");
+                    ps.close();
+                    System.out.println("Closing connection successfully");
                 }
             } catch (SQLException e) {
                 System.out.println("Error closing resources: " + e);
@@ -408,7 +530,8 @@ public class OrderDAO extends MyDAO {
         } finally {
             try {
                 if (ps != null) {
-                    ps.close(); System.out.println("Closing connection successfully");
+                    ps.close();
+                    System.out.println("Closing connection successfully");
                 }
             } catch (SQLException e) {
                 System.out.println("Error closing resources: " + e);
@@ -477,7 +600,8 @@ public class OrderDAO extends MyDAO {
         } finally {
             try {
                 if (ps != null) {
-                    ps.close(); System.out.println("Closing connection successfully");
+                    ps.close();
+                    System.out.println("Closing connection successfully");
                 }
             } catch (SQLException e) {
                 System.out.println("Error closing resources: " + e);
@@ -572,7 +696,8 @@ public class OrderDAO extends MyDAO {
         } finally {
             try {
                 if (ps != null) {
-                    ps.close(); System.out.println("Closing connection successfully");
+                    ps.close();
+                    System.out.println("Closing connection successfully");
                 }
             } catch (SQLException e) {
                 System.out.println("Error closing resources: " + e);
@@ -580,13 +705,36 @@ public class OrderDAO extends MyDAO {
         }
         return null;
     }
-
+    public int getProductIdbyOrderId(int orderId){
+        xSql = "SELECT product.id FROM Product JOIN `Correspond` correspond ON product.id = correspond.pid\n"
+                + "JOIN `Order` ON correspond.oId = `order`.id WHERE order.id = ?";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setInt(1, orderId);
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                return rs.getInt(1);
+            }
+        } catch (SQLException e) {
+            System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close(); System.out.println("Closing connection successfully");
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
+        }
+        return -1;
+    }
     public static void main(String[] args) {
         OrderDAO dao = new OrderDAO();
 //        ArrayList<Order> orderList = dao.getSellOrder("user1", "1", 1);
         UserDAO userdao = new UserDAO();
-        User user = userdao.getUserbyId(2);
-        ProductDAO pddao = new ProductDAO();
+        System.out.println(dao.getProductIdbyOrderId(3));
+//        User user = userdao.getUserbyId(2);
+//        ProductDAO pddao = new ProductDAO();
 //        Product pd = pddao.getProductInformation(10);
 //        Order newestOrder = dao.getLastestBuyOrder(pd);
 ////        ArrayList<Order> orderList = dao.getAllOrder();
@@ -599,9 +747,9 @@ public class OrderDAO extends MyDAO {
 //        }
 //        System.out.println(orderList.size());
 //        Order o = dao.getBuyOrder("1");
-        for (Order order : orderList) {
-            System.out.println(order);
-        }
+//        for (Order order : orderList) {
+//            System.out.println(order);
+//        }
 //        ProductDAO productdao = new ProductDAO();
 ////        ArrayList<Product> pdList = dao.getAllProduct("1", 100);
 //        Product product = productdao.getProductInformation(38);

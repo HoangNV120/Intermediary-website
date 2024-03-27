@@ -6,6 +6,7 @@ package Controller;
 
 import DAO.OrderDAO;
 import DAO.ProductDAO;
+import DAO.ReportDAO;
 import DAO.TransactionDAO;
 import DAO.UserDAO;
 import Model.Order;
@@ -71,10 +72,12 @@ public class UpdateOrderStatusReport extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 //        processRequest(request, response);
+        ReportDAO rpdao = new ReportDAO();
         ProductDAO pddao = new ProductDAO();
         UserDAO userdao = new UserDAO();
         OrderDAO orderDao = new OrderDAO();
         TransactionDAO tsdao = new TransactionDAO();
+        HttpSession session = request.getSession();
         String productId = request.getParameter("productId");//duoc gui tu intermediateOrderInformation.jsp
         String orderSttReport = request.getParameter("orderStt");
         String productIdByOrderId = request.getParameter("productIdByOrderId");//lấy từ MyPurchasedOrder.jsp
@@ -110,13 +113,13 @@ public class UpdateOrderStatusReport extends HttpServlet {
             List<Order> listOrderPendingSeller = orderListPendingSingleton.getOrdersFromPendingList(sellerUserName);//list pending của người bán
             //Lấy ra thông tin order (orderId) tương ứng mà người mua đang click vào để cập nhật trạng thái (huỷ đơn hàng)
             Order orderCheckCancel = orderDao.getOrderByProductId(productId);
-            
+
             Iterator<Order> iterator = listOrderPendingSeller.iterator();
             while (iterator.hasNext()) {
                 //Trong list của seller có thể có nhiều đơn pending
                 Order orderPendingCancel = iterator.next();
                 //Huỷ đơn
-                
+
                 if (orderPendingCancel.getId() == null ? orderCheckCancel.getId() == null : orderPendingCancel.getId().equals(orderCheckCancel.getId())) {
                     orderDao.updateOrderStatusByID(orderPendingCancel.getId(), newStatus);
 
@@ -142,9 +145,6 @@ public class UpdateOrderStatusReport extends HttpServlet {
 
         } else if (orderSttReport.equals("5")) {//Bên bán xác nhận đơn hàng đúng - yêu cầu bên mua kiểm tra lại
             int newStatus = 5;
-
-            //Người bán xác nhận thông tin đơn hàng sai => Hoàn tiền cho người mua
-            String buyerName = pddao.getUserByProductId(productId);
 
             orderDao.updateOrderStatusByID(order.getId(), newStatus);
         } else if (orderSttReport.equals("3")) {
@@ -187,7 +187,45 @@ public class UpdateOrderStatusReport extends HttpServlet {
                     break;
                 }
             }
-        }
+        } else if (orderSttReport.equals("7")) {
+            int newStatus = 7;
+            //lấy ra token của người đang đăng nhập
+            String jwtLoggedInUser = (String) session.getAttribute("jwt");
+            UserTokenMap mapToken = UserTokenMap.getInstance();
+
+            String username = mapToken.getUsernameByToken(jwtLoggedInUser);
+            //không dựa vào attribute "account" ở session mà dựa vào token của người dùng để kiểm tra đó là người dùng nào
+            User userAccountBuyer = userdao.getUserByUsername(username);
+            System.out.println(userAccountBuyer);
+//            
+//            User userAccountBuyer = (User) session.getAttribute("account");
+            System.out.println("orderStt report: " + orderSttReport);
+            
+            //Thêm order vào listPending của người bán (trường hợp người bán có thể có nhiều đơn hàng đang cần giải quyết khiếu nại)
+            //Ví dụ: người bán huỷ nhiều đơn cùng lúc => Trả lại đầy đủ số tiền cho người mua
+            Product product = getProductCreateByName(pddao.getProductInformation(productId));
+            System.out.println("product after 2 time check: " + product);//ok
+            String sellerUserName = product.getUser().getUserName();
+            System.out.println("sellername: " + sellerUserName);//ok
+
+//            OrderListPendingSingleton orderListPendingSingleton = OrderListPendingSingleton.getInstance();
+//            //Đưa các đơn hàng người mua khiếu nại, vào list pending của người bán
+//            orderListPendingSingleton.addOrderToPendingList(sellerUserName, order);
+
+            //lấy order giao dịch giữa người bán và người mua 
+            Order orderForReport = orderDao.getOrderByUserForReport(productId);
+            //Cập nhật trạng thái order thành "Yêu cầu khiếu nại tới admin"
+            orderDao.updateOrderStatusByID(orderForReport.getId(), newStatus);
+            
+            System.out.println("nguoi tao khieu nai: " + userAccountBuyer.getUserName());
+            System.out.println("ben ban: " + product.getCreatedBy());
+//            System.out.println("ben mua: " + product.getOrderCreatedBy());
+            String orderCreatedBy = orderDao.getOrderCreatedByWithOrderId(orderForReport.getId());
+            System.out.println("ben mua: " + orderCreatedBy);
+            rpdao.InsertNewReport(String.valueOf(userAccountBuyer.getUserId()), String.valueOf(orderForReport.getId())
+                    , orderCreatedBy//Lấy ra người mua (người tạo order)
+                    , String.valueOf(product.getCreatedBy()), "1" , "Đơn khiếu nại từ người dùng " + userAccountBuyer.getUserName() + "");
+        } 
     }
 
     private Product getProductCreateByName(Product product) {

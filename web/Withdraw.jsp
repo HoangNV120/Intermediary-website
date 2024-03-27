@@ -205,6 +205,23 @@
                 </div>
             </div>
         </div>
+        <!-- Modal thông báo cập nhật thành công -->
+        <div class="modal fade" id="successUpdateModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="successModalLabel">Thành công!</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Cập nhật thành công.</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                    </div>
+                </div>
+            </div>
+        </div>
 
         <!-- Modal thông báo thất bại -->
         <div class="modal fade" id="errorModal" tabindex="-1" aria-labelledby="errorModalLabel" aria-hidden="true">
@@ -215,7 +232,7 @@
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                        <p>Đã xảy ra lỗi khi xử lý yêu cầu của bạn. Vui lòng thử lại sau.</p>
+                        <p>Đã xảy ra lỗi khi thực hiện. Vui lòng thử lại sau.</p>
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
@@ -234,9 +251,10 @@
                 "sZeroRecords": "Không tìm thấy bản ghi phù hợp",
                 "sSearch": "Tìm kiếm:"
             };
+            var table = null;
             $(document).ready(function () {
                 var order = null;
-                var table = $('#example').DataTable({
+                table = $('#example').DataTable({
                     "dom": 'lrtip',
                     "processing": true,
                     "serverSide": true,
@@ -280,7 +298,7 @@
                         {
                             "data": "response",
                             "render": function (data, type, row) {
-                                return data ? data : ""; // Nếu data không null thì trả về data, ngược lại trả về chuỗi trống
+                                return data ? data : "";
                             }
                         },
                         {"data": "createdAt"},
@@ -315,21 +333,18 @@
 
                     // Kiểm tra xem các trường thông tin có được điền đầy đủ hay không
                     if (withdrawAmount === '' || bankAccountNumber === '' || bankAccountName === '' || bankName === '') {
-                        // Hiển thị thông báo lỗi nếu thông tin không đầy đủ
                         alert('Vui lòng điền đầy đủ thông tin.');
                         return;
                     }
 
                     // Kiểm tra xem số tiền nhập vào có phải là số không
                     if (isNaN(withdrawAmount)) {
-                        // Hiển thị thông báo lỗi nếu số tiền không phải là số
                         alert('Số tiền phải là một số.');
                         return;
                     }
 
                     // Kiểm tra xem số tiền nhập vào có lớn hơn hoặc bằng 100,000 không
                     if (parseInt(withdrawAmount) < 100000) {
-                        // Hiển thị thông báo lỗi nếu số tiền nhỏ hơn 100,000
                         alert('Số tiền phải lớn hơn hoặc bằng 100,000 đồng.');
                         return;
                     }
@@ -342,22 +357,20 @@
                     // Hiển thị modal xác nhận trước khi gửi yêu cầu
                     $('#confirmRequestModal').modal('show');
                 });
+
                 // Xử lý sự kiện khi nhấn nút "Xác nhận" trong modal xác nhận
                 $('#confirmRequestModal .btn-confirm').click(function () {
                     // Ẩn modal xác nhận
                     $('#confirmRequestModal').modal('hide');
-                    // Hiển thị modal "Đang chờ xử lý"
-                    // $('#processingModal').modal('show');
                     // Lấy dữ liệu từ các trường input
                     var withdrawAmount = removeCommas($('#withdrawAmountInput').val());
                     var bankAccountNumber = $('#bankAccountNumberInput').val();
                     var bankAccountName = $('#bankAccountNameInput').val();
                     var bankName = $('#bankNameInput').val();
-                    // Thực hiện kiểm tra dữ liệu ở đây (ví dụ: kiểm tra xem các trường có rỗng không)
 
-                    // Gửi dữ liệu đến máy chủ bằng AJAX
+
                     $.ajax({
-                        url: 'createwithdraw', // Thay đổi thành URL của máy chủ của bạn
+                        url: 'createwithdraw',
                         type: 'POST',
                         data: {
                             withdrawAmount: withdrawAmount,
@@ -367,14 +380,12 @@
                         },
                         dataType: 'json',
                         success: function (response) {
-                            // $('#processingModal').modal('hide'); // Ẩn modal "Đang chờ xử lý"
                             // Kiểm tra giá trị của response.action
-                            if (response.action === true) { // Kiểm tra là chuỗi "true"
+                            if (response.action === true) {
                                 $('#successModal').modal('show');
-                            } else if (response.action === false) { // Kiểm tra là chuỗi "false"
+                            } else if (response.action === false) {
                                 $('#errorModal').modal('show');
                             } else {
-                                // Nếu response.action không phải là chuỗi "true" hoặc "false"
                                 console.error("Invalid value for response.action:", response.action);
                             }
                             // Đóng modal sau khi gửi dữ liệu thành công
@@ -383,15 +394,13 @@
                             table.draw();
                         },
                         error: function (xhr, status, error) {
-                            // Xử lý lỗi khi không thể gửi dữ liệu đến máy chủ
-                            // Hiển thị modal thông báo thất bại
-                            // $('#processingModal').modal('hide');
                             console.error(error);
                         }
                     });
                 });
             });
             $('#example').on('click', '.btn-detail', function () {
+
                 var id = $(this).data('id'); // Lấy ID từ thuộc tính data-id của nút
                 // Gửi AJAX request để lấy dữ liệu
                 $.ajax({
@@ -409,7 +418,7 @@
                         detailHtml += '<h3 class="mb-0"></h3>';
                         detailHtml += '</div>';
                         detailHtml += '<div class="card-body">';
-// ID
+                        // ID
                         detailHtml += '<div class="position-relative row form-group">';
                         detailHtml += '<div class="form-label-horizontal col-md-3">';
                         detailHtml += '<label><b>ID:</b></label>';
@@ -418,7 +427,7 @@
                         detailHtml += '<input type="text" class="form-control" disabled value="' + response.id + '">';
                         detailHtml += '</div>';
                         detailHtml += '</div>';
-// Status
+                        // Status
                         detailHtml += '<div class="position-relative row form-group">';
                         detailHtml += '<div class="form-label-horizontal col-md-3">';
                         detailHtml += '<label><b>Trạng thái xử lý:</b></label>';
@@ -447,7 +456,7 @@
                         detailHtml += '<input type="text" class="form-control" disabled value="' + statusText + '">';
                         detailHtml += '</div>';
                         detailHtml += '</div>';
-// Withdraw Amount
+                        // Withdraw Amount
                         detailHtml += '<div class="position-relative row form-group">';
                         detailHtml += '<div class="form-label-horizontal col-md-3">';
                         detailHtml += '<label><b>Số tiền rút:</b></label>';
@@ -456,34 +465,48 @@
                         detailHtml += '<input type="text" class="form-control" disabled value="' + response.withdrawAmount + '">';
                         detailHtml += '</div>';
                         detailHtml += '</div>';
-// Bank Account Number
+                        // Bank Account Number
                         detailHtml += '<div class="position-relative row form-group">';
                         detailHtml += '<div class="form-label-horizontal col-md-3">';
                         detailHtml += '<label><b>Số tài khoản ngân hàng:</b></label>';
                         detailHtml += '</div>';
                         detailHtml += '<div class="col-md-9">';
-                        detailHtml += '<input type="text" class="form-control" disabled value="' + response.bankAccountNumber + '">';
+                        if (response.status === 1) {
+                            detailHtml += '<input id = "bankAccountNumber" type="text" class="form-control" value="' + response.bankAccountNumber + '">';
+                        } else {
+                            detailHtml += '<input id = "bankAccountNumber" type="text" class="form-control" disabled value="' + response.bankAccountNumber + '">';
+                        }
                         detailHtml += '</div>';
                         detailHtml += '</div>';
-// Bank Account Name
+
+                        // Bank Account Name
                         detailHtml += '<div class="position-relative row form-group">';
                         detailHtml += '<div class="form-label-horizontal col-md-3">';
                         detailHtml += '<label><b>Tên chủ tài khoản:</b></label>';
                         detailHtml += '</div>';
                         detailHtml += '<div class="col-md-9">';
-                        detailHtml += '<input type="text" class="form-control" disabled value="' + response.bankAccountName + '">';
+                        if (response.status === 1) {
+                            detailHtml += '<input id = "bankAccountName" type="text" class="form-control" value="' + response.bankAccountName + '">';
+                        } else {
+                            detailHtml += '<input id = "bankAccountName" type="text" class="form-control" disabled value="' + response.bankAccountName + '">';
+                        }
                         detailHtml += '</div>';
                         detailHtml += '</div>';
-// Bank Name
+
+                        // Bank Name
                         detailHtml += '<div class="position-relative row form-group">';
                         detailHtml += '<div class="form-label-horizontal col-md-3">';
                         detailHtml += '<label><b>Ngân hàng:</b></label>';
                         detailHtml += '</div>';
                         detailHtml += '<div class="col-md-9">';
-                        detailHtml += '<input type="text" class="form-control" disabled value="' + response.bankName + '">';
+                        if (response.status === 1) {
+                            detailHtml += '<input id = "bankName" type="text" class="form-control" value="' + response.bankName + '">';
+                        } else {
+                            detailHtml += '<input id = "bankName" type="text" class="form-control" disabled value="' + response.bankName + '">';
+                        }
                         detailHtml += '</div>';
                         detailHtml += '</div>';
-// Response
+                        // Response
                         detailHtml += '<div class="position-relative row form-group">';
                         detailHtml += '<div class="form-label-horizontal col-md-3">';
                         detailHtml += '<label><b>Phản hồi:</b></label>';
@@ -492,7 +515,7 @@
                         detailHtml += '<input type="text" class="form-control" disabled value="' + response.response + '">';
                         detailHtml += '</div>';
                         detailHtml += '</div>';
-// Created At
+                        // Created At
                         detailHtml += '<div class="position-relative row form-group">';
                         detailHtml += '<div class="form-label-horizontal col-md-3">';
                         detailHtml += '<label><b>Thời gian tạo:</b></label>';
@@ -501,7 +524,7 @@
                         detailHtml += '<input type="text" class="form-control" disabled value="' + response.createdAt + '">';
                         detailHtml += '</div>';
                         detailHtml += '</div>';
-// Updated At
+                        // Updated At
                         detailHtml += '<div class="position-relative row form-group">';
                         detailHtml += '<div class="form-label-horizontal col-md-3">';
                         detailHtml += '<label><b>Cập nhật lần cuối:</b></label>';
@@ -510,6 +533,15 @@
                         detailHtml += '<input type="text" class="form-control" disabled value="' + response.updatedAt + '">';
                         detailHtml += '</div>';
                         detailHtml += '</div>';
+                        // Thêm nút "Cập nhật" vào modal chi tiết và chỉ hiển thị khi status là 1
+                        detailHtml += '<div class="position-relative row form-group">';
+                        detailHtml += '<div class="col-md-12">';
+                        if (response.status === 1) {
+                            detailHtml += '<button class="btn btn-primary btn-update" data-id="' + response.id + '">Cập nhật</button>';
+                        }
+                        detailHtml += '</div>';
+                        detailHtml += '</div>';
+
                         detailHtml += '</div>'; // Kết thúc card-body
                         detailHtml += '</div>'; // Kết thúc card
                         detailHtml += '</div>'; // Kết thúc card-group
@@ -522,6 +554,44 @@
                     },
                     error: function (xhr, status, error) {
                         // Xử lý lỗi khi không thể lấy dữ liệu từ server
+                        console.error(error);
+                    }
+                });
+            });
+            $(document).on('click', '.btn-update', function () {
+                var id = $(this).data('id'); // Lấy ID từ thuộc tính data-id của nút
+
+                // Lấy giá trị mới của các trường chính sửa
+                var bankAccountNumber = $('#bankAccountNumber').val();
+                var bankAccountName = $('#bankAccountName').val();
+                var bankName = $('#bankName').val();
+
+                // Kiểm tra xem các trường thông tin có được điền đầy đủ hay không
+                if (bankAccountNumber === '' || bankAccountName === '' || bankName === '') {
+                    alert('Vui lòng điền đầy đủ thông tin.');
+                    return;
+                }
+                // Gửi AJAX request để cập nhật thông tin
+                $.ajax({
+                    url: 'updatewithdrawal',
+                    type: 'POST',
+                    data: {
+                        id: id,
+                        bankAccountNumber: bankAccountNumber,
+                        bankAccountName: bankAccountName,
+                        bankName: bankName
+                    },
+                    dataType: 'json',
+                    success: function (response) {
+                        if (response.action === true) {
+                            $('#successUpdateModal').modal('show');
+                        } else {
+                            $('#errorModal').modal('show');
+                        }
+                        $('#detailModal').modal('hide');
+                        table.draw();
+                    },
+                    error: function (xhr, status, error) {
                         console.error(error);
                     }
                 });

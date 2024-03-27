@@ -111,13 +111,13 @@
                         <!-- Thông tin chi tiết yêu cầu rút tiền sẽ được hiển thị ở đây -->
                     </div>
                     <div class="modal-footer" id="modalFooter">
-                        
-                        
+
+
                     </div>
                 </div>
             </div>
         </div>
-        
+
         <!-- Second Nested Modal - Hoàn tất giao dịch -->
         <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmModalLabel" aria-hidden="true">
             <div class="modal-dialog">
@@ -208,7 +208,7 @@
                 </div>
             </div>
         </div>
-        <!--Modal--> 
+        <!--Modal confirm lần 2 từ người mua--> 
         <div class="modal fade" id="confirmModalAfterCheckAgain" tabindex="-1" aria-labelledby="c" aria-hidden="true">
             <div class="modal-dialog">
                 <div class="modal-content">
@@ -226,7 +226,7 @@
                 </div>
             </div>
         </div>
-        <!--Modal-->
+        <!--Modal confirm thành công (confirm lần 2)-->
         <div class="modal fade" id="successModalAfterCheckAgain" tabindex="-1" aria-labelledby="c" aria-hidden="true">
             <div class="modal-dialog">
                 <div class="modal-content">
@@ -243,7 +243,41 @@
                 </div>
             </div>
         </div>
-
+        <!--Modal yêu cầu admin giải quyết-->
+        <div class="modal fade" id="requireAdminHandle" tabindex="-1" aria-labelledby="c" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="requireAdminHandleLabel">Yêu cầu giải quyết khiếu nại</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div>Bạn chắc chắc muốn yêu cầu admin giải quyết khiếu nại do nghi ngờ bên bán chơi xấu?</div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Huỷ</button>
+                        <button id="confirmRequireAdmin" type="button" class="btn btn-success" data-bs-dismiss="modal">Xác nhận</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--Modal xác nhận yêu cầu admin giải quyết-->
+        <div class="modal fade" id="acceptRequireAdmin" tabindex="-1" aria-labelledby="c" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="acceptRequireAdminLabel">Yêu cầu giải quyết khiếu nại</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div>Yêu cầu giải quyết khiếu nại của bạn đã được gửi tới admin. Vui lòng chờ.</div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                    </div>
+                </div>
+            </div>
+        </div>
 
         <script>
             //                document.addEventListener("DOMContentLoaded", function () {
@@ -298,6 +332,8 @@
                                         return "Bên bán xác nhận sản phẩm đúng mô tả";
                                     case 6:
                                         return "Huỷ đơn hàng - Bên bán xác nhận thông tin đơn hàng không chính xác";
+                                    case 7:
+                                        return "Yêu cầu khiếu nại đang được Admin giải quyết";
                                 }
                             }
                         },
@@ -323,6 +359,10 @@
                     ]
                 });
 
+                table.on('init.dt', function () {
+                    order = table.order();
+                });
+
                 $("#example").colResizable({
                     liveDrag: true,
                     gripInnerHtml: "<div class='grip'></div>",
@@ -332,13 +372,13 @@
 
             });
 
-              $(document).on("click", "[id^=button-exampleModal]", function () {
-                  // Đóng modal hiện tại (nếu có)
+            $(document).on("click", "[id^=button-exampleModal]", function () {
+                // Đóng modal hiện tại (nếu có)
 //                     $('#exampleModal').modal('hide');
 //                      $('.modal').modal('hide');
                 //Gửi yêu cầu ajax để lấy chi tiết thông tin của đơn mua
                 var id = $(this).data('id'); // Lấy ID từ thuộc tính data-id của nút
-                
+
                 $.ajax({
                     url: 'purchasedmodaldetail',
                     type: 'GET',
@@ -349,7 +389,7 @@
 // Hiển thị dữ liệu trong modal
                         $('#detailModalBody').empty(); // Xóa nội dung cũ của modal body trước khi thêm mới
                         $('#modalFooter').empty(); // Xóa nội dung cũ của modal body trước khi thêm mới
-                       var detailHtml = '<div class="row">';
+                        var detailHtml = '<div class="row">';
                         detailHtml += '<div class="col-md-12">';
                         detailHtml += '<div class="card-group">';
                         detailHtml += '<div class="card">';
@@ -357,8 +397,8 @@
                         detailHtml += '<h3 class="mb-0"></h3>';
                         detailHtml += '</div>';
                         detailHtml += '<div class="card-body">';
-                        if (response.status === 5) {
-                            detailHtml += '<div class="d-flex justify-content-end"><button type="button" class="btn btn-danger mb-3" id="reportAdmin' + response.id + '">Yêu cầu Admin giải quyết</button></div>';
+                        if (response.status === 5) {//Yêu cầu admin giải quyết khiếu nại từ phía người mua
+                            detailHtml += '<div class="d-flex justify-content-end"><button type="button" class="btn btn-danger mb-3" id="reportAdminByUser' + response.id + '">Yêu cầu Admin giải quyết</button></div>';
                         }
 // ID
                         detailHtml += '<div class="position-relative row form-group">';
@@ -369,7 +409,7 @@
                         detailHtml += '<input id="oId" type="text" class="form-control" disabled value="' + response.id + '">';
                         detailHtml += '</div>';
                         detailHtml += '</div>';
-                        
+
                         detailHtml += '<div class="position-relative row form-group">';
                         detailHtml += '<div class="form-label-horizontal col-md-3">';
                         detailHtml += '<label><b>Chủ đề trung gian:</b></label>';
@@ -378,7 +418,7 @@
                         detailHtml += '<input type="text" class="form-control" disabled value="' + response.productname + '">';
                         detailHtml += '</div>';
                         detailHtml += '</div>';
-                        
+
                         detailHtml += '<div class="position-relative row form-group">';
                         detailHtml += '<div class="form-label-horizontal col-md-3">';
                         detailHtml += '<label><b>Nội dung ẩn:</b></label>';
@@ -387,7 +427,7 @@
                         detailHtml += '<input type="text" class="form-control" disabled value="' + response.hiddenField + '">';
                         detailHtml += '</div>';
                         detailHtml += '</div>';
-                        
+
                         detailHtml += '<div class="position-relative row form-group">';
                         detailHtml += '<div class="form-label-horizontal col-md-3">';
                         detailHtml += '<label><b>Loại sản phẩm:</b></label>';
@@ -396,8 +436,8 @@
                         detailHtml += '<input type="text" class="form-control" disabled value="' + response.type + '">';
                         detailHtml += '</div>';
                         detailHtml += '</div>';
-                        
-                        
+
+
 // Status
                         detailHtml += '<div class="position-relative row form-group">';
                         detailHtml += '<div class="form-label-horizontal col-md-3">';
@@ -424,14 +464,17 @@
                             case 6:
                                 statusText = 'Huỷ đơn hàng - Bên bán xác nhận thông tin đơn hàng không chính xác';
                                 break;
+                            case 7:
+                                statusText = 'Yêu cầu khiếu nại đang được Admin giải quyết';
+                                break;
                             default:
                                 statusText = response.status;
                         }
                         detailHtml += '<input type="text" class="form-control" disabled value="' + statusText + '">';
                         detailHtml += '</div>';
                         detailHtml += '</div>';
-                        
-                        
+
+
                         detailHtml += '<div class="position-relative row form-group">';
                         detailHtml += '<div class="form-label-horizontal col-md-3">';
                         detailHtml += '<label><b>Người bán:</b></label>';
@@ -440,7 +483,7 @@
                         detailHtml += '<input type="text" class="form-control" disabled value="' + response.sellerName + '">';
                         detailHtml += '</div>';
                         detailHtml += '</div>';
-                        
+
                         detailHtml += '<div class="position-relative row form-group">';
                         detailHtml += '<div class="form-label-horizontal col-md-3">';
                         detailHtml += '<label><b>Phương thức liên hệ:</b></label>';
@@ -449,7 +492,7 @@
                         detailHtml += '<input type="text" class="form-control" disabled value="' + response.productcontact + '">';
                         detailHtml += '</div>';
                         detailHtml += '</div>';
-                        
+
                         detailHtml += '<div class="position-relative row form-group">';
                         detailHtml += '<div class="form-label-horizontal col-md-3">';
                         detailHtml += '<label><b>Phạm vi:</b></label>';
@@ -462,7 +505,7 @@
                         }
                         detailHtml += '</div>';
                         detailHtml += '</div>';
-                        
+
                         detailHtml += '<div class="position-relative row form-group">';
                         detailHtml += '<div class="form-label-horizontal col-md-3">';
                         detailHtml += '<label><b>Giá tiền:</b></label>';
@@ -471,7 +514,7 @@
                         detailHtml += '<input type="text" class="form-control" disabled value="' + response.productprice + '">';
                         detailHtml += '</div>';
                         detailHtml += '</div>';
-                        
+
                         detailHtml += '<div class="position-relative row form-group">';
                         detailHtml += '<div class="form-label-horizontal col-md-3">';
                         detailHtml += '<label><b>Phí trung gian:</b></label>';
@@ -480,7 +523,7 @@
                         detailHtml += '<input type="text" class="form-control" disabled value="' + response.transactionfee + '">';
                         detailHtml += '</div>';
                         detailHtml += '</div>';
-                        
+
                         detailHtml += '<div class="position-relative row form-group">';
                         detailHtml += '<div class="form-label-horizontal col-md-3">';
                         detailHtml += '<label><b>Bên chịu phí trung gian:</b></label>';
@@ -493,7 +536,7 @@
                         }
                         detailHtml += '</div>';
                         detailHtml += '</div>';
-                        
+
                         detailHtml += '<div class="position-relative row form-group">';
                         detailHtml += '<div class="form-label-horizontal col-md-3">';
                         detailHtml += '<label><b>Tổng tiền bên mua đã thanh toán:</b></label>';
@@ -502,7 +545,7 @@
                         detailHtml += '<input type="text" class="form-control" disabled value="' + response.totalPrice + '">';
                         detailHtml += '</div>';
                         detailHtml += '</div>';
-                        
+
                         detailHtml += '<div class="position-relative row form-group">';
                         detailHtml += '<div class="form-label-horizontal col-md-3">';
                         detailHtml += '<label><b>Tổng tiền bên bán thực nhận:</b></label>';
@@ -511,7 +554,7 @@
                         detailHtml += '<input id="truemoneysellergot' + response.id + ' type="text" class="form-control" disabled value="' + response.sellerReceivedTrueMoney + '">';
                         detailHtml += '</div>';
                         detailHtml += '</div>';
-                        
+
                         detailHtml += '<div class="position-relative row form-group">';
                         detailHtml += '<div class="form-label-horizontal col-md-3">';
                         detailHtml += '<label><b>Thời gian tạo:</b></label>';
@@ -520,7 +563,7 @@
                         detailHtml += '<input type="text" class="form-control" disabled value="' + response.createdAt + '">';
                         detailHtml += '</div>';
                         detailHtml += '</div>';
-                        
+
                         detailHtml += '<div class="position-relative row form-group">';
                         detailHtml += '<div class="form-label-horizontal col-md-3">';
                         detailHtml += '<label><b>Cập nhật cuối:</b></label>';
@@ -529,7 +572,7 @@
                         detailHtml += '<input type="text" class="form-control" disabled value="' + response.updatedAt + '">';
                         detailHtml += '</div>';
                         detailHtml += '</div>';
-                        
+
                         detailHtml += '</div>'; // Kết thúc card-body
                         detailHtml += '</div>'; // Kết thúc card
                         detailHtml += '</div>'; // Kết thúc card-group
@@ -537,10 +580,10 @@
                         detailHtml += '</div>'; // Kết thúc row
 //                   
                         $('#detailModalBody').append(detailHtml);
-                        
+
                         var footerHtml = '';
                         //          "<!-- First Nested Modal - Xác nhận thông tin đơn hàng -->");
-                         if (response.status === 2) {//đơn hàng đang chờ xác nhận từ người mua
+                        if (response.status === 2) {//đơn hàng đang chờ xác nhận từ người mua
                             footerHtml += '<div id="button-report" class="d-flex col justify-content-center">';
                             footerHtml += '<button id="report-order' + response.id + ' type="button" class="btn" style="background-color: #ff3333; color: white">Khiếu nại</button>';
                             footerHtml += '</div>';
@@ -558,8 +601,8 @@
                             footerHtml += '<button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#confirmModalAfterCheckAgain">Xác nhận</button>';
                             footerHtml += '</div>';
                         }
-                        
-                         $('#modalFooter').append(footerHtml);
+
+                        $('#modalFooter').append(footerHtml);
                         // Hiển thị modal
                         $('#exampleModal').modal('show');
 
@@ -570,12 +613,12 @@
                     }
                 });
             });
-            
+
             let productIdGlobal;
-         $('#exampleModal').on('shown.bs.modal', function () {
-            var oId = $('#oId').val(); // Lấy giá trị của thẻ input có id là "oId"
+            $('#exampleModal').on('shown.bs.modal', function () {
+                var oId = $('#oId').val(); // Lấy giá trị của thẻ input có id là "oId"
 //            var orderIdString = parseInt(oId.match(/\d+$/)[0]); // Sử dụng regular expression để lấy ra chữ số phía sau và chuyển đổi thành số nguyên
-            // Kiểm tra nếu orderIdString là một số hợp lệ trước khi sử dụng nó
+                // Kiểm tra nếu orderIdString là một số hợp lệ trước khi sử dụng nó
                 // Gọi ajax với orderIdString đã lấy được
                 $.ajax({
                     url: 'updateorderstatusnsellerwallet',
@@ -590,23 +633,31 @@
                         console.log("Error when get data from servlet updateorderstatusnsellerwallet POST");
                     }
                 });
-        });
+            });
 
-
-
-
-         
-         
-
-
-//
-
-
-            
-            
-            
-            
-
+            //Người mua yêu cầu admin giải quyết khiếu nại
+            $(document).on("click", "[id^='reportAdminByUser']", function () {
+                $("[id^='exampleModal']").modal('hide');
+                $("#requireAdminHandle").modal('show');
+                $(document).on("click", "#confirmRequireAdmin", function () {
+                    $.ajax({
+                        url: 'updateorderstatusreport',
+                        type: 'GET',
+                        data: {
+                            productId: productIdGlobal,
+                            orderStt: 7
+                        },
+                        success: function (response) {
+                            console.log("Ajax successfully when sending request to update order status (7) by buyer!");
+                        },
+                        error: function () {
+                            console.log("Error in updating order status");
+                        }
+                    });
+                    $("#requireAdminHandle").modal('hide');
+                    $("#acceptRequireAdmin").modal('show');
+                });
+            });
 
             $(document).on("click", "[id^='confirm-information-ok']", function () {
                 $("#confirmModal").modal('hide');
@@ -658,7 +709,7 @@
                 });
             }
 
-            function confirmModalButton(){
+            function confirmModalButton() {
                 $("#confirmModal").modal('show');
                 $("[id^='exampleModal']").modal('hide');
             }
