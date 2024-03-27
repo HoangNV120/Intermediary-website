@@ -79,20 +79,6 @@ public class MySellOrderController extends HttpServlet {
         String usernameBuyer = mapToken.getUsernameByToken(jwtLoggedInUser);
         //không dựa vào attribute "account" ở session mà dựa vào token của người dùng để kiểm tra đó là người dùng nào
         User userAccount = userDao.getUserByUsername(usernameBuyer);
-
-//        User userAccount = (User) session.getAttribute("account");
-        
-//        int recordsPerPage = 10;
-//        String currentPage = request.getParameter("currentPage");
-//        String currentPageString = null;
-//        try{
-//             currentPageString = currentPage;
-//        }catch(NumberFormatException e){
-//            System.out.println("lỗi NumberFormatException khi ép kiểu currentPage: "+e);
-//        }
-//        System.out.println("currentPage: " + currentPageString);
-//        StringBuilder htmlBuilder = new StringBuilder();
-//        
         
         int start = Integer.parseInt(request.getParameter("start"));
         int length = Integer.parseInt(request.getParameter("length"));
@@ -108,7 +94,7 @@ public class MySellOrderController extends HttpServlet {
            if(userTemp == null){
                 newListProduct.add(new Product(product.getId(), product.getName(), product.getDescription(), product.getStatus(), 
                     "Không", product.getHiddenField(), product.getContact(), product.getShareLink(), 
-                    product.getIsPrivate(), product.getPrice(), product.isFeePayer(), product.getType(), product.getCreatedBy(), product.getOrderId()));
+                    product.getIsPrivate(), product.getPrice(), product.isFeePayer(), product.getType(), product.getCreatedBy(), "Không"));
            }else{
                 newListProduct.add(new Product(product.getId(), product.getName(), product.getDescription(), product.getStatus(), 
                     userTemp.getUserName(), product.getHiddenField(), product.getContact(), product.getShareLink(), 
@@ -150,7 +136,7 @@ public class MySellOrderController extends HttpServlet {
         int pid = Integer.parseInt(productId);
        
         Product product = pdao.getProductbyProductID(pid);
-        out.print(product);
+//        out.print(product);
         Gson gson = new Gson();
         JsonObject jsonObject = new JsonObject();
         

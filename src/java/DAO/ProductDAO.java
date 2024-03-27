@@ -692,6 +692,44 @@ public class ProductDAO extends MyDAO {
         }
         return list;
     }
+    
+    
+    public Product getProductByUserModal(int userId, String productId) {
+        // xác định điểm bắt đầu của bản ghi tiếp theo
+        //ví dụ: page hiện tại - page 1 => offset = 0 (bỏ qua 0 bản ghi đầu tiên) => hiển thị 10 bản ghi đầu ở page 1
+        //       page hiện tại - page 2 => offset = 10 (bỏ qua 10 bản ghi đầu tiên) => hiển thị 10 bản ghi tiếp theo ở page 2 (tính từ bản ghi thứ 11)
+
+        xSql = "SELECT p.id, p.name, p.description,\n"
+                + "       CASE WHEN o.status IS NOT NULL THEN o.status ELSE 1 END AS orderStatus, \n"
+                + "       CASE WHEN o.createdBy IS NOT NULL THEN o.createdBy ELSE NULL END AS orderCreatedBy, \n"
+                + "       p.hiddenField, p.contact, p.shareLink, p.isPrivate, p.price,p.feePayer, p.type, p.createdBy, COALESCE(o.id, '')\n"
+                + "FROM Product p\n"
+                + "LEFT JOIN Correspond c ON c.pId = p.id\n"
+                + "LEFT JOIN `Order` o ON o.id = c.oId\n"
+                + "LEFT JOIN `User` u ON u.id = p.createdBy\n"
+                + "WHERE p.createdBy = ? and p.id = ?";
+
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setInt(1, userId);
+            ps.setString(2, productId);
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                return new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getInt(4), rs.getInt(5), rs.getString(6), rs.getString(7), rs.getString(8), rs.getInt(9), rs.getDouble(10), rs.getBoolean(11), rs.getString(12), rs.getInt(13), rs.getString(14));
+            }
+        } catch (Exception e) {
+            System.out.println("error when query sell order: " + e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
+        }
+        return null;
+    }
 
     public ArrayList<Product> getAllSellByUser(User u) {
         // xác định điểm bắt đầu của bản ghi tiếp theo
