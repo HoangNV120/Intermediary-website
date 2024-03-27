@@ -47,6 +47,37 @@ public class ProductDAO extends MyDAO {
         return null;
     }
 
+    public Product getProductbyProductID(int productId) {
+        xSql = "SELECT p.id, p.name, p.description,\n"
+                + "       CASE WHEN o.status IS NOT NULL THEN o.status ELSE 1 END AS orderStatus, \n"
+                + "       CASE WHEN o.createdBy IS NOT NULL THEN o.createdBy ELSE NULL END AS orderCreatedBy, \n"
+                + "       p.hiddenField, p.contact, p.shareLink, p.isPrivate, p.price, p.feePayer, p.type, p.createdBy, COALESCE(o.id, '')\n"
+                + "FROM Product p\n"
+                + "LEFT JOIN Correspond c ON c.pId = p.id\n"
+                + "LEFT JOIN `Order` o ON o.id = c.oId\n"
+                + "LEFT JOIN `User` u ON u.id = p.createdBy\n"
+                + "WHERE p.id = ?;";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setInt(1, productId);
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                return new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getInt(4), rs.getInt(5), rs.getString(6), rs.getString(7), rs.getString(8), rs.getInt(9), rs.getDouble(10), rs.getBoolean(11), rs.getString(12), rs.getInt(13), rs.getString(14));
+            }
+        } catch (Exception e) {
+            System.out.println("error when query sell order: " + e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
+        }
+        return null; 
+    }
+
     public String getProductIdbyOrderId(String oId) {
         xSql = "		SELECT product.id\n"
                 + "FROM `order`\n"
@@ -622,8 +653,8 @@ public class ProductDAO extends MyDAO {
     }
 
     //lấy tất cả các đơn mà người bán đã đăng (chưa có người mua) và đã bán (có người mua)
-    public ArrayList<Product> getAllSell(int userId, String page, int recordsPerPage) {
-        int offset = (Integer.parseInt(page) - 1) * recordsPerPage;// xác định điểm bắt đầu của bản ghi tiếp theo
+    public ArrayList<Product> getAllSellByUserLimitOffset(int userId, int start, int length) {
+        // xác định điểm bắt đầu của bản ghi tiếp theo
         //ví dụ: page hiện tại - page 1 => offset = 0 (bỏ qua 0 bản ghi đầu tiên) => hiển thị 10 bản ghi đầu ở page 1
         //       page hiện tại - page 2 => offset = 10 (bỏ qua 10 bản ghi đầu tiên) => hiển thị 10 bản ghi tiếp theo ở page 2 (tính từ bản ghi thứ 11)
 
@@ -642,8 +673,8 @@ public class ProductDAO extends MyDAO {
         try {
             ps = con.prepareStatement(xSql);
             ps.setInt(1, userId);
-            ps.setInt(2, recordsPerPage);
-            ps.setInt(3, offset);
+            ps.setInt(2, length);
+            ps.setInt(3, start);
             rs = ps.executeQuery();
             while (rs.next()) {
                 list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getInt(4), rs.getInt(5), rs.getString(6), rs.getString(7), rs.getString(8), rs.getInt(9), rs.getDouble(10), rs.getBoolean(11), rs.getString(12), rs.getInt(13), rs.getString(14)));
@@ -662,6 +693,48 @@ public class ProductDAO extends MyDAO {
         return list;
     }
 
+    public ArrayList<Product> getAllSellByUser(User u) {
+        // xác định điểm bắt đầu của bản ghi tiếp theo
+        //ví dụ: page hiện tại - page 1 => offset = 0 (bỏ qua 0 bản ghi đầu tiên) => hiển thị 10 bản ghi đầu ở page 1
+        //       page hiện tại - page 2 => offset = 10 (bỏ qua 10 bản ghi đầu tiên) => hiển thị 10 bản ghi tiếp theo ở page 2 (tính từ bản ghi thứ 11)
+
+        xSql = "SELECT p.id, p.name, p.description,\n"
+                + "       CASE WHEN o.status IS NOT NULL THEN o.status ELSE 1 END AS orderStatus, \n"
+                + "       CASE WHEN o.createdBy IS NOT NULL THEN o.createdBy ELSE NULL END AS orderCreatedBy, \n"
+                + "       p.hiddenField, p.contact, p.shareLink, p.isPrivate, p.price,p.feePayer, p.type, p.createdBy, COALESCE(o.id, '')\n"
+                + "FROM Product p\n"
+                + "LEFT JOIN Correspond c ON c.pId = p.id\n"
+                + "LEFT JOIN `Order` o ON o.id = c.oId\n"
+                + "LEFT JOIN `User` u ON u.id = p.createdBy\n"
+                + "WHERE p.createdBy = ?"
+                + " ORDER BY o.createdAt DESC ";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setInt(1, u.getUserId());
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                list.add(new Product(rs.getString(1), rs.getString(2), rs.getString(3), rs.getInt(4), rs.getInt(5), rs.getString(6), rs.getString(7), rs.getString(8), rs.getInt(9), rs.getDouble(10), rs.getBoolean(11), rs.getString(12), rs.getInt(13), rs.getString(14)));
+            }
+        } catch (Exception e) {
+            System.out.println("error when query sell order: " + e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
+        }
+        return list;
+    }
+
+    public int getTotalRecordsByUser(User user) {
+        ArrayList<Product> p = getAllSellByUser(user);
+        int totalRecords = p.size();
+        return totalRecords;
+    }
+
     public static void main(String[] args) {
         ProductDAO dao = new ProductDAO();
 //        ArrayList<Product> pdList = dao.getAllProduct("1", 100);
@@ -671,17 +744,16 @@ public class ProductDAO extends MyDAO {
 //        ArrayList<Product> pdList = dao.getAllProduct();
 //        System.out.println(pdList);
 //         ArrayList<Product> pdList = dao.getAllProductBySearching("z", "50", "150", "Tài khoản");
-        ArrayList<Product> pdList = dao.getAllSell(2, "1", 100);
-        for (Product product : pdList) {
-            System.out.println(product);
-        }
+////        ArrayList<Product> pdList = dao.getAllSell(2, "1", 100);
+//        for (Product product : pdList) {
+//            System.out.println(product);
+
 //        ArrayList<Product> pdList = dao.getAllProduct();
 //        for (Product product : pdList) {
 //            System.out.println(product);
 //        }
 //        Product pd = dao.getProductInformation("1");
 //        System.out.println(pd);
-
 //    OrderDAO orderdao = new OrderDAO();
 //    int status = 2; //Đã thanh toán, "Chờ xác nhận" từ phía người mua
 //        orderdao.createNewBuyOrder(user, pd, "benmua7", status);//chèn bản ghi vào bảng order và correspond
