@@ -311,7 +311,7 @@
                                     case 3:
                                         return "Hoàn tất";
                                     case 4:
-                                        return "Bên mua khiếu nại sản phẩm không đúng môt tả";
+                                        return "Bên mua khiếu nại sản phẩm không đúng mô tả";
                                     case 5:
                                         return "Bên bán xác nhận sản phẩm đúng mô tả";
                                     case 6:
@@ -882,40 +882,7 @@
                     });
                 }
             });
-            function search() {
-                let currentPage = document.getElementById('currentPage').innerHTML;
-                console.log('currentPage: ' + currentPage);
-                $.ajax({
-                    url: 'sell',
-                    type: 'GET',
-                    data: {
-                        currentPage: currentPage
-                    },
-                    success: function (data) {
-                        console.log('Khong co loi gi');
-                        let tablebody = document.getElementById("tablebody");
-                        if (data !== null && data.trim() !== "") {//nếu có dữ liệu phản hồi từ servlet 
-                            // Thêm dữ liệu mới vào bảng
-                            tablebody.innerHTML = data;
-                            document.getElementById("nav-pagination").style.display = 'block';
-//                            notifications.innerHTML = "";
-                            console.log('respone not null');
-                        } else {//hết dữ liệu để hiển thị
-//                            notifications.innerHTML = "--- Không còn bản ghi phù hợp ---";
-                            document.getElementById("nextButton").style.display = 'none';
-                            console.log('respone null');
-                        }
-                        if (currentPage === "1") {
-                            preButton.style.display = 'none';
-                        } else {
-                            preButton.style.display = 'block';
-                        }
-                    },
-                    error: function () {
-                        console.log("Error in Ajax request");
-                    }
-                });
-            }
+         
 
             let productIdGlobal;
             //                Trường hợp dữ liệu trên ở session == null => tức là không có thông tin bắt nguồn từ trang "Thông tin đơn trung gian" - "IntermediateOrderInformation.jsp"
@@ -944,15 +911,16 @@
                         },
                         success: function (response) {
                             console.log("Ajax successfully when sending request to update order status (6)!");
+                            $('#confirmCancel').modal('hide');
+                            $('#cancelSuccessfull').modal('show');
+                            $('#informationFalse' +productIdGlobal).remove();
+                            $('#informationTrue' +productIdGlobal).remove();
                         },
                         error: function () {
                             console.log("Error in updating order status, productId: " + productIdGlobal);
                         }
                     });
-                    $('#confirmCancel').modal('hide');
-                    $('#cancelSuccessfull').modal('show');
-                    $('#informationFalse' +productIdGlobal).remove();
-                    $('#informationTrue' +productIdGlobal).remove();
+                    
                 });
             });
 

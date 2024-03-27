@@ -21,6 +21,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import utils.UserTokenMap;
 import utils.UserWalletMap;
@@ -108,30 +109,31 @@ public class UpdateOrderStatusReport extends HttpServlet {
             OrderListPendingSingleton orderListPendingSingleton = OrderListPendingSingleton.getInstance();
             List<Order> listOrderPendingSeller = orderListPendingSingleton.getOrdersFromPendingList(sellerUserName);//list pending của người bán
             
-            for (Order orderPendingCancel : listOrderPendingSeller) {
-                //Huỷ đơn
-                orderDao.updateOrderStatusByID(orderPendingCancel.getId(), newStatus);
-                
-                //Hoàn tiền cho người mua
-                String pId = pddao.getProductIdbyOrderId(orderPendingCancel.getId());
-                String buyerName = pddao.getUserByProductId(pId);
-                User buyer = userdao.getUserByUsername(buyerName);
-                
-                double balance = userdao.getUserWalletByUsername(buyerName);
-                System.out.println("số dư hiện tại của bên mua: "+balance);
-                Product product = pddao.getProductInformation(pId);
-                double newBalance = product.getPrice() + balance;
-                System.out.println("số tiền sản phẩm: "+order.getProductprice());
-                System.out.println("số dư sau khi được hoàn tiền mua sản phẩm: "+newBalance);
-                userdao.updateUserWallet(buyerName, newBalance);
-            
-            
-            tsdao.insertTransactionAfterCancelBySeller(product.getPrice(), order.getId(), buyer);
-                
-            //Xoá khỏi list pending của người mua lan nguoi ban khi đơn hàng đã bị huỷ
-            orderListPendingSingleton.removeOrderFromPendingList(buyerName, orderPendingCancel);
-            orderListPendingSingleton.removeOrderFromPendingList(sellerUserName, orderPendingCancel);
-            }
+            Iterator<Order> iterator = listOrderPendingSeller.iterator();
+                while (iterator.hasNext()) {
+                    Order orderPendingCancel = iterator.next();
+                    //Huỷ đơn
+                    orderDao.updateOrderStatusByID(orderPendingCancel.getId(), newStatus);
+
+                    //Hoàn tiền cho người mua
+                    String pId = pddao.getProductIdbyOrderId(orderPendingCancel.getId());
+                    String buyerName = pddao.getUserByProductId(pId);
+                    User buyer = userdao.getUserByUsername(buyerName);
+
+                    double balance = userdao.getUserWalletByUsername(buyerName);
+                    System.out.println("số dư hiện tại của bên mua: " + balance);
+                    Product product = pddao.getProductInformation(pId);
+                    double newBalance = product.getPrice() + balance;
+                    System.out.println("số tiền sản phẩm: " + order.getProductprice());
+                    System.out.println("số dư sau khi được hoàn tiền mua sản phẩm: " + newBalance);
+                    userdao.updateUserWallet(buyerName, newBalance);
+
+                    tsdao.insertTransactionAfterCancelBySeller(product.getPrice(), order.getId(), buyer);
+
+                    //Xoá khỏi list pending của người mua lan nguoi ban khi đơn hàng đã bị huỷ
+                    iterator.remove();
+                }
+
  
           
         }else if(orderSttReport.equals("5")){//Bên bán xác nhận đơn hàng đúng - yêu cầu bên mua kiểm tra lại
