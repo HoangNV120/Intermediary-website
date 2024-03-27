@@ -688,7 +688,7 @@
                     success: function (response) {
                         if (response.action === true) {
                             $('#successModal').modal('show');
-                        } else if (response === false) {
+                        } else if (response.action === false) {
                             $('#errorModal').modal('show');
                         }
                         $('#detailModal').modal('hide');

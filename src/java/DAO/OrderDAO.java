@@ -609,6 +609,7 @@ public class OrderDAO extends MyDAO {
         
         try{
             ps = con.prepareStatement(xSql);
+            ps.setString(1, orderId);
             rs= ps.executeQuery();
             while(rs.next()){
                 return new Order(rs.getString(1), rs.getInt(2), rs.getDouble(3), rs.getDouble(4),
@@ -624,7 +625,7 @@ public class OrderDAO extends MyDAO {
         OrderDAO dao = new OrderDAO();
 //        ArrayList<Order> orderList = dao.getSellOrder("user1", "1", 1);
         UserDAO userdao = new UserDAO();
-        System.out.println(dao.getProductIdbyOrderId(3));
+        System.out.println(dao.getOrderDetails("1").getSellerReceivedTrueMoney());
 //        User user = userdao.getUserbyId(2);
 //        ProductDAO pddao = new ProductDAO();
 //        Product pd = pddao.getProductInformation(10);
