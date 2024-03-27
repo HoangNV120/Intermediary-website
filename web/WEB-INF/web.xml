@@ -116,6 +116,10 @@
         <servlet-name>UpdateOrderStatusReport</servlet-name>
         <servlet-class>Controller.UpdateOrderStatusReport</servlet-class>
     </servlet>
+    <servlet>
+        <servlet-name>PurchasedModalDetailController</servlet-name>
+        <servlet-class>Controller.PurchasedModalDetailController</servlet-class>
+    </servlet>
     <servlet-mapping>
         <servlet-name>Captcha</servlet-name>
         <url-pattern>/captcha</url-pattern>
@@ -247,6 +251,10 @@
     <servlet-mapping>
         <servlet-name>UpdateOrderStatusReport</servlet-name>
         <url-pattern>/updateorderstatusreport</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>PurchasedModalDetailController</servlet-name>
+        <url-pattern>/purchasedmodaldetail</url-pattern>
     </servlet-mapping>
     <session-config>
         <session-timeout>

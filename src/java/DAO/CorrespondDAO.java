@@ -24,6 +24,14 @@ public class CorrespondDAO extends MyDAO {
             ps.executeUpdate();
         } catch (SQLException e) {
             System.out.println(e);
+        }finally {
+            try {
+                if (ps != null) {
+                    ps.close(); System.out.println("Closing connection successfully");
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
     }
 
@@ -37,6 +45,14 @@ public class CorrespondDAO extends MyDAO {
             }
         } catch (SQLException e) {
             System.out.println(e);
+        }finally {
+            try {
+                if (ps != null) {
+                    ps.close(); System.out.println("Closing connection successfully");
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
         return list;
     }
@@ -49,9 +65,17 @@ public class CorrespondDAO extends MyDAO {
             ps.setString(1,orderId);
             ps.setString(2, productId);
             ps.executeUpdate();
-            ps.close();
+            ps.close(); System.out.println("Closing connection successfully");
         }catch(Exception e){
             System.out.println(e);
+        }finally {
+            try {
+                if (ps != null) {
+                    ps.close(); System.out.println("Closing connection successfully");
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
     }
 

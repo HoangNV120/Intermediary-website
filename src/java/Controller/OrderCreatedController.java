@@ -225,7 +225,7 @@ public class OrderCreatedController extends HttpServlet {
                                 Instant nowFromCreated = Instant.now();
 
                                 // Tính thời điểm kích hoạt công việc sau 1 phút
-                                Instant activationTimeFromCreated = nowFromCreated.plus(60, ChronoUnit.SECONDS);
+                                Instant activationTimeFromCreated = nowFromCreated.plus(30, ChronoUnit.SECONDS);
 
                                 // Tính khoảng thời gian giữa hiện tại và thời điểm kích hoạt
                                 long initialDelayTime = Duration.between(nowFromCreated, activationTimeFromCreated).toMillis();
@@ -233,37 +233,46 @@ public class OrderCreatedController extends HttpServlet {
                                 // Tạo và kích hoạt công việc sau khoảng thời gian cố định
                                 schedulerForConfirmStatus.schedule(() -> {
                                     try {
-                                        orderDao.updateOrderStatusWithoutConfirm(order.getId());
+                                        //Lấy dữ liệu status mới nhất của order sau khoảng thời gian đã định
+                                         //Nếu sau khoảng thời gian đếm ngược mà status vẫn bằng 2 thì mới thực hiện
+                                        String orSttNewest = orderDao.getOrderStatusById(order.getId());
+                                        
+                                        if (orSttNewest == "2") {
+                                            orderDao.updateOrderStatusWithoutConfirm(order.getId());
 
-                                        // Lấy danh sách các đơn hàng từ queue của người bán cụ thể
-                                        Queue<Order> orderQueueSeller = orderQueueSingletonSeller2.getSellerOrderQueue(sellerUserName);
-                                        orderQueueSeller.add(order);
+                                            // Lấy danh sách các đơn hàng từ queue của người bán cụ thể
+                                            Queue<Order> orderQueueSeller = orderQueueSingletonSeller2.getSellerOrderQueue(sellerUserName);
+                                            orderQueueSeller.add(order);
 
-                                        // Duyệt qua queue của các order chưa được xác nhận để cộng dồn số tiền
-                                        while (!orderQueueSeller.isEmpty()) {
-                                            Order orderUnconfirmed = orderQueueSeller.poll();
-                                            double truemoneysellergot = orderUnconfirmed.getSellerReceivedTrueMoney();
-                                            // Cộng dồn số tiền cho người bán cụ thể
-                                            orderQueueSingletonSeller2.setSellerTotalPrice(sellerUserName, truemoneysellergot);
+                                            // Duyệt qua queue của các order chưa được xác nhận để cộng dồn số tiền
+                                            while (!orderQueueSeller.isEmpty()) {
+                                                Order orderUnconfirmed = orderQueueSeller.poll();
+                                                double truemoneysellergot = orderUnconfirmed.getSellerReceivedTrueMoney();
+                                                // Cộng dồn số tiền cho người bán cụ thể
+                                                orderQueueSingletonSeller2.setSellerTotalPrice(sellerUserName, truemoneysellergot);
+                                            }
+
+                                            // Thực hiện phần cộng tiền cho người bán chỉ sau khi người mua xác nhận đơn hàng thành công - status: 3
+                                            double accountBalanceSeller = sellerInfor.getWallet();
+                                            double newWalletSeller = accountBalanceSeller + orderQueueSingletonSeller2.getSellerTotalPrice(sellerUserName);
+//                                    userdao.updateUserWallet(sellerUserName, (accountBalanceSeller + orderQueueSingletonSeller2.getSellerTotalPrice(sellerUserName)));
+                                            updateBalance(sellerUserName, newWalletSeller);
+                                            System.out.println("SellerWallet before: " + accountBalanceSeller + ", sellerInfor: " + sellerUserName);
+                                            System.out.println("SellerTotalGot: " + (orderQueueSingletonSeller2.getSellerTotalPrice(sellerUserName)) + ", sellerInfor: " + sellerUserName);
+                                            System.out.println("SellerFinal: " + (newWalletSeller) + ", sellerInfor: " + sellerUserName);
+
+                                            //chèn bản ghi vào lịch sử giao dịch khi người bán đã được cộng tiền
+                                            tsDao.insertNewTransactionAfterOrderSuccess(sellerInfor, order.getId(), sellerTrueMoney);
+
+                                            // Đóng scheduler sau khi công việc được thực hiện
+                                            schedulerForConfirmStatus.shutdown();
+                                            //Xoá đơn hàng khỏi danh sách chờ xác nhận nếu đã xong
+                                            orderListPendingSingleton.removeOrderFromPendingList(usernameBuyer, order);
+                                            System.out.println("cong viec da duoc thuc hien (1 minute later): status 2");
+                                        } else {
+                                            System.out.println("Cong viec da hoan thanh truoc do va khong can cap nhat lai trang thai 2");
                                         }
 
-                                        // Thực hiện phần cộng tiền cho người bán chỉ sau khi người mua xác nhận đơn hàng thành công - status: 3
-                                        double accountBalanceSeller = sellerInfor.getWallet();
-                                        double newWalletSeller = accountBalanceSeller + orderQueueSingletonSeller2.getSellerTotalPrice(sellerUserName);
-//                                    userdao.updateUserWallet(sellerUserName, (accountBalanceSeller + orderQueueSingletonSeller2.getSellerTotalPrice(sellerUserName)));
-                                        updateBalance(sellerUserName, newWalletSeller);
-                                        System.out.println("SellerWallet before: " + accountBalanceSeller + ", sellerInfor: " + sellerUserName);
-                                        System.out.println("SellerTotalGot: " + (orderQueueSingletonSeller2.getSellerTotalPrice(sellerUserName)) + ", sellerInfor: " + sellerUserName);
-                                        System.out.println("SellerFinal: " + (newWalletSeller) + ", sellerInfor: " + sellerUserName);
-
-                                        //chèn bản ghi vào lịch sử giao dịch khi người bán đã được cộng tiền
-                                        tsDao.insertNewTransactionAfterOrderSuccess(sellerInfor, order.getId(), sellerTrueMoney);
-
-                                        // Đóng scheduler sau khi công việc được thực hiện
-                                        schedulerForConfirmStatus.shutdown();
-                                        //Xoá đơn hàng khỏi danh sách chờ xác nhận nếu đã xong
-                                        orderListPendingSingleton.removeOrderFromPendingList(usernameBuyer, order);
-                                        System.out.println("cong viec da duoc thuc hien (1 minute later): status 2");
                                     } catch (Exception e) {
                                         System.out.println(e);
                                     }
@@ -279,45 +288,54 @@ public class OrderCreatedController extends HttpServlet {
                                 Instant nowFromCreated = Instant.now();
 
                                 // Tính thời điểm kích hoạt công việc sau 1 phút
-                                Instant activationTimeFromCreated = nowFromCreated.plus(60, ChronoUnit.SECONDS);
+                                Instant activationTimeFromCreated = nowFromCreated.plus(30, ChronoUnit.SECONDS);
 
                                 // Tính khoảng thời gian giữa hiện tại và thời điểm kích hoạt
                                 long initialDelayTime = Duration.between(nowFromCreated, activationTimeFromCreated).toMillis();
                                 // Tạo và kích hoạt công việc sau khoảng thời gian cố định
                                 schedulerForConfirmStatus.schedule(() -> {
                                     try {
+                                        //Lấy dữ liệu status mới nhất của order sau khoảng thời gian đã định
+                                         //Nếu sau khoảng thời gian đếm ngược mà status vẫn bằng 2 thì mới thực hiện
+                                        String orSttNewest = orderDao.getOrderStatusById(order.getId());
+                                        
+                                        if (orSttNewest == "5") {
+                                            //Nếu sau khoảng thời gian đếm ngược mà status vẫn bằng 5 thì mới thực hiện    
+                                            orderDao.updateOrderStatusWithoutConfirm(order.getId());
 
-                                        orderDao.updateOrderStatusWithoutConfirm(order.getId());
+                                            // Lấy danh sách các đơn hàng từ queue của người bán cụ thể
+                                            Queue<Order> orderQueueSeller = orderQueueSingletonSeller2.getSellerOrderQueue(sellerUserName);
+                                            orderQueueSeller.add(order);
 
-                                        // Lấy danh sách các đơn hàng từ queue của người bán cụ thể
-                                        Queue<Order> orderQueueSeller = orderQueueSingletonSeller2.getSellerOrderQueue(sellerUserName);
-                                        orderQueueSeller.add(order);
+                                            // Duyệt qua queue của các order chưa được xác nhận để cộng dồn số tiền
+                                            while (!orderQueueSeller.isEmpty()) {
+                                                Order orderUnconfirmed = orderQueueSeller.poll();
+                                                double truemoneysellergot = orderUnconfirmed.getSellerReceivedTrueMoney();
+                                                // Cộng dồn số tiền cho người bán cụ thể
+                                                orderQueueSingletonSeller2.setSellerTotalPrice(sellerUserName, truemoneysellergot);
+                                            }
 
-                                        // Duyệt qua queue của các order chưa được xác nhận để cộng dồn số tiền
-                                        while (!orderQueueSeller.isEmpty()) {
-                                            Order orderUnconfirmed = orderQueueSeller.poll();
-                                            double truemoneysellergot = orderUnconfirmed.getSellerReceivedTrueMoney();
-                                            // Cộng dồn số tiền cho người bán cụ thể
-                                            orderQueueSingletonSeller2.setSellerTotalPrice(sellerUserName, truemoneysellergot);
+                                            // Thực hiện phần cộng tiền cho người bán chỉ sau khi người mua xác nhận đơn hàng thành công - status: 3
+                                            double accountBalanceSeller = sellerInfor.getWallet();
+                                            double newWalletSeller = accountBalanceSeller + orderQueueSingletonSeller2.getSellerTotalPrice(sellerUserName);
+//                                    userdao.updateUserWallet(sellerUserName, (accountBalanceSeller + orderQueueSingletonSeller2.getSellerTotalPrice(sellerUserName)));
+                                            updateBalance(sellerUserName, newWalletSeller);
+                                            System.out.println("SellerWallet before: " + accountBalanceSeller + ", sellerInfor: " + sellerUserName);
+                                            System.out.println("SellerTotalGot: " + (orderQueueSingletonSeller2.getSellerTotalPrice(sellerUserName)) + ", sellerInfor: " + sellerUserName);
+                                            System.out.println("SellerFinal: " + (newWalletSeller) + ", sellerInfor: " + sellerUserName);
+
+                                            //chèn bản ghi vào lịch sử giao dịch khi người bán đã được cộng tiền
+                                            tsDao.insertNewTransactionAfterOrderSuccess(sellerInfor, order.getId(), sellerTrueMoney);
+
+                                            // Đóng scheduler sau khi công việc được thực hiện
+                                            schedulerForConfirmStatus.shutdown();
+                                            //Xoá đơn hàng khỏi danh sách chờ xác nhận nếu đã xong
+                                            orderListPendingSingleton.removeOrderFromPendingList(usernameBuyer, order);
+                                            System.out.println("cong viec da duoc thuc hien (1 minute later): status 5");
+                                        }else{
+                                            System.out.println("Cong viec da hoan thanh truoc do va khong can cap nhat lai trang thai 5");
                                         }
 
-                                        // Thực hiện phần cộng tiền cho người bán chỉ sau khi người mua xác nhận đơn hàng thành công - status: 3
-                                        double accountBalanceSeller = sellerInfor.getWallet();
-                                        double newWalletSeller = accountBalanceSeller + orderQueueSingletonSeller2.getSellerTotalPrice(sellerUserName);
-//                                    userdao.updateUserWallet(sellerUserName, (accountBalanceSeller + orderQueueSingletonSeller2.getSellerTotalPrice(sellerUserName)));
-                                        updateBalance(sellerUserName, newWalletSeller);
-                                        System.out.println("SellerWallet before: " + accountBalanceSeller + ", sellerInfor: " + sellerUserName);
-                                        System.out.println("SellerTotalGot: " + (orderQueueSingletonSeller2.getSellerTotalPrice(sellerUserName)) + ", sellerInfor: " + sellerUserName);
-                                        System.out.println("SellerFinal: " + (newWalletSeller) + ", sellerInfor: " + sellerUserName);
-
-                                        //chèn bản ghi vào lịch sử giao dịch khi người bán đã được cộng tiền
-                                        tsDao.insertNewTransactionAfterOrderSuccess(sellerInfor, order.getId(), sellerTrueMoney);
-
-                                        // Đóng scheduler sau khi công việc được thực hiện
-                                        schedulerForConfirmStatus.shutdown();
-                                        //Xoá đơn hàng khỏi danh sách chờ xác nhận nếu đã xong
-                                        orderListPendingSingleton.removeOrderFromPendingList(usernameBuyer, order);
-                                        System.out.println("cong viec da duoc thuc hien (1 minute later): status 5");
                                     } catch (Exception e) {
                                         System.out.println(e);
                                     }
