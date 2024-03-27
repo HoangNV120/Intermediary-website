@@ -123,6 +123,26 @@
     <servlet>
         <servlet-name>SellModalDetailController</servlet-name>
         <servlet-class>Controller.SellModalDetailController</servlet-class>
+</servlet>
+ <servlet>
+        <servlet-name>WithdrawController</servlet-name>
+        <servlet-class>Controller.WithdrawController</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>WithdrawalDetailsController</servlet-name>
+        <servlet-class>Controller.WithdrawalDetailsController</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>CreateWithdrawRequestController</servlet-name>
+        <servlet-class>Controller.CreateWithdrawRequestController</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>WithdrawManagementController</servlet-name>
+        <servlet-class>Controller.WithdrawManagementController</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>HandleWithdrawRequestController</servlet-name>
+        <servlet-class>Controller.HandleWithdrawRequestController</servlet-class>
     </servlet>
     <servlet-mapping>
         <servlet-name>Captcha</servlet-name>
@@ -263,6 +283,27 @@
     <servlet-mapping>
         <servlet-name>SellModalDetailController</servlet-name>
         <url-pattern>/sellmodaldetail</url-pattern>
+</servlet-mapping>
+ <servlet-mapping>
+        <servlet-name>WithdrawController</servlet-name>
+        <url-pattern>/withdraw</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>WithdrawalDetailsController</servlet-name>
+        <url-pattern>/withdrawdetails</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>CreateWithdrawRequestController</servlet-name>
+        <url-pattern>/createwithdraw</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>WithdrawManagementController</servlet-name>
+        <url-pattern>/withdraw-manage</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>HandleWithdrawRequestController</servlet-name>
+        <url-pattern>/handlewithdraw</url-pattern>
+ </servlet-mapping>
     </servlet-mapping>
     <session-config>
         <session-timeout>

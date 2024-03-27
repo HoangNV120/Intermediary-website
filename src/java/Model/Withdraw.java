@@ -12,11 +12,33 @@ import java.sql.Timestamp;
  */
 public class Withdraw {
 
-    private int id, status, createdBy;
+    private int id;
+    private int status;
     private double withdrawAmount;
-    private String bankAccountName, bankAccountNumber, bankName, response;
-    private boolean isCancelled;
-    private Timestamp createdAt, updatedAt;
+    private String bankAccountNumber;
+    private String bankAccountName;
+    private String bankName;
+    private String response;
+    private Timestamp createdAt;
+    private int createdBy;
+    private Timestamp updatedAt;
+    private String evident;
+
+    private User user;
+
+    public Withdraw(int id, int status, double withdrawAmount, String bankAccountNumber, String bankAccountName, String bankName, String response, Timestamp createdAt, int createdBy, Timestamp updatedAt, String evident) {
+        this.id = id;
+        this.status = status;
+        this.withdrawAmount = withdrawAmount;
+        this.bankAccountNumber = bankAccountNumber;
+        this.bankAccountName = bankAccountName;
+        this.bankName = bankName;
+        this.response = response;
+        this.createdAt = createdAt;
+        this.createdBy = createdBy;
+        this.updatedAt = updatedAt;
+        this.evident = evident;
+    }
 
     public int getId() {
         return id;
@@ -34,14 +56,6 @@ public class Withdraw {
         this.status = status;
     }
 
-    public int getCreatedBy() {
-        return createdBy;
-    }
-
-    public void setCreatedBy(int createdBy) {
-        this.createdBy = createdBy;
-    }
-
     public double getWithdrawAmount() {
         return withdrawAmount;
     }
@@ -50,20 +64,20 @@ public class Withdraw {
         this.withdrawAmount = withdrawAmount;
     }
 
-    public String getBankAccountName() {
-        return bankAccountName;
-    }
-
-    public void setBankAccountName(String bankAccountName) {
-        this.bankAccountName = bankAccountName;
-    }
-
     public String getBankAccountNumber() {
         return bankAccountNumber;
     }
 
     public void setBankAccountNumber(String bankAccountNumber) {
         this.bankAccountNumber = bankAccountNumber;
+    }
+
+    public String getBankAccountName() {
+        return bankAccountName;
+    }
+
+    public void setBankAccountName(String bankAccountName) {
+        this.bankAccountName = bankAccountName;
     }
 
     public String getBankName() {
@@ -82,14 +96,6 @@ public class Withdraw {
         this.response = response;
     }
 
-    public boolean isIsCancelled() {
-        return isCancelled;
-    }
-
-    public void setIsCancelled(boolean isCancelled) {
-        this.isCancelled = isCancelled;
-    }
-
     public Timestamp getCreatedAt() {
         return createdAt;
     }
@@ -98,12 +104,41 @@ public class Withdraw {
         this.createdAt = createdAt;
     }
 
+    public int getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(int createdBy) {
+        this.createdBy = createdBy;
+    }
+
     public Timestamp getUpdatedAt() {
         return updatedAt;
     }
 
     public void setUpdatedAt(Timestamp updatedAt) {
         this.updatedAt = updatedAt;
+    }
+
+    public String getEvident() {
+        return evident;
+    }
+
+    public void setEvident(String evident) {
+        this.evident = evident;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
+
+    @Override
+    public String toString() {
+        return "Withdraw{" + "id=" + id + ", status=" + status + ", withdrawAmount=" + withdrawAmount + ", bankAccountNumber=" + bankAccountNumber + ", bankAccountName=" + bankAccountName + ", bankName=" + bankName + ", response=" + response + ", createdAt=" + createdAt + ", createdBy=" + createdBy + ", updatedAt=" + updatedAt + ", evident=" + evident + ", user=" + (user == null ? "null" : user.toString()) + '}';
     }
 
 }

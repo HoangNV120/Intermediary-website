@@ -49,7 +49,7 @@ public class Authentication implements Filter {
 //                }
 //        }
         if (url.contains("TransactionManagement.jsp") || url.contains("/profile")
-                || url.contains("MyPurchaseOrder.jsp") || url.contains("sell") || url.contains("purchase") || url.contains("ordercreated")){
+                ||url.contains("MyPurchaseOrder.jsp")||url.contains("sell") || url.contains("purchase") || url.contains("ordercreated") || url.contains("Withdraw.jsp")) {
             if (user != null) {
                 filterchain.doFilter(servletRequest, servletResponse);
             } else {

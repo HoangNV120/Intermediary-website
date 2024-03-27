@@ -29,6 +29,10 @@ public class User {
     public User() {
     }
 
+    public User(String fullName) {
+        this.fullName = fullName;
+    }
+    
     public User(int userId, String gmail, String fullName, double wallet) {
         this.userId = userId;
         this.gmail = gmail;
