@@ -580,13 +580,36 @@ public class OrderDAO extends MyDAO {
         }
         return null;
     }
-
+    public int getProductIdbyOrderId(int orderId){
+        xSql = "SELECT product.id FROM Product JOIN `Correspond` correspond ON product.id = correspond.pid\n"
+                + "JOIN `Order` ON correspond.oId = `order`.id WHERE order.id = ?";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setInt(1, orderId);
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                return rs.getInt(1);
+            }
+        } catch (SQLException e) {
+            System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close(); System.out.println("Closing connection successfully");
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
+        }
+        return -1;
+    }
     public static void main(String[] args) {
         OrderDAO dao = new OrderDAO();
 //        ArrayList<Order> orderList = dao.getSellOrder("user1", "1", 1);
         UserDAO userdao = new UserDAO();
-        User user = userdao.getUserbyId(2);
-        ProductDAO pddao = new ProductDAO();
+        System.out.println(dao.getProductIdbyOrderId(3));
+//        User user = userdao.getUserbyId(2);
+//        ProductDAO pddao = new ProductDAO();
 //        Product pd = pddao.getProductInformation(10);
 //        Order newestOrder = dao.getLastestBuyOrder(pd);
 ////        ArrayList<Order> orderList = dao.getAllOrder();
@@ -599,9 +622,9 @@ public class OrderDAO extends MyDAO {
 //        }
 //        System.out.println(orderList.size());
 //        Order o = dao.getBuyOrder("1");
-        for (Order order : orderList) {
-            System.out.println(order);
-        }
+//        for (Order order : orderList) {
+//            System.out.println(order);
+//        }
 //        ProductDAO productdao = new ProductDAO();
 ////        ArrayList<Product> pdList = dao.getAllProduct("1", 100);
 //        Product product = productdao.getProductInformation(38);

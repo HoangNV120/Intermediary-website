@@ -144,6 +144,30 @@
         <servlet-name>HandleWithdrawRequestController</servlet-name>
         <servlet-class>Controller.HandleWithdrawRequestController</servlet-class>
     </servlet>
+    <servlet>
+        <servlet-name>ReportsManagementController</servlet-name>
+        <servlet-class>Controller.ReportsManagementController</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>ReportDetailsController</servlet-name>
+        <servlet-class>Controller.ReportDetailsController</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>HandleReportController</servlet-name>
+        <servlet-class>Controller.HandleReportController</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>UserDetailsController</servlet-name>
+        <servlet-class>Controller.UserDetailsController</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>OrderDetailsController</servlet-name>
+        <servlet-class>Controller.OrderDetailsController</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>UpdateWithdrawalController</servlet-name>
+        <servlet-class>Controller.UpdateWithdrawalController</servlet-class>
+    </servlet>
     <servlet-mapping>
         <servlet-name>Captcha</servlet-name>
         <url-pattern>/captcha</url-pattern>
@@ -303,6 +327,30 @@
     <servlet-mapping>
         <servlet-name>HandleWithdrawRequestController</servlet-name>
         <url-pattern>/handlewithdraw</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>ReportsManagementController</servlet-name>
+        <url-pattern>/reports-manage</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>ReportDetailsController</servlet-name>
+        <url-pattern>/reportdetails</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>HandleReportController</servlet-name>
+        <url-pattern>/handlereport</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>UserDetailsController</servlet-name>
+        <url-pattern>/userdetails</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>OrderDetailsController</servlet-name>
+        <url-pattern>/orderdetails</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>UpdateWithdrawalController</servlet-name>
+        <url-pattern>/updatewithdrawal</url-pattern>
     </servlet-mapping>
     <session-config>
         <session-timeout>

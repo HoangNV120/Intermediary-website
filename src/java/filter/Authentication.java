@@ -60,7 +60,7 @@ public class Authentication implements Filter {
                 return;
             } else {
                 // Nếu là user, kiểm tra truy cập vào các trang đặc biệt
-                if (url.contains("/withdraw-manage")) {
+                if (url.contains("/withdraw-manage")||url.contains("/reports-manage")) {
                     response.sendRedirect(request.getContextPath() + "/401");
                     return;
                 }
@@ -68,7 +68,7 @@ public class Authentication implements Filter {
         } else {
             // Nếu người dùng chưa đăng nhập
             // Kiểm tra nếu truy cập vào các trang đặc biệt
-            if (url.contains("/withdraw-manage") || url.contains("/TransactionManagement.jsp")
+            if (url.contains("/withdraw-manage")||url.contains("/reports-manage") || url.contains("/TransactionManagement.jsp")
                     || url.contains("/profile") || url.contains("/MyPurchaseOrder.jsp")
                     || url.contains("/sell") || url.contains("/purchase") || url.contains("/ordercreated")
                     || url.contains("/withdraw")) {

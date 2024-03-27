@@ -126,6 +126,9 @@
                         <li class="nav-item">
                             <a class="nav-link" aria-current="page" href="withdraw-manage">Quản lý rút tiền</a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link" aria-current="page" href="reports-manage">Quản lý khiếu nại</a>
+                        </li>
                     </ul>
 
                 </div>
