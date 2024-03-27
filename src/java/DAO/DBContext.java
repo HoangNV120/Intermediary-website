@@ -16,20 +16,37 @@ import java.util.logging.Logger;
  */
 public class DBContext {
 
-    
-    public Connection connection;
+    public static Connection connection;
 
-        public DBContext(){
+    public static Connection getConnection() {
+
+        if (connection == null) {
+            try {
+                DriverManager.registerDriver(new com.mysql.jdbc.Driver());
+                String url = "jdbc:mysql://localhost:3306/project_swp391";
+                String username = "root";
+                String password = "123456";
+                connection = DriverManager.getConnection(url, username, password);
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+
+        }
+        return connection;
+    }
+
+    public DBContext() {
+
         try {
             // TODO code application logic here
             Class.forName("com.mysql.cj.jdbc.Driver");
-            connection =  DriverManager.getConnection("jdbc:mysql://localhost:3306/project_swp391","root","123456");
-            
+            connection = DriverManager.getConnection("jdbc:mysql://localhost:3306/project_swp391", "root", "123456");
+
         } catch (ClassNotFoundException ex) {
             Logger.getLogger(DBContext.class.getName()).log(Level.SEVERE, null, ex);
         } catch (SQLException ex) {
             Logger.getLogger(DBContext.class.getName()).log(Level.SEVERE, null, ex);
         }
-    
+
     }
 }
