@@ -27,6 +27,15 @@ public class TransactionDAO extends MyDAO {
             }
         } catch (SQLException e) {
             System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                    System.out.println("Closing connection successfully");
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
         return list;
     }
@@ -43,6 +52,15 @@ public class TransactionDAO extends MyDAO {
             ps.executeUpdate();
         } catch (SQLException e) {
             System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                    System.out.println("Closing connection successfully");
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
     }
 
@@ -67,6 +85,15 @@ public class TransactionDAO extends MyDAO {
             }
         } catch (SQLException e) {
             System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                    System.out.println("Closing connection successfully");
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
         return list;
     }
@@ -92,6 +119,15 @@ public class TransactionDAO extends MyDAO {
                 }
             } catch (SQLException e) {
                 System.out.println(e);
+            } finally {
+                try {
+                    if (ps != null) {
+                        ps.close();
+                        System.out.println("Closing connection successfully");
+                    }
+                } catch (SQLException e) {
+                    System.out.println("Error closing resources: " + e);
+                }
             }
         }
 
@@ -113,6 +149,15 @@ public class TransactionDAO extends MyDAO {
                 }
             } catch (SQLException e) {
                 System.out.println(e);
+            } finally {
+                try {
+                    if (ps != null) {
+                        ps.close();
+                        System.out.println("Closing connection successfully");
+                    }
+                } catch (SQLException e) {
+                    System.out.println("Error closing resources: " + e);
+                }
             }
         }
         return list;
@@ -138,6 +183,15 @@ public class TransactionDAO extends MyDAO {
                 }
             } catch (SQLException e) {
                 System.out.println(e);
+            } finally {
+                try {
+                    if (ps != null) {
+                        ps.close();
+                        System.out.println("Closing connection successfully");
+                    }
+                } catch (SQLException e) {
+                    System.out.println("Error closing resources: " + e);
+                }
             }
         }
 
@@ -159,6 +213,15 @@ public class TransactionDAO extends MyDAO {
                 }
             } catch (SQLException e) {
                 System.out.println(e);
+            } finally {
+                try {
+                    if (ps != null) {
+                        ps.close();
+                        System.out.println("Closing connection successfully");
+                    }
+                } catch (SQLException e) {
+                    System.out.println("Error closing resources: " + e);
+                }
             }
         }
         return list;
@@ -185,6 +248,15 @@ public class TransactionDAO extends MyDAO {
                 }
             } catch (SQLException e) {
                 System.out.println(e);
+            } finally {
+                try {
+                    if (ps != null) {
+                        ps.close();
+                        System.out.println("Closing connection successfully");
+                    }
+                } catch (SQLException e) {
+                    System.out.println("Error closing resources: " + e);
+                }
             }
         }
 
@@ -208,6 +280,15 @@ public class TransactionDAO extends MyDAO {
                 }
             } catch (SQLException e) {
                 System.out.println(e);
+            } finally {
+                try {
+                    if (ps != null) {
+                        ps.close();
+                        System.out.println("Closing connection successfully");
+                    }
+                } catch (SQLException e) {
+                    System.out.println("Error closing resources: " + e);
+                }
             }
         }
         return list;
@@ -233,6 +314,15 @@ public class TransactionDAO extends MyDAO {
                 }
             } catch (SQLException e) {
                 System.out.println(e);
+            } finally {
+                try {
+                    if (ps != null) {
+                        ps.close();
+                        System.out.println("Closing connection successfully");
+                    }
+                } catch (SQLException e) {
+                    System.out.println("Error closing resources: " + e);
+                }
             }
         }
 
@@ -254,6 +344,15 @@ public class TransactionDAO extends MyDAO {
                 }
             } catch (SQLException e) {
                 System.out.println(e);
+            } finally {
+                try {
+                    if (ps != null) {
+                        ps.close();
+                        System.out.println("Closing connection successfully");
+                    }
+                } catch (SQLException e) {
+                    System.out.println("Error closing resources: " + e);
+                }
             }
         }
         return list;
@@ -273,6 +372,15 @@ public class TransactionDAO extends MyDAO {
             ps.close();
         } catch (SQLException e) {
             System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                    System.out.println("Closing connection successfully");
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
     }
 
@@ -307,6 +415,15 @@ public class TransactionDAO extends MyDAO {
             ps.close();
         } catch (SQLException e) {
             System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                    System.out.println("Closing connection successfully");
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
     }
 
@@ -324,7 +441,16 @@ public class TransactionDAO extends MyDAO {
             ps.executeUpdate();
             ps.close();
         } catch (SQLException e) {
-            System.out.println("lỗi khi chèn bản ghi mới vào transaction: "+e);
+            System.out.println("lỗi khi chèn bản ghi mới vào transaction: " + e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                    System.out.println("Closing connection successfully");
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
         }
     }
 
