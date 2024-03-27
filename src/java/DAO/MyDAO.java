@@ -23,19 +23,24 @@ public class MyDAO extends DBContext {
   public String xSql = null; // dùng để lưu trữ các câu truy vấn sql
   
   public MyDAO() {
-     con = connection;
+     try {
+            con = getConnection();
+        } catch (Exception ex) {
+            System.out.println("Error while getting connection: " + ex.getMessage());
+            ex.printStackTrace();
+        }
   }
   
-  // kết nối đến csdl sẽ được đóng để giải phóng tài nguyên và ngăn chặn rò rỉ tài nguyên
-  @Override
-  public void finalize() {
-     try {
-        if(con != null) con.close();
-     }
-     catch(Exception e) {
-        e.printStackTrace();
-     }
-  }
+//  // kết nối đến csdl sẽ được đóng để giải phóng tài nguyên và ngăn chặn rò rỉ tài nguyên
+////  @Override
+////  public void finalize() {
+////     try {
+////        if(con != null) con.close();
+////     }
+////     catch(Exception e) {
+////        e.printStackTrace();
+////     }
+//  }
         
 }
 

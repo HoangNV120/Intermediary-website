@@ -51,9 +51,8 @@ public class ReportDAO extends MyDAO {
         xSql += " limit ? offset ?";
         try {
             ps = con.prepareStatement(xSql);
-            ps.setInt(1, id);
-            ps.setInt(2, length);
-            ps.setInt(3, start);
+            ps.setInt(1, length);
+            ps.setInt(2, start);
             rs = ps.executeQuery();
             while (rs.next()) {
                 list.add(new Report(rs.getInt(1), rs.getTimestamp(2), rs.getTimestamp(3), rs.getInt(4), rs.getInt(5), rs.getInt(6), rs.getInt(7), rs.getInt(8), rs.getString(9)));
