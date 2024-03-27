@@ -132,6 +132,10 @@
         <servlet-name>UpdateWithdrawalController</servlet-name>
         <servlet-class>Controller.UpdateWithdrawalController</servlet-class>
     </servlet>
+    <servlet>
+        <servlet-name>ReportsManagementController</servlet-name>
+        <servlet-class>Controller.ReportsManagementController</servlet-class>
+    </servlet>
     <servlet-mapping>
         <servlet-name>Captcha</servlet-name>
         <url-pattern>/captcha</url-pattern>
@@ -279,6 +283,10 @@
     <servlet-mapping>
         <servlet-name>UpdateWithdrawalController</servlet-name>
         <url-pattern>/updatewithdrawal</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>ReportsManagementController</servlet-name>
+        <url-pattern>/reports-management</url-pattern>
     </servlet-mapping>
     <session-config>
         <session-timeout>
