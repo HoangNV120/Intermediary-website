@@ -36,6 +36,7 @@ public class Product {
     private int status;
     private int orderCreatedBy; //corresponding to userId of user table
     private String orderId;
+    private String buyerName;
     
     public Product() {
     }
@@ -53,6 +54,24 @@ public class Product {
         this.type = type;
         this.createdBy = createdBy;
         this.orderCreatedBy = orderCreatedBy;
+        this.orderId = orderId;
+        this.feePayer = feePayer;
+        this.createdBy = createdBy;
+        this.status = status;
+    }
+    
+   public Product(String id, String name, String description, int status, String buyerName, String hiddenField, String contact, String shareLink, int isPrivate, double price, boolean feePayer, String type, int createdBy, String orderId) {
+        this.id = id;
+        this.name = name;
+        this.description = description;
+        this.isPrivate = isPrivate;
+        this.hiddenField = hiddenField;
+        this.price = price;
+        this.contact = contact;
+        this.shareLink = shareLink;
+        this.type = type;
+        this.createdBy = createdBy;
+        this.buyerName = buyerName;
         this.orderId = orderId;
         this.feePayer = feePayer;
         this.createdBy = createdBy;
@@ -100,6 +119,14 @@ public Product(String id, String name, String description, boolean feePayer, int
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
         this.deletedAt = deletedAt;
+    }
+
+    public String getBuyerName() {
+        return buyerName;
+    }
+
+    public void setBuyerName(String buyerName) {
+        this.buyerName = buyerName;
     }
     
     
