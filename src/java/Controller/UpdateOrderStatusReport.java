@@ -146,9 +146,6 @@ public class UpdateOrderStatusReport extends HttpServlet {
         } else if (orderSttReport.equals("5")) {//Bên bán xác nhận đơn hàng đúng - yêu cầu bên mua kiểm tra lại
             int newStatus = 5;
 
-            //Người bán xác nhận thông tin đơn hàng sai => Hoàn tiền cho người mua
-            String buyerName = pddao.getUserByProductId(productId);
-
             orderDao.updateOrderStatusByID(order.getId(), newStatus);
         } else if (orderSttReport.equals("3")) {
             int newStatus = 3;
