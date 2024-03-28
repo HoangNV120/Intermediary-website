@@ -72,9 +72,16 @@ public class TransactionManagementController extends HttpServlet {
 
         String currentPage = request.getParameter("currentPage");
         int recordsPerPage = 10;
-
+        ArrayList<Transaction> transactionList1;
+        
         //Hiển thị tất cả bản ghi của người đăng nhập hiện tại
-        ArrayList<Transaction> transactionList1 = paymentDao.getUserTransactionHistoryById(accountAttribute.getUserId(), currentPage, recordsPerPage);
+        //Nếu là admin thì hiển thị tất cả giao dịch của user lẫn admin
+        if(accountAttribute.getRole() == 1){
+            transactionList1 = paymentDao.getAllUserTransactionWithPagination(currentPage, recordsPerPage);
+        }else{//Nếu là user thì hiển thị giao dịch của chính user đó
+            transactionList1 = paymentDao.getUserTransactionHistoryById(accountAttribute.getUserId(), currentPage, recordsPerPage);
+        }
+        
         StringBuilder htmlBuilder = new StringBuilder();
 
         for (Transaction o : transactionList1) {

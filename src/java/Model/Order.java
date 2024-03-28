@@ -33,6 +33,7 @@ public class Order{
     private String hiddenField;
     private int productCreatedBy;
     private String sellerName;
+    private String shareLink;
 
     public Order() {
     }
@@ -75,8 +76,8 @@ public class Order{
         this.productCreatedBy = productCreatedBy;
     }
 
-    //15 param
-    public Order(String id, String productname, String hiddenField, double sellerReceivedTrueMoney,int status, int productCreatedBy, String productcontact, int isPrivate, double productprice,boolean feePayer, double transactionfee, double totalPrice,  String type,  Timestamp createdAt, Timestamp updatedAt) {
+    //16 param
+    public Order(String id, String productname, String hiddenField, double sellerReceivedTrueMoney,int status, int productCreatedBy, String productcontact, int isPrivate, double productprice,boolean feePayer, double transactionfee, double totalPrice,  String type, String shareLink, Timestamp createdAt, Timestamp updatedAt) {
         this.id = id;
         this.hiddenField = hiddenField;
         this.productCreatedBy = productCreatedBy;
@@ -92,10 +93,11 @@ public class Order{
         this.transactionfee = transactionfee;
         this.sellerReceivedTrueMoney = sellerReceivedTrueMoney;
         this.type = type;
+        this.shareLink = shareLink;
     }
     
-    //15 param - change int productCreatedBy to sellerName
-    public Order(String id, String productname, String hiddenField, double sellerReceivedTrueMoney,int status, String sellerName, String productcontact, int isPrivate, double productprice,boolean feePayer, double transactionfee, double totalPrice,  String type,  Timestamp createdAt, Timestamp updatedAt) {
+    //16 param - change int productCreatedBy to sellerName
+    public Order(String id, String productname, String hiddenField, double sellerReceivedTrueMoney,int status, String sellerName, String productcontact, int isPrivate, double productprice,boolean feePayer, double transactionfee, double totalPrice,  String type, String shareLink, Timestamp createdAt, Timestamp updatedAt) {
         this.id = id;
         this.hiddenField = hiddenField;
         this.sellerName = sellerName;
@@ -111,6 +113,7 @@ public class Order{
         this.transactionfee = transactionfee;
         this.sellerReceivedTrueMoney = sellerReceivedTrueMoney;
         this.type = type;
+        this.shareLink = shareLink;
     }
     
     public String getId() {
@@ -258,6 +261,14 @@ public class Order{
         this.sellerName = sellerName;
     }
 
+    public String getShareLink() {
+        return shareLink;
+    }
+
+    public void setShareLink(String shareLink) {
+        this.shareLink = shareLink;
+    }
+    
     @Override
     public String toString() {
         return "Order{" + "id=" + id + ", createdBy=" + createdBy + ", totalPrice=" + totalPrice + ", sellerReceivedTrueMoney=" + sellerReceivedTrueMoney + ", status=" + status + ", customerId=" + customerId + ", createdAt=" + createdAt + ", updatedAt=" + updatedAt + ", productname=" + productname + ", productcontact=" + productcontact + ", isPrivate=" + isPrivate + ", productprice=" + productprice + ", feePayer=" + feePayer + ", transactionfee=" + transactionfee + ", type=" + type + ", hiddenField=" + hiddenField + ", productCreatedBy=" + productCreatedBy + '}';

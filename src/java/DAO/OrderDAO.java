@@ -133,7 +133,8 @@ public class OrderDAO extends MyDAO {
                 + "            WHEN product.feePayer = 0 THEN product.price\n"
                 + "           ELSE product.price + (product.price * 0.05) \n"
                 + "         END AS totalPrice,\n"
-                + "           product.type,\n"
+                + "           product.type,\n" 
+                + "        product.shareLink,\n"
                 + "            o.createdAt,\n"
                 + "        o.updatedAt\n"
                 + "       FROM \n"
@@ -189,7 +190,7 @@ public class OrderDAO extends MyDAO {
             ps.setInt(3, start);
             rs = ps.executeQuery();
             while (rs.next()) {
-                list.add(new Order(rs.getString(1), rs.getString(2), rs.getString(3), rs.getDouble(4), rs.getInt(5), rs.getInt(6), rs.getString(7), rs.getInt(8), rs.getDouble(9), rs.getBoolean(10), rs.getDouble(11), rs.getDouble(12), rs.getString(13), rs.getTimestamp(14), rs.getTimestamp(15)));
+                list.add(new Order(rs.getString(1), rs.getString(2), rs.getString(3), rs.getDouble(4), rs.getInt(5), rs.getInt(6), rs.getString(7), rs.getInt(8), rs.getDouble(9), rs.getBoolean(10), rs.getDouble(11), rs.getDouble(12), rs.getString(13), rs.getString(14), rs.getTimestamp(15), rs.getTimestamp(16)));
             }
             ps.close();
             System.out.println("Closing connection successfully");
@@ -226,6 +227,7 @@ public class OrderDAO extends MyDAO {
                 + "           ELSE product.price + (product.price * 0.05) \n"
                 + "         END AS totalPrice,\n"
                 + "           product.type,\n"
+                + "           product.shareLink,\n"
                 + "            o.createdAt,\n"
                 + "        o.updatedAt\n"
                 + "       FROM \n"
@@ -279,7 +281,7 @@ public class OrderDAO extends MyDAO {
             ps.setString(2, productIdGlobal);
             rs = ps.executeQuery();
             while (rs.next()) {
-                return new Order(rs.getString(1), rs.getString(2), rs.getString(3), rs.getDouble(4), rs.getInt(5), rs.getInt(6), rs.getString(7), rs.getInt(8), rs.getDouble(9), rs.getBoolean(10), rs.getDouble(11), rs.getDouble(12), rs.getString(13), rs.getTimestamp(14), rs.getTimestamp(15));
+                return new Order(rs.getString(1), rs.getString(2), rs.getString(3), rs.getDouble(4), rs.getInt(5), rs.getInt(6), rs.getString(7), rs.getInt(8), rs.getDouble(9), rs.getBoolean(10), rs.getDouble(11), rs.getDouble(12), rs.getString(13), rs.getString(14), rs.getTimestamp(15), rs.getTimestamp(16));
             }
             ps.close();
             System.out.println("Closing connection successfully");
@@ -316,6 +318,7 @@ public class OrderDAO extends MyDAO {
                 + "                          ELSE product.price + (product.price * 0.05) \n"
                 + "                         END AS totalPrice,\n"
                 + "                      product.type,\n"
+                + "        product.shareLink,\n"
                 + "                         o.createdAt,\n"
                 + "                    o.updatedAt\n"
                 + "                  FROM \n"
@@ -368,7 +371,7 @@ public class OrderDAO extends MyDAO {
             ps.setString(1, productId);
             rs = ps.executeQuery();
             while (rs.next()) {
-                return new Order(rs.getString(1), rs.getString(2), rs.getString(3), rs.getDouble(4), rs.getInt(5), rs.getInt(6), rs.getString(7), rs.getInt(8), rs.getDouble(9), rs.getBoolean(10), rs.getDouble(11), rs.getDouble(12), rs.getString(13), rs.getTimestamp(14), rs.getTimestamp(15));
+                return new Order(rs.getString(1), rs.getString(2), rs.getString(3), rs.getDouble(4), rs.getInt(5), rs.getInt(6), rs.getString(7), rs.getInt(8), rs.getDouble(9), rs.getBoolean(10), rs.getDouble(11), rs.getDouble(12), rs.getString(13), rs.getString(14), rs.getTimestamp(15), rs.getTimestamp(16));
             }
             ps.close();
             System.out.println("Closing connection successfully");
@@ -591,6 +594,7 @@ public class OrderDAO extends MyDAO {
                 + "           ELSE product.price + (product.price * 0.05) \n"
                 + "         END AS totalPrice,\n"
                 + "           product.type,\n"
+                + "        product.shareLink,\n"
                 + "            o.createdAt,\n"
                 + "        o.updatedAt\n"
                 + "       FROM \n"
@@ -611,7 +615,7 @@ public class OrderDAO extends MyDAO {
             ps.setString(1, user.getUserName());
             rs = ps.executeQuery();
             while (rs.next()) {
-                list.add(new Order(rs.getString(1), rs.getString(2), rs.getString(3), rs.getDouble(4), rs.getInt(5), rs.getInt(6), rs.getString(7), rs.getInt(8), rs.getDouble(9), rs.getBoolean(10), rs.getDouble(11), rs.getDouble(12), rs.getString(13), rs.getTimestamp(14), rs.getTimestamp(15)));
+                list.add(new Order(rs.getString(1), rs.getString(2), rs.getString(3), rs.getDouble(4), rs.getInt(5), rs.getInt(6), rs.getString(7), rs.getInt(8), rs.getDouble(9), rs.getBoolean(10), rs.getDouble(11), rs.getDouble(12), rs.getString(13), rs.getString(14), rs.getTimestamp(15), rs.getTimestamp(16)));
             }
         } catch (SQLException e) {
             System.out.println(e);
@@ -695,7 +699,7 @@ public class OrderDAO extends MyDAO {
                 + "    product.createdBy, product.contact, product.isPrivate, product.price,\n"
                 + "                 product.feePayer, product.price * 0.05 AS transactionFee, \n"
                 + "                        ? AS totalPrice,\n"
-                + "                             product.type, `order`.createdAt, `order`.updatedAt\n"
+                + "                             product.type, product.shareLink, `order`.createdAt, `order`.updatedAt\n"
                 + "                         FROM Product \n"
                 + "                            JOIN `Correspond` correspond ON product.id = correspond.pid\n"
                 + "JOIN `Order` ON correspond.oId = `order`.id \n"
@@ -707,7 +711,7 @@ public class OrderDAO extends MyDAO {
             ps.setString(2, product.getId());  // Use the correct method to set the product ID
             rs = ps.executeQuery();
             while (rs.next()) {
-                return new Order(rs.getString(1), rs.getString(2), rs.getString(3), rs.getDouble(4), rs.getInt(5), rs.getInt(6), rs.getString(7), rs.getInt(8), rs.getDouble(9), rs.getBoolean(10), rs.getDouble(11), rs.getDouble(12), rs.getString(13), rs.getTimestamp(14), rs.getTimestamp(15));
+                return new Order(rs.getString(1), rs.getString(2), rs.getString(3), rs.getDouble(4), rs.getInt(5), rs.getInt(6), rs.getString(7), rs.getInt(8), rs.getDouble(9), rs.getBoolean(10), rs.getDouble(11), rs.getDouble(12), rs.getString(13), rs.getString(14), rs.getTimestamp(15), rs.getTimestamp(16));
             }
         } catch (SQLException e) {
             System.out.println("Lỗi ở phương thức getRecentlyBuyOrder: " + e);
@@ -723,7 +727,8 @@ public class OrderDAO extends MyDAO {
         }
         return null;
     }
-    public int getProductIdbyOrderId(int orderId){
+
+    public int getProductIdbyOrderId(int orderId) {
         xSql = "SELECT product.id FROM Product JOIN `Correspond` correspond ON product.id = correspond.pid\n"
                 + "JOIN `Order` ON correspond.oId = `order`.id WHERE order.id = ?";
         try {
@@ -738,7 +743,8 @@ public class OrderDAO extends MyDAO {
         } finally {
             try {
                 if (ps != null) {
-                    ps.close(); System.out.println("Closing connection successfully");
+                    ps.close();
+                    System.out.println("Closing connection successfully");
                 }
             } catch (SQLException e) {
                 System.out.println("Error closing resources: " + e);
@@ -746,24 +752,24 @@ public class OrderDAO extends MyDAO {
         }
         return -1;
     }
-    
-    public Order getOrderDetails(String orderId){
+
+    public Order getOrderDetails(String orderId) {
         xSql = "select * from `Order` where `id` = ?;";
-        
-        try{
+
+        try {
             ps = con.prepareStatement(xSql);
             ps.setString(1, orderId);
-            rs= ps.executeQuery();
-            while(rs.next()){
+            rs = ps.executeQuery();
+            while (rs.next()) {
                 return new Order(rs.getString(1), rs.getInt(2), rs.getDouble(3), rs.getDouble(4),
                         rs.getInt(5), rs.getInt(6), rs.getTimestamp(7), rs.getTimestamp(8));
             }
-        }catch(Exception e){
+        } catch (Exception e) {
             System.out.println(e);
         }
         return null;
     }
-    
+
     public static void main(String[] args) {
         OrderDAO dao = new OrderDAO();
 //        ArrayList<Order> orderList = dao.getSellOrder("user1", "1", 1);

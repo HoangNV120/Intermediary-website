@@ -85,7 +85,7 @@ public class PurchasedModalDetailController extends HttpServlet {
         UserDAO userdao = new UserDAO();
 
         User u = userdao.getUserbyId(order.getProductCreatedBy());
-        Order newOrder = new Order(order.getId(), order.getProductname(), order.getHiddenField(), order.getSellerReceivedTrueMoney(), order.getStatus(), u.getUserName(), order.getProductcontact(), order.getIsPrivate(), order.getProductprice(), order.isFeePayer(), order.getTransactionfee(), order.getTotalPrice(), order.getType(), order.getCreatedAt(), order.getUpdatedAt());
+        Order newOrder = new Order(order.getId(), order.getProductname(), order.getHiddenField(), order.getSellerReceivedTrueMoney(), order.getStatus(), u.getUserName(), order.getProductcontact(), order.getIsPrivate(), order.getProductprice(), order.isFeePayer(), order.getTransactionfee(), order.getTotalPrice(), order.getType(), order.getShareLink(), order.getCreatedAt(), order.getUpdatedAt());
         System.out.println("New order: "+newOrder);
 //        Gson gson = new Gson();
 //        JsonObject jsonObject = new JsonObject();

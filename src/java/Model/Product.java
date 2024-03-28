@@ -221,6 +221,9 @@ public Product(String id, String name, String description, boolean feePayer, int
     }
 
     public void setPrice(double price) {
+        if(price <= 0){
+            this.price = 0;
+        }
         this.price = price;
     }
 
