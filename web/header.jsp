@@ -61,25 +61,12 @@
             let amountStr = document.getElementById('account-balance').innerHTML;
             console.log('your account balance: ' + amountStr);
 
-            //tách phần thập phân, chỉ lấy phần nguyên
-            let integerPart = amountStr.split('.')[0];
+            // Format số dư thành chuỗi có dấu phẩy ngăn cách hàng nghìn
+            let formattedAmount = parseFloat(amountStr).toLocaleString('en');
 
-            // Đảo ngược chuỗi
-            let reversedStr = integerPart.split('').reverse().join('');
-
-            // Thêm dấu phẩy vào phía sau 1 số nếu số index của số đó là bội số của 3
-            let formattedStr = '';
-            for (let i = 0; i < reversedStr.length; i++) {
-                if (i > 0 && i % 3 === 0) {
-                    formattedStr += ',';
-                }
-                formattedStr += reversedStr[i];
-            }
-
-            // Reverse the string back and add the decimal part
-            let finalStr = formattedStr.split('').reverse().join('') + '.' + amountStr.split('.')[1];
-            document.getElementById("account-balance").innerHTML = finalStr;
-            console.log("Chuôi số sau khi được format theo VNĐ: " + finalStr);
+            // Gán lại chuỗi đã định dạng vào phần tử HTML
+            document.getElementById("account-balance").innerHTML = formattedAmount;
+            console.log("Chuỗi số sau khi được format theo VNĐ: " + formattedAmount);
         });
 
     </script>
