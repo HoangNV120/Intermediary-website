@@ -169,6 +169,7 @@
                 </div>
             </div>
         </div>
+        
         <!--Modal thông tin chi tiết sản phẩm trong đơn bán-->
         <div id="openProductDetail" class="modal" tabindex="-1">
             <div class="modal-dialog modal-dialog-scrollable modal-lg">
@@ -381,13 +382,13 @@
                         detailHtml += '<input type="text" class="form-control" disabled value="' + response.updatedAt + '">';
                         detailHtml += '</div>';
                         detailHtml += '</div>';
-                       
+
                         detailHtml += '</div>'; // Kết thúc card-body
                         detailHtml += '</div>'; // Kết thúc card
                         detailHtml += '</div>'; // Kết thúc card-group
                         detailHtml += '</div>'; // Kết thúc col-md-12
                         detailHtml += '</div>'; // Kết thúc row
-                        
+
                         // Ẩn tất cả các nút trước khi hiển thị nút tương ứng với trạng thái
                         $('#oneBtn, #twoBtn, #threeBtn').hide();
 
@@ -450,7 +451,7 @@
                         detailHtml += '<label><b>Giá tiền</b></label>';
                         detailHtml += '</div>';
                         detailHtml += '<div class="col-md-9">';
-                        detailHtml += '<input disabled value="' + product.price + '" id="lprice' + product.id + '" type="text" class="form-control" value="">';
+                        detailHtml += '<input disabled value="' + formatNumber(product.price) + ' VNĐ" id="lprice' + product.id + '" type="text" class="form-control" value="">';
                         detailHtml += '</div>';
                         detailHtml += '</div>';
 
@@ -578,7 +579,7 @@
                 });
             });
             var actionStatus = "";
-            
+
             $('#detailModal').on('shown.bs.modal', function () {
                 $('.btn-user-detail').on('click', function () {
                     var id = $(this).data('id'); // Lấy ID từ thuộc tính data-id của nút được nhấp
@@ -624,7 +625,7 @@
                             detailHtml += '<label><b>Số dư: </b></label>';
                             detailHtml += '</div>';
                             detailHtml += '<div class="col-md-9">';
-                            detailHtml += '<input type="text" class="form-control" disabled value="' + response.wallet + '">';
+                            detailHtml += '<input type="text" class="form-control" disabled value="' + formatNumber(response.wallet) + ' VNĐ">';
                             detailHtml += '</div>';
                             detailHtml += '</div>';
 
@@ -700,6 +701,9 @@
                     }
                 });
             });
+            function formatNumber(num) {
+                return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+            }
 
         </script>       
     </body>
