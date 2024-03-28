@@ -93,9 +93,27 @@ public class OrderDAO extends MyDAO {
     }
 
     public int getTotalRecordsByUser(User buyer) {
-        ArrayList<Order> orderList = getBuyOrder(buyer);
-        int totalRecord = orderList.size();
-        return totalRecord;
+        try {
+            xSql = "SELECT COUNT(*) AS total FROM \n"
+                + "          `Order` o\n"
+                + "      JOIN \n"
+                + "          `Correspond` c ON o.id = c.oId\n"
+                + "      JOIN \n"
+                + "       `Product` product ON c.pId = product.id\n"
+                + "       JOIN \n"
+                + "          `User` u ON o.createdBy = u.id\n"
+                + "       WHERE  u.username = ?";
+            ps = con.prepareStatement(xSql);
+            ps.setString(1,buyer.getUserName());
+            rs = ps.executeQuery();
+            rs.next();
+            int total = rs.getInt("total");
+            return total;
+
+        } catch (SQLException e) {
+            System.out.println("Error: " + e);
+        }
+        return 0;
     }
 
     public ArrayList<Order> getOrderByUserLimitOffset(User user, int start, int length, String columnName, String direction) {

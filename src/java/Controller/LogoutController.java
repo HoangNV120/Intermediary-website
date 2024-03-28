@@ -58,10 +58,7 @@ public class LogoutController extends HttpServlet {
             throws ServletException, IOException {
 //        processRequest(request, response);
         HttpSession session = request.getSession();
-        session.removeAttribute("accountSession");
-        session.removeAttribute("account");
-//        xoá token được lưu trữ, khi người dùng đăng xuất
-        session.removeAttribute("jwt");
+        session.invalidate();
         response.sendRedirect("homepage");
     }
 

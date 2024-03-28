@@ -326,7 +326,7 @@
                         detailHtml += '<label><b>Số tiền rút:</b></label>';
                         detailHtml += '</div>';
                         detailHtml += '<div class="col-md-9">';
-                        detailHtml += '<input type="text" class="form-control" disabled value="' + response.withdrawAmount + '">';
+                        detailHtml += '<input type="text" class="form-control" disabled value="' + formatNumber(response.withdrawAmount) + ' VNĐ">';
                         detailHtml += '</div>';
                         detailHtml += '</div>';
 // Bank Account Number
@@ -525,6 +525,10 @@
                 // Gán giá trị đã định dạng trở lại vào trường input
                 input.value = value;
             }
+            function formatNumber(num) {
+                return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+            }
+            
         </script>    
     </body>
 </html>

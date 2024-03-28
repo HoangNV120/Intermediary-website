@@ -121,7 +121,7 @@ public class MyPurchaseOrderController extends HttpServlet {
 //        ArrayList<Withdraw> list = dao.loadWithDrawByUser(start, length, user.getUserId(), columnIndex, columnDirection);
 
         int recordsTotal = orderdao.getTotalRecordsByUser(userAccount);
-        int recordsFiltered = orderdao.getTotalRecordsByUser(userAccount);
+        int recordsFiltered = recordsTotal;
         Gson gson = new Gson();
         JsonObject jsonObject = new JsonObject();
         jsonObject.addProperty("recordsTotal", recordsTotal);

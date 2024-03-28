@@ -123,8 +123,8 @@ public class PublicMarketController extends HttpServlet {
             int userId = p.getCreatedBy();
             UserDAO userDAO = new UserDAO();
             User user = userDAO.getUserbyId(userId);
-
-            p.setUser(user);
+            User user2 = new User(user.getFullName());
+            p.setUser(user2);
 
         }
 

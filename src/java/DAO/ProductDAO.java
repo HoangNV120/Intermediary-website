@@ -802,9 +802,25 @@ public Product getProductByAdminModal(int productId) {
     }
 
     public int getTotalRecordsByUser(User user) {
-        ArrayList<Product> p = getAllSellByUser(user);
-        int totalRecords = p.size();
-        return totalRecords;
+        try {
+            xSql = "SELECT COUNT(*) AS total "
+                  + "FROM Product p\n"
+                + "LEFT JOIN Correspond c ON c.pId = p.id\n"
+                + "LEFT JOIN `Order` o ON o.id = c.oId\n"
+                + "LEFT JOIN `User` u ON u.id = p.createdBy\n"
+                + "WHERE p.createdBy = ?";
+                    
+            ps = con.prepareStatement(xSql);
+            ps.setInt(1,user.getUserId());
+            rs = ps.executeQuery();
+            rs.next();
+            int total = rs.getInt("total");
+            return total;
+
+        } catch (SQLException e) {
+            System.out.println("Error: " + e);
+        }
+        return 0;
     }
 
     public static void main(String[] args) {
