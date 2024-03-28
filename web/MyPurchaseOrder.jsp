@@ -56,7 +56,7 @@
         </div>
 
         <div class="container-fluid" >
-            <table class="table table-responsive table-bordered table-hover" id="example">
+            <table class="table table-responsive table-bordered table-hover text-center" id="example">
                 <thead>
                     <tr>
                         <th scope="col">Mã trung gian</th>
@@ -353,7 +353,7 @@
                         {
                             "data": "id",
                             "render": function (data, type, row) {
-                                return '<button type="button" data-id="' + data + '" id="button-exampleModal' + data + '" class="btn btn-outline-success">Chi tiết</button>';
+                                return '<button type="button" data-id="' + data + '" id="button-exampleModal' + data + '" class="btn btn-success">Chi tiết</button>';
                             }
                         }
                     ]
@@ -570,6 +570,15 @@
                         detailHtml += '</div>';
                         detailHtml += '<div class="col-md-9">';
                         detailHtml += '<input type="text" class="form-control" disabled value="' + response.updatedAt + '">';
+                        detailHtml += '</div>';
+                        detailHtml += '</div>';
+                        
+                        detailHtml += '<div class="position-relative row form-group">';
+                        detailHtml += '<div class="form-label-horizontal col-md-3">';
+                        detailHtml += '<label><b>Link chia sẻ:</b></label>';
+                        detailHtml += '</div>';
+                        detailHtml += '<div class="col-md-9">';
+                        detailHtml += '<input type="text" class="form-control" disabled value="' + response.shareLink + '">';
                         detailHtml += '</div>';
                         detailHtml += '</div>';
 

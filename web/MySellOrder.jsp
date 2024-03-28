@@ -62,7 +62,7 @@
             </div>
         </div>
         <div class="container-fluid" style="margin: auto">
-            <table class="table table-responsive table-bordered table-hover" id="sellProduct">
+            <table class="table table-responsive table-bordered table-hover text-center" id="sellProduct">
                 <thead class="text-center">
                     <tr>
                         <th scope="col" >Mã trung gian</th>
@@ -392,7 +392,7 @@
                     order = table.order();
                 });
 
-                $("#example").colResizable({
+                $("#sellProduct").colResizable({
                     liveDrag: true,
                     gripInnerHtml: "<div class='grip'></div>",
                     draggingClass: "dragging",
@@ -890,8 +890,7 @@
                 }
 
                 let confirmed = confirm("Bạn chắc chắn muốn thêm sản phẩm này?");
-                if (confirmed) {
-                    alert("Thêm sản phẩm thành công!");
+                if (confirmed && name !== "" && price !== "" && price > 0 && benChiuPhi !== "" && type !== "" && description !== "" && hiddenField !== "" && contact !== "" && isPublic !== "") {
                     $.ajax({
                         type: 'POST',
                         url: 'newproduct', // Thay đổi bằng URL của servlet
@@ -915,6 +914,9 @@
                             console.log(error);
                         }
                     });
+                    alert("Thêm sản phẩm thành công!");
+                }else{
+                    alert("Thông tin sản phẩm không hợp lệ. Vui lòng thử lại.");
                 }
             });
 

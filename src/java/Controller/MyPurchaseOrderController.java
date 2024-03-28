@@ -110,7 +110,7 @@ public class MyPurchaseOrderController extends HttpServlet {
 
         for (Order order : orderList) {
             User u = userdao.getUserbyId(order.getProductCreatedBy());
-            newOrderList.add(new Order(order.getId(), order.getProductname(), order.getHiddenField(), order.getSellerReceivedTrueMoney(), order.getStatus(), u.getUserName(), order.getProductcontact(), order.getIsPrivate(), order.getProductprice(), order.isFeePayer(), order.getTransactionfee(), order.getTotalPrice(), order.getType(), order.getCreatedAt(), order.getUpdatedAt()));
+            newOrderList.add(new Order(order.getId(), order.getProductname(), order.getHiddenField(), order.getSellerReceivedTrueMoney(), order.getStatus(), u.getUserName(), order.getProductcontact(), order.getIsPrivate(), order.getProductprice(), order.isFeePayer(), order.getTransactionfee(), order.getTotalPrice(), order.getType(), order.getShareLink(),order.getCreatedAt(), order.getUpdatedAt()));
         }
 
         StringBuilder htmlBuilder = new StringBuilder();

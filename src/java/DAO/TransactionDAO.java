@@ -65,6 +65,38 @@ public class TransactionDAO extends MyDAO {
     }
 
     //Tìm kiếm lịch sử giao dịch của 1 user bằng id
+    public ArrayList<Transaction> getAllUserTransactionWithPagination(String page, int recordsPerPage) {
+        int offset = (Integer.parseInt(page) - 1) * recordsPerPage;// xác định điểm bắt đầu của bản ghi tiếp theo
+        //ví dụ: page hiện tại - page 1 => offset = 0 (bỏ qua 0 bản ghi đầu tiên) => hiển thị 10 bản ghi đầu ở page 1
+        //       page hiện tại - page 2 => offset = 10 (bỏ qua 10 bản ghi đầu tiên) => hiển thị 10 bản ghi tiếp theo ở page 2 (tính từ bản ghi thứ 11)
+        xSql = "SELECT Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy FROM "
+                + "`Transaction` "
+                + "Group by Transaction.id, Transaction.amount, Transaction.type, Transaction.detail, Transaction.status, Transaction.createdAt, Transaction.updatedAt, Transaction.createdBy "
+                + "ORDER BY Transaction.createdAt DESC "
+                + "LIMIT ? OFFSET ?";
+        try {
+            ps = con.prepareStatement(xSql);
+            ps.setInt(1, recordsPerPage);
+            ps.setInt(2, offset);
+            rs = ps.executeQuery();
+            while (rs.next()) {
+                list.add(new Transaction(rs.getInt(1), rs.getDouble(2), rs.getBoolean(3), rs.getString(4), rs.getBoolean(5), rs.getTimestamp(6), rs.getTimestamp(7), rs.getInt(8)));
+            }
+        } catch (SQLException e) {
+            System.out.println(e);
+        } finally {
+            try {
+                if (ps != null) {
+                    ps.close();
+                    System.out.println("Closing connection successfully");
+                }
+            } catch (SQLException e) {
+                System.out.println("Error closing resources: " + e);
+            }
+        }
+        return list;
+    }
+    //Tìm kiếm lịch sử giao dịch của 1 user bằng id
     public ArrayList<Transaction> getUserTransactionHistoryById(int id, String page, int recordsPerPage) {
         int offset = (Integer.parseInt(page) - 1) * recordsPerPage;// xác định điểm bắt đầu của bản ghi tiếp theo
         //ví dụ: page hiện tại - page 1 => offset = 0 (bỏ qua 0 bản ghi đầu tiên) => hiển thị 10 bản ghi đầu ở page 1

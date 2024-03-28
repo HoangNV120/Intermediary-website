@@ -53,7 +53,7 @@
                                 </div>
                                 <div class="card-body">
                                     <div class="table-responsive">
-                                        <table id="example" class="table table-bordered table-hover">
+                                        <table id="example" class="table table-bordered table-hover text-center">
                                             <thead class="text-center">
                                                 <tr>
                                                     <th scope="col">Mã Yêu cầu</th>

@@ -49,10 +49,10 @@
                         <div class="card-group mt-3">
                             <div class="card">
                                 <div class="card-header d-flex justify-content-between align-items-center">
-                                    <h3 class="m-0">Quản lí rút tiền</h3>                                </div>
+                                    <h3 class="m-0">Quản lý rút tiền</h3>                                </div>
                                 <div class="card-body">
                                     <div class="table-responsive">
-                                        <table id="example" class="table table-bordered table-hover">
+                                        <table id="example" class="table table-bordered table-hover text-center">
                                             <thead class="text-center">
                                                 <tr>
                                                     <th scope="col">Mã Yêu cầu</th>

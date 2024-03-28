@@ -109,7 +109,7 @@
                             </ul>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" aria-current="page" href="TransactionManagement.jsp">Quản lý giao dịch</a>
+                            <a class="nav-link" aria-current="page" href="TransactionManagement.jsp">Lịch sử giao dịch</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="userinformation">Quản lý người dùng</a>
@@ -163,7 +163,7 @@
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" aria-current="page" href="TransactionManagement.jsp">Quản lý giao dịch</a>
+                            <a class="nav-link" aria-current="page" href="TransactionManagement.jsp">Lịch sử giao dịch</a>
                         </li>
                         <!--                            <li class="nav-item">
                                                         <a class="nav-link" href="UserManagement.jsp">Quản lý tài khoản</a>
