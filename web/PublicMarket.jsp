@@ -524,7 +524,7 @@
                                                             + '                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>'
                                                             + '            </div>'
                                                             + '            <div class="modal-body">'
-                                                            + '                <div>Bạn có chắc chắn muốn mua sản phẩm này?</div>'
+                                                            + '                <div>Bạn có chắc chắn muốn mua sản phẩm này và đồng ý thanh toán?</div>'
                                                             + '            </div>'
                                                             + '            <div class="modal-footer">'
                                                             + '                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>'

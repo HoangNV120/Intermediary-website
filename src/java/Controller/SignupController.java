@@ -88,6 +88,14 @@ public class SignupController extends HttpServlet {
                 request.setAttribute("message", "Tên đăng nhập này đã tồn tại trong hệ thống! Vui lòng thử lại!");
                 request.getRequestDispatcher("SignUpPage.jsp").forward(request, response);
             }
+            if(!email.contains("@gmail.com")){
+                request.setAttribute("message", "Thông tin email không hợp lệ. Vui lòng thử lại!");
+                request.getRequestDispatcher("SignUpPage.jsp").forward(request, response);
+            }
+            if(password.matches("^[a-zA-Z0-9]+$")){
+                request.setAttribute("message", "Thông tin mật khẩu không hợp lệ. Vui lòng thử lại!");
+                request.getRequestDispatcher("SignUpPage.jsp").forward(request, response);
+            }
             session.setAttribute("username", username);
             session.setAttribute("password", password);
             session.setAttribute("email", email);

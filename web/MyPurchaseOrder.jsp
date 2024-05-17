@@ -683,6 +683,8 @@
                     },
                     success: function (response) {
                         console.log("Ajax updating order status and seller wallet successfully!");
+                        $('#button-report').remove();
+                        $('#button-confirm-info').remove();
                     },
                     error: function () {
                         console.log("Error in updating order status");
@@ -741,13 +743,13 @@
                         },
                         success: function (response) {
                             console.log("Ajax successfully when sending request to update order status (4)!");
+                            $('#button-confirm-info').remove();
+                            $('#button-report').remove();
                         },
                         error: function () {
                             console.log("Error in updating order status");
                         }
                     });
-                    $('#button-confirm').remove();
-                    $('#button-report').remove();
                 });
             });
 

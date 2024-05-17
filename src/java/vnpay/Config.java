@@ -23,7 +23,7 @@ import jakarta.servlet.http.HttpServletRequest;
 public class Config {
 
     public static String vnp_PayUrl = "https://sandbox.vnpayment.vn/paymentv2/vpcpay.html";
-    public static String vnp_ReturnUrl = "http://localhost:9999/swp391_g6_se1755_net/vnpayafter";
+    public static String vnp_ReturnUrl = "http://localhost:8080/swp391_g6_se1755_net/vnpayafter";
     public static String vnp_TmnCode = "PLC2H2CE";
     public static String secretKey = "DDMPFUHZQSJWUGKENTHGAAWSBNVPSUJW";
     public static String vnp_ApiUrl = "https://sandbox.vnpayment.vn/merchant_webapi/api/transaction";
